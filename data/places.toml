@@ -2,12 +2,76 @@
 #
 # Each section is one place, named by its code.
 # - If the source already has the place, write only what should change.
-# - If it doesn't, write every field: name, category, region and subregion.
+# - If it doesn't, write every field: name, category, region, subregion, capitals.
 # Every section needs a "source": where a reader can check it.
 #
 # The 195 sovereign states are included automatically. Any other place is
 # included only if it has a section here.
+#
+# "capitals" is a list. The first one is the answer a question expects. The others
+# are never offered as wrong answers. A place gets several when Wikidata lists
+# several current capitals. For no capital, write [].
+# "ask_capital_daily = false" keeps a place out of the daily capital questions.
 
 [CG]
 name = "Republic of the Congo" # the source says "Congo", too close to "DR Congo"
 source = "https://www.wikidata.org/wiki/Q971"
+
+# Countries with several capitals
+
+[BJ]
+capitals = ["Porto-Novo", "Cotonou"]
+source = "https://www.wikidata.org/wiki/Q962"
+
+[BO]
+capitals = ["Sucre", "La Paz"]
+source = "https://www.wikidata.org/wiki/Q750"
+
+[LK]
+capitals = ["Sri Jayawardenepura Kotte", "Colombo"]
+source = "https://www.wikidata.org/wiki/Q854"
+
+[MY]
+capitals = ["Kuala Lumpur", "Putrajaya"]
+source = "https://www.wikidata.org/wiki/Q833"
+
+[SZ]
+capitals = ["Mbabane", "Lobamba"]
+source = "https://www.wikidata.org/wiki/Q1050"
+
+[YE]
+capitals = ["Sanaa", "Aden"]
+source = "https://www.wikidata.org/wiki/Q805"
+
+[ZA]
+capitals = ["Pretoria", "Cape Town", "Bloemfontein"]
+source = "https://www.wikidata.org/wiki/Q258"
+
+# Disputed capitals: not in the daily
+
+[IL]
+ask_capital_daily = false
+source = "https://www.wikidata.org/wiki/Q801"
+
+[PS]
+capitals = ["Ramallah", "East Jerusalem"]
+ask_capital_daily = false
+source = "https://www.wikidata.org/wiki/Q219060"
+
+# Spelling
+
+[AG]
+capitals = ["St. John's"]
+source = "https://www.wikidata.org/wiki/Q781"
+
+[IS]
+capitals = ["Reykjavík"]
+source = "https://www.wikidata.org/wiki/Q189"
+
+[MN]
+capitals = ["Ulaanbaatar"]
+source = "https://www.wikidata.org/wiki/Q711"
+
+[US]
+capitals = ["Washington, D.C."]
+source = "https://www.wikidata.org/wiki/Q30"

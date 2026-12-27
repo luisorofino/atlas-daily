@@ -6,7 +6,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Response
 from pydantic import BaseModel
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.db import get_session
 from app.models import Place
@@ -30,6 +30,8 @@ class PlaceOut(BaseModel):
     category: str
     region: str
     subregion: str
+    capitals: list[str]
+    ask_capital: bool
     flag: str
 
 
@@ -45,4 +47,7 @@ def list_places(session: DbSession, response: Response) -> Sequence[Place]:
     # The list only changes when we publish a new version, so browsers may keep it
     # for an hour.
     response.headers["Cache-Control"] = "public, max-age=3600"
-    return session.scalars(select(Place).order_by(Place.name)).all()
+    # selectinload fetches all the capitals in one extra query. Without it there
+    # would be one more query for every place.
+    query = select(Place).options(selectinload(Place.capital_rows))
+    return session.scalars(query.order_by(Place.name)).all()

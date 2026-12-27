@@ -10,6 +10,7 @@ import re
 import sys
 import time
 import tomllib
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -30,7 +31,8 @@ PLACES_FILE = ROOT / "backend" / "data" / "places.json"
 FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
 
 # What describes a place, in the order it is written to the file.
-FIELDS = ["name", "category", "region", "subregion"]
+FIELDS = ["name", "category", "region", "subregion", "capitals"]
+OPTIONAL_FIELDS = {"ask_capital_daily"}
 
 
 def download(url: str, attempts: int = 3) -> str:
@@ -54,11 +56,12 @@ def sovereign_states(countries: list[dict]) -> list[dict]:
     return states
 
 
-def from_source(country: dict) -> dict[str, str]:
+def from_source(country: dict) -> dict:
     return {
         "name": country["name"]["common"],
         "region": country["region"],
         "subregion": country["subregion"],
+        "capitals": country["capital"],
     }
 
 
@@ -73,15 +76,36 @@ def build_places(countries: list[dict], manual: dict[str, dict]) -> list[dict]:
         if not entry.get("source"):
             sys.exit(f"{code} in places.toml needs a source")
         changes = {key: value for key, value in entry.items() if key != "source"}
-        if unknown := changes.keys() - set(FIELDS):
+        if unknown := changes.keys() - set(FIELDS) - OPTIONAL_FIELDS:
             sys.exit(f"{code} in places.toml has unknown fields: {sorted(unknown)}")
         places[code] = places.get(code, known.get(code, {})) | changes
         if missing := set(FIELDS) - places[code].keys():
             sys.exit(f"{code} in places.toml is missing: {sorted(missing)}")
-    return [
-        {"code": code} | {field: places[code][field] for field in FIELDS}
-        for code in sorted(places)
-    ]
+    return [finish_place(code, places[code]) for code in sorted(places)]
+
+
+def finish_place(code: str, place: dict) -> dict:
+    ask_capital = bool(place["capitals"]) and not gives_answer_away(place)
+    return (
+        {"code": code}
+        | {field: place[field] for field in FIELDS}
+        | {
+            "ask_capital": ask_capital,
+            "ask_capital_daily": ask_capital and place.get("ask_capital_daily", True),
+        }
+    )
+
+
+def gives_answer_away(place: dict) -> bool:
+    """True if the name contains a capital or the other way round, as in Kuwait City."""
+
+    def plain(text: str) -> str:  # lower case, without accents
+        text = unicodedata.normalize("NFKD", text)
+        return "".join(c for c in text if not unicodedata.combining(c)).lower()
+
+    name = plain(place["name"])
+    capitals = [plain(capital) for capital in place["capitals"]]
+    return any(name in capital or capital in name for capital in capitals)
 
 
 def check_safe(svg: str, code: str) -> None:

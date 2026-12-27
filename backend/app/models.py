@@ -1,7 +1,7 @@
 """The database tables."""
 
-from sqlalchemy import CheckConstraint, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import CheckConstraint, ForeignKey, Text, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
 
@@ -22,3 +22,25 @@ class Place(Base):
     region: Mapped[str] = mapped_column(Text)
     subregion: Mapped[str] = mapped_column(Text)
     flag: Mapped[str] = mapped_column(Text)  # file name in /flags, without ".svg"
+    # False when there is no capital, or when the name gives it away.
+    ask_capital: Mapped[bool]
+    ask_capital_daily: Mapped[bool]  # also False when the capital is disputed
+
+    capital_rows: Mapped[list[Capital]] = relationship(order_by="Capital.position")
+
+    @property
+    def capitals(self) -> list[str]:
+        return [row.name for row in self.capital_rows]
+
+
+class Capital(Base):
+    """A separate table, because a place can have none, one or several."""
+
+    __tablename__ = "capitals"
+    __table_args__ = (UniqueConstraint("place_id", "position"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    # The link to the place. The database refuses a capital without one.
+    place_id: Mapped[int] = mapped_column(ForeignKey("places.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(Text)
+    position: Mapped[int]  # 1 is the answer a question expects
