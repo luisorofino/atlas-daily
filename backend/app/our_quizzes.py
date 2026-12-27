@@ -41,6 +41,12 @@ OUR_QUIZZES = [
         Recipe(categories=COUNTRIES, answer="name", clue="list"),
     ),
     OurQuiz(
+        "countries-blind",
+        {"en": "Every country, blind", "es": "Todos los países, a ciegas"},
+        15 * 60,
+        Recipe(categories=COUNTRIES, answer="name", clue="none"),
+    ),
+    OurQuiz(
         "most-people",
         {
             "en": "The 20 countries with the most people",
