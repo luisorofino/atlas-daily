@@ -7,6 +7,7 @@ import { texts } from './languages'
 import { Failed, Loading } from './Notice'
 import { mostPlayed, recentlyPlayed, type Quiz } from './quizzes'
 import { has } from './search'
+import SearchBox from './SearchBox'
 import { tintOf } from './tints'
 
 /** Every quiz in the language of the page: ours, yours and those of other players. */
@@ -50,16 +51,7 @@ function Quizzes() {
       <h1>{texts().quizzesTitle}</h1>
       <p className="lead">{t.lead}</p>
       <div className="quiz-lead">
-        <label>
-          <span className="hidden-text">{t.find}</span>
-          <Icon name="search" />
-          <input
-            type="search"
-            placeholder={t.find}
-            value={wanted}
-            onChange={(event) => setWanted(event.target.value)}
-          />
-        </label>
+        <SearchBox label={t.find} text={wanted} onChange={setWanted} />
         <Link to="/quizzes/new">
           <Icon name="plus" />
           {texts().maker.make}

@@ -5,12 +5,13 @@ import { codesOf, pickEnds, triesFor } from './gameRules'
 import type { GameProps } from './games'
 import { texts } from './languages'
 import NameBox from './NameBox'
+import NamedSoFar from './NamedSoFar'
 import { named } from './quizzes'
 import { answerKey } from './typed'
 import type { Place } from './usePlaces'
 
 /** Join two countries by naming the ones between them, in any order. */
-export default function RouteGame({ countries, places, onEnd, outcome }: GameProps) {
+export default function RouteGame({ countries, places, option, onEnd, outcome }: GameProps) {
   const t = texts().games
   const [ends] = useState(() => pickEnds(countries, Math.random))
   const [from, to] = ends
@@ -74,13 +75,18 @@ export default function RouteGame({ countries, places, onEnd, outcome }: GamePro
           />
         )}
       </div>
-      <GameMap
-        countries={countries}
-        startAt={ends}
-        chosen={ends}
-        right={outcome ? [...way, ...tried.filter(isGood)] : tried.filter(isGood)}
-        wrong={tried.filter((place) => !isGood(place))}
-      />
+      {/* Without the map, you only see it at the end. */}
+      {option === 'map' || outcome ? (
+        <GameMap
+          countries={countries}
+          startAt={ends}
+          chosen={ends}
+          right={outcome ? [...way, ...tried.filter(isGood)] : tried.filter(isGood)}
+          wrong={tried.filter((place) => !isGood(place))}
+        />
+      ) : (
+        <NamedSoFar right={tried.filter(isGood)} wrong={tried.filter((place) => !isGood(place))} />
+      )}
     </>
   )
 }

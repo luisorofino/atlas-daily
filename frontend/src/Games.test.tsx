@@ -28,14 +28,16 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function start(game: string) {
+async function start(game: string, option = '') {
   vi.spyOn(Math, 'random').mockReturnValue(0)
   render(
     <MemoryRouter initialEntries={[`/games/${game}`]}>
       <App />
     </MemoryRouter>,
   )
-  fireEvent.click(await screen.findByRole('button', { name: 'Start' }))
+  await screen.findByRole('button', { name: 'Start' })
+  if (option) fireEvent.click(screen.getByRole('radio', { name: option }))
+  fireEvent.click(screen.getByRole('button', { name: 'Start' }))
   await waitFor(() => expect(screen.queryByText('Loading the map…')).toBeNull())
 }
 
@@ -47,17 +49,28 @@ function enter(text: string) {
 }
 const says = (text: string | RegExp) => expect(screen.getByRole('status').textContent).toMatch(text)
 
-test('the games are listed, with the best streak of any option', async () => {
-  localStorage.setItem('atlas-daily.streaks', '{"biggerarea": 4, "biggerboth": 2}')
+test('the games are listed, with the best streak of each way to play them', async () => {
+  // "route" was saved before there was a choice, with the map.
+  localStorage.setItem('atlas-daily.streaks', '{"biggerarea": 4, "route": 3, "routenoMap": 2}')
   render(
     <MemoryRouter initialEntries={['/games']}>
       <App />
     </MemoryRouter>,
   )
-  expect(screen.getByRole('link', { name: 'Neighbours' })).toBeTruthy()
-  expect(screen.getAllByText(/Best streak/).map((one) => one.textContent)).toEqual([
-    'Best streak 4',
+  const titles = () => screen.queryAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+  expect(titles()).toEqual(['Bigger or smaller?', 'Neighbours', 'Route'])
+  expect(screen.getAllByText(/Best streak:/).map((one) => one.textContent)).toEqual([
+    'Best streak: Land 4',
+    'Best streak: With the map 3 · Without the map 2',
   ])
+
+  const box = screen.getByRole('searchbox', { name: 'Find a game by its name' })
+  fireEvent.change(box, { target: { value: 'OR SMALL' } })
+  expect(titles()).toEqual(['Bigger or smaller?'])
+  says('1 game found.')
+  fireEvent.change(box, { target: { value: 'chess' } })
+  expect(titles()).toEqual([])
+  says('No game has that in its name.')
 })
 
 test('bigger or smaller goes on until you miss, and keeps the best streak', async () => {
@@ -158,4 +171,27 @@ test('route: without tries left, the way is shown', async () => {
   expect(screen.getByText('1 try left')).toBeTruthy()
   enter('Andorra')
   says('Not this time. A shortest way: Germany → France')
+})
+
+test('without the map, it only appears at the end, and has its own best streak', async () => {
+  places = EUROPE()
+  await start('neighbours', 'Without the map')
+  const map = () => screen.queryByRole('application')
+  expect(map()).toBeNull()
+  enter('Germany')
+  type('spain')
+  const named = screen.getByRole('list', { name: 'Named so far' })
+  expect(named.textContent).toBe('✓ Spain✗ Germany')
+  type('france')
+  expect(await screen.findByRole('application')).toBeTruthy()
+  expect(localStorage.getItem('atlas-daily.streaks')).toBe('{"neighboursnoMap":1}')
+})
+
+test('route: without the map, the detours are listed too', async () => {
+  places = EUROPE()
+  await start('route', 'Without the map')
+  enter('Niger')
+  enter('France')
+  expect(screen.queryByRole('application')).toBeNull()
+  expect(screen.getByRole('list', { name: 'Named so far' }).textContent).toBe('✓ France✗ Niger')
 })

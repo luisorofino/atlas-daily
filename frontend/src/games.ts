@@ -11,7 +11,7 @@ export type GameProps = {
   countries: Place[]
   // Every place there is, to recognise what is typed.
   places: Place[]
-  // One of the game's own options, or '' if it has none.
+  // One of the game's own options.
   option: string
   // How many were right before this one, so that a game can get harder.
   streak: number
@@ -26,6 +26,7 @@ export type GameInfo = {
   slug: 'bigger' | 'neighbours' | 'route'
   icon: IconName
   tint: Tint
+  // Ways to play it, the first one being the usual one. Each has its own best streak.
   options: string[]
   Game: ComponentType<GameProps>
 }
@@ -39,6 +40,12 @@ export const GAMES: GameInfo[] = [
     options: ['both', 'population', 'area'],
     Game: BiggerGame,
   },
-  { slug: 'neighbours', icon: 'shape', tint: 'green', options: [], Game: NeighboursGame },
-  { slug: 'route', icon: 'route', tint: 'violet', options: [], Game: RouteGame },
+  {
+    slug: 'neighbours',
+    icon: 'shape',
+    tint: 'green',
+    options: ['map', 'noMap'],
+    Game: NeighboursGame,
+  },
+  { slug: 'route', icon: 'route', tint: 'violet', options: ['map', 'noMap'], Game: RouteGame },
 ]

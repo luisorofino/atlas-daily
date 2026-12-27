@@ -426,8 +426,20 @@ const es: Texts = {
     lead: 'Una pregunta tras otra, hasta que falles.',
     all: 'Todos los juegos',
     start: 'Empezar',
-    compare: 'Qué comparar',
-    options: { both: 'Las dos cosas', population: 'Población', area: 'Superficie' },
+    find: 'Buscar un juego por su nombre',
+    found: (n) =>
+      n === 0
+        ? 'Ningún juego tiene eso en el nombre.'
+        : `${count(n, 'juego encontrado', 'juegos encontrados')}.`,
+    options: {
+      both: 'Las dos cosas',
+      population: 'Población',
+      area: 'Superficie',
+      map: 'Con mapa',
+      noMap: 'Sin mapa',
+    },
+    named: 'Nombrados hasta ahora',
+    bestStreaks: 'Mejor racha:',
     streak: (n) => `Racha ${n}`,
     best: (n) => `Mejor racha ${n}`,
     over: (streak) =>
@@ -442,17 +454,20 @@ const es: Texts = {
         'Ves dos países. Elige el que tiene más población, o más superficie.',
         'Cuanto más larga es tu racha, más se parecen.',
       ],
+      choose: 'Qué comparar',
     },
     which: { population: '¿Cuál tiene más población?', area: '¿Cuál tiene más superficie?' },
 
     neighbours: {
       title: 'Vecinos',
-      about: 'Nombra todos los países que tienen frontera con el del mapa.',
+      about: 'Nombra todos los países que tienen frontera con otro.',
       rules: [
         'Ves un país. Nombra todos los países con los que tiene frontera terrestre.',
         'Con tres países equivocados, pierdes. Las faltas de ortografía no cuentan como error.',
         'Solo cuentan los 195 países, sin sus territorios lejanos.',
+        'Sin mapa es más difícil: solo lo ves al final.',
       ],
+      choose: 'Cómo jugar',
       ask: 'Nombra todos los países con los que tiene frontera.',
     },
     itself: 'Ese es el propio país.',
@@ -468,7 +483,9 @@ const es: Texts = {
         'Ves dos países. Nombra otros hasta que queden unidos por tierra, en cualquier orden.',
         'Puedes nombrar tres más de los que necesita el camino más corto.',
         'Solo cuentan los 195 países, sin sus territorios lejanos.',
+        'Sin mapa es más difícil: solo lo ves al final.',
       ],
+      choose: 'Cómo jugar',
       ask: (between) => `Únelos por tierra. El camino más corto tiene ${between} en medio.`,
     },
     left: (n) => (n === 1 ? 'Queda 1 intento' : `Quedan ${n} intentos`),

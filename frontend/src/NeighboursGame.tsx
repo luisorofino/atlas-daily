@@ -5,6 +5,7 @@ import { codesOf, pickCountry } from './gameRules'
 import type { GameProps } from './games'
 import { texts } from './languages'
 import NameBox from './NameBox'
+import NamedSoFar from './NamedSoFar'
 import { mayGoOn, named } from './quizzes'
 import { answerKey } from './typed'
 import type { Place } from './usePlaces'
@@ -14,7 +15,7 @@ const MISTAKES = 3
 const PAUSE = 900
 
 /** Name every country that borders this one. */
-export default function NeighboursGame({ countries, places, onEnd, outcome }: GameProps) {
+export default function NeighboursGame({ countries, places, option, onEnd, outcome }: GameProps) {
   const t = texts().games
   const [country] = useState(() => pickCountry(countries, Math.random))
   const [asked] = useState(() => {
@@ -95,13 +96,18 @@ export default function NeighboursGame({ countries, places, onEnd, outcome }: Ga
           />
         )}
       </div>
-      <GameMap
-        countries={countries}
-        startAt={[country, ...asked]}
-        chosen={[country]}
-        right={outcome ? asked : found}
-        wrong={wrong}
-      />
+      {/* Without the map, you only see it at the end. */}
+      {option === 'map' || outcome ? (
+        <GameMap
+          countries={countries}
+          startAt={[country, ...asked]}
+          chosen={[country]}
+          right={outcome ? asked : found}
+          wrong={wrong}
+        />
+      ) : (
+        <NamedSoFar right={found} wrong={wrong} />
+      )}
     </>
   )
 }

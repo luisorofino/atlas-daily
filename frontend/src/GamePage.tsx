@@ -32,7 +32,7 @@ export default function GamePage() {
 function Ready({ game, places }: { game: GameInfo; places: Place[] }) {
   const t = texts().games
   const { slug, options, icon, tint } = game
-  const [option, setOption] = useState(options[0] ?? '')
+  const [option, setOption] = useState(options[0])
   const [playing, setPlaying] = useState(false)
   if (playing) {
     return (
@@ -40,7 +40,7 @@ function Ready({ game, places }: { game: GameInfo; places: Place[] }) {
     )
   }
 
-  const best = bestStreak(slug + option)
+  const best = bestStreak(slug, option)
   return (
     <>
       <p className="back">
@@ -57,23 +57,21 @@ function Ready({ game, places }: { game: GameInfo; places: Place[] }) {
             <li key={rule}>{rule}</li>
           ))}
         </ul>
-        {options.length > 0 && (
-          <fieldset>
-            <legend>{t.compare}</legend>
-            {options.map((one) => (
-              <Option
-                key={one}
-                type="radio"
-                group="option"
-                look="chip"
-                checked={one === option}
-                onChange={() => setOption(one)}
-              >
-                {t.options[one]}
-              </Option>
-            ))}
-          </fieldset>
-        )}
+        <fieldset>
+          <legend>{t[slug].choose}</legend>
+          {options.map((one) => (
+            <Option
+              key={one}
+              type="radio"
+              group="option"
+              look="chip"
+              checked={one === option}
+              onChange={() => setOption(one)}
+            >
+              {t.options[one]}
+            </Option>
+          ))}
+        </fieldset>
         <div className="actions">
           <button type="button" className="primary big" onClick={() => setPlaying(true)}>
             {t.start}
@@ -100,7 +98,7 @@ function Playing({
   const [countries] = useState(() => places.filter((one) => one.category === 'sovereign'))
   const [number, setNumber] = useState(1)
   const [streak, setStreak] = useState(0)
-  const [best, setBest] = useState(() => bestStreak(slug + option))
+  const [best, setBest] = useState(() => bestStreak(slug, option))
   const [ended, setEnded] = useState<{ won: boolean; text: string }>()
 
   function end(won: boolean, text: string) {
@@ -108,7 +106,7 @@ function Playing({
     if (!won) return
     setStreak(streak + 1)
     setBest(Math.max(best, streak + 1))
-    saveStreak(slug + option, streak + 1)
+    saveStreak(slug, option, streak + 1)
   }
 
   function goOn() {

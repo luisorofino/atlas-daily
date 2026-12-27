@@ -428,8 +428,19 @@ const en = {
     lead: 'One question after another, until you miss.',
     all: 'All games',
     start: 'Start',
-    compare: 'What to compare',
-    options: { both: 'Both', population: 'People', area: 'Land' } as Record<string, string>,
+    find: 'Find a game by its name',
+    found: (n: number) =>
+      n === 0 ? 'No game has that in its name.' : `${n} ${n === 1 ? 'game' : 'games'} found.`,
+    // The ways to play them.
+    options: {
+      both: 'Both',
+      population: 'People',
+      area: 'Land',
+      map: 'With the map',
+      noMap: 'Without the map',
+    } as Record<string, string>,
+    named: 'Named so far',
+    bestStreaks: 'Best streak:',
     streak: (n: number) => `Streak ${n}`,
     best: (n: number) => `Best streak ${n}`,
     over: (streak: number) =>
@@ -444,17 +455,20 @@ const en = {
         'You see two countries. Pick the one with more people, or with more land.',
         'The longer your streak, the more alike they are.',
       ],
+      choose: 'What to compare',
     },
     which: { population: 'Which has more people?', area: 'Which has more land?' },
 
     neighbours: {
       title: 'Neighbours',
-      about: 'Name every country that borders the one on the map.',
+      about: 'Name every country that borders another one.',
       rules: [
         'You see a country. Name every country that it has a land border with.',
         'With three wrong countries you lose. Spelling mistakes don’t count as wrong.',
         'Only the 195 countries count, and not their faraway territories.',
+        'Without the map it’s harder: you only see it at the end.',
       ],
+      choose: 'How to play',
       ask: 'Name every country that borders it.',
     },
     itself: 'That is the country itself.',
@@ -470,7 +484,9 @@ const en = {
         'You see two countries. Name others until they are joined by land, in any order.',
         'You can name three more than the shortest way needs.',
         'Only the 195 countries count, and not their faraway territories.',
+        'Without the map it’s harder: you only see it at the end.',
       ],
+      choose: 'How to play',
       ask: (between: number) => `Join them by land. The shortest way has ${between} in between.`,
     },
     left: (n: number) => (n === 1 ? '1 try left' : `${n} tries left`),

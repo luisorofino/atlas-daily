@@ -315,6 +315,30 @@ input[type='search'] {
   gap: 0.75rem;
 }
 
+/* The search, with its sign inside the box. */
+.search {
+  position: relative;
+  flex: 1 1 16rem;
+  max-width: 32rem;
+}
+
+.search .icon {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-left: 2.5rem;
+}
+
 /* ---------- Checkboxes and radio buttons ---------- */
 
 fieldset {

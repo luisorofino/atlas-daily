@@ -1,4 +1,4 @@
-// The longest streak in each game, only in this browser.
+// The longest streak in each game and way to play it, only in this browser.
 const STORAGE_KEY = 'atlas-daily.streaks'
 
 function read(): Record<string, number> {
@@ -10,12 +10,16 @@ function read(): Record<string, number> {
   }
 }
 
-export const bestStreak = (game: string) => Number(read()[game]) || 0
+// The first streaks were saved before there was a choice, and they were with the map.
+const keyOf = (game: string, option: string) => (option === 'map' ? game : game + option)
 
-export function saveStreak(game: string, streak: number) {
-  if (streak <= bestStreak(game)) return
+export const bestStreak = (game: string, option: string) =>
+  Number(read()[keyOf(game, option)]) || 0
+
+export function saveStreak(game: string, option: string, streak: number) {
+  if (streak <= bestStreak(game, option)) return
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...read(), [game]: streak }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...read(), [keyOf(game, option)]: streak }))
   } catch {
     // Without storage, the record only lasts until the page is closed.
   }
