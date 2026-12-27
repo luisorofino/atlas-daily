@@ -1,0 +1,67 @@
+import { useEffect, useState } from 'react'
+
+export type Place = {
+  code: string
+  name: string
+  category: 'sovereign' | 'dependency' | 'unrecognised'
+  region: string
+  subregion: string
+  flag: string
+}
+
+type Result =
+  | { status: 'loading'; slow: boolean }
+  | { status: 'ready'; places: Place[] }
+  | { status: 'failed' }
+
+// The free backend sleeps when nobody uses it, and takes about a minute to wake.
+const SLOW_AFTER = 3_000
+const RETRY_EVERY = 3_000
+const GIVE_UP_AFTER = 120_000
+
+/** Loads the places, trying again while the backend wakes up. */
+export function usePlaces() {
+  const [result, setResult] = useState<Result>({ status: 'loading', slow: false })
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const startedAt = Date.now()
+    let retryTimer: number | undefined
+    const slowTimer = window.setTimeout(
+      () => setResult({ status: 'loading', slow: true }),
+      SLOW_AFTER,
+    )
+
+    async function load() {
+      try {
+        const response = await fetch('/api/places', { signal: controller.signal })
+        if (!response.ok) throw new Error(`The backend answered ${response.status}`)
+        const places: Place[] = await response.json()
+        window.clearTimeout(slowTimer)
+        setResult({ status: 'ready', places })
+      } catch {
+        if (controller.signal.aborted) return // the page was closed
+        if (Date.now() - startedAt < GIVE_UP_AFTER) {
+          retryTimer = window.setTimeout(load, RETRY_EVERY)
+        } else {
+          setResult({ status: 'failed' })
+        }
+      }
+    }
+    load()
+
+    return () => {
+      controller.abort()
+      window.clearTimeout(slowTimer)
+      window.clearTimeout(retryTimer)
+    }
+  }, [attempt])
+
+  function tryAgain() {
+    setResult({ status: 'loading', slow: false })
+    setAttempt(attempt + 1)
+  }
+
+  return { result, tryAgain }
+}

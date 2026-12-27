@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark; /* follow the device setting */
+  --text: light-dark(#1c2a33, #e6ecef);
+  --muted: light-dark(#5a6a74, #9fb0ba);
+  --line: light-dark(#d5dde1, #37454e);
+  --link: light-dark(#0b6073, #7cc8d8);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: light-dark(#fbfcfc, #142027);
+}
+
+body {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+a {
+  color: var(--link);
+}
+
+header {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+header a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+footer {
+  margin-top: 3rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 1.25rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.places img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.35rem;
+  /* An edge for flags with white sides, such as Japan's. */
+  outline: 1px solid var(--line);
+}
