@@ -1,0 +1,125 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import Practice from './Practice'
+import { place } from './testPlaces'
+
+const places = [
+  place('Spain', 'sovereign', 'Europe', ['Madrid']),
+  place('Malta', 'sovereign', 'Europe', ['Valletta']),
+  place('Peru', 'sovereign', 'Americas', ['Lima']),
+  place('Chile', 'sovereign', 'Americas', ['Santiago']),
+]
+
+beforeEach(() => {
+  localStorage.clear()
+  // Flags only, two places picked: a round of two questions.
+  localStorage.setItem(
+    'atlas-daily.practice.v1',
+    JSON.stringify({ capitals: false, mode: 'hand', picked: ['Spain', 'Peru'] }),
+  )
+  vi.stubGlobal('fetch', async () => Response.json(places))
+})
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+async function open() {
+  render(<Practice />)
+  await screen.findByRole('group', { name: 'What to practise' })
+}
+
+const button = (name: string | RegExp) =>
+  screen.getByRole<HTMLButtonElement>('button', { name })
+const click = (name: string | RegExp) => fireEvent.click(button(name))
+const heading = () => screen.getByRole('heading', { level: 2 })
+
+/** The name of the country whose flag is showing. */
+function shown() {
+  const flag = screen.getByRole('img', { name: 'Flag to identify' })
+  const file = flag.getAttribute('src')!
+  return places.find((p) => file === `/flags/${p.flag}.svg`)!.name
+}
+
+/** Any offered country other than the right one. */
+const wrongOne = () =>
+  places.map((p) => p.name).find((name) => name !== shown())!
+
+test('a round with one right and one wrong answer, then the mistake again', async () => {
+  await open()
+  click('Start')
+  expect(heading().textContent).toBe('Question 1 of 2')
+  expect(document.activeElement).toBe(heading())
+
+  click(shown())
+  expect(screen.getByRole('status').textContent).toBe('✓ Right!')
+  click('Next')
+  expect(document.activeElement).toBe(heading())
+  expect(screen.getByText('Score 1')).toBeDefined()
+
+  const missed = shown()
+  click(wrongOne())
+  expect(screen.getByRole('status').textContent).toBe(
+    `✗ Wrong. The answer is ${missed}.`,
+  )
+  expect(button(`${missed}, right answer`)).toBeDefined()
+  expect(button(/your wrong answer/)).toBeDefined()
+
+  click('See result')
+  expect(heading().textContent).toBe('You got 1 of 2')
+  expect(document.activeElement).toBe(heading())
+  expect(screen.getByRole('listitem').textContent).toContain(`This flag: ${missed}`)
+
+  click('Practise the mistakes')
+  expect(heading().textContent).toBe('Question 1 of 1')
+  expect(shown()).toBe(missed)
+  click(missed)
+  click('See result')
+  expect(screen.queryByRole('button', { name: 'Practise the mistakes' })).toBeNull()
+
+  // Play again goes back to the whole choice, not just the mistakes.
+  click('Play again')
+  expect(heading().textContent).toBe('Question 1 of 2')
+})
+
+test('an answer cannot be changed', async () => {
+  await open()
+  click('Start')
+  const right = shown()
+  click(wrongOne())
+  click(new RegExp(`^${right}`))
+
+  expect(screen.getByRole('status').textContent).toContain('Wrong')
+  expect(screen.getByText('Score 0')).toBeDefined()
+})
+
+test('stopping returns to the setup with the choice kept', async () => {
+  await open()
+  fireEvent.click(screen.getByRole('radio', { name: '20' }))
+  click('Start')
+  click('Stop')
+
+  expect(screen.getByRole<HTMLInputElement>('radio', { name: '20' }).checked).toBe(true)
+  expect(document.activeElement).toBe(button('Start'))
+})
+
+test('mentions the other capitals after answering', async () => {
+  vi.stubGlobal('fetch', async () =>
+    Response.json([place('Spain', 'sovereign', 'Europe', ['Sucre', 'La Paz'])]),
+  )
+  localStorage.setItem('atlas-daily.practice.v1', JSON.stringify({ flags: false }))
+  await open()
+  click('Start')
+  click('Sucre')
+  expect(screen.getByRole('status').textContent).toBe(
+    '✓ Right! Also a capital: La Paz.',
+  )
+})
+
+test('Start is off when there is nothing to ask', async () => {
+  await open()
+  expect(button('Start').disabled).toBe(false)
+  click('Clear')
+  expect(button('Start').disabled).toBe(true)
+})

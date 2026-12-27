@@ -8,23 +8,78 @@ import {
   possibleQuestions,
   saveChoice,
   type Choice,
+  type Question,
 } from './practice'
+import { makeRound, type MultipleChoice } from './questions'
+import Round from './Round'
 import type { Place } from './usePlaces'
 
 export default function Practice() {
   return (
     <>
       <h1>Practice</h1>
-      <PlacesLoader>{(places) => <Setup places={places} />}</PlacesLoader>
+      <PlacesLoader>{(places) => <Game places={places} />}</PlacesLoader>
     </>
   )
 }
 
-function Setup({ places }: { places: Place[] }) {
+/** Shows the setup page, or the round being played. Rounds are not stored. */
+function Game({ places }: { places: Place[] }) {
   const [choice, setChoice] = useState(loadChoice)
   useEffect(() => saveChoice(choice), [choice])
+  // The number tells React that a new round starts from scratch.
+  const [round, setRound] = useState<{ number: number; questions: MultipleChoice[] }>()
+  const [returned, setReturned] = useState(false)
 
-  const change = (part: Partial<Choice>) => setChoice({ ...choice, ...part })
+  function start(questions: Question[], howMany: Choice['howMany']) {
+    const pool = availablePlaces(places, choice)
+    setRound({
+      number: (round?.number ?? 0) + 1,
+      questions: makeRound(questions, pool, howMany, Math.random),
+    })
+  }
+  const startNew = () => start(possibleQuestions(places, choice), choice.howMany)
+
+  if (round) {
+    return (
+      <Round
+        key={round.number}
+        questions={round.questions}
+        onPlayAgain={startNew}
+        onPractise={(mistakes) => start(mistakes, 'all')}
+        onLeave={() => {
+          setRound(undefined)
+          setReturned(true)
+        }}
+      />
+    )
+  }
+
+  return (
+    <Setup
+      places={places}
+      choice={choice}
+      onChoice={setChoice}
+      onStart={startNew}
+      focusStart={returned}
+    />
+  )
+}
+
+function Setup({
+  places,
+  choice,
+  onChoice,
+  onStart,
+  focusStart,
+}: {
+  places: Place[]
+  choice: Choice
+  onChoice: (choice: Choice) => void
+  onStart: () => void
+  focusStart: boolean
+}) {
+  const change = (part: Partial<Choice>) => onChoice({ ...choice, ...part })
 
   const toggle = (
     name: 'flags' | 'capitals' | 'dependencies' | 'unrecognised',
@@ -47,6 +102,18 @@ function Setup({ places }: { places: Place[] }) {
         name="mode"
         checked={choice.mode === value}
         onChange={() => change({ mode: value })}
+      />
+      {label}
+    </label>
+  )
+
+  const howMany = (value: Choice['howMany'], label: string) => (
+    <label className="option">
+      <input
+        type="radio"
+        name="how-many"
+        checked={choice.howMany === value}
+        onChange={() => change({ howMany: value })}
       />
       {label}
     </label>
@@ -82,7 +149,19 @@ function Setup({ places }: { places: Place[] }) {
         />
       )}
 
-      <Summary places={places} choice={choice} />
+      <fieldset>
+        <legend>How many questions</legend>
+        {howMany(10, '10')}
+        {howMany(20, '20')}
+        {howMany('all', 'All')}
+      </fieldset>
+
+      <Summary
+        places={places}
+        choice={choice}
+        onStart={onStart}
+        focusStart={focusStart}
+      />
     </>
   )
 }
@@ -130,7 +209,17 @@ function Regions({
   )
 }
 
-function Summary({ places, choice }: { places: Place[]; choice: Choice }) {
+function Summary({
+  places,
+  choice,
+  onStart,
+  focusStart,
+}: {
+  places: Place[]
+  choice: Choice
+  onStart: () => void
+  focusStart: boolean
+}) {
   const chosen = chosenPlaces(places, choice)
   const questions = possibleQuestions(places, choice)
   const asked = new Set(questions.map((question) => question.place)).size
@@ -147,11 +236,23 @@ function Summary({ places, choice }: { places: Place[]; choice: Choice }) {
   }
 
   return (
-    <div role="status" className="summary">
-      <p>{text}</p>
-      {choice.mode === 'hand' && silent > 0 && questions.length > 0 && (
-        <p>{count(silent, 'picked place')} with no question to ask.</p>
-      )}
+    <div className="summary">
+      <div role="status">
+        <p>{text}</p>
+        {choice.mode === 'hand' && silent > 0 && questions.length > 0 && (
+          <p>{count(silent, 'picked place')} with no question to ask.</p>
+        )}
+      </div>
+      {/* After a round, focus comes back here so Enter starts another. */}
+      <button
+        type="button"
+        className="primary"
+        disabled={questions.length === 0}
+        autoFocus={focusStart}
+        onClick={onStart}
+      >
+        Start
+      </button>
     </div>
   )
 }

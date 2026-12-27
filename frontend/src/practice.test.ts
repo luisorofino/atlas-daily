@@ -79,6 +79,16 @@ test('keeps the good parts of partly damaged data', () => {
   expect(loadChoice()).toEqual(choose({ flags: false, picked: ['Spain'] }))
 })
 
+test.each([
+  [20, 20],
+  ['all', 'all'],
+  [15, 10],
+  ['20', 10],
+])('a stored number of questions %s is read as %s', (stored, read) => {
+  localStorage.setItem('atlas-daily.practice.v1', JSON.stringify({ howMany: stored }))
+  expect(loadChoice().howMany).toBe(read)
+})
+
 test('storage that throws is not a problem', () => {
   const blocked = () => {
     throw new Error('blocked')

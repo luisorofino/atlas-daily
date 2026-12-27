@@ -11,6 +11,8 @@ export type Choice = {
   skippedRegions: string[]
   // Codes of the places picked by hand.
   picked: string[]
+  // Questions per round.
+  howMany: 10 | 20 | 'all'
 }
 
 export type Question = { kind: 'flag' | 'capital'; place: Place }
@@ -23,6 +25,7 @@ export const defaultChoice: Choice = {
   mode: 'region',
   skippedRegions: [],
   picked: [],
+  howMany: 10,
 }
 
 /** The places in the categories that are switched on. */
@@ -75,6 +78,10 @@ export function loadChoice(): Choice {
       mode: saved.mode === 'hand' ? 'hand' : 'region',
       skippedRegions: texts(saved.skippedRegions),
       picked: texts(saved.picked),
+      howMany:
+        saved.howMany === 20 || saved.howMany === 'all'
+          ? saved.howMany
+          : defaultChoice.howMany,
     }
   } catch {
     return defaultChoice

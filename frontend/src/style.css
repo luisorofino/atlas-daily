@@ -5,6 +5,8 @@
   --line: light-dark(#d5dde1, #37454e);
   --link: light-dark(#0b6073, #7cc8d8);
   --background: light-dark(#fbfcfc, #142027);
+  --right: light-dark(#17692f, #7fd495);
+  --wrong: light-dark(#a4262c, #ff9f9f);
   font-family: system-ui, sans-serif;
   line-height: 1.5;
   color: var(--text);
@@ -147,6 +149,10 @@ input {
 .summary {
   position: sticky;
   bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 0.75rem 0;
   border-top: 1px solid var(--line);
   background: var(--background);
@@ -154,4 +160,142 @@ input {
 
 .summary p {
   margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.primary {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.5rem;
+  font-weight: 700;
+}
+
+.round-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.round-top h2 {
+  margin: 0;
+  font-size: 1.15rem; /* one line on a phone, even at "Question 100 of 376" */
+}
+
+.round-top p {
+  margin: 0;
+}
+
+.round-top button {
+  margin-left: auto;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+}
+
+.round {
+  max-width: 32rem;
+}
+
+/* The box has its size before the image arrives, so nothing moves. */
+.quiz-flag {
+  display: block;
+  width: min(100%, 16rem);
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  outline: 1px solid var(--line);
+}
+
+.answers {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.answers button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  color: inherit;
+  text-align: left;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.answers button[aria-disabled] {
+  cursor: default;
+}
+
+/* Always takes its width, so a mark appearing never rewraps the answer. */
+.mark {
+  flex: none;
+  width: 1.25rem;
+  font-weight: 700;
+}
+
+.answers .right {
+  border-color: var(--right);
+  background: color-mix(in srgb, var(--right) 12%, transparent);
+  font-weight: 700;
+}
+
+.answers .wrong {
+  border-color: var(--wrong);
+  border-style: dashed;
+}
+
+.right .mark {
+  color: var(--right);
+}
+
+.wrong .mark {
+  color: var(--wrong);
+}
+
+/* Room for the verdict and the Next button before they appear. */
+.feedback {
+  min-height: 7.5rem;
+}
+
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mistakes {
+  padding: 0;
+  list-style: none;
+}
+
+.mistakes li {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.mistakes img {
+  flex: none;
+  align-self: flex-start;
+  width: 3rem;
+  aspect-ratio: 4 / 3;
+  outline: 1px solid var(--line);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
