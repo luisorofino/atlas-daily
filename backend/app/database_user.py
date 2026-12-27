@@ -21,6 +21,8 @@ APP_USER = "atlas_app"
 ALLOWED = {
     "places": "SELECT",
     "capitals": "SELECT",
+    "users": "SELECT, INSERT, UPDATE",
+    "sessions": "SELECT, INSERT, DELETE",
 }
 
 
@@ -52,6 +54,8 @@ def set_up(connection: Connection, password: str) -> None:
     run(f"REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {APP_USER}")
     for table, actions in ALLOWED.items():
         run(f"GRANT {actions} ON {table} TO {APP_USER}")
+    # The counters that number new rows.
+    run(f"GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO {APP_USER}")
 
 
 def main() -> None:

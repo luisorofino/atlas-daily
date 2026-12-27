@@ -4,6 +4,9 @@ import time
 from collections import deque
 from threading import Lock
 
+from fastapi import HTTPException
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
 # More keys than this means that someone is making them up. Old ones are then removed.
 MANY_KEYS = 10_000
 
@@ -55,3 +58,27 @@ class Limiter:
 
 # For one visitor, over all endpoints. Playing normally stays far below it.
 requests = Limiter(most=120, seconds=60)
+
+
+class SmallRequests:
+    """Refuses requests with a lot of data. Nothing we accept is bigger than a form.
+
+    It counts while the data arrives, because a request doesn't have to say its size.
+    """
+
+    def __init__(self, app: ASGIApp, most: int) -> None:
+        self.app = app
+        self.most = most
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        received = 0
+
+        async def counted() -> Message:
+            nonlocal received
+            message = await receive()
+            received += len(message.get("body", b""))
+            if received > self.most:
+                raise HTTPException(413, "Too much data.")
+            return message
+
+        await self.app(scope, counted, send)

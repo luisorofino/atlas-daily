@@ -1,10 +1,14 @@
 import { Link, NavLink, Route, Routes } from 'react-router'
+import { useAccount } from './account'
+import { AccountPage, Recover, SignUp } from './AccountPages'
 import Countries from './Countries'
 import Credits from './Credits'
 import MapPage from './MapPage'
 import Practice from './Practice'
 
 export default function App() {
+  const [account, setAccount] = useAccount()
+
   return (
     <>
       <header>
@@ -16,6 +20,7 @@ export default function App() {
           <NavLink to="/">Countries</NavLink>
           <NavLink to="/practice">Practice</NavLink>
           <NavLink to="/map">Map</NavLink>
+          <NavLink to="/account">{account === null ? 'Log in' : 'Account'}</NavLink>
         </nav>
       </header>
       <main>
@@ -23,6 +28,15 @@ export default function App() {
           <Route path="/" element={<Countries />} />
           <Route path="/practice" element={<Practice />} />
           <Route path="/map" element={<MapPage />} />
+          <Route
+            path="/account"
+            element={<AccountPage account={account} setAccount={setAccount} />}
+          />
+          <Route
+            path="/signup"
+            element={<SignUp account={account} setAccount={setAccount} />}
+          />
+          <Route path="/recover" element={<Recover setAccount={setAccount} />} />
           <Route path="/credits" element={<Credits />} />
           <Route path="*" element={<p className="notice">This page doesn’t exist.</p>} />
         </Routes>

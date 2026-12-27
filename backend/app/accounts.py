@@ -1,0 +1,353 @@
+"""Accounts: signing up, logging in and out, and changing them.
+
+Logging in gives the browser a cookie with a long random key. Each request sends it back,
+and the sessions table says whose key it is.
+"""
+
+import hashlib
+import re
+import secrets
+import unicodedata
+from datetime import UTC, datetime, timedelta
+from typing import Annotated
+
+from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Response
+from pydantic import BaseModel, Field
+from sqlalchemy import delete, select
+from sqlalchemy.exc import IntegrityError
+
+from app.config import settings
+from app.db import DbSession
+from app.limits import Limiter
+from app.models import LoginSession, User
+from app.passwords import (
+    clean_code,
+    hash_password,
+    is_right,
+    new_recovery_code,
+    problem_with,
+)
+
+# "__Host-" makes the browser insist on an encrypted connection and on this exact site.
+COOKIE = "__Host-session"
+SESSION_LENGTH = timedelta(days=30)
+
+# Guesses for one username. Doesn't depend on the visitor's address, which can be faked.
+guesses = Limiter(most=10, seconds=15 * 60)
+# Checking a password is heavy work, so there is also a limit for everyone together.
+heavy_work = Limiter(most=60, seconds=60)
+
+
+def same_site(sec_fetch_site: Annotated[str | None, Header()] = None) -> None:
+    """Refuse requests that another website makes a visitor's browser send.
+
+    Browsers add this header themselves, and pages can't change it. The cookie isn't sent
+    in that case either, so this is a second lock on the same door.
+    """
+    if sec_fetch_site not in (None, "same-origin", "none"):
+        raise HTTPException(403, "This request came from another site.")
+
+
+router = APIRouter(prefix="/api", dependencies=[Depends(same_site)])
+
+# Long enough for anything reasonable. The exact rules give clearer messages below.
+Text = Annotated[str, Field(max_length=500)]
+
+
+class AccountOut(BaseModel):
+    username: str
+    display_name: str
+
+
+class NewAccountOut(AccountOut):
+    """The only moment the recovery code is ever shown."""
+
+    recovery_code: str
+
+
+class SignUp(BaseModel):
+    invite: Text
+    username: Text
+    display_name: Text
+    password: Text
+
+
+class LogIn(BaseModel):
+    username: Text
+    password: Text
+
+
+class Recover(BaseModel):
+    username: Text
+    recovery_code: Text
+    password: Text
+
+
+class ChangeName(BaseModel):
+    display_name: Text
+
+
+class ChangePassword(BaseModel):
+    current: Text
+    password: Text
+
+
+def clean_username(username: str) -> str:
+    return username.replace("\0", "").strip().lower()  # Postgres refuses \0
+
+
+def valid_username(username: str) -> str:
+    username = clean_username(username)
+    if not re.fullmatch(r"[a-z0-9._-]{3,30}", username):
+        raise HTTPException(
+            422,
+            "The username needs 3 to 30 characters: letters without accents, numbers, "
+            "dots, hyphens or underscores.",
+        )
+    return username
+
+
+def is_latin(letter: str) -> bool:
+    """Whether it is a letter such as "a", "ñ" or "ø".
+
+    Other alphabets have letters that look the same as ours, or like nothing at all.
+    With them, someone could copy another player's name on the leaderboard.
+    """
+    return letter.isalpha() and unicodedata.name(letter, "").startswith("LATIN ")
+
+
+def valid_display_name(name: str, username: str) -> str:
+    # Also turns several spaces into one.
+    name = " ".join(unicodedata.normalize("NFKC", name).split())
+    allowed = all(is_latin(letter) or letter in "0123456789 ._-'’" for letter in name)
+    if not (2 <= len(name) <= 24 and allowed and any(map(str.isalnum, name))):
+        raise HTTPException(
+            422,
+            "The display name needs 2 to 24 characters: letters, numbers or spaces.",
+        )
+    if name.lower() == username:
+        raise HTTPException(
+            422,
+            "Choose a display name that is different from your username, which should "
+            "stay private.",
+        )
+    return name
+
+
+def check_password(password: str, *names: str) -> None:
+    if problem := problem_with(password, *names):
+        raise HTTPException(422, problem)
+
+
+def limit(limiter: Limiter, key: str) -> None:
+    if wait := limiter.use(key):
+        minutes = -(-wait // 60)  # rounded up
+        raise HTTPException(
+            429,
+            f"Too many attempts. Try again in {minutes} "
+            f"{'minute' if minutes == 1 else 'minutes'}.",
+            headers={"Retry-After": str(wait)},
+        )
+
+
+def key_hash(key: str) -> str:
+    """What the database keeps of a session key, so that a copy of it opens nothing.
+
+    A quick hash is enough here: unlike a password, a long random key can't be guessed.
+    """
+    return hashlib.sha256(key.encode()).hexdigest()
+
+
+def start_session(session: DbSession, response: Response, user: User) -> None:
+    """Save everything and log the user in."""
+    now = datetime.now(UTC)
+    session.execute(delete(LoginSession).where(LoginSession.expires_at <= now))
+    key = secrets.token_urlsafe(32)
+    session.add(
+        LoginSession(
+            key_hash=key_hash(key), user_id=user.id, expires_at=now + SESSION_LENGTH
+        )
+    )
+    session.commit()
+    response.set_cookie(
+        COOKIE,
+        key,
+        max_age=int(SESSION_LENGTH.total_seconds()),
+        secure=True,  # only over an encrypted connection
+        httponly=True,  # scripts in the page can't read it
+        samesite="strict",  # not sent when another site makes the request
+    )
+
+
+SessionKey = Annotated[str | None, Cookie(alias=COOKIE)]
+
+
+def find_user(session: DbSession, key: SessionKey = None) -> User | None:
+    if not key:
+        return None  # without asking the database, so that it can keep sleeping
+    query = (
+        select(User)
+        .join(LoginSession)
+        .where(LoginSession.key_hash == key_hash(key))
+        .where(LoginSession.expires_at > datetime.now(UTC))
+    )
+    return session.scalar(query)
+
+
+def lock_if_same(session: DbSession, user: User, field: str, checked: str) -> bool:
+    """Lock the user until the next commit. False if the field changed since we read it.
+
+    Checking a password takes a moment. If the user is recovering the account in that
+    same moment, someone with the old password must not get in after all.
+    """
+    session.refresh(user, with_for_update=True)
+    return getattr(user, field) == checked
+
+
+MaybeUser = Annotated[User | None, Depends(find_user)]
+
+
+def require_user(user: MaybeUser) -> User:
+    if user is None:
+        raise HTTPException(401, "Log in first.")
+    return user
+
+
+CurrentUser = Annotated[User, Depends(require_user)]
+
+
+def save_new_name(session: DbSession) -> None:
+    """Send the changes to the database, which refuses names that are taken.
+
+    Asking first whether a name is free wouldn't be enough: two people could ask at the
+    same time and both be told yes.
+    """
+    try:
+        session.flush()
+    except IntegrityError as error:
+        session.rollback()
+        # Both names are unique, so the message has to say which one it was.
+        rule = error.orig.diag.constraint_name
+        taken = "display name" if rule == "uq_users_display_name" else "username"
+        raise HTTPException(409, f"That {taken} is taken.") from None
+
+
+@router.post("/auth/signup", status_code=201)
+def sign_up(data: SignUp, session: DbSession, response: Response) -> NewAccountOut:
+    if not settings.invite_code:
+        raise HTTPException(403, "Sign-up is closed for now.")
+    limit(heavy_work, "everyone")
+    # compare_digest takes the same time however much of the code is right.
+    given, right = data.invite.strip().encode(), settings.invite_code.encode()
+    if not secrets.compare_digest(given, right):
+        raise HTTPException(403, "That invite code isn’t right.")
+
+    username = valid_username(data.username)
+    display_name = valid_display_name(data.display_name, username)
+    check_password(data.password, username, display_name)
+    code = new_recovery_code()
+    user = User(
+        username=username,
+        display_name=display_name,
+        password_hash=hash_password(data.password),
+        recovery_hash=hash_password(clean_code(code)),
+    )
+    session.add(user)
+    save_new_name(session)
+    start_session(session, response, user)
+    return NewAccountOut(
+        username=username, display_name=display_name, recovery_code=code
+    )
+
+
+@router.post("/auth/login", response_model=AccountOut)
+def log_in(data: LogIn, session: DbSession, response: Response) -> User:
+    username = clean_username(data.username)
+    limit(heavy_work, "everyone")
+    limit(guesses, username)
+    user = session.scalar(select(User).where(User.username == username))
+    stored = user.password_hash if user else None
+    right = is_right(stored, data.password)
+    if not (user and right and lock_if_same(session, user, "password_hash", stored)):
+        # Doesn't say which of the two was wrong, to not reveal who has an account.
+        raise HTTPException(401, "The username or the password is wrong.")
+    guesses.forget(username)
+    start_session(session, response, user)
+    return user
+
+
+@router.post("/auth/recover")
+def recover(data: Recover, session: DbSession, response: Response) -> NewAccountOut:
+    """Set a new password with the recovery code, which is then replaced."""
+    username = clean_username(data.username)
+    limit(heavy_work, "everyone")
+    # Counted apart from passwords: someone who forgot theirs has often tried a few.
+    limit(guesses, f"code of {username}")
+    wrong = HTTPException(401, "The username or the recovery code is wrong.")
+    user = session.scalar(select(User).where(User.username == username))
+    stored = user.recovery_hash if user else None
+    if not is_right(stored, clean_code(data.recovery_code)) or user is None:
+        raise wrong
+    check_password(data.password, user.username, user.display_name)
+    code = new_recovery_code()
+    password_hash = hash_password(data.password)
+    recovery_hash = hash_password(clean_code(code))
+    # The slow work is done. This also stops one code from being used twice at once.
+    if not lock_if_same(session, user, "recovery_hash", stored):
+        raise wrong
+
+    guesses.forget(username)
+    guesses.forget(f"code of {username}")
+    user.password_hash = password_hash
+    user.recovery_hash = recovery_hash
+    # Whoever was logged in, perhaps with a stolen password, is out.
+    session.execute(delete(LoginSession).where(LoginSession.user_id == user.id))
+    start_session(session, response, user)
+    return NewAccountOut(
+        username=user.username, display_name=user.display_name, recovery_code=code
+    )
+
+
+@router.post("/auth/logout", status_code=204)
+def log_out(session: DbSession, response: Response, key: SessionKey = None) -> None:
+    if key:
+        # Deleted here too, not only in the browser: a copy of the key stops working.
+        query = delete(LoginSession).where(LoginSession.key_hash == key_hash(key))
+        session.execute(query)
+        session.commit()
+    response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
+
+
+@router.get("/me", response_model=AccountOut | None)
+def me(user: MaybeUser) -> User | None:
+    """Who is logged in, or null. Being logged out is normal here, not an error."""
+    return user
+
+
+@router.patch("/me", response_model=AccountOut)
+def change_name(data: ChangeName, user: CurrentUser, session: DbSession) -> User:
+    user.display_name = valid_display_name(data.display_name, user.username)
+    save_new_name(session)
+    session.commit()
+    return user
+
+
+@router.post("/me/password", status_code=204)
+def change_password(
+    data: ChangePassword, user: CurrentUser, session: DbSession, response: Response
+) -> None:
+    limit(heavy_work, "everyone")
+    limit(guesses, user.username)
+    wrong = HTTPException(403, "The current password is wrong.")
+    stored = user.password_hash
+    if not is_right(stored, data.current):
+        raise wrong
+    check_password(data.password, user.username, user.display_name)
+    password_hash = hash_password(data.password)
+    if not lock_if_same(session, user, "password_hash", stored):
+        raise wrong
+    guesses.forget(user.username)
+    user.password_hash = password_hash
+    # Every other device has to log in again. This one gets a new session.
+    session.execute(delete(LoginSession).where(LoginSession.user_id == user.id))
+    start_session(session, response, user)

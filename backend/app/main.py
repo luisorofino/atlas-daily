@@ -1,17 +1,17 @@
 """The web application."""
 
 from collections.abc import Awaitable, Callable, Sequence
-from typing import Annotated
 
-from fastapi import Depends, FastAPI, Request, Response
+from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import selectinload
 
-from app import limits
+from app import accounts, limits
 from app.config import settings
-from app.db import get_session
+from app.db import DbSession
 from app.models import Place
 
 # Everything lives under /api, because the frontend passes only /api/* on to us.
@@ -22,7 +22,15 @@ app = FastAPI(
     redoc_url=None,
 )
 
-DbSession = Annotated[Session, Depends(get_session)]
+app.include_router(accounts.router)
+app.add_middleware(limits.SmallRequests, most=10_000)
+
+
+@app.exception_handler(RequestValidationError)
+async def explain_invalid(request: Request, error: RequestValidationError) -> Response:
+    """The standard answer repeats what was sent, which can be a password."""
+    detail = "Some fields are missing or not valid."
+    return JSONResponse({"detail": detail}, status_code=422)
 
 
 def visitor(request: Request) -> str:

@@ -1,7 +1,9 @@
 """Database connection and the base class for all tables."""
 
 from collections.abc import Iterator
+from typing import Annotated
 
+from fastapi import Depends
 from sqlalchemy import MetaData, create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -9,7 +11,8 @@ from app.config import settings
 
 # pool_pre_ping checks a connection before using it. The hosted database sleeps,
 # which silently breaks connections that were already open.
-engine = create_engine(settings.database_url, pool_pre_ping=True)
+# hide_parameters keeps the values of a failed query, such as hashes, out of the logs.
+engine = create_engine(settings.database_url, pool_pre_ping=True, hide_parameters=True)
 SessionLocal = sessionmaker(engine)
 
 
@@ -30,3 +33,6 @@ def get_session() -> Iterator[Session]:
     """FastAPI dependency: one database session per request."""
     with SessionLocal() as session:
         yield session
+
+
+DbSession = Annotated[Session, Depends(get_session)]

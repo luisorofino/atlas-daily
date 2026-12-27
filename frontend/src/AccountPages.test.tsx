@@ -1,0 +1,119 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import App from './App'
+
+const ana = { username: 'ana', display_name: 'Ana Banana' }
+
+// What the pretend backend answers, by request, and what it was sent.
+let answers: Record<string, () => Response>
+let sent: Record<string, unknown>
+
+beforeEach(() => {
+  answers = { 'GET /api/me': () => Response.json(null) }
+  sent = {}
+  vi.stubGlobal('fetch', async (path: string, { method, body }: RequestInit) => {
+    const request = `${method} ${path}`
+    sent[request] = body && JSON.parse(String(body))
+    return answers[request]()
+  })
+})
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+const open = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  )
+const fill = async (label: string, value: string) =>
+  fireEvent.change(await screen.findByLabelText(label), { target: { value } })
+const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+const refuse = (detail: unknown, status: number) => () =>
+  Response.json({ detail }, { status })
+
+test('logging in, after a wrong password, and out again', async () => {
+  answers['POST /api/auth/login'] = refuse('The username or the password is wrong.', 401)
+  open('/account')
+  await fill('Username', 'ana')
+  await fill('Password', 'not this one')
+  click('Log in')
+  const alert = await screen.findByRole('alert')
+  expect(alert.textContent).toBe('The username or the password is wrong.')
+  expect(screen.getByLabelText<HTMLInputElement>('Username').value).toBe('ana')
+
+  answers['POST /api/auth/login'] = () => Response.json(ana)
+  await fill('Password', 'plum tractor violin')
+  click('Log in')
+  await screen.findByRole('heading', { name: 'Ana Banana' })
+  expect(sent['POST /api/auth/login']).toEqual({
+    username: 'ana',
+    password: 'plum tractor violin',
+  })
+  expect(screen.getByRole('link', { name: 'Account' })).toBeDefined()
+
+  answers['POST /api/auth/logout'] = () => new Response(null, { status: 204 })
+  click('Log out')
+  await screen.findByRole('heading', { name: 'Log in' })
+})
+
+test('the recovery code has to be saved before going on', async () => {
+  answers['POST /api/auth/signup'] = () =>
+    Response.json({ ...ana, recovery_code: '7KQM-X2RD' }, { status: 201 })
+  open('/signup')
+  await fill('Invite code', 'come in')
+  await fill('Username', 'ana')
+  await fill('Display name', 'Ana Banana')
+  await fill('Password', 'plum tractor violin')
+  click('Create account')
+
+  await screen.findByText('7KQM-X2RD')
+  const next = screen.getByRole<HTMLButtonElement>('button', { name: 'Continue' })
+  expect(next.disabled).toBe(true)
+  fireEvent.click(screen.getByRole('checkbox', { name: 'I have saved it' }))
+  fireEvent.click(next)
+  await screen.findByRole('heading', { name: 'Ana Banana' })
+})
+
+test('recovering an account shows a new code', async () => {
+  answers['POST /api/auth/recover'] = () =>
+    Response.json({ ...ana, recovery_code: 'NEW-CODE' })
+  open('/recover')
+  await fill('Username', 'ana')
+  await fill('Recovery code', '7KQM-X2RD')
+  await fill('New password', 'seven quiet lanterns')
+  click('Set new password')
+  await screen.findByText('NEW-CODE')
+})
+
+test('changing the name and the password', async () => {
+  answers['GET /api/me'] = () => Response.json(ana)
+  answers['PATCH /api/me'] = () => Response.json({ ...ana, display_name: 'Ana B' })
+  answers['POST /api/me/password'] = () => new Response(null, { status: 204 })
+  open('/account')
+  await fill('New display name', 'Ana B')
+  click('Change name')
+  await screen.findByRole('heading', { name: 'Ana B' })
+
+  await fill('Current password', 'plum tractor violin')
+  await fill('New password', 'seven quiet lanterns')
+  click('Change password')
+  await screen.findByText(/Your password has changed/)
+  // The passwords don't stay in the page.
+  const box = screen.getByLabelText<HTMLInputElement>('Current password')
+  expect(box.value).toBe('')
+})
+
+test('answers that are not from our code get a clear message', async () => {
+  answers['POST /api/auth/login'] = () => new Response('<h1>Bad gateway', { status: 502 })
+  open('/account')
+  await fill('Username', 'ana')
+  await fill('Password', 'plum tractor violin')
+  click('Log in')
+  const alert = await screen.findByRole('alert')
+  expect(alert.textContent).toBe('The server is not ready. Try again in a minute.')
+})

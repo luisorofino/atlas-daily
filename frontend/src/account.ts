@@ -1,0 +1,65 @@
+import { useEffect, useState } from 'react'
+
+export type Account = { username: string; display_name: string }
+export type NewAccount = Account & { recovery_code: string }
+
+const RETRY_EVERY = 3_000
+const GIVE_UP_AFTER = 120_000
+
+/** Sends something to the backend. Its explanation of what went wrong is thrown. */
+export async function send<T>(method: string, path: string, body?: object): Promise<T> {
+  let response
+  try {
+    response = await fetch(`/api${path}`, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: body && JSON.stringify(body),
+    })
+  } catch {
+    throw new Error('We could not reach the server. Check your connection.')
+  }
+  if (response.status === 204) return undefined as T
+  const answer = await response.json().catch(() => null)
+  if (response.ok) return answer
+  // Without an explanation, the answer didn't come from our code but from the host.
+  throw new Error(
+    typeof answer?.detail === 'string'
+      ? answer.detail
+      : 'The server is not ready. Try again in a minute.',
+  )
+}
+
+/** Who is logged in: undefined while we don't know yet, and null for nobody. */
+export function useAccount() {
+  const [account, setAccount] = useState<Account | null>()
+
+  useEffect(() => {
+    const startedAt = Date.now()
+    let timer: number | undefined
+    let closed = false
+
+    async function load() {
+      let found: Account | null = null
+      try {
+        found = await send<Account | null>('GET', '/me')
+      } catch {
+        if (closed) return
+        // The backend may be waking up. After a while the login form is more useful.
+        if (Date.now() - startedAt < GIVE_UP_AFTER) {
+          timer = window.setTimeout(load, RETRY_EVERY)
+          return
+        }
+      }
+      // Someone may have logged in while we waited. That is newer, so it stays.
+      if (!closed) setAccount((current) => (current === undefined ? found : current))
+    }
+    load()
+
+    return () => {
+      closed = true
+      window.clearTimeout(timer)
+    }
+  }, [])
+
+  return [account, setAccount] as const
+}

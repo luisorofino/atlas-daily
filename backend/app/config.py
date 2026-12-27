@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     database_url: str
     # The page to try the API by hand. Laptop only: it loads scripts from another site.
     api_docs: bool = False
+    # Needed to create an account. Without one, nobody can.
+    invite_code: str = ""
 
     @field_validator("database_url")
     @classmethod

@@ -1,6 +1,16 @@
 """The database tables."""
 
-from sqlalchemy import CheckConstraint, ForeignKey, Text, UniqueConstraint
+from datetime import datetime
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Text,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -52,3 +62,35 @@ class Capital(Base):
     place_id: Mapped[int] = mapped_column(ForeignKey("places.id", ondelete="CASCADE"))
     name: Mapped[str] = mapped_column(Text)
     position: Mapped[int]  # 1 is the answer a question expects
+
+
+class User(Base):
+    """Someone with an account. No email or real name."""
+
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    username: Mapped[str] = mapped_column(Text, unique=True)  # private, in lower case
+    display_name: Mapped[str] = mapped_column(Text)  # what other players see
+    # Only hashes: nobody can read the password or the code, not even us.
+    password_hash: Mapped[str] = mapped_column(Text)
+    recovery_hash: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+# "Ana" and "ana" would look like the same player, so only one of them can exist.
+Index("uq_users_display_name", func.lower(User.display_name), unique=True)
+
+
+class LoginSession(Base):
+    """A device where someone is logged in. Deleting the row logs it out."""
+
+    __tablename__ = "sessions"
+
+    key_hash: Mapped[str] = mapped_column(Text, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

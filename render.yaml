@@ -12,6 +12,9 @@ services:
     envVars:
       - key: DATABASE_URL
         sync: false # a secret: entered in Render, never stored here
+      # Needed to create an account. Remove it in Render to close sign-up.
+      - key: INVITE_CODE
+        sync: false
 
   # The site: ready-made files, always awake. Visitors only ever see this address.
   - type: web
