@@ -14,6 +14,7 @@ export default function WorldMap({
   marks,
   onPick,
   show,
+  startAt,
 }: {
   drawn: DrawnMap
   // Extra class names by place code, such as { ES: 'chosen' }.
@@ -21,6 +22,8 @@ export default function WorldMap({
   onPick: (code: string) => void
   // When set, the map moves to this place.
   show?: string
+  // The map opens with all of these in view, instead of the whole world.
+  startAt?: string[]
 }) {
   const t = texts().worldMap
   const svg = useRef<SVGSVGElement>(null)
@@ -52,6 +55,25 @@ export default function WorldMap({
       .call(zoomer.current!.scaleTo, Math.max(1, Math.min(fits, 5)))
       .call(zoomer.current!.translateTo, x + width / 2, y + height / 2)
   }, [show])
+
+  useEffect(() => {
+    if (!startAt) return
+    const boxes = startAt
+      .map((code) => layer.current!.querySelector<SVGGElement>(`[data-code="${code}"]`))
+      .flatMap((place) => place?.getBBox() ?? [])
+    const left = Math.min(...boxes.map(({ x }) => x))
+    const top = Math.min(...boxes.map(({ y }) => y))
+    const width = Math.max(...boxes.map((box) => box.x + box.width)) - left
+    const height = Math.max(...boxes.map((box) => box.y + box.height)) - top
+    // Some water around them. When they are all over the world, that is no zoom at all.
+    const fits = Math.min(WIDTH / width, HEIGHT / height) * 0.85
+    if (boxes.length === 0 || fits < 1.2) return
+    select(svg.current!)
+      .call(zoomer.current!.scaleTo, Math.min(fits, 12))
+      .call(zoomer.current!.translateTo, left + width / 2, top + height / 2)
+    // Only when it opens. After that, the player moves it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // Firefox, while a view changes quickly, stretches an old picture of the map and
   // leaves it blurry afterwards. A change of style that looks the same makes it draw

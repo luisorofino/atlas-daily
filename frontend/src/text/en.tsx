@@ -10,6 +10,7 @@ const en = {
   // The sections and what is around every page.
   daily: 'Daily',
   practice: 'Practice',
+  quizzesTitle: 'Quizzes',
   map: 'Map',
   countries: 'Countries',
   main: 'Main',
@@ -238,6 +239,60 @@ const en = {
     area: 'Size',
     seeOnMap: 'See it on the map',
     close: 'Close',
+  },
+
+  // The quizzes. "what" is by what you type, and then by what you see.
+  quizzes: {
+    lead: 'Name as many as you can before the time runs out.',
+    ours: 'From Atlas Daily',
+    yours: 'Yours',
+    players: 'From other players',
+    what: {
+      name: {
+        list: 'Name the places',
+        map: 'Name the places on the map',
+        flag: 'Name the place of each flag',
+        shape: 'Name the place of each shape',
+        capital: 'Name the place of each capital',
+      },
+      capital: {
+        list: 'Name the capitals',
+        map: 'Name the capitals of the places on the map',
+        flag: 'Name the capital for each flag',
+        shape: 'Name the capital for each shape',
+      },
+    } as Record<'name' | 'capital', Record<string, string>>,
+    size: (answers: number, time: string) => `${count(answers, 'answer')} in ${time}`,
+    by: (name: string) => `By ${name}`,
+    public: 'Public',
+    private: 'Private',
+    all: 'All quizzes',
+    otherLanguage: (name: string) =>
+      `This quiz is in ${name}. Change the language at the bottom of the page to play it.`,
+    start: 'Start',
+    again: 'Play again',
+    untimed: 'Play without a clock',
+    untimedNote: 'Without a clock, it doesn’t count for the high scores.',
+    joinNote: 'Log in before you start if you want to be in the high scores.',
+    typeName: 'Type a name',
+    typeCapital: 'Type a capital',
+    skip: 'Skip',
+    giveUp: 'Give up',
+    giveUpTitle: 'End the quiz?',
+    giveUpNote: 'You will see the answers. What you have found so far counts.',
+    already: 'You already have that one.',
+    notAnAnswer: 'That isn’t one of the answers.',
+    notThisOne: 'Not this one.',
+    took: (time: string) => `In ${time}.`,
+    record: 'Your best result so far!',
+    best: (found: number, time: string) => `Your best is ${found} in ${time}.`,
+    notCounted: 'This time doesn’t count for the high scores.',
+    answers: 'Answers',
+    missing: 'Missing',
+    highscores: 'High scores',
+    nobody: 'Nobody has played it with a clock yet.',
+    ranking: (players: number, length: number) =>
+      `${count(players, 'player')}. Best result of each, out of ${length}.`,
   },
 
   // Accounts.

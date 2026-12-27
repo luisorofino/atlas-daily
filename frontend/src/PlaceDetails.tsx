@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import Icon from './Icon'
 import { language, texts } from './languages'
+import { formatArea, formatPopulation } from './quizzes'
 import type { Place } from './usePlaces'
 
 /** What we know about a place. A new fact is a line here. */
@@ -14,18 +15,9 @@ function facts(place: Place): [title: string, value: string | undefined][] {
     [t.category, t.categories[place.category]],
     [
       t.population(place.population_year),
-      // The figures aren't exact, so don't make them look like it: 48.8 million, 368,000.
-      place.population?.toLocaleString(locale, {
-        notation: place.population < 1_000_000 ? 'standard' : 'compact',
-        compactDisplay: 'long',
-        maximumSignificantDigits: 3,
-      }),
+      place.population ? formatPopulation(place.population, locale) : undefined,
     ],
-    [
-      t.area,
-      place.area &&
-        `${place.area.toLocaleString(locale, { maximumFractionDigits: place.area < 10 ? 2 : 0 })} km²`,
-    ],
+    [t.area, place.area ? formatArea(place.area, locale) : undefined],
   ].filter((fact): fact is [string, string] => Boolean(fact[1]))
 }
 

@@ -48,6 +48,7 @@ class BestOut(BaseModel):
 class QuizOut(BaseModel):
     slug: str
     title: str
+    language: str
     seconds: int
     answers: int  # how many there are
     answer: str
@@ -124,12 +125,17 @@ def language_of(quiz: Quiz, language: str) -> str:
 
 
 def describe(
-    quiz: Quiz, title: str, codes: list[str], user: User | None, score: QuizScore | None
+    quiz: Quiz,
+    language: str,
+    codes: list[str],
+    user: User | None,
+    score: QuizScore | None,
 ) -> dict[str, Any]:
     mine = user is not None and quiz.owner_id == user.id
     return {
         "slug": quiz.slug,
-        "title": title,
+        "title": quiz.titles[language],
+        "language": language,
         "seconds": quiz.seconds,
         "answers": len(codes),
         "answer": quiz.recipe["answer"],
@@ -155,7 +161,7 @@ def detail(
     recipe = Recipe.model_validate(quiz.recipe)
     codes = solve(recipe, places_in(session, language))
     score = session.get(QuizScore, (quiz.id, user.id)) if user else None
-    about = describe(quiz, quiz.titles[language], codes, user, score)
+    about = describe(quiz, language, codes, user, score)
     return QuizDetailOut(**about, recipe=recipe, codes=codes)
 
 
@@ -181,7 +187,7 @@ def list_quizzes(
     listed = []
     for quiz, score in session.execute(query):
         codes = solve(Recipe.model_validate(quiz.recipe), places)
-        about = describe(quiz, quiz.titles[language], codes, user, score)
+        about = describe(quiz, language, codes, user, score)
         listed.append(QuizOut(**about))
     return listed
 

@@ -461,7 +461,7 @@ td:has(.player) {
 }
 
 .ranking th:nth-child(1) {
-  width: 3.25rem;
+  width: 4rem;
 }
 
 .ranking th:nth-child(3) {

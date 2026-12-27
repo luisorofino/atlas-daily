@@ -1,0 +1,200 @@
+/* The quizzes: their list, and playing one. */
+
+.quizzes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.quizzes h3 {
+  padding-right: 2.75rem; /* room for the sign in the corner */
+  font-size: var(--large);
+  overflow-wrap: anywhere;
+}
+
+/* The same trick as the cards of the daily: the link covers all of it. */
+.quizzes h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.quizzes h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+}
+
+.quizzes h3 a:focus-visible {
+  outline: none;
+}
+
+.quizzes h3 a:focus-visible::after {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .quizzes h3:hover a,
+  .quizzes .challenge:hover h3 a {
+    text-decoration: underline;
+  }
+}
+
+.quiz-facts li {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Playing ---------- */
+
+/* Stays on top, so that you can type while looking at the end of the list. */
+.quiz-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0 0.25rem;
+  background: var(--page);
+}
+
+.quiz-bar p {
+  margin: 0;
+}
+
+.quiz-count {
+  font-family: var(--headings);
+  font-size: var(--large);
+  font-weight: 800;
+  text-align: center;
+}
+
+.quiz-bar .clock {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.quiz-bar .ending {
+  color: var(--wrong);
+}
+
+.quiz-bar form {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.quiz-bar input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.25rem;
+  font-size: var(--large);
+}
+
+.quiz-message {
+  grid-column: 1 / -1;
+  min-height: 1.5rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.quiz .ask {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.quiz .quiz-flag,
+.quiz .ask .outline {
+  margin-top: 0;
+}
+
+/* There is no question or Next button below it, so it can be higher. */
+.quiz .map svg {
+  max-height: max(20rem, 100svh - 12.5rem);
+}
+
+.quiz .map {
+  margin-top: 0.25rem;
+}
+
+/* Every country has one of these once it is found, so they can't be big. */
+.quiz .dot.right .dot-edge {
+  stroke-width: 11px;
+}
+
+/* ---------- The answers ---------- */
+
+.slot-group h3 {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.375rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slots li {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem 0.25rem;
+  line-height: 1.25;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.slots .empty {
+  border-style: dashed;
+  border-color: var(--control);
+  background: transparent;
+}
+
+.slots .right {
+  border-color: var(--right);
+  box-shadow: inset 0.25rem 0 0 var(--right);
+}
+
+/* Missing ones also differ in their border, not only in colour. */
+.slots .wrong {
+  color: var(--wrong);
+  border: 1px dashed var(--wrong);
+}
+
+.slots :is(img, .outline) {
+  flex: none;
+  width: 2rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.slots .outline {
+  aspect-ratio: 1;
+  margin: 0;
+}
+
+.slots small {
+  color: var(--muted);
+}
+
+.slots li > small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.slots b {
+  min-width: 1.5rem;
+}

@@ -11,6 +11,8 @@ import LanguagePicker from './LanguagePicker'
 import { firstLanguage, saveLanguage, setCurrentLanguage, texts } from './languages'
 import MapPage from './MapPage'
 import Practice from './Practice'
+import QuizHome from './QuizHome'
+import QuizPage from './QuizPage'
 
 export default function App() {
   const [account, setAccount] = useAccount()
@@ -32,6 +34,11 @@ export default function App() {
             element={<DailyChallenge account={account} setAccount={setAccount} />}
           />
           <Route path="/practice" element={<Practice />} />
+          <Route path="/quizzes" element={<QuizHome account={account} />} />
+          <Route
+            path="/quizzes/:slug"
+            element={<QuizPage account={account} setAccount={setAccount} />}
+          />
           <Route path="/map" element={<MapPage />} />
           <Route path="/countries" element={<Countries />} />
           <Route

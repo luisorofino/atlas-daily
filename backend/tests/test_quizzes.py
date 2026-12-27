@@ -89,7 +89,8 @@ def test_a_quiz_belongs_to_one_language(player, browser):
     assert slugs(visitor, "es") == [made["slug"]]
     assert slugs(visitor, "en") == []
     # A link to it still works from a page in English.
-    assert visitor.get(f"{QUIZZES}/{made['slug']}").json()["title"] == "Dos países"
+    linked = visitor.get(f"{QUIZZES}/{made['slug']}?lang=en").json()
+    assert (linked["title"], linked["language"]) == ("Dos países", "es")
 
 
 def test_words_use_the_language_of_the_quiz(player):

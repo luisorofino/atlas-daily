@@ -47,7 +47,7 @@ export function isSameName(typed: string, proper: string): boolean {
   return withoutArticle(answerKey(typed), '').some((key) => names.includes(key))
 }
 
-const looksTheSame = (a: Place, b: Place) =>
+export const looksTheSame = (a: Place, b: Place) =>
   a.flag === b.flag ||
   similar.same_flags.some((codes) => codes.includes(a.code) && codes.includes(b.code))
 

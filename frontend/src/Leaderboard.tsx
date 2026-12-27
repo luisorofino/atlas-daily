@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import Avatar from './Avatar'
-import { addDays, formatDay, formatTime, useGet, type Ranking } from './daily'
+import { addDays, formatDay, useGet, type Ranking } from './daily'
 import { texts } from './languages'
+import RankingTable from './RankingTable'
 
 /** The ranking of today or yesterday. */
 export default function Leaderboard({ path, today }: { path: string; today: string }) {
@@ -30,39 +30,7 @@ export default function Leaderboard({ path, today }: { path: string; today: stri
       <p role="status" className="count">
         {error ?? (data ? summary(data) : texts().loading)}
       </p>
-        {data && data.rows.length > 0 && (
-          <table className="ranking">
-            <thead>
-              <tr>
-                <th scope="col">{t.place}</th>
-                <th scope="col">{t.player}</th>
-                <th scope="col">{t.right}</th>
-                <th scope="col">{t.time}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.rows.map((row) => (
-                // Display names are unique.
-                <tr key={row.name} className={row.you ? 'you' : undefined}>
-                  <td>
-                    <span className={`medal medal-${row.place}`}>{row.place}</span>
-                  </td>
-                  <td>
-                    <div className="player">
-                      <Avatar name={row.name} />
-                      <span>
-                        {row.name}
-                        {row.you && ` ${t.you}`}
-                      </span>
-                    </div>
-                  </td>
-                  <td>{row.score}</td>
-                  <td>{formatTime(row.seconds)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+      {data && <RankingTable rows={data.rows} />}
     </section>
   )
 }
