@@ -1,0 +1,225 @@
+# Population and size of the places that the usual sources don't have or get wrong.
+# After editing, run: python3 data/build.py
+#
+# The usual sources are the World Bank for the population (data/population.json) and
+# mledoze/countries for the size. An entry here wins over them. Every entry needs a
+# "source", and a population needs its year. The size is in square kilometres.
+#
+# The sizes follow the borders the UN uses, as our map does, so Serbia's includes Kosovo.
+# They leave out dependencies, so France's is that of its European part.
+
+# Corrected sizes
+
+[US] # United States
+area = 9833517
+source = "https://www.wikidata.org/wiki/Q30"
+
+[EC] # Ecuador
+area = 257204
+source = "https://www.wikidata.org/wiki/Q736"
+
+[SS] # South Sudan
+area = 644329
+source = "https://www.wikidata.org/wiki/Q958"
+
+[TC] # Turks and Caicos Islands
+area = 417
+source = "https://www.wikidata.org/wiki/Q18221"
+
+# Places without a World Bank figure
+
+[AC] # Ascension Island
+population = 806
+population_year = 2016
+area = 88
+source = "https://www.wikidata.org/wiki/Q46197"
+
+[AI] # Anguilla
+population = 16293
+population_year = 2025
+source = "https://www.wikidata.org/wiki/Q25228"
+
+[AX] # Åland Islands
+population = 30836
+population_year = 2025
+source = "https://www.wikidata.org/wiki/Q5689"
+
+[BL] # Saint Barthélemy
+population = 10124
+population_year = 2018
+source = "https://www.wikidata.org/wiki/Q25362"
+
+[BQ-BO] # Bonaire
+population = 24090
+population_year = 2023
+area = 288
+source = "https://www.wikidata.org/wiki/Q25396"
+
+[BQ-SA] # Saba
+population = 2270
+population_year = 2026
+area = 13
+source = "https://www.wikidata.org/wiki/Q25528"
+
+[BQ-SE] # Sint Eustatius
+population = 3293
+population_year = 2023
+area = 21
+source = "https://www.wikidata.org/wiki/Q26180"
+
+[CC] # Cocos (Keeling) Islands
+population = 602
+population_year = 2021
+source = "https://www.wikidata.org/wiki/Q36004"
+
+[CK] # Cook Islands
+population = 14222
+population_year = 2023
+source = "https://www.wikidata.org/wiki/Q26988"
+
+[CX] # Christmas Island
+population = 1692
+population_year = 2021
+source = "https://www.wikidata.org/wiki/Q31063"
+
+[EH] # Western Sahara
+population = 612000
+population_year = 2021
+source = "https://www.wikidata.org/wiki/Q6250"
+
+[FK] # Falkland Islands
+population = 3662
+population_year = 2021
+source = "https://www.wikidata.org/wiki/Q9648"
+
+[GF] # French Guiana
+population = 300343
+population_year = 2025
+source = "https://www.wikidata.org/wiki/Q3769"
+
+[GG] # Guernsey
+population = 63950
+population_year = 2022
+source = "https://www.wikidata.org/wiki/Q3311985"
+
+[GP] # Guadeloupe
+population = 386754
+population_year = 2025
+source = "https://www.wikidata.org/wiki/Q17012"
+
+[JE] # Jersey
+population = 103267
+population_year = 2021
+source = "https://www.wikidata.org/wiki/Q785"
+
+[MQ] # Martinique
+population = 359413
+population_year = 2025
+source = "https://www.wikidata.org/wiki/Q17054"
+
+[MS] # Montserrat
+population = 4649
+population_year = 2018
+source = "https://www.wikidata.org/wiki/Q13353"
+
+[NF] # Norfolk Island
+population = 2188
+population_year = 2021
+source = "https://www.wikidata.org/wiki/Q31057"
+
+[NU] # Niue
+population = 1821
+population_year = 2025
+source = "https://www.wikidata.org/wiki/Q34020"
+
+[PM] # Saint Pierre and Miquelon
+population = 5974
+population_year = 2019
+source = "https://www.wikidata.org/wiki/Q34617"
+
+[PN] # Pitcairn Islands
+population = 47
+population_year = 2021
+source = "https://www.wikidata.org/wiki/Q35672"
+
+[RE] # Réunion
+population = 901673
+population_year = 2025
+source = "https://www.wikidata.org/wiki/Q17070"
+
+[SH] # Saint Helena
+population = 3924
+population_year = 2022
+source = "https://www.wikidata.org/wiki/Q34497"
+
+[SJ] # Svalbard
+population = 2512
+population_year = 2026
+area = 61022
+source = ["https://www.ssb.no/en/befolkning/folketall/statistikk/befolkningen-pa-svalbard", "https://www.wikidata.org/wiki/Q25231"]
+
+[TA] # Tristan da Cunha
+population = 246
+population_year = 2019
+area = 207
+source = "https://www.wikidata.org/wiki/Q220982"
+
+[TK] # Tokelau
+population = 1499
+population_year = 2016
+source = "https://www.wikidata.org/wiki/Q36823"
+
+[TW] # Taiwan
+population = 23262544
+population_year = 2026
+source = "https://www.wikidata.org/wiki/Q865"
+
+[VA] # Vatican City
+population = 764
+population_year = 2023
+source = "https://www.wikidata.org/wiki/Q237"
+
+[WF] # Wallis and Futuna
+population = 11558
+population_year = 2018
+source = "https://www.wikidata.org/wiki/Q35555"
+
+[XAB] # Abkhazia
+population = 244000
+population_year = 2025
+area = 8665
+source = "https://www.wikidata.org/wiki/Q31354462"
+
+[XK] # Kosovo
+population = 1586659
+population_year = 2024
+source = "https://www.wikidata.org/wiki/Q1246"
+
+[XNC] # Northern Cyprus
+population = 489308
+population_year = 2024
+area = 3355
+source = "https://www.wikidata.org/wiki/Q23681"
+
+[XSL] # Somaliland
+population = 6500000
+population_year = 2024
+area = 177000
+source = "https://www.wikidata.org/wiki/Q34754"
+
+[XSO] # South Ossetia
+population = 56520
+population_year = 2022
+area = 3900
+source = "https://www.wikidata.org/wiki/Q23427"
+
+[XTR] # Transnistria
+population = 367776
+population_year = 2024
+area = 4163
+source = "https://www.wikidata.org/wiki/Q907112"
+
+[YT] # Mayotte
+population = 320901
+population_year = 2024
+source = "https://www.wikidata.org/wiki/Q17063"

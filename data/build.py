@@ -28,6 +28,8 @@ FLAG_URL = f"{RAW}/lipis/flag-icons/{FLAGS_COMMIT}/flags/4x3/{{}}.svg"
 
 ROOT = Path(__file__).resolve().parent.parent
 MANUAL_FILE = ROOT / "data" / "places.toml"
+POPULATION_FILE = ROOT / "data" / "population.json"  # see fetch_population.py
+FIGURES_FILE = ROOT / "data" / "figures.toml"
 SIMILAR_FILE = ROOT / "data" / "similar.toml"
 LANGUAGES_DIR = ROOT / "data" / "languages"
 MANUAL_FLAGS_DIR = ROOT / "data" / "flags"
@@ -47,6 +49,7 @@ FIELDS = ["name", "category", "region", "subregion", "capitals"]
 SHORTCUTS = ["name_shortcuts", "capital_shortcuts"]
 # What is different in each language. The rest is the same for all of them.
 WORDS = ["name", "capitals", *SHORTCUTS]
+FIGURES = ["population", "population_year", "area"]
 OPTIONAL_FIELDS = {"ask_capital_daily", "flag", "within", "marker", *SHORTCUTS}
 
 
@@ -111,6 +114,33 @@ def finish_place(code: str, place: dict) -> dict:
             "flag": place.get("flag", code.lower()),
         }
     )
+
+
+def add_figures(
+    places: list[dict], countries: list[dict], census: dict, manual: dict[str, dict]
+) -> None:
+    """Add how many people live in each place, in which year, and its size in km2."""
+    known = {c["cca2"]: c for c in countries}
+    if unknown := manual.keys() - {place["code"] for place in places}:
+        sys.exit(f"figures.toml has unknown codes: {sorted(unknown)}")
+    for place in places:
+        code = place["code"]
+        entry = manual.get(code, {})
+        if entry and not entry.get("source"):
+            sys.exit(f"{code} in figures.toml needs a source")
+        if unknown := entry.keys() - {*FIGURES, "source"}:
+            sys.exit(f"{code} in figures.toml has unknown fields: {sorted(unknown)}")
+        if ("population" in entry) != ("population_year" in entry):
+            sys.exit(f"{code} in figures.toml needs a population with its year")
+        country = known.get(code, {})
+        figures = {
+            "population": census["people"].get(country.get("cca3")),
+            "population_year": census["year"],
+            "area": country.get("area"),
+        } | {field: entry[field] for field in FIGURES if field in entry}
+        if not figures["population"] or not (figures["area"] or 0) > 0:
+            sys.exit(f"{code} needs a population and an area in figures.toml")
+        place |= figures
 
 
 def gives_answer_away(place: dict) -> bool:
@@ -249,6 +279,12 @@ def main() -> None:
     manual = tomllib.loads(MANUAL_FILE.read_text(encoding="utf-8"))
     countries = json.loads(download(COUNTRIES_URL))
     places = build_places(countries, manual)
+    add_figures(
+        places,
+        countries,
+        json.loads(POPULATION_FILE.read_text(encoding="utf-8")),
+        tomllib.loads(FIGURES_FILE.read_text(encoding="utf-8")),
+    )
     names = {"en": places}
     for file in sorted(LANGUAGES_DIR.glob("*.toml")):
         words = tomllib.loads(file.read_text(encoding="utf-8"))

@@ -5,9 +5,12 @@
 | What | Source | Pinned commit | Licence |
 |---|---|---|---|
 | `places.json` and `names/` | [mledoze/countries](https://github.com/mledoze/countries) | `56dd5860118b8cdb1110a133bd0481e8ab72a194` | [ODbL 1.0](LICENSE) |
+| Population | [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL), saved in `data/population.json` | 2024 figures | CC BY 4.0 |
 | Most flags, in `frontend/public/flags/` | [lipis/flag-icons](https://github.com/lipis/flag-icons) | `800b69b1fdc022f14592d15ee4335d1db3b0f723` | MIT |
 
 The map, `frontend/public/map/world.json`, is made by `data/build_map.py` from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. That script names the pinned commit and the borders we changed.
+
+`data/figures.toml` has the population of the places the World Bank doesn't cover, and the sizes we corrected, each with its source.
 
 Six flags were added by hand. `data/flags/README.md` lists where they come from.
 

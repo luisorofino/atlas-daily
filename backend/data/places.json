@@ -6,6 +6,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": false,
     "flag": "44c2ed0ef3e9",
+    "population": 806,
+    "population_year": 2016,
+    "area": 88,
     "ask_flag": true
   },
   {
@@ -15,6 +18,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "9c42005422d9",
+    "population": 81938,
+    "population_year": 2024,
+    "area": 468,
     "ask_flag": true
   },
   {
@@ -24,6 +30,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "1ba8f69d610c",
+    "population": 10986400,
+    "population_year": 2024,
+    "area": 83600,
     "ask_flag": true
   },
   {
@@ -33,6 +42,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "9b4e38ad9750",
+    "population": 42647492,
+    "population_year": 2024,
+    "area": 652230,
     "ask_flag": true
   },
   {
@@ -42,6 +54,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "1adc7d3d3ec5",
+    "population": 93772,
+    "population_year": 2024,
+    "area": 442,
     "ask_flag": true
   },
   {
@@ -51,6 +66,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "8eb2046564bb",
+    "population": 16293,
+    "population_year": 2025,
+    "area": 91,
     "ask_flag": true
   },
   {
@@ -60,6 +78,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": true,
     "flag": "78dc95f928b9",
+    "population": 2377128,
+    "population_year": 2024,
+    "area": 28748,
     "ask_flag": true
   },
   {
@@ -69,6 +90,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "f4413f53a082",
+    "population": 3033700,
+    "population_year": 2024,
+    "area": 29743,
     "ask_flag": true
   },
   {
@@ -78,6 +102,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "26f76a1f97f4",
+    "population": 37885849,
+    "population_year": 2024,
+    "area": 1246700,
     "ask_flag": true
   },
   {
@@ -87,6 +114,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "534e5fceac41",
+    "population": 45696159,
+    "population_year": 2024,
+    "area": 2780400,
     "ask_flag": true
   },
   {
@@ -96,6 +126,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": false,
     "flag": "1fd921b6c52e",
+    "population": 46765,
+    "population_year": 2024,
+    "area": 199,
     "ask_flag": true
   },
   {
@@ -105,6 +138,9 @@
     "subregion": "Central Europe",
     "ask_capital_daily": true,
     "flag": "fc0a73da12e8",
+    "population": 9177982,
+    "population_year": 2024,
+    "area": 83871,
     "ask_flag": true
   },
   {
@@ -114,6 +150,9 @@
     "subregion": "Australia and New Zealand",
     "ask_capital_daily": true,
     "flag": "460ee7863337",
+    "population": 27194286,
+    "population_year": 2024,
+    "area": 7692024,
     "ask_flag": true
   },
   {
@@ -123,6 +162,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "8ed26f87553d",
+    "population": 108016,
+    "population_year": 2024,
+    "area": 180,
     "ask_flag": true
   },
   {
@@ -132,6 +174,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": false,
     "flag": "e56b467ca7c8",
+    "population": 30836,
+    "population_year": 2025,
+    "area": 1580,
     "ask_flag": true
   },
   {
@@ -141,6 +186,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "21e102b32ff3",
+    "population": 10202830,
+    "population_year": 2024,
+    "area": 86600,
     "ask_flag": true
   },
   {
@@ -150,6 +198,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": true,
     "flag": "72228ef05ba0",
+    "population": 3164253,
+    "population_year": 2024,
+    "area": 51209,
     "ask_flag": true
   },
   {
@@ -159,6 +210,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "e43c80b729b3",
+    "population": 282467,
+    "population_year": 2024,
+    "area": 430,
     "ask_flag": true
   },
   {
@@ -168,6 +222,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "db54db116574",
+    "population": 173562364,
+    "population_year": 2024,
+    "area": 147570,
     "ask_flag": true
   },
   {
@@ -177,6 +234,9 @@
     "subregion": "Western Europe",
     "ask_capital_daily": true,
     "flag": "74de31f8ba4e",
+    "population": 11850296,
+    "population_year": 2024,
+    "area": 30528,
     "ask_flag": true
   },
   {
@@ -186,6 +246,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "af001279e2e8",
+    "population": 23548781,
+    "population_year": 2024,
+    "area": 272967,
     "ask_flag": true
   },
   {
@@ -195,6 +258,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": true,
     "flag": "a7d9f343fc72",
+    "population": 6441421,
+    "population_year": 2024,
+    "area": 110879,
     "ask_flag": true
   },
   {
@@ -204,6 +270,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "8945d24b6ca8",
+    "population": 1588670,
+    "population_year": 2024,
+    "area": 765,
     "ask_flag": true
   },
   {
@@ -213,6 +282,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "bf0526491edf",
+    "population": 14047786,
+    "population_year": 2024,
+    "area": 27834,
     "ask_flag": true
   },
   {
@@ -222,6 +294,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "4c58dda2760f",
+    "population": 14462724,
+    "population_year": 2024,
+    "area": 112622,
     "ask_flag": true
   },
   {
@@ -231,6 +306,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "4174dd017695",
+    "population": 10124,
+    "population_year": 2018,
+    "area": 21,
     "ask_flag": false
   },
   {
@@ -240,6 +318,9 @@
     "subregion": "North America",
     "ask_capital_daily": false,
     "flag": "90a175ce579e",
+    "population": 64636,
+    "population_year": 2024,
+    "area": 54,
     "ask_flag": true
   },
   {
@@ -249,6 +330,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "1b68d23b8392",
+    "population": 462721,
+    "population_year": 2024,
+    "area": 5765,
     "ask_flag": true
   },
   {
@@ -258,6 +342,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "889344bf6124",
+    "population": 12413315,
+    "population_year": 2024,
+    "area": 1098581,
     "ask_flag": true
   },
   {
@@ -267,6 +354,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "7f9f551eb984",
+    "population": 24090,
+    "population_year": 2023,
+    "area": 288,
     "ask_flag": true
   },
   {
@@ -276,6 +366,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "f72306d12692",
+    "population": 2270,
+    "population_year": 2026,
+    "area": 13,
     "ask_flag": true
   },
   {
@@ -285,6 +378,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "0535c7db9e3b",
+    "population": 3293,
+    "population_year": 2023,
+    "area": 21,
     "ask_flag": true
   },
   {
@@ -294,6 +390,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "77f6a4401a4f",
+    "population": 211998573,
+    "population_year": 2024,
+    "area": 8515767,
     "ask_flag": true
   },
   {
@@ -303,6 +402,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "4a3b4998f12f",
+    "population": 401283,
+    "population_year": 2024,
+    "area": 13943,
     "ask_flag": true
   },
   {
@@ -312,6 +414,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "f5b6b40c6bcd",
+    "population": 791524,
+    "population_year": 2024,
+    "area": 38394,
     "ask_flag": true
   },
   {
@@ -321,6 +426,9 @@
     "subregion": "Southern Africa",
     "ask_capital_daily": true,
     "flag": "1e89894c45b2",
+    "population": 2521139,
+    "population_year": 2024,
+    "area": 582000,
     "ask_flag": true
   },
   {
@@ -330,6 +438,9 @@
     "subregion": "Eastern Europe",
     "ask_capital_daily": true,
     "flag": "b182b12be2ac",
+    "population": 9132629,
+    "population_year": 2024,
+    "area": 207600,
     "ask_flag": true
   },
   {
@@ -339,6 +450,9 @@
     "subregion": "Central America",
     "ask_capital_daily": true,
     "flag": "3d0ad22a38fa",
+    "population": 417072,
+    "population_year": 2024,
+    "area": 22966,
     "ask_flag": true
   },
   {
@@ -348,6 +462,9 @@
     "subregion": "North America",
     "ask_capital_daily": true,
     "flag": "17d71424b65f",
+    "population": 41262329,
+    "population_year": 2024,
+    "area": 9984670,
     "ask_flag": true
   },
   {
@@ -357,6 +474,9 @@
     "subregion": "Australia and New Zealand",
     "ask_capital_daily": false,
     "flag": "933951ea1a9a",
+    "population": 602,
+    "population_year": 2021,
+    "area": 14,
     "ask_flag": true
   },
   {
@@ -366,6 +486,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "618676ca1450",
+    "population": 109276265,
+    "population_year": 2024,
+    "area": 2344858,
     "ask_flag": true
   },
   {
@@ -375,6 +498,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "e6e08f4e8158",
+    "population": 5330690,
+    "population_year": 2024,
+    "area": 622984,
     "ask_flag": true
   },
   {
@@ -384,6 +510,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "9041ce6405c1",
+    "population": 6332961,
+    "population_year": 2024,
+    "area": 342000,
     "ask_flag": true
   },
   {
@@ -393,6 +522,9 @@
     "subregion": "Western Europe",
     "ask_capital_daily": true,
     "flag": "50ee187ebea9",
+    "population": 9006644,
+    "population_year": 2024,
+    "area": 41284,
     "ask_flag": true
   },
   {
@@ -402,6 +534,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "65a39c038af0",
+    "population": 31934230,
+    "population_year": 2024,
+    "area": 322463,
     "ask_flag": true
   },
   {
@@ -411,6 +546,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": false,
     "flag": "1fd16c6cae72",
+    "population": 14222,
+    "population_year": 2023,
+    "area": 236,
     "ask_flag": true
   },
   {
@@ -420,6 +558,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "67ffbc0771fe",
+    "population": 19764771,
+    "population_year": 2024,
+    "area": 756102,
     "ask_flag": true
   },
   {
@@ -429,6 +570,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "3bd25ea0b3bd",
+    "population": 29123744,
+    "population_year": 2024,
+    "area": 475442,
     "ask_flag": true
   },
   {
@@ -438,6 +582,9 @@
     "subregion": "Eastern Asia",
     "ask_capital_daily": true,
     "flag": "a4c4be4bcd1d",
+    "population": 1408975000,
+    "population_year": 2024,
+    "area": 9706961,
     "ask_flag": true
   },
   {
@@ -447,6 +594,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "7ad0d4f8996c",
+    "population": 52886363,
+    "population_year": 2024,
+    "area": 1141748,
     "ask_flag": true
   },
   {
@@ -456,6 +606,9 @@
     "subregion": "Central America",
     "ask_capital_daily": true,
     "flag": "a847dafc2b9b",
+    "population": 5129910,
+    "population_year": 2024,
+    "area": 51100,
     "ask_flag": true
   },
   {
@@ -465,6 +618,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "0d391110e193",
+    "population": 10979783,
+    "population_year": 2024,
+    "area": 109884,
     "ask_flag": true
   },
   {
@@ -474,6 +630,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "61fb0eca0d07",
+    "population": 524877,
+    "population_year": 2024,
+    "area": 4033,
     "ask_flag": true
   },
   {
@@ -483,6 +642,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "b48886f07c45",
+    "population": 155967,
+    "population_year": 2024,
+    "area": 444,
     "ask_flag": true
   },
   {
@@ -492,6 +654,9 @@
     "subregion": "Australia and New Zealand",
     "ask_capital_daily": false,
     "flag": "a7d29a88b5bf",
+    "population": 1692,
+    "population_year": 2021,
+    "area": 135,
     "ask_flag": true
   },
   {
@@ -501,6 +666,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "66b48ec91844",
+    "population": 1358282,
+    "population_year": 2024,
+    "area": 9251,
     "ask_flag": true
   },
   {
@@ -510,6 +678,9 @@
     "subregion": "Central Europe",
     "ask_capital_daily": true,
     "flag": "36e709738189",
+    "population": 10905028,
+    "population_year": 2024,
+    "area": 78865,
     "ask_flag": true
   },
   {
@@ -519,6 +690,9 @@
     "subregion": "Western Europe",
     "ask_capital_daily": true,
     "flag": "b376cad8e6d2",
+    "population": 83516593,
+    "population_year": 2024,
+    "area": 357114,
     "ask_flag": true
   },
   {
@@ -528,6 +702,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "f0e4240cc3a7",
+    "population": 1168722,
+    "population_year": 2024,
+    "area": 23200,
     "ask_flag": true
   },
   {
@@ -537,6 +714,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "0b27e706aca5",
+    "population": 5976992,
+    "population_year": 2024,
+    "area": 43094,
     "ask_flag": true
   },
   {
@@ -546,6 +726,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "d9872b12b042",
+    "population": 66205,
+    "population_year": 2024,
+    "area": 751,
     "ask_flag": true
   },
   {
@@ -555,6 +738,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "1ac9189f0a6d",
+    "population": 11427557,
+    "population_year": 2024,
+    "area": 48671,
     "ask_flag": true
   },
   {
@@ -564,6 +750,9 @@
     "subregion": "Northern Africa",
     "ask_capital_daily": true,
     "flag": "daa48b558305",
+    "population": 46814308,
+    "population_year": 2024,
+    "area": 2381741,
     "ask_flag": true
   },
   {
@@ -573,6 +762,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "c392fa59281d",
+    "population": 18135478,
+    "population_year": 2024,
+    "area": 257204,
     "ask_flag": true
   },
   {
@@ -582,6 +774,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "852cba132fd4",
+    "population": 1372341,
+    "population_year": 2024,
+    "area": 45227,
     "ask_flag": true
   },
   {
@@ -591,6 +786,9 @@
     "subregion": "Northern Africa",
     "ask_capital_daily": true,
     "flag": "68bf64ccebba",
+    "population": 116538258,
+    "population_year": 2024,
+    "area": 1002450,
     "ask_flag": true
   },
   {
@@ -600,6 +798,9 @@
     "subregion": "Northern Africa",
     "ask_capital_daily": false,
     "flag": "73880e213bc8",
+    "population": 612000,
+    "population_year": 2021,
+    "area": 266000,
     "ask_flag": true
   },
   {
@@ -609,6 +810,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "ba6984ee25f0",
+    "population": 3535603,
+    "population_year": 2024,
+    "area": 117600,
     "ask_flag": true
   },
   {
@@ -618,6 +822,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "cba40ab79e90",
+    "population": 48873996,
+    "population_year": 2024,
+    "area": 505992,
     "ask_flag": true
   },
   {
@@ -627,6 +834,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "843336c7528d",
+    "population": 132059767,
+    "population_year": 2024,
+    "area": 1104300,
     "ask_flag": true
   },
   {
@@ -636,6 +846,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "a05e9dbbf7b5",
+    "population": 5619911,
+    "population_year": 2024,
+    "area": 338424,
     "ask_flag": true
   },
   {
@@ -645,6 +858,9 @@
     "subregion": "Melanesia",
     "ask_capital_daily": true,
     "flag": "a11fb357a838",
+    "population": 928784,
+    "population_year": 2024,
+    "area": 18272,
     "ask_flag": true
   },
   {
@@ -654,6 +870,9 @@
     "subregion": "South America",
     "ask_capital_daily": false,
     "flag": "820d5ebb93f4",
+    "population": 3662,
+    "population_year": 2021,
+    "area": 12173,
     "ask_flag": true
   },
   {
@@ -663,6 +882,9 @@
     "subregion": "Micronesia",
     "ask_capital_daily": true,
     "flag": "2c10ed64bf37",
+    "population": 113160,
+    "population_year": 2024,
+    "area": 702,
     "ask_flag": true
   },
   {
@@ -672,6 +894,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": false,
     "flag": "9fad8ffd9b09",
+    "population": 54623,
+    "population_year": 2024,
+    "area": 1393,
     "ask_flag": true
   },
   {
@@ -681,6 +906,9 @@
     "subregion": "Western Europe",
     "ask_capital_daily": true,
     "flag": "4174dd017695",
+    "population": 68775952,
+    "population_year": 2024,
+    "area": 551695,
     "ask_flag": true
   },
   {
@@ -690,6 +918,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "a24973a5300f",
+    "population": 2538952,
+    "population_year": 2024,
+    "area": 267668,
     "ask_flag": true
   },
   {
@@ -699,6 +930,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "45b9ae8c598a",
+    "population": 69281000,
+    "population_year": 2024,
+    "area": 242900,
     "ask_flag": true
   },
   {
@@ -708,6 +942,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "32c57a2d0751",
+    "population": 117207,
+    "population_year": 2024,
+    "area": 344,
     "ask_flag": true
   },
   {
@@ -717,6 +954,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "96367fc50798",
+    "population": 3912672,
+    "population_year": 2024,
+    "area": 69700,
     "ask_flag": true
   },
   {
@@ -726,6 +966,9 @@
     "subregion": "South America",
     "ask_capital_daily": false,
     "flag": "4174dd017695",
+    "population": 300343,
+    "population_year": 2025,
+    "area": 83534,
     "ask_flag": false
   },
   {
@@ -735,6 +978,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": false,
     "flag": "8525b77175b4",
+    "population": 63950,
+    "population_year": 2022,
+    "area": 78,
     "ask_flag": true
   },
   {
@@ -744,6 +990,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "2b20c9ba3a3d",
+    "population": 34427414,
+    "population_year": 2024,
+    "area": 238533,
     "ask_flag": true
   },
   {
@@ -753,6 +1002,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": false,
     "flag": "1d7b0f8173ed",
+    "population": 39329,
+    "population_year": 2024,
+    "area": 6,
     "ask_flag": true
   },
   {
@@ -762,6 +1014,9 @@
     "subregion": "North America",
     "ask_capital_daily": false,
     "flag": "3bbceb8f4e4b",
+    "population": 56836,
+    "population_year": 2024,
+    "area": 2166086,
     "ask_flag": true
   },
   {
@@ -771,6 +1026,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "da6a1c7fc093",
+    "population": 2759988,
+    "population_year": 2024,
+    "area": 10689,
     "ask_flag": true
   },
   {
@@ -780,6 +1038,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "3e2821c26e6b",
+    "population": 14754785,
+    "population_year": 2024,
+    "area": 245857,
     "ask_flag": true
   },
   {
@@ -789,6 +1050,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "4174dd017695",
+    "population": 386754,
+    "population_year": 2025,
+    "area": 1628,
     "ask_flag": false
   },
   {
@@ -798,6 +1062,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "952728bbe7a1",
+    "population": 1892516,
+    "population_year": 2024,
+    "area": 28051,
     "ask_flag": true
   },
   {
@@ -807,6 +1074,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "47c9fca65240",
+    "population": 10374050,
+    "population_year": 2024,
+    "area": 131990,
     "ask_flag": true
   },
   {
@@ -816,6 +1086,9 @@
     "subregion": "Central America",
     "ask_capital_daily": true,
     "flag": "eafdf3403adf",
+    "population": 18406359,
+    "population_year": 2024,
+    "area": 108889,
     "ask_flag": true
   },
   {
@@ -825,6 +1098,9 @@
     "subregion": "Micronesia",
     "ask_capital_daily": false,
     "flag": "b267bb149f75",
+    "population": 167777,
+    "population_year": 2024,
+    "area": 549,
     "ask_flag": true
   },
   {
@@ -834,6 +1110,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "0f8f449609cb",
+    "population": 2201352,
+    "population_year": 2024,
+    "area": 36125,
     "ask_flag": true
   },
   {
@@ -843,6 +1122,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "7f3561cc3b99",
+    "population": 831087,
+    "population_year": 2024,
+    "area": 214969,
     "ask_flag": true
   },
   {
@@ -852,6 +1134,9 @@
     "subregion": "Eastern Asia",
     "ask_capital_daily": false,
     "flag": "7b8cf3cc163f",
+    "population": 7524100,
+    "population_year": 2024,
+    "area": 1104,
     "ask_flag": true
   },
   {
@@ -861,6 +1146,9 @@
     "subregion": "Central America",
     "ask_capital_daily": true,
     "flag": "3246484ff32f",
+    "population": 10825703,
+    "population_year": 2024,
+    "area": 112492,
     "ask_flag": true
   },
   {
@@ -870,6 +1158,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": true,
     "flag": "8f5f00ff711d",
+    "population": 3866233,
+    "population_year": 2024,
+    "area": 56594,
     "ask_flag": true
   },
   {
@@ -879,6 +1170,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "1b3bee2753e3",
+    "population": 11772557,
+    "population_year": 2024,
+    "area": 27750,
     "ask_flag": true
   },
   {
@@ -888,6 +1182,9 @@
     "subregion": "Central Europe",
     "ask_capital_daily": true,
     "flag": "29395b24bb98",
+    "population": 9562065,
+    "population_year": 2024,
+    "area": 93028,
     "ask_flag": true
   },
   {
@@ -897,6 +1194,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "9f2492a07a7b",
+    "population": 283487931,
+    "population_year": 2024,
+    "area": 1904569,
     "ask_flag": true
   },
   {
@@ -906,6 +1206,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "1efd2e4066ca",
+    "population": 5395980,
+    "population_year": 2024,
+    "area": 70273,
     "ask_flag": true
   },
   {
@@ -915,6 +1218,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": false,
     "flag": "68a666e06728",
+    "population": 10002200,
+    "population_year": 2024,
+    "area": 20770,
     "ask_flag": true
   },
   {
@@ -924,6 +1230,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": false,
     "flag": "dff482a03c7b",
+    "population": 84160,
+    "population_year": 2024,
+    "area": 572,
     "ask_flag": true
   },
   {
@@ -933,6 +1242,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "656dc8ec20b0",
+    "population": 1450935791,
+    "population_year": 2024,
+    "area": 3287590,
     "ask_flag": true
   },
   {
@@ -942,6 +1254,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "9e036b1911fe",
+    "population": 46042015,
+    "population_year": 2024,
+    "area": 438317,
     "ask_flag": true
   },
   {
@@ -951,6 +1266,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "3129aa1f6bdb",
+    "population": 91567738,
+    "population_year": 2024,
+    "area": 1648195,
     "ask_flag": true
   },
   {
@@ -960,6 +1278,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "03580d575b74",
+    "population": 386506,
+    "population_year": 2024,
+    "area": 103000,
     "ask_flag": true
   },
   {
@@ -969,6 +1290,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "a89ee101d2c5",
+    "population": 58957347,
+    "population_year": 2024,
+    "area": 301336,
     "ask_flag": true
   },
   {
@@ -978,6 +1302,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": false,
     "flag": "ea47da7b37ae",
+    "population": 103267,
+    "population_year": 2021,
+    "area": 116,
     "ask_flag": true
   },
   {
@@ -987,6 +1314,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "178dc7d44e06",
+    "population": 2839175,
+    "population_year": 2024,
+    "area": 10991,
     "ask_flag": true
   },
   {
@@ -996,6 +1326,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "1ea9035b2d04",
+    "population": 11552876,
+    "population_year": 2024,
+    "area": 89342,
     "ask_flag": true
   },
   {
@@ -1005,6 +1338,9 @@
     "subregion": "Eastern Asia",
     "ask_capital_daily": true,
     "flag": "b0a7b22f7dab",
+    "population": 123975371,
+    "population_year": 2024,
+    "area": 377930,
     "ask_flag": true
   },
   {
@@ -1014,6 +1350,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "2a7ad149daab",
+    "population": 56432944,
+    "population_year": 2024,
+    "area": 580367,
     "ask_flag": true
   },
   {
@@ -1023,6 +1362,9 @@
     "subregion": "Central Asia",
     "ask_capital_daily": true,
     "flag": "8bc3ec0c148e",
+    "population": 7221868,
+    "population_year": 2024,
+    "area": 199951,
     "ask_flag": true
   },
   {
@@ -1032,6 +1374,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "1035bee6412b",
+    "population": 17638801,
+    "population_year": 2024,
+    "area": 181035,
     "ask_flag": true
   },
   {
@@ -1041,6 +1386,9 @@
     "subregion": "Micronesia",
     "ask_capital_daily": true,
     "flag": "d94ff08f1008",
+    "population": 134518,
+    "population_year": 2024,
+    "area": 811,
     "ask_flag": true
   },
   {
@@ -1050,6 +1398,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "11986ad60aeb",
+    "population": 866628,
+    "population_year": 2024,
+    "area": 1862,
     "ask_flag": true
   },
   {
@@ -1059,6 +1410,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "b41062288258",
+    "population": 46843,
+    "population_year": 2024,
+    "area": 261,
     "ask_flag": true
   },
   {
@@ -1068,6 +1422,9 @@
     "subregion": "Eastern Asia",
     "ask_capital_daily": true,
     "flag": "c02f070b43ce",
+    "population": 26498823,
+    "population_year": 2024,
+    "area": 120538,
     "ask_flag": true
   },
   {
@@ -1077,6 +1434,9 @@
     "subregion": "Eastern Asia",
     "ask_capital_daily": true,
     "flag": "bf68f40775bb",
+    "population": 51751065,
+    "population_year": 2024,
+    "area": 100210,
     "ask_flag": true
   },
   {
@@ -1086,6 +1446,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "29588ae4e42d",
+    "population": 4897263,
+    "population_year": 2024,
+    "area": 17818,
     "ask_flag": true
   },
   {
@@ -1095,6 +1458,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "298671effafc",
+    "population": 74457,
+    "population_year": 2024,
+    "area": 264,
     "ask_flag": true
   },
   {
@@ -1104,6 +1470,9 @@
     "subregion": "Central Asia",
     "ask_capital_daily": true,
     "flag": "c8a51ee52541",
+    "population": 20592571,
+    "population_year": 2024,
+    "area": 2724900,
     "ask_flag": true
   },
   {
@@ -1113,6 +1482,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "44fd192e765d",
+    "population": 7769819,
+    "population_year": 2024,
+    "area": 236800,
     "ask_flag": true
   },
   {
@@ -1122,6 +1494,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "554a7b45e118",
+    "population": 5805962,
+    "population_year": 2024,
+    "area": 10452,
     "ask_flag": true
   },
   {
@@ -1131,6 +1506,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "b9e7749f5d99",
+    "population": 179744,
+    "population_year": 2024,
+    "area": 616,
     "ask_flag": true
   },
   {
@@ -1140,6 +1518,9 @@
     "subregion": "Western Europe",
     "ask_capital_daily": true,
     "flag": "34c96440a77c",
+    "population": 40451,
+    "population_year": 2024,
+    "area": 160,
     "ask_flag": true
   },
   {
@@ -1149,6 +1530,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "a93a42f0eace",
+    "population": 21916000,
+    "population_year": 2024,
+    "area": 65610,
     "ask_flag": true
   },
   {
@@ -1158,6 +1542,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "842dd580e136",
+    "population": 5612817,
+    "population_year": 2024,
+    "area": 111369,
     "ask_flag": true
   },
   {
@@ -1167,6 +1554,9 @@
     "subregion": "Southern Africa",
     "ask_capital_daily": true,
     "flag": "ea9f0edc73bc",
+    "population": 2337423,
+    "population_year": 2024,
+    "area": 30355,
     "ask_flag": true
   },
   {
@@ -1176,6 +1566,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "523dfe70ed7a",
+    "population": 2888278,
+    "population_year": 2024,
+    "area": 65300,
     "ask_flag": true
   },
   {
@@ -1185,6 +1578,9 @@
     "subregion": "Western Europe",
     "ask_capital_daily": true,
     "flag": "2f9e96943c1f",
+    "population": 677012,
+    "population_year": 2024,
+    "area": 2586,
     "ask_flag": true
   },
   {
@@ -1194,6 +1590,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "93ebf7f878ce",
+    "population": 1869570,
+    "population_year": 2024,
+    "area": 64559,
     "ask_flag": true
   },
   {
@@ -1203,6 +1602,9 @@
     "subregion": "Northern Africa",
     "ask_capital_daily": true,
     "flag": "df5eeabd0c5c",
+    "population": 7381023,
+    "population_year": 2024,
+    "area": 1759540,
     "ask_flag": true
   },
   {
@@ -1212,6 +1614,9 @@
     "subregion": "Northern Africa",
     "ask_capital_daily": true,
     "flag": "3edee563a20e",
+    "population": 38081173,
+    "population_year": 2024,
+    "area": 446550,
     "ask_flag": true
   },
   {
@@ -1221,6 +1626,9 @@
     "subregion": "Western Europe",
     "ask_capital_daily": true,
     "flag": "7a6ecf626103",
+    "population": 38631,
+    "population_year": 2024,
+    "area": 2.02,
     "ask_flag": true
   },
   {
@@ -1230,6 +1638,9 @@
     "subregion": "Eastern Europe",
     "ask_capital_daily": true,
     "flag": "903607e17278",
+    "population": 2402060,
+    "population_year": 2024,
+    "area": 33846,
     "ask_flag": true
   },
   {
@@ -1239,6 +1650,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": true,
     "flag": "87141eeb506f",
+    "population": 623525,
+    "population_year": 2024,
+    "area": 13812,
     "ask_flag": true
   },
   {
@@ -1248,6 +1662,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "4174dd017695",
+    "population": 26129,
+    "population_year": 2024,
+    "area": 53,
     "ask_flag": false
   },
   {
@@ -1257,6 +1674,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "d8c6bfc63103",
+    "population": 31964956,
+    "population_year": 2024,
+    "area": 587041,
     "ask_flag": true
   },
   {
@@ -1266,6 +1686,9 @@
     "subregion": "Micronesia",
     "ask_capital_daily": true,
     "flag": "448c91601efb",
+    "population": 37548,
+    "population_year": 2024,
+    "area": 181,
     "ask_flag": true
   },
   {
@@ -1275,6 +1698,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": true,
     "flag": "59357f5577a6",
+    "population": 1824359,
+    "population_year": 2024,
+    "area": 25713,
     "ask_flag": true
   },
   {
@@ -1284,6 +1710,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "c9a1dfd11504",
+    "population": 24478595,
+    "population_year": 2024,
+    "area": 1240192,
     "ask_flag": true
   },
   {
@@ -1293,6 +1722,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "ef233003ec82",
+    "population": 54500091,
+    "population_year": 2024,
+    "area": 676578,
     "ask_flag": true
   },
   {
@@ -1302,6 +1734,9 @@
     "subregion": "Eastern Asia",
     "ask_capital_daily": true,
     "flag": "b1d225fc55c4",
+    "population": 3534503,
+    "population_year": 2024,
+    "area": 1564110,
     "ask_flag": true
   },
   {
@@ -1311,6 +1746,9 @@
     "subregion": "Eastern Asia",
     "ask_capital_daily": false,
     "flag": "e976ded2818f",
+    "population": 687000,
+    "population_year": 2024,
+    "area": 30,
     "ask_flag": true
   },
   {
@@ -1320,6 +1758,9 @@
     "subregion": "Micronesia",
     "ask_capital_daily": false,
     "flag": "4a63e00f90cb",
+    "population": 44278,
+    "population_year": 2024,
+    "area": 464,
     "ask_flag": true
   },
   {
@@ -1329,6 +1770,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "f3297e3a76b6",
+    "population": 359413,
+    "population_year": 2025,
+    "area": 1128,
     "ask_flag": true
   },
   {
@@ -1338,6 +1782,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "0572255ef97b",
+    "population": 5169395,
+    "population_year": 2024,
+    "area": 1030700,
     "ask_flag": true
   },
   {
@@ -1347,6 +1794,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "e35f01634a77",
+    "population": 4649,
+    "population_year": 2018,
+    "area": 102,
     "ask_flag": true
   },
   {
@@ -1356,6 +1806,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "77e7e4998afd",
+    "population": 568847,
+    "population_year": 2024,
+    "area": 316,
     "ask_flag": true
   },
   {
@@ -1365,6 +1818,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "5aaac9eff0db",
+    "population": 1245779,
+    "population_year": 2024,
+    "area": 2040,
     "ask_flag": true
   },
   {
@@ -1374,6 +1830,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "bf17a0852fb0",
+    "population": 527799,
+    "population_year": 2024,
+    "area": 300,
     "ask_flag": true
   },
   {
@@ -1383,6 +1842,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "0f7f7548acfa",
+    "population": 21655286,
+    "population_year": 2024,
+    "area": 118484,
     "ask_flag": true
   },
   {
@@ -1392,6 +1854,9 @@
     "subregion": "North America",
     "ask_capital_daily": true,
     "flag": "9ccc446a7f1e",
+    "population": 130861007,
+    "population_year": 2024,
+    "area": 1964375,
     "ask_flag": true
   },
   {
@@ -1401,6 +1866,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "917f102ca603",
+    "population": 35557673,
+    "population_year": 2024,
+    "area": 330803,
     "ask_flag": true
   },
   {
@@ -1410,6 +1878,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "9dd8ee4d68e2",
+    "population": 34631766,
+    "population_year": 2024,
+    "area": 801590,
     "ask_flag": true
   },
   {
@@ -1419,6 +1890,9 @@
     "subregion": "Southern Africa",
     "ask_capital_daily": true,
     "flag": "a910d6271391",
+    "population": 3030131,
+    "population_year": 2024,
+    "area": 825615,
     "ask_flag": true
   },
   {
@@ -1428,6 +1902,9 @@
     "subregion": "Melanesia",
     "ask_capital_daily": false,
     "flag": "f5378e8ef325",
+    "population": 292639,
+    "population_year": 2024,
+    "area": 18575,
     "ask_flag": true
   },
   {
@@ -1437,6 +1914,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "337aae653531",
+    "population": 27032412,
+    "population_year": 2024,
+    "area": 1267000,
     "ask_flag": true
   },
   {
@@ -1446,6 +1926,9 @@
     "subregion": "Australia and New Zealand",
     "ask_capital_daily": false,
     "flag": "28adea048e4c",
+    "population": 2188,
+    "population_year": 2021,
+    "area": 36,
     "ask_flag": true
   },
   {
@@ -1455,6 +1938,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "cb9b2fbb4260",
+    "population": 232679478,
+    "population_year": 2024,
+    "area": 923768,
     "ask_flag": true
   },
   {
@@ -1464,6 +1950,9 @@
     "subregion": "Central America",
     "ask_capital_daily": true,
     "flag": "bb748eecfd39",
+    "population": 6916140,
+    "population_year": 2024,
+    "area": 130373,
     "ask_flag": true
   },
   {
@@ -1473,6 +1962,9 @@
     "subregion": "Western Europe",
     "ask_capital_daily": true,
     "flag": "da3e9f0437dc",
+    "population": 17993485,
+    "population_year": 2024,
+    "area": 41850,
     "ask_flag": true
   },
   {
@@ -1482,6 +1974,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "b0d6c0f3c3af",
+    "population": 5572272,
+    "population_year": 2024,
+    "area": 323802,
     "ask_flag": true
   },
   {
@@ -1491,6 +1986,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "8e24ba58a0bf",
+    "population": 29651054,
+    "population_year": 2024,
+    "area": 147181,
     "ask_flag": true
   },
   {
@@ -1500,6 +1998,9 @@
     "subregion": "Micronesia",
     "ask_capital_daily": true,
     "flag": "bdf9927312b7",
+    "population": 11947,
+    "population_year": 2024,
+    "area": 21,
     "ask_flag": true
   },
   {
@@ -1509,6 +2010,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": false,
     "flag": "b503fdb5c973",
+    "population": 1821,
+    "population_year": 2025,
+    "area": 260,
     "ask_flag": true
   },
   {
@@ -1518,6 +2022,9 @@
     "subregion": "Australia and New Zealand",
     "ask_capital_daily": true,
     "flag": "9b14b93e3322",
+    "population": 5290000,
+    "population_year": 2024,
+    "area": 270467,
     "ask_flag": true
   },
   {
@@ -1527,6 +2034,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "61f530e46475",
+    "population": 5281538,
+    "population_year": 2024,
+    "area": 309500,
     "ask_flag": true
   },
   {
@@ -1536,6 +2046,9 @@
     "subregion": "Central America",
     "ask_capital_daily": true,
     "flag": "67fe5d427b5d",
+    "population": 4515577,
+    "population_year": 2024,
+    "area": 75417,
     "ask_flag": true
   },
   {
@@ -1545,6 +2058,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "42d2f8e9e8fc",
+    "population": 34217848,
+    "population_year": 2024,
+    "area": 1285216,
     "ask_flag": true
   },
   {
@@ -1554,6 +2070,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": false,
     "flag": "2404849b57cf",
+    "population": 281807,
+    "population_year": 2024,
+    "area": 4167,
     "ask_flag": true
   },
   {
@@ -1563,6 +2082,9 @@
     "subregion": "Melanesia",
     "ask_capital_daily": true,
     "flag": "eb08133ba8b7",
+    "population": 10576502,
+    "population_year": 2024,
+    "area": 462840,
     "ask_flag": true
   },
   {
@@ -1572,6 +2094,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "0d78d74612f1",
+    "population": 115843670,
+    "population_year": 2024,
+    "area": 342353,
     "ask_flag": true
   },
   {
@@ -1581,6 +2106,9 @@
     "subregion": "Southern Asia",
     "ask_capital_daily": true,
     "flag": "d45a23a5e8c5",
+    "population": 251269164,
+    "population_year": 2024,
+    "area": 881912,
     "ask_flag": true
   },
   {
@@ -1590,6 +2118,9 @@
     "subregion": "Central Europe",
     "ask_capital_daily": true,
     "flag": "ed0aba1cd768",
+    "population": 36559233,
+    "population_year": 2024,
+    "area": 312679,
     "ask_flag": true
   },
   {
@@ -1599,6 +2130,9 @@
     "subregion": "North America",
     "ask_capital_daily": false,
     "flag": "4174dd017695",
+    "population": 5974,
+    "population_year": 2019,
+    "area": 242,
     "ask_flag": false
   },
   {
@@ -1608,6 +2142,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": false,
     "flag": "566be9d2617b",
+    "population": 47,
+    "population_year": 2021,
+    "area": 47,
     "ask_flag": true
   },
   {
@@ -1617,6 +2154,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "ca066adc967a",
+    "population": 3202521,
+    "population_year": 2024,
+    "area": 8870,
     "ask_flag": true
   },
   {
@@ -1626,6 +2166,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": false,
     "flag": "4589f8b263d0",
+    "population": 5289152,
+    "population_year": 2024,
+    "area": 6220,
     "ask_flag": true
   },
   {
@@ -1635,6 +2178,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "3b6ec71b354a",
+    "population": 11295785,
+    "population_year": 2024,
+    "area": 92090,
     "ask_flag": true
   },
   {
@@ -1644,6 +2190,9 @@
     "subregion": "Micronesia",
     "ask_capital_daily": true,
     "flag": "81e70e95aabb",
+    "population": 17695,
+    "population_year": 2024,
+    "area": 459,
     "ask_flag": true
   },
   {
@@ -1653,6 +2202,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "5315c694b92c",
+    "population": 6929153,
+    "population_year": 2024,
+    "area": 406752,
     "ask_flag": true
   },
   {
@@ -1662,6 +2214,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "808ec3b51a49",
+    "population": 3143491,
+    "population_year": 2024,
+    "area": 11586,
     "ask_flag": true
   },
   {
@@ -1671,6 +2226,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": false,
     "flag": "4174dd017695",
+    "population": 901673,
+    "population_year": 2025,
+    "area": 2511,
     "ask_flag": false
   },
   {
@@ -1680,6 +2238,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": true,
     "flag": "60c3682de344",
+    "population": 19055364,
+    "population_year": 2024,
+    "area": 238391,
     "ask_flag": true
   },
   {
@@ -1689,6 +2250,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": true,
     "flag": "abb5b5bcf57c",
+    "population": 6586476,
+    "population_year": 2024,
+    "area": 88361,
     "ask_flag": true
   },
   {
@@ -1698,6 +2262,9 @@
     "subregion": "Eastern Europe",
     "ask_capital_daily": true,
     "flag": "b093bde2fba4",
+    "population": 143669648,
+    "population_year": 2024,
+    "area": 17098242,
     "ask_flag": true
   },
   {
@@ -1707,6 +2274,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "c9af5fa5026b",
+    "population": 14256567,
+    "population_year": 2024,
+    "area": 26338,
     "ask_flag": true
   },
   {
@@ -1716,6 +2286,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "cdc436118475",
+    "population": 35300280,
+    "population_year": 2024,
+    "area": 2149690,
     "ask_flag": true
   },
   {
@@ -1725,6 +2298,9 @@
     "subregion": "Melanesia",
     "ask_capital_daily": true,
     "flag": "c1d33c2aff9e",
+    "population": 819198,
+    "population_year": 2024,
+    "area": 28896,
     "ask_flag": true
   },
   {
@@ -1734,6 +2310,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "66e9acce52eb",
+    "population": 121354,
+    "population_year": 2024,
+    "area": 452,
     "ask_flag": true
   },
   {
@@ -1743,6 +2322,9 @@
     "subregion": "Northern Africa",
     "ask_capital_daily": true,
     "flag": "4ecb87363a1e",
+    "population": 50448963,
+    "population_year": 2024,
+    "area": 1886068,
     "ask_flag": true
   },
   {
@@ -1752,6 +2334,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": true,
     "flag": "e4beed0d1dce",
+    "population": 10569709,
+    "population_year": 2024,
+    "area": 450295,
     "ask_flag": true
   },
   {
@@ -1761,6 +2346,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "9f1ce9bc282d",
+    "population": 6036860,
+    "population_year": 2024,
+    "area": 710,
     "ask_flag": true
   },
   {
@@ -1770,6 +2358,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": false,
     "flag": "4eb275f9cdf2",
+    "population": 3924,
+    "population_year": 2022,
+    "area": 394,
     "ask_flag": true
   },
   {
@@ -1779,6 +2370,9 @@
     "subregion": "Central Europe",
     "ask_capital_daily": true,
     "flag": "38c8c8f8f287",
+    "population": 2127400,
+    "population_year": 2024,
+    "area": 20273,
     "ask_flag": true
   },
   {
@@ -1788,6 +2382,9 @@
     "subregion": "Northern Europe",
     "ask_capital_daily": false,
     "flag": "b0d6c0f3c3af",
+    "population": 2512,
+    "population_year": 2026,
+    "area": 61022,
     "ask_flag": false
   },
   {
@@ -1797,6 +2394,9 @@
     "subregion": "Central Europe",
     "ask_capital_daily": true,
     "flag": "66a76d7a4122",
+    "population": 5422069,
+    "population_year": 2024,
+    "area": 49037,
     "ask_flag": true
   },
   {
@@ -1806,6 +2406,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "8625c2e25f93",
+    "population": 8642022,
+    "population_year": 2024,
+    "area": 71740,
     "ask_flag": true
   },
   {
@@ -1815,6 +2418,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "19b81f4a3239",
+    "population": 33977,
+    "population_year": 2024,
+    "area": 61,
     "ask_flag": true
   },
   {
@@ -1824,6 +2430,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "6a08b782a3a3",
+    "population": 18501984,
+    "population_year": 2024,
+    "area": 196722,
     "ask_flag": true
   },
   {
@@ -1833,6 +2442,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "0a368865aae7",
+    "population": 19009151,
+    "population_year": 2024,
+    "area": 637657,
     "ask_flag": true
   },
   {
@@ -1842,6 +2454,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "65ab3793caba",
+    "population": 634431,
+    "population_year": 2024,
+    "area": 163820,
     "ask_flag": true
   },
   {
@@ -1851,6 +2466,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "f9f2d9e439a4",
+    "population": 11943408,
+    "population_year": 2024,
+    "area": 644329,
     "ask_flag": true
   },
   {
@@ -1860,6 +2478,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "45acc1f1e35f",
+    "population": 235536,
+    "population_year": 2024,
+    "area": 964,
     "ask_flag": true
   },
   {
@@ -1869,6 +2490,9 @@
     "subregion": "Central America",
     "ask_capital_daily": true,
     "flag": "cdcdc219120f",
+    "population": 6338193,
+    "population_year": 2024,
+    "area": 21041,
     "ask_flag": true
   },
   {
@@ -1878,6 +2502,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "601bc0f42e4c",
+    "population": 43350,
+    "population_year": 2024,
+    "area": 34,
     "ask_flag": true
   },
   {
@@ -1887,6 +2514,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "a1423c6669bb",
+    "population": 24637063,
+    "population_year": 2024,
+    "area": 185180,
     "ask_flag": true
   },
   {
@@ -1896,6 +2526,9 @@
     "subregion": "Southern Africa",
     "ask_capital_daily": true,
     "flag": "067c08a4d4b3",
+    "population": 1242822,
+    "population_year": 2024,
+    "area": 17364,
     "ask_flag": true
   },
   {
@@ -1905,6 +2538,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": false,
     "flag": "731e5802b3ac",
+    "population": 246,
+    "population_year": 2019,
+    "area": 207,
     "ask_flag": true
   },
   {
@@ -1914,6 +2550,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "e4af69892585",
+    "population": 46535,
+    "population_year": 2024,
+    "area": 417,
     "ask_flag": true
   },
   {
@@ -1923,6 +2562,9 @@
     "subregion": "Middle Africa",
     "ask_capital_daily": true,
     "flag": "631af88e2744",
+    "population": 20299123,
+    "population_year": 2024,
+    "area": 1284000,
     "ask_flag": true
   },
   {
@@ -1932,6 +2574,9 @@
     "subregion": "Western Africa",
     "ask_capital_daily": true,
     "flag": "cddb593f924c",
+    "population": 8406558,
+    "population_year": 2024,
+    "area": 56785,
     "ask_flag": true
   },
   {
@@ -1941,6 +2586,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "c58cde803015",
+    "population": 71668011,
+    "population_year": 2024,
+    "area": 513120,
     "ask_flag": true
   },
   {
@@ -1950,6 +2598,9 @@
     "subregion": "Central Asia",
     "ask_capital_daily": true,
     "flag": "5b77b2ba9dac",
+    "population": 10590927,
+    "population_year": 2024,
+    "area": 143100,
     "ask_flag": true
   },
   {
@@ -1959,6 +2610,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": false,
     "flag": "8c77a03eee3f",
+    "population": 1499,
+    "population_year": 2016,
+    "area": 12,
     "ask_flag": true
   },
   {
@@ -1968,6 +2622,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "0d9bc09fc13e",
+    "population": 1400638,
+    "population_year": 2024,
+    "area": 14874,
     "ask_flag": true
   },
   {
@@ -1977,6 +2634,9 @@
     "subregion": "Central Asia",
     "ask_capital_daily": true,
     "flag": "fc157e8568bf",
+    "population": 7494498,
+    "population_year": 2024,
+    "area": 488100,
     "ask_flag": true
   },
   {
@@ -1986,6 +2646,9 @@
     "subregion": "Northern Africa",
     "ask_capital_daily": true,
     "flag": "ec9d174fddd0",
+    "population": 12277109,
+    "population_year": 2024,
+    "area": 163610,
     "ask_flag": true
   },
   {
@@ -1995,6 +2658,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": true,
     "flag": "56bcd2d92ff3",
+    "population": 104175,
+    "population_year": 2024,
+    "area": 747,
     "ask_flag": true
   },
   {
@@ -2004,6 +2670,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "80810464eb01",
+    "population": 85518661,
+    "population_year": 2024,
+    "area": 783562,
     "ask_flag": true
   },
   {
@@ -2013,6 +2682,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "86ccc421e2a8",
+    "population": 1368333,
+    "population_year": 2024,
+    "area": 5130,
     "ask_flag": true
   },
   {
@@ -2022,6 +2694,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": true,
     "flag": "b8c505ff8c28",
+    "population": 9646,
+    "population_year": 2024,
+    "area": 26,
     "ask_flag": true
   },
   {
@@ -2031,6 +2706,9 @@
     "subregion": "Eastern Asia",
     "ask_capital_daily": false,
     "flag": "f6377c9b794c",
+    "population": 23262544,
+    "population_year": 2026,
+    "area": 36193,
     "ask_flag": true
   },
   {
@@ -2040,6 +2718,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "01afb95e5bb5",
+    "population": 68560157,
+    "population_year": 2024,
+    "area": 945087,
     "ask_flag": true
   },
   {
@@ -2049,6 +2730,9 @@
     "subregion": "Eastern Europe",
     "ask_capital_daily": true,
     "flag": "7822f52b4f10",
+    "population": 37860221,
+    "population_year": 2024,
+    "area": 603500,
     "ask_flag": true
   },
   {
@@ -2058,6 +2742,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "5ae34879593f",
+    "population": 50015092,
+    "population_year": 2024,
+    "area": 241550,
     "ask_flag": true
   },
   {
@@ -2067,6 +2754,9 @@
     "subregion": "North America",
     "ask_capital_daily": true,
     "flag": "f65d9a6428fd",
+    "population": 340003797,
+    "population_year": 2024,
+    "area": 9833517,
     "ask_flag": true
   },
   {
@@ -2076,6 +2766,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "26ed8979ef5a",
+    "population": 3386588,
+    "population_year": 2024,
+    "area": 181034,
     "ask_flag": true
   },
   {
@@ -2085,6 +2778,9 @@
     "subregion": "Central Asia",
     "ask_capital_daily": true,
     "flag": "d3fbc9709644",
+    "population": 36361859,
+    "population_year": 2024,
+    "area": 447400,
     "ask_flag": true
   },
   {
@@ -2094,6 +2790,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": true,
     "flag": "008e022e052d",
+    "population": 764,
+    "population_year": 2023,
+    "area": 0.44,
     "ask_flag": true
   },
   {
@@ -2103,6 +2802,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": true,
     "flag": "4ce410ec8eaa",
+    "population": 100616,
+    "population_year": 2024,
+    "area": 389,
     "ask_flag": true
   },
   {
@@ -2112,6 +2814,9 @@
     "subregion": "South America",
     "ask_capital_daily": true,
     "flag": "8af8691f392e",
+    "population": 28405543,
+    "population_year": 2024,
+    "area": 916445,
     "ask_flag": true
   },
   {
@@ -2121,6 +2826,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "01ab55d8654a",
+    "population": 39471,
+    "population_year": 2024,
+    "area": 151,
     "ask_flag": true
   },
   {
@@ -2130,6 +2838,9 @@
     "subregion": "Caribbean",
     "ask_capital_daily": false,
     "flag": "20dfecf6d95c",
+    "population": 104377,
+    "population_year": 2024,
+    "area": 347,
     "ask_flag": true
   },
   {
@@ -2139,6 +2850,9 @@
     "subregion": "South-Eastern Asia",
     "ask_capital_daily": true,
     "flag": "2ceabec47d5c",
+    "population": 100987686,
+    "population_year": 2024,
+    "area": 331212,
     "ask_flag": true
   },
   {
@@ -2148,6 +2862,9 @@
     "subregion": "Melanesia",
     "ask_capital_daily": true,
     "flag": "c248e472d815",
+    "population": 327777,
+    "population_year": 2024,
+    "area": 12189,
     "ask_flag": true
   },
   {
@@ -2157,6 +2874,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": false,
     "flag": "4174dd017695",
+    "population": 11558,
+    "population_year": 2018,
+    "area": 142,
     "ask_flag": false
   },
   {
@@ -2166,6 +2886,9 @@
     "subregion": "Polynesia",
     "ask_capital_daily": true,
     "flag": "b592d57edc94",
+    "population": 218019,
+    "population_year": 2024,
+    "area": 2842,
     "ask_flag": true
   },
   {
@@ -2175,6 +2898,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": false,
     "flag": "197098212d4b",
+    "population": 244000,
+    "population_year": 2025,
+    "area": 8665,
     "ask_flag": true
   },
   {
@@ -2184,6 +2910,9 @@
     "subregion": "Southeast Europe",
     "ask_capital_daily": false,
     "flag": "097bc8858a2a",
+    "population": 1586659,
+    "population_year": 2024,
+    "area": 10908,
     "ask_flag": true
   },
   {
@@ -2193,6 +2922,9 @@
     "subregion": "Southern Europe",
     "ask_capital_daily": false,
     "flag": "2869bddb1623",
+    "population": 489308,
+    "population_year": 2024,
+    "area": 3355,
     "ask_flag": true
   },
   {
@@ -2202,6 +2934,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": false,
     "flag": "d4380a8a5002",
+    "population": 6500000,
+    "population_year": 2024,
+    "area": 177000,
     "ask_flag": true
   },
   {
@@ -2211,6 +2946,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": false,
     "flag": "760022eae751",
+    "population": 56520,
+    "population_year": 2022,
+    "area": 3900,
     "ask_flag": true
   },
   {
@@ -2220,6 +2958,9 @@
     "subregion": "Eastern Europe",
     "ask_capital_daily": false,
     "flag": "6d9f7ad6cb81",
+    "population": 367776,
+    "population_year": 2024,
+    "area": 4163,
     "ask_flag": true
   },
   {
@@ -2229,6 +2970,9 @@
     "subregion": "Western Asia",
     "ask_capital_daily": true,
     "flag": "111a0aee0301",
+    "population": 40583164,
+    "population_year": 2024,
+    "area": 527968,
     "ask_flag": true
   },
   {
@@ -2238,6 +2982,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": false,
     "flag": "4174dd017695",
+    "population": 320901,
+    "population_year": 2024,
+    "area": 374,
     "ask_flag": false
   },
   {
@@ -2247,6 +2994,9 @@
     "subregion": "Southern Africa",
     "ask_capital_daily": true,
     "flag": "027ace840ce5",
+    "population": 64007187,
+    "population_year": 2024,
+    "area": 1221037,
     "ask_flag": true
   },
   {
@@ -2256,6 +3006,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "696708413f41",
+    "population": 21314956,
+    "population_year": 2024,
+    "area": 752612,
     "ask_flag": true
   },
   {
@@ -2265,6 +3018,9 @@
     "subregion": "Eastern Africa",
     "ask_capital_daily": true,
     "flag": "42ae3f317762",
+    "population": 16634373,
+    "population_year": 2024,
+    "area": 390757,
     "ask_flag": true
   }
 ]

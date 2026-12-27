@@ -3,6 +3,7 @@
 from datetime import date, datetime
 
 from sqlalchemy import (
+    BigInteger,
     CheckConstraint,
     Date,
     DateTime,
@@ -42,6 +43,10 @@ class Place(Base):
     ask_flag: Mapped[bool]
     # Countries whose capital isn't disputed. The names also have a say: see PlaceName.
     ask_capital_daily: Mapped[bool]
+    # Roughly how many people live there, and in which year they were counted.
+    population: Mapped[int | None] = mapped_column(BigInteger)
+    population_year: Mapped[int | None]
+    area: Mapped[float | None]  # in square kilometres
 
     # By language: place.names["es"].name
     names: Mapped[dict[str, PlaceName]] = relationship(

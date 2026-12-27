@@ -129,3 +129,18 @@ def test_shortcuts_are_loaded(session):
     assert "Washington" in usa.capital_shortcuts
     spain = session.execute(query.where(Place.code == "ES")).one()
     assert spain == ([], [])
+
+
+def test_every_place_has_plausible_figures():
+    places = {place["code"]: place for place in read_places()}
+    assert all(
+        place["population"] > 0 and place["area"] > 0 for place in places.values()
+    )
+    assert all(2015 < place["population_year"] < 2100 for place in places.values())
+
+    states = [p for p in places.values() if p["category"] == "sovereign"]
+    by_people = sorted(states, key=lambda place: -place["population"])
+    by_size = sorted(states, key=lambda place: -place["area"])
+    assert [place["code"] for place in by_people[:3]] == ["IN", "CN", "US"]
+    assert [place["code"] for place in by_size[:2]] == ["RU", "CA"]
+    assert [place["code"] for place in by_size[-2:]] == ["MC", "VA"]
