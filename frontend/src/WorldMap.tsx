@@ -1,6 +1,7 @@
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import { memo, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { texts } from './languages'
 import { HEIGHT, placeAt, WIDTH, type DrawnMap } from './worldMap'
 
 // Enough to tell apart the two halves of the island of Saint Martin on a phone.
@@ -21,6 +22,7 @@ export default function WorldMap({
   // When set, the map moves to this place.
   show?: string
 }) {
+  const t = texts().worldMap
   const svg = useRef<SVGSVGElement>(null)
   const layer = useRef<SVGGElement>(null)
   const zoomer = useRef<ZoomBehavior<SVGSVGElement, unknown>>(null)
@@ -109,7 +111,7 @@ export default function WorldMap({
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         tabIndex={0}
         role="application"
-        aria-label="World map"
+        aria-label={t.label}
         aria-describedby="map-keys"
         onClick={(event) => pick(event.clientX, event.clientY)}
         onKeyDown={onKeyDown}
@@ -121,19 +123,18 @@ export default function WorldMap({
       {/* Only shown while the map is used with the keyboard. */}
       <span className="crosshair" aria-hidden="true" />
       <div className="map-buttons">
-        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(2)}>
+        <button type="button" aria-label={t.zoomIn} onClick={() => zoomBy(2)}>
           +
         </button>
-        <button type="button" aria-label="Zoom out" onClick={() => zoomBy(0.5)}>
+        <button type="button" aria-label={t.zoomOut} onClick={() => zoomBy(0.5)}>
           −
         </button>
         <button type="button" onClick={showAll}>
-          Whole world
+          {t.wholeWorld}
         </button>
       </div>
       <p id="map-keys" className="hidden-text">
-        Arrow keys move the map, plus and minus zoom, and Enter picks the place in the
-        centre.
+        {t.keys}
       </p>
     </div>
   )

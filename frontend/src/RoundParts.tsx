@@ -1,4 +1,5 @@
 import type { ReactNode, RefObject } from 'react'
+import { texts } from './languages'
 
 // The parts of a round that practice and the daily share.
 
@@ -27,9 +28,9 @@ export function RoundTop({
       <progress aria-hidden="true" max={length} value={answered ? number : number - 1} />
       {clock}
       <h2 ref={heading} tabIndex={-1} aria-describedby="prompt">
-        Question {number} of {length}
+        {texts().round.question(number, length)}
       </h2>
-      <p>Score {score}</p>
+      <p>{texts().round.score(score)}</p>
     </div>
   )
 }
@@ -53,7 +54,8 @@ export function Feedback({
   return (
     <div className={`feedback ${text && 'shown'} ${verdict}`}>
       {/* Always on the page, so screen readers notice when text arrives. */}
-      <div role="status">{text}</div>
+      {/* A name such as "Washington, D.C." already has the full stop. */}
+      <div role="status">{text.replaceAll('..', '.')}</div>
       {text && (
         <button ref={next} type="button" className="primary" onClick={onNext}>
           {button}

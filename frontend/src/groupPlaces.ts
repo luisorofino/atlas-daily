@@ -1,3 +1,4 @@
+import { texts } from './languages'
 import type { Place } from './usePlaces'
 
 /** Countries by region, then the other categories. Used wherever places are listed. */
@@ -9,10 +10,19 @@ export function groupPlaces(places: Place[]) {
 
   return [
     ...regions.map((region) => ({
-      title: region,
+      id: region.toLowerCase(),
+      title: texts().regions[region] ?? region,
       places: countries.filter((place) => place.region === region),
     })),
-    { title: 'Dependencies', places: inCategory('dependency') },
-    { title: 'Unrecognised or partly recognised', places: inCategory('unrecognised') },
+    {
+      id: 'dependencies',
+      title: texts().dependencies,
+      places: inCategory('dependency'),
+    },
+    {
+      id: 'unrecognised',
+      title: texts().unrecognised,
+      places: inCategory('unrecognised'),
+    },
   ]
 }

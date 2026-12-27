@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { inLanguage, language } from './languages'
 
 export type Place = {
   code: string
@@ -45,9 +46,12 @@ export function usePlaces() {
 
     async function load() {
       try {
-        const response = await fetch(PLACES_URL, { signal: controller.signal })
+        const response = await fetch(inLanguage(PLACES_URL), { signal: controller.signal })
         if (!response.ok) throw new Error(`The backend answered ${response.status}`)
         const places: Place[] = await response.json()
+        // Each language has its own alphabetical order.
+        const { compare } = new Intl.Collator(language().locale)
+        places.sort((a, b) => compare(a.name, b.name))
         window.clearTimeout(slowTimer)
         setResult({ status: 'ready', places })
       } catch {

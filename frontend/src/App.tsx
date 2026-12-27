@@ -1,3 +1,4 @@
+import { Fragment, useState } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router'
 import { useAccount } from './account'
 import { AccountPage, Recover, SignUp } from './AccountPages'
@@ -6,14 +7,20 @@ import Credits from './Credits'
 import DailyChallenge from './DailyChallenge'
 import DailyHome from './DailyHome'
 import Header from './Header'
+import LanguagePicker from './LanguagePicker'
+import { firstLanguage, saveLanguage, setCurrentLanguage, texts } from './languages'
 import MapPage from './MapPage'
 import Practice from './Practice'
 
 export default function App() {
   const [account, setAccount] = useAccount()
+  const [language, setLanguage] = useState(firstLanguage)
+  // Before anything below asks for its texts.
+  setCurrentLanguage(language)
 
   return (
-    <>
+    // With another key, everything is drawn and loaded again in the new language.
+    <Fragment key={language}>
       <Header account={account} />
       <main>
         <Routes>
@@ -41,16 +48,22 @@ export default function App() {
             path="*"
             element={
               <div className="notice">
-                <p>This page doesn’t exist.</p>
-                <Link to="/daily">Go to the daily</Link>
+                <p>{texts().noPage}</p>
+                <Link to="/daily">{texts().goToDaily}</Link>
               </div>
             }
           />
         </Routes>
       </main>
       <footer>
-        <Link to="/credits">Credits</Link>
+        <Link to="/credits">{texts().credits}</Link>
+        <LanguagePicker
+          onChange={(code) => {
+            saveLanguage(code)
+            setLanguage(code)
+          }}
+        />
       </footer>
-    </>
+    </Fragment>
   )
 }

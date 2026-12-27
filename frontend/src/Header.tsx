@@ -2,17 +2,23 @@ import { Link, NavLink } from 'react-router'
 import type { Account } from './account'
 import Avatar from './Avatar'
 import Icon, { type IconName } from './Icon'
+import { texts } from './languages'
 
-type Section = { to: string; name: string; icon: IconName }
+// The name is that of its text in text/en.tsx.
+type Section = {
+  to: string
+  name: 'daily' | 'practice' | 'map' | 'countries'
+  icon: IconName
+}
 
 // To add a section, add it to one of these lists.
 const MAIN: Section[] = [
-  { to: '/daily', name: 'Daily', icon: 'day' },
-  { to: '/practice', name: 'Practice', icon: 'compass' },
+  { to: '/daily', name: 'daily', icon: 'day' },
+  { to: '/practice', name: 'practice', icon: 'compass' },
 ]
 const EXPLORE: Section[] = [
-  { to: '/map', name: 'Map', icon: 'map' },
-  { to: '/countries', name: 'Countries', icon: 'flag' },
+  { to: '/map', name: 'map', icon: 'map' },
+  { to: '/countries', name: 'countries', icon: 'flag' },
 ]
 
 /**
@@ -26,16 +32,16 @@ export default function Header({ account }: { account: Account | null | undefine
         <Icon name="globe" />
         <span>Atlas Daily</span>
       </Link>
-      <Sections name="Main" className="main-nav" sections={MAIN} />
-      <Sections name="Explore" className="explore-nav" sections={EXPLORE} />
+      <Sections name={texts().main} className="main-nav" sections={MAIN} />
+      <Sections name={texts().explore} className="explore-nav" sections={EXPLORE} />
       {account === null ? (
         <NavLink to="/account" className="log-in">
-          Log in
+          {texts().logIn}
         </NavLink>
       ) : (
         <NavLink to="/account" className="profile" title={account?.display_name}>
           {account ? <Avatar name={account.display_name} /> : <Icon name="person" />}
-          <span className="hidden-text">Profile</span>
+          <span className="hidden-text">{texts().profile}</span>
         </NavLink>
       )}
     </header>
@@ -57,7 +63,7 @@ function Sections({
       {sections.map((section) => (
         <NavLink key={section.to} to={section.to}>
           <Icon name={section.icon} />
-          {section.name}
+          {texts()[section.name]}
         </NavLink>
       ))}
     </nav>

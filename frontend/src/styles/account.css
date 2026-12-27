@@ -136,3 +136,8 @@
 .reading .panel p {
   margin: 0.5rem 0 0;
 }
+
+/* The code is shown only once. Changing the language would draw the page again. */
+body:has(.recovery-code) footer {
+  display: none;
+}

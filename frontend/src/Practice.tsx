@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import Icon from './Icon'
+import { texts } from './languages'
 import Option from './Option'
 import PlacePicker from './PlacePicker'
 import PlacesLoader from './PlacesLoader'
@@ -19,7 +20,7 @@ import type { Place } from './usePlaces'
 export default function Practice() {
   return (
     <>
-      <h1>Practice</h1>
+      <h1>{texts().practice}</h1>
       <PlacesLoader>{(places) => <Game places={places} />}</PlacesLoader>
     </>
   )
@@ -84,6 +85,7 @@ function Setup({
   onStart: () => void
   focusStart: boolean
 }) {
+  const t = texts().setup
   const change = (part: Partial<Choice>) => onChoice({ ...choice, ...part })
 
   // An option that is on or off.
@@ -123,35 +125,35 @@ function Setup({
     <div className="setup">
       <div className="setup-options panel">
         <fieldset className="tiles">
-          <legend>What to practise</legend>
-          {toggle('flags', <><Icon name="flag" />Flags</>, 'tile tinted yellow')}
-          {toggle('capitals', <><Icon name="capital" />Capitals</>, 'tile tinted pink')}
-          {toggle('map', <><Icon name="pin" />Places on the map</>, 'tile tinted green')}
+          <legend>{t.what}</legend>
+          {toggle('flags', <><Icon name="flag" />{t.flags}</>, 'tile tinted yellow')}
+          {toggle('capitals', <><Icon name="capital" />{t.capitals}</>, 'tile tinted pink')}
+          {toggle('map', <><Icon name="pin" />{t.map}</>, 'tile tinted green')}
         </fieldset>
 
         <fieldset>
-          <legend>How to answer</legend>
-          {pick('answerWith', 'options', 'Choose from four options')}
-          {pick('answerWith', 'text', 'Type the answer (harder)')}
+          <legend>{t.how}</legend>
+          {pick('answerWith', 'options', t.options)}
+          {pick('answerWith', 'text', t.typed)}
         </fieldset>
 
         <fieldset>
-          <legend>How many questions</legend>
+          <legend>{t.howMany}</legend>
           {pick('howMany', 10, '10')}
           {pick('howMany', 20, '20')}
-          {pick('howMany', 'all', 'All')}
+          {pick('howMany', 'all', t.all)}
         </fieldset>
 
         <fieldset>
-          <legend>Also include</legend>
-          {toggle('dependencies', 'Dependencies', 'chip')}
-          {toggle('unrecognised', 'Unrecognised or partly recognised', 'chip')}
+          <legend>{t.include}</legend>
+          {toggle('dependencies', texts().dependencies, 'chip')}
+          {toggle('unrecognised', texts().unrecognised, 'chip')}
         </fieldset>
 
         <fieldset>
-          <legend>Which places</legend>
-          {pick('mode', 'region', 'By region')}
-          {pick('mode', 'hand', 'Choose by hand')}
+          <legend>{t.which}</legend>
+          {pick('mode', 'region', t.byRegion)}
+          {pick('mode', 'hand', t.byHand)}
         </fieldset>
 
         {choice.mode === 'region' ? (
@@ -194,7 +196,7 @@ function Regions({
 
   return (
     <fieldset>
-      <legend>Regions</legend>
+      <legend>{texts().setup.regions}</legend>
       {regions.map((region) => (
         <Option
           key={region}
@@ -209,7 +211,7 @@ function Regions({
             })
           }
         >
-          {region}{' '}
+          {texts().regions[region] ?? region}{' '}
           <span className="count">
             {askable.filter((place) => place.region === region).length}
           </span>
@@ -235,14 +237,14 @@ function Summary({
   const asked = new Set(questions.map((question) => question.place)).size
   const silent = chosen.length - asked
 
-  let text = `${count(asked, 'place')}, ${count(questions.length, 'question')}`
+  const t = texts().setup
+  let text = t.summary(asked, questions.length)
   if (!choice.flags && !choice.capitals && !choice.map) {
-    text = 'Nothing to ask: tick what to practise.'
+    text = t.tickSomething
   } else if (chosen.length === 0) {
-    text = `Nothing to ask: choose at least one ${choice.mode === 'region' ? 'region' : 'place'}.`
+    text = choice.mode === 'region' ? t.chooseRegion : t.choosePlace
   } else if (questions.length === 0) {
-    const noun = choice.mode === 'hand' ? 'picked place' : 'chosen place'
-    text = `Nothing to ask: ${count(chosen.length, noun)} with no question of this kind.`
+    text = (choice.mode === 'hand' ? t.noneByHand : t.noneInRegions)(chosen.length)
   }
 
   return (
@@ -250,7 +252,7 @@ function Summary({
       <div role="status">
         <p>{text}</p>
         {choice.mode === 'hand' && silent > 0 && questions.length > 0 && (
-          <p>{count(silent, 'picked place')} with no question to ask.</p>
+          <p>{t.silent(silent)}</p>
         )}
       </div>
       {/* After a round, focus comes back here so Enter starts another. */}
@@ -261,10 +263,8 @@ function Summary({
         autoFocus={focusStart}
         onClick={onStart}
       >
-        Start
+        {t.start}
       </button>
     </div>
   )
 }
-
-const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`

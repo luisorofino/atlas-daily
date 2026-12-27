@@ -1,0 +1,316 @@
+import { Link } from 'react-router'
+
+// Every word of the pages in English. The other languages have the same shape, so the
+// site doesn't build if one of them misses a text. The names of the places and the
+// messages about wrong passwords and so on come from the backend.
+
+const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`
+
+const en = {
+  // The sections and what is around every page.
+  daily: 'Daily',
+  practice: 'Practice',
+  map: 'Map',
+  countries: 'Countries',
+  main: 'Main',
+  explore: 'Explore',
+  logIn: 'Log in',
+  profile: 'Profile',
+  credits: 'Credits',
+  language: 'Language',
+
+  // Waiting, and what can go wrong.
+  loading: 'Loading…',
+  loadingSlow: 'Loading… If the server was asleep, this can take about a minute.',
+  wakingUp: 'The server is waking up. This can take about a minute.',
+  loadingMap: 'Loading the map…',
+  noPlaces: 'The countries could not be loaded.',
+  noMap: 'The map could not be loaded.',
+  noConnection: 'We could not reach the server. Check your connection.',
+  notReady: 'The server is not ready. Try again in a minute.',
+  tryAgain: 'Try again',
+  noPage: 'This page doesn’t exist.',
+  goToDaily: 'Go to the daily',
+
+  // The places. The regions are the ones the backend sends.
+  regions: {
+    Africa: 'Africa',
+    Americas: 'Americas',
+    Asia: 'Asia',
+    Europe: 'Europe',
+    Oceania: 'Oceania',
+  } as Record<string, string>,
+  dependencies: 'Dependencies',
+  unrecognised: 'Unrecognised or partly recognised',
+
+  // What each kind of question asks, and what goes before its answer in a list.
+  kinds: {
+    flag: { ask: () => 'Whose flag is this?', about: () => 'This flag: ' },
+    capital: {
+      ask: (place) => `What is the capital of ${place}?`,
+      about: (place) => `Capital of ${place}: `,
+    },
+    map: {
+      ask: (place) => `Where is ${place}? Click it on the map.`,
+      about: () => 'On the map: ',
+    },
+  } as Record<string, { ask: (place: string) => string; about: (place: string) => string }>,
+
+  // A round, in practice and in the daily.
+  round: {
+    stop: 'Stop',
+    question: (n: number, length: number) => `Question ${n} of ${length}`,
+    score: (score: number) => `Score ${score}`,
+    flagToIdentify: 'Flag to identify',
+    rightAnswer: ', right answer',
+    wrongAnswer: ', your wrong answer',
+    answer: 'Answer',
+    dontKnow: 'I don’t know',
+    next: 'Next',
+    seeResult: 'See result',
+    continue: 'Continue',
+    right: '✓ Right!',
+    wrong: (answer: string) => `✗ Wrong. The answer is ${answer}.`,
+    wrongOnMap: (place: string, picked?: string) =>
+      `✗ Wrong.${picked ? ` You picked ${picked}.` : ''} ${place} is marked on the map.`,
+    sameFlag: (place: string, twin: string) =>
+      `This one is ${place}, but the flag of ${twin} looks the same.`,
+    alsoCapital: (capitals: string) => `Also a capital: ${capitals}.`,
+    placeMissing: 'This place is missing. Reload the page.',
+  },
+
+  // The result of a round, and the list of answers.
+  result: {
+    score: (right: number, length: number) => `You got ${right} of ${length}`,
+    scoreInTime: (right: number, length: number, time: string) =>
+      `You got ${right} of ${length} in ${time}`,
+    stopped: (right: number) => `You stopped with ${right} right`,
+    playAgain: 'Play again',
+    practiseMistakes: 'Practise the mistakes',
+    change: 'Change what to practise',
+    toLearn: 'To learn',
+    answers: 'Answers',
+    right: '✓ Right',
+    notAnswered: '✗ Not answered',
+    youAnswered: (choice: string) => `You answered ${choice}`,
+    didntKnow: 'You didn’t know',
+  },
+
+  // Choosing what to practise.
+  setup: {
+    what: 'What to practise',
+    flags: 'Flags',
+    capitals: 'Capitals',
+    map: 'Places on the map',
+    how: 'How to answer',
+    options: 'Choose from four options',
+    typed: 'Type the answer (harder)',
+    howMany: 'How many questions',
+    all: 'All',
+    include: 'Also include',
+    which: 'Which places',
+    byRegion: 'By region',
+    byHand: 'Choose by hand',
+    regions: 'Regions',
+    places: 'Places',
+    find: 'Find a place',
+    selectAll: 'Select all shown',
+    clear: 'Clear',
+    noMatch: 'No place matches.',
+    start: 'Start',
+    summary: (places: number, questions: number) =>
+      `${count(places, 'place')}, ${count(questions, 'question')}`,
+    tickSomething: 'Nothing to ask: tick what to practise.',
+    chooseRegion: 'Nothing to ask: choose at least one region.',
+    choosePlace: 'Nothing to ask: choose at least one place.',
+    noneInRegions: (places: number) =>
+      `Nothing to ask: ${count(places, 'chosen place')} with no question of this kind.`,
+    noneByHand: (places: number) =>
+      `Nothing to ask: ${count(places, 'picked place')} with no question of this kind.`,
+    silent: (places: number) => `${count(places, 'picked place')} with no question to ask.`,
+  },
+
+  // The daily challenges.
+  challenge: {
+    nextIn: 'Next daily in',
+    starts: (time: string) => (
+      <>
+        It starts when <span className="key-midnight">midnight</span> reaches{' '}
+        <span className="key-greenwich">Greenwich</span>: {time}, your time.
+      </>
+    ),
+    join: (
+      <>
+        <Link to="/account">Log in</Link> or <Link to="/signup">sign up</Link> to play the
+        daily. You can <Link to="/practice">practise</Link> without an account.
+      </>
+    ),
+    leaderboard: 'Leaderboard',
+    // What the card of a challenge says and offers, by how it is going.
+    progress: {
+      'not started': () => 'Not played yet',
+      playing: () => 'Started: the clock is running',
+      finished: (score: number, length: number, time: string) =>
+        `✓ ${score} of ${length} in ${time}`,
+      stopped: () => 'Stopped',
+    },
+    actions: {
+      'not started': 'Play',
+      playing: 'Continue',
+      finished: 'See result',
+      stopped: 'See answers',
+    },
+    all: 'All dailies',
+    loggedOut:
+      'You were logged out. If you had started, log in to go on: the clock keeps running.',
+    oneAttempt: 'You have one attempt.',
+    clockRuns: 'The clock runs from Start to your last answer, even if you close the page.',
+    start: 'Start',
+    goToNew: 'Go to the new daily',
+    stopTitle: 'Stop this daily?',
+    stopNoReplay: 'You will see the answers, so you can’t play it again today.',
+    stopNoRanking: 'It won’t count for the leaderboard.',
+    stopStreak: 'Your streak ends.',
+    keepPlaying: 'Keep playing',
+    stopForToday: 'Stop for today',
+  },
+
+  // The leaderboard and the past days.
+  days: {
+    day: 'Day',
+    today: 'Today',
+    yesterday: 'Yesterday',
+    place: 'Place',
+    player: 'Player',
+    right: 'Right',
+    time: 'Time',
+    you: '(you)',
+    nobody: 'Nobody has finished it yet.',
+    players: (n: number) => `${count(n, 'player')}.`,
+    title: 'Your days',
+    streak: 'Streak',
+    bestStreak: 'Best streak',
+    yourBest: 'Your best',
+    days: (n: number) => count(n, 'day'),
+    score: (right: number, length: number) => `${right} of ${length}`,
+    notFinished: 'Not finished',
+    older: 'Show older days',
+  },
+
+  // The map.
+  worldMap: {
+    choose: 'Choose a place on the map to see what it is.',
+    alsoShow: 'Also show',
+    toBeAsked: (
+      <>
+        To be asked where places are, tick “Places on the map” in{' '}
+        <Link to="/practice">Practice</Link>.
+      </>
+    ),
+    label: 'World map',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    wholeWorld: 'Whole world',
+    keys: 'Arrow keys move the map, plus and minus zoom, and Enter picks the place in the centre.',
+  },
+
+  countryList: {
+    title: (n: number) => `${n} countries`,
+  },
+
+  // Accounts.
+  account: {
+    username: 'Username',
+    password: 'Password',
+    displayName: 'Display name',
+    inviteCode: 'Invite code',
+    recoveryCode: 'Recovery code',
+    newPassword: 'New password',
+    show: (field: string) => `Show ${field.toLowerCase()}`,
+    passwordHint: 'At least 10 characters. Three or four random words work well.',
+    logIn: 'Log in',
+    forgot: 'I forgot my password',
+    noAccount: (
+      <>
+        No account yet? <Link to="/signup">Sign up</Link> with an invite code. You don’t need
+        an account to practise.
+      </>
+    ),
+    signUp: 'Sign up',
+    create: 'Create account',
+    usernameHint: 'Only for logging in. Nobody else sees it.',
+    displayNameHint:
+      'Other players see this one, so it can’t be your username. You can change it later.',
+    haveAccount: (
+      <>
+        Already have an account? <Link to="/account">Log in</Link>
+      </>
+    ),
+    forgotTitle: 'Forgot your password?',
+    useCode:
+      'Use the recovery code you got when you signed up. It works once: you will get a new one.',
+    setPassword: 'Set new password',
+    saveCode: 'Save your recovery code',
+    onlyWayBack:
+      'If you forget your password, this code is the only way back into your account. We can’t show it again.',
+    copy: 'Copy',
+    copied: 'Copied. Now paste it somewhere safe.',
+    saved: 'I have saved it',
+    continue: 'Continue',
+    changeName: 'Change name',
+    nameChanged: 'Your name has changed.',
+    newDisplayName: 'New display name',
+    othersSee: 'Other players see this name.',
+    logOut: 'Log out',
+    thisDevice: 'On this device only. Your days and your streak stay.',
+    changePassword: 'Change password',
+    passwordChanged: 'Your password has changed. Other devices have been logged out.',
+    currentPassword: 'Current password',
+  },
+
+  creditsPage: {
+    data: 'Country data',
+    dataText: (
+      <>
+        Contains information from{' '}
+        <a href="https://github.com/mledoze/countries">mledoze/countries</a>, which is made
+        available here under the{' '}
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/">
+          Open Database License (ODbL) 1.0
+        </a>
+        . We changed it: we keep our own list and categories, and corrected some names and
+        capitals. You can <a href="/api/places">download our version</a> under the same
+        licence. The capitals in other languages come from{' '}
+        <a href="https://www.wikidata.org">Wikidata</a>, which is in the public domain.
+      </>
+    ),
+    flags: 'Flags',
+    flagsText: (
+      <>
+        From <a href="https://github.com/lipis/flag-icons">flag-icons</a> by Panayiotis
+        Lipiridis, under the <a href="/flags/LICENSE.txt">MIT licence</a>. The flags of
+        Abkhazia, Northern Cyprus, Somaliland, South Ossetia and Transnistria are public
+        domain files from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.
+      </>
+    ),
+    map: 'Map',
+    mapText: (
+      <>
+        Made with <a href="https://www.naturalearthdata.com">Natural Earth</a>, which is in
+        the public domain. We changed some borders to follow the position of the United
+        Nations.
+      </>
+    ),
+    typefaces: 'Typefaces',
+    typefacesText: (
+      <>
+        <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a> and{' '}
+        <a href="https://github.com/indestructible-type/Besley">Besley</a>, both under the{' '}
+        <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.
+      </>
+    ),
+  },
+}
+
+export type Texts = typeof en
+export default en

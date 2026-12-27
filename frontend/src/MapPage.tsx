@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { texts } from './languages'
 import Option from './Option'
 import PlacesLoader from './PlacesLoader'
 import type { Place } from './usePlaces'
@@ -10,7 +10,7 @@ import { drawMap, type World } from './worldMap'
 export default function MapPage() {
   return (
     <>
-      <h1>Map</h1>
+      <h1>{texts().map}</h1>
       <PlacesLoader>
         {(places) => (
           <WorldLoader>{(world) => <Explore places={places} world={world} />}</WorldLoader>
@@ -22,6 +22,7 @@ export default function MapPage() {
 
 /** Click a place to see what it is. */
 function Explore({ places, world }: { places: Place[]; world: World }) {
+  const t = texts().worldMap
   const [dependencies, setDependencies] = useState(true)
   const [unrecognised, setUnrecognised] = useState(false)
   const [chosen, setChosen] = useState<string>()
@@ -53,18 +54,18 @@ function Explore({ places, world }: { places: Place[]; world: World }) {
                 </div>
               </>
             ) : (
-              <p>Choose a place on the map to see what it is.</p>
+              <p>{t.choose}</p>
             )}
           </div>
           <fieldset>
-            <legend>Also show</legend>
+            <legend>{t.alsoShow}</legend>
             <Option
               type="checkbox"
               look="chip"
               checked={dependencies}
               onChange={setDependencies}
             >
-              Dependencies
+              {texts().dependencies}
             </Option>
             <Option
               type="checkbox"
@@ -72,15 +73,12 @@ function Explore({ places, world }: { places: Place[]; world: World }) {
               checked={unrecognised}
               onChange={setUnrecognised}
             >
-              Unrecognised or partly recognised
+              {texts().unrecognised}
             </Option>
           </fieldset>
         </div>
       </div>
-      <p>
-        To be asked where places are, tick “Places on the map” in{' '}
-        <Link to="/practice">Practice</Link>.
-      </p>
+      <p>{t.toBeAsked}</p>
     </>
   )
 }

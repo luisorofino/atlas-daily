@@ -1,4 +1,5 @@
 import { formatTime, useSecondsLeft } from './daily'
+import { texts } from './languages'
 
 /** The time left until the next daily, going down. */
 export default function Countdown({ day }: { day: string }) {
@@ -6,7 +7,7 @@ export default function Countdown({ day }: { day: string }) {
   if (left === 0) return null
   return (
     <p className="countdown">
-      Next daily in{' '}
+      {texts().challenge.nextIn}{' '}
       {/* role="timer" isn't read out loud every second. */}
       <strong role="timer">{formatTime(left)}</strong>
     </p>

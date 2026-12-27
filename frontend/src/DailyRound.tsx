@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LoggedOut, send } from './account'
 import { formatTime, type Answered, type DailyQuestion, type DailyState } from './daily'
 import Icon from './Icon'
+import { texts } from './languages'
 import MapQuestion from './MapQuestion'
 import PlacesLoader from './PlacesLoader'
 import { Ask, Choices } from './Question'
@@ -21,6 +22,7 @@ export default function DailyRound({
   onChange: (daily: DailyState) => void
   onLoggedOut: () => void
 }) {
+  const t = texts().round
   const [chosen, setChosen] = useState<string>()
   // The name of the place clicked on the map, where what is sent is its code.
   const [picked, setPicked] = useState<string>()
@@ -123,7 +125,7 @@ export default function DailyRound({
         <Feedback
           right={answered?.right}
           text={answered ? feedback(question, answered, picked) : error}
-          button={error ? 'Continue' : over ? 'See result' : 'Next'}
+          button={error ? t.continue : over ? t.seeResult : t.next}
           next={next}
           onNext={() => (answered ? show(answered.daily) : tryAgain())}
         />
@@ -164,7 +166,7 @@ function OnTheMap({
 }) {
   // The name is the question, so knowing which place it is gives nothing away.
   const place = places.find(({ name }) => name === question.place)
-  if (!place) return <p role="alert">This place is missing. Reload the page.</p>
+  if (!place) return <p role="alert">{texts().round.placeMissing}</p>
   return (
     <MapQuestion
       place={place}
@@ -184,9 +186,7 @@ function feedback(
   { right, answer }: Answered,
   picked?: string,
 ): string {
-  if (right) return '✓ Right!'
-  if (kind === 'map') {
-    return `✗ Wrong.${picked ? ` You picked ${picked}.` : ''} ${place} is marked on the map.`
-  }
-  return `✗ Wrong. The answer is ${answer}.`
+  const t = texts().round
+  if (right) return t.right
+  return kind === 'map' ? t.wrongOnMap(place!, picked) : t.wrong(answer)
 }

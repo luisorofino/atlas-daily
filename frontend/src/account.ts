@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { inLanguage, texts } from './languages'
 
 export type Account = { username: string; display_name: string }
 export type NewAccount = Account & { recovery_code: string }
@@ -13,13 +14,13 @@ export class LoggedOut extends Error {}
 export async function send<T>(method: string, path: string, body?: object): Promise<T> {
   let response
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`/api${inLanguage(path)}`, {
       method,
       headers: { 'Content-Type': 'application/json' },
       body: body && JSON.stringify(body),
     })
   } catch {
-    throw new Error('We could not reach the server. Check your connection.')
+    throw new Error(texts().noConnection)
   }
   if (response.status === 204) return undefined as T
   const answer = await response.json().catch(() => null)
@@ -31,7 +32,7 @@ export async function send<T>(method: string, path: string, body?: object): Prom
   throw new Error(
     typeof answer?.detail === 'string'
       ? answer.detail
-      : 'The server is not ready. Try again in a minute.',
+      : texts().notReady,
   )
 }
 

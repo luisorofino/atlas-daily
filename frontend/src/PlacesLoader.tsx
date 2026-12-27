@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { texts } from './languages'
 import { Failed, Loading } from './Notice'
 import { usePlaces, type Place } from './usePlaces'
 
@@ -13,15 +14,13 @@ export default function PlacesLoader({
   if (result.status === 'loading') {
     return (
       <Loading>
-        {result.slow
-          ? 'The server is waking up. This can take about a minute.'
-          : 'Loading…'}
+        {result.slow ? texts().wakingUp : texts().loading}
       </Loading>
     )
   }
 
   if (result.status === 'failed') {
-    return <Failed onRetry={tryAgain}>The countries could not be loaded.</Failed>
+    return <Failed onRetry={tryAgain}>{texts().noPlaces}</Failed>
   }
 
   return children(result.places)

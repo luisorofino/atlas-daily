@@ -1,25 +1,26 @@
 import { useState } from 'react'
 import { addDays, formatDay, formatTime, useGet, type PastDays } from './daily'
+import { texts } from './languages'
 
-const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`
 const FEW = 5
 
 /** The streak and the last days of the player who is logged in. */
 export default function YourDays({ path, today }: { path: string; today: string }) {
+  const t = texts().days
   const { data, error } = useGet<PastDays>(`${path}/history`)
   const [all, setAll] = useState(false)
 
   return (
     <section className="panel">
       <div className="panel-top">
-        <h2>Your days</h2>
+        <h2>{t.title}</h2>
       </div>
-      {!data && <p role="status">{error ?? 'Loading…'}</p>}
+      {!data && <p role="status">{error ?? texts().loading}</p>}
       {data && (
         <>
           <p className="streak">
-            Streak: <strong>{days(data.streak)}</strong>
-            <span className="count">Your best: {days(data.best_streak)}</span>
+            {t.streak}: <strong>{t.days(data.streak)}</strong>
+            <span className="count">{t.yourBest}: {t.days(data.best_streak)}</span>
           </p>
           <Week played={data.days} today={today} />
         </>
@@ -28,9 +29,9 @@ export default function YourDays({ path, today }: { path: string; today: string 
         <table>
           <thead>
             <tr>
-              <th scope="col">Day</th>
-              <th scope="col">Right</th>
-              <th scope="col">Time</th>
+              <th scope="col">{t.day}</th>
+              <th scope="col">{t.right}</th>
+              <th scope="col">{t.time}</th>
             </tr>
           </thead>
           <tbody>
@@ -39,10 +40,8 @@ export default function YourDays({ path, today }: { path: string; today: string 
               .map(({ day, score, length, seconds }) => (
                 <tr key={day}>
                   <td>{formatDay(day)}</td>
-                  <td>
-                    {score} of {length}
-                  </td>
-                  <td>{seconds === null ? 'Not finished' : formatTime(seconds)}</td>
+                  <td>{t.score(score, length)}</td>
+                  <td>{seconds === null ? t.notFinished : formatTime(seconds)}</td>
                 </tr>
               ))}
           </tbody>
@@ -50,7 +49,7 @@ export default function YourDays({ path, today }: { path: string; today: string 
       )}
       {data && !all && data.days.length > FEW && (
         <button type="button" onClick={() => setAll(true)}>
-          Show older days
+          {t.older}
         </button>
       )}
     </section>

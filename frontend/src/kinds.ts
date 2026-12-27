@@ -1,19 +1,23 @@
 import type { IconName } from './Icon'
+import { texts } from './languages'
 
-type Kind = {
-  icon: IconName
-  // What comes before the answer in a list of results.
-  about: (place: string) => string
-}
+type Kind = { icon: IconName }
 
-// How each kind of question looks. A new kind needs a line here, and its question in
-// Question.tsx.
+// How each kind of question looks. A new kind needs a line here, and its texts in the
+// file of each language.
 const KINDS: Record<string, Kind> = {
-  flag: { icon: 'flag', about: () => 'This flag: ' },
-  capital: { icon: 'capital', about: (place) => `Capital of ${place}: ` },
-  map: { icon: 'pin', about: () => 'On the map: ' },
+  flag: { icon: 'flag' },
+  capital: { icon: 'capital' },
+  map: { icon: 'pin' },
 }
 
 /** Also works for a kind that the backend has and this page doesn't know yet. */
-export const kindOf = (kind: string): Kind =>
-  KINDS[kind] ?? { icon: 'globe', about: (place) => `${place}: ` }
+export const kindOf = (kind: string): Kind => KINDS[kind] ?? { icon: 'globe' }
+
+/** The question, such as "What is the capital of Peru?". */
+export const askKind = (kind: string, place: string) =>
+  texts().kinds[kind]?.ask(place) ?? place
+
+/** What comes before the answer in a list of results. */
+export const aboutKind = (kind: string, place: string) =>
+  texts().kinds[kind]?.about(place) ?? `${place}: `

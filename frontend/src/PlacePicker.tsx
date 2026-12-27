@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { groupPlaces } from './groupPlaces'
+import { texts } from './languages'
 import Option from './Option'
 import type { Place } from './usePlaces'
 
@@ -16,16 +17,17 @@ export default function PlacePicker({
   picked: string[]
   onChange: (picked: string[]) => void
 }) {
+  const t = texts().setup
   const [filter, setFilter] = useState('')
   const wanted = plain(filter.trim())
   const shown = places.filter((place) => plain(place.name).includes(wanted))
 
   return (
     <fieldset>
-      <legend>Places</legend>
+      <legend>{t.places}</legend>
       <div className="picker-tools">
         <label>
-          Find a place{' '}
+          {t.find}{' '}
           <input
             type="search"
             value={filter}
@@ -38,18 +40,18 @@ export default function PlacePicker({
             onChange([...new Set([...picked, ...shown.map((place) => place.code)])])
           }
         >
-          Select all shown
+          {t.selectAll}
         </button>
         <button type="button" onClick={() => onChange([])}>
-          Clear
+          {t.clear}
         </button>
       </div>
 
-      {shown.length === 0 && <p>No place matches.</p>}
+      {shown.length === 0 && <p>{t.noMatch}</p>}
       {groupPlaces(shown)
         .filter((group) => group.places.length > 0)
         .map((group) => (
-          <fieldset key={group.title}>
+          <fieldset key={group.id}>
             <legend>{group.title}</legend>
             <ul className="picker-list">
               {group.places.map((place) => (

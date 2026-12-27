@@ -1,4 +1,5 @@
 import { groupPlaces } from './groupPlaces'
+import { texts } from './languages'
 import PlacesLoader from './PlacesLoader'
 import { TINTS, type Tint } from './tints'
 import type { Place } from './usePlaces'
@@ -11,14 +12,13 @@ function CountryList({ places }: { places: Place[] }) {
   const countries = places.filter((place) => place.category === 'sovereign')
   const groups = groupPlaces(places).map((group, i) => ({
     ...group,
-    id: group.title.toLowerCase().replaceAll(' ', '-'),
     tint: TINTS[i % TINTS.length],
   }))
 
   return (
     <>
-      <h1>{countries.length} countries</h1>
-      <nav aria-label="Regions" className="jump">
+      <h1>{texts().countryList.title(countries.length)}</h1>
+      <nav aria-label={texts().setup.regions} className="jump">
         {groups.map(({ id, title, tint }) => (
           <a key={id} href={`#${id}`} className={`tinted ${tint}`}>
             {title}

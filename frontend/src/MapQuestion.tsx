@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { texts } from './languages'
 import type { Place } from './usePlaces'
 import WorldLoader from './WorldLoader'
 import WorldMap from './WorldMap'
@@ -58,7 +59,7 @@ function Finder({
       {picked === undefined && (
         <div className="actions map-skip">
           <button type="button" onClick={() => onPick('')}>
-            I don’t know
+            {texts().round.dontKnow}
           </button>
         </div>
       )}

@@ -6,6 +6,7 @@ import { useGet, type DailyState } from './daily'
 import { DailyAnswers, DailyScore } from './DailyResult'
 import DailyRound from './DailyRound'
 import Icon from './Icon'
+import { texts } from './languages'
 import Leaderboard from './Leaderboard'
 import { Failed, Loading } from './Notice'
 import { challengeTint } from './tints'
@@ -27,15 +28,14 @@ export default function DailyChallenge({
 
   if (account === undefined) {
     return (
-      <Loading>Loading… If the server was asleep, this can take about a minute.</Loading>
+      <Loading>{texts().loadingSlow}</Loading>
     )
   }
   return (
     <>
       {loggedOut && !account && (
         <p role="alert" className="logged-out">
-          You were logged out. If you had started, log in to go on: the clock keeps
-          running.
+          {texts().challenge.loggedOut}
         </p>
       )}
       {/* With another key, the page starts again with what the backend says now. */}
@@ -100,7 +100,7 @@ function Challenge({
       <p className="back">
         <Link to="/daily">
           <Icon name="back" />
-          All dailies
+          {texts().challenge.all}
         </Link>
       </p>
       <h1>{daily.name}</h1>
@@ -138,6 +138,7 @@ function Intro({
   onStart: (daily: DailyState) => void
   onLoggedOut: () => void
 }) {
+  const t = texts().challenge
   const [starting, setStarting] = useState(false)
   const [error, setError] = useState('')
 
@@ -160,11 +161,11 @@ function Intro({
       <ul className="facts">
         <li>
           <Icon name="once" />
-          You have one attempt.
+          {t.oneAttempt}
         </li>
         <li>
           <Icon name="clock" />
-          The clock runs from Start to your last answer, even if you close the page.
+          {t.clockRuns}
         </li>
       </ul>
       {loggedIn ? (
@@ -175,17 +176,14 @@ function Intro({
             aria-disabled={starting || undefined}
             onClick={start}
           >
-            Start
+            {t.start}
           </button>
           <p role="alert" className="form-error">
             {error}
           </p>
         </>
       ) : (
-        <p>
-          <Link to="/account">Log in</Link> or <Link to="/signup">sign up</Link> to play.
-          You can <Link to="/practice">practise</Link> without an account.
-        </p>
+        <p>{t.join}</p>
       )}
       <Countdown day={daily.day} />
     </div>

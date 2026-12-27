@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import Avatar from './Avatar'
 import { addDays, formatDay, formatTime, useGet, type Ranking } from './daily'
+import { texts } from './languages'
 
 /** The ranking of today or yesterday. */
 export default function Leaderboard({ path, today }: { path: string; today: string }) {
+  const t = texts().days
   const [day, setDay] = useState(today)
   const { data, error } = useGet<Ranking>(`${path}/leaderboard?day=${day}`)
   const yesterday = addDays(today, -1)
@@ -11,31 +13,31 @@ export default function Leaderboard({ path, today }: { path: string; today: stri
   return (
     <section className="panel">
       <div className="panel-top">
-        <h2>Leaderboard</h2>
-        <div className="segmented" role="group" aria-label="Day">
+        <h2>{texts().challenge.leaderboard}</h2>
+        <div className="segmented" role="group" aria-label={t.day}>
           <button type="button" aria-pressed={day === today} onClick={() => setDay(today)}>
-            Today
+            {t.today}
           </button>
           <button
             type="button"
             aria-pressed={day === yesterday}
             onClick={() => setDay(yesterday)}
           >
-            Yesterday
+            {t.yesterday}
           </button>
         </div>
       </div>
       <p role="status" className="count">
-        {error ?? (data ? summary(data) : 'Loading…')}
+        {error ?? (data ? summary(data) : texts().loading)}
       </p>
         {data && data.rows.length > 0 && (
           <table className="ranking">
             <thead>
               <tr>
-                <th scope="col">Place</th>
-                <th scope="col">Player</th>
-                <th scope="col">Right</th>
-                <th scope="col">Time</th>
+                <th scope="col">{t.place}</th>
+                <th scope="col">{t.player}</th>
+                <th scope="col">{t.right}</th>
+                <th scope="col">{t.time}</th>
               </tr>
             </thead>
             <tbody>
@@ -50,7 +52,7 @@ export default function Leaderboard({ path, today }: { path: string; today: stri
                       <Avatar name={row.name} />
                       <span>
                         {row.name}
-                        {row.you && ' (you)'}
+                        {row.you && ` ${t.you}`}
                       </span>
                     </div>
                   </td>
@@ -66,6 +68,6 @@ export default function Leaderboard({ path, today }: { path: string; today: stri
 }
 
 function summary({ day, players }: Ranking): string {
-  if (players === 0) return `${formatDay(day)}. Nobody has finished it yet.`
-  return `${formatDay(day)}. ${players} ${players === 1 ? 'player' : 'players'}.`
+  const t = texts().days
+  return `${formatDay(day)}. ${players === 0 ? t.nobody : t.players(players)}`
 }

@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router'
 import { send, type Account, type NewAccount } from './account'
 import Avatar from './Avatar'
 import { Field, Form, PasswordField } from './Form'
+import { texts } from './languages'
 import { Loading } from './Notice'
 import Option from './Option'
 import YourDailies from './YourDailies'
@@ -19,7 +20,7 @@ export function AccountPage({
 }) {
   if (account === undefined) {
     return (
-      <Loading>Loading… If the server was asleep, this can take about a minute.</Loading>
+      <Loading>{texts().loadingSlow}</Loading>
     )
   }
   return account ? (
@@ -30,25 +31,23 @@ export function AccountPage({
 }
 
 function LogIn({ setAccount }: { setAccount: SetAccount }) {
+  const t = texts().account
   return (
     <div className="narrow panel">
-      <h1>Log in</h1>
+      <h1>{t.logIn}</h1>
       <Form
-        button="Log in"
+        button={t.logIn}
         onSend={async (fields) => {
           setAccount(await send<Account>('POST', '/auth/login', fields))
         }}
       >
-        <Field label="Username" name="username" autoComplete="username" />
+        <Field label={t.username} name="username" autoComplete="username" />
         <PasswordField />
       </Form>
       <p>
-        <Link to="/recover">I forgot my password</Link>
+        <Link to="/recover">{t.forgot}</Link>
       </p>
-      <p>
-        No account yet? <Link to="/signup">Sign up</Link> with an invite code. You don’t
-        need an account to practise.
-      </p>
+      <p>{t.noAccount}</p>
     </div>
   )
 }
@@ -60,15 +59,16 @@ export function SignUp({
   account: Account | null | undefined
   setAccount: SetAccount
 }) {
+  const t = texts().account
   const [code, setCode] = useState('')
   if (code) return <RecoveryCode code={code} />
   if (account) return <Navigate to="/account" replace />
 
   return (
     <div className="narrow panel">
-      <h1>Sign up</h1>
+      <h1>{t.signUp}</h1>
       <Form
-        button="Create account"
+        button={t.create}
         onSend={async (fields) => {
           const { recovery_code, ...created } = await send<NewAccount>(
             'POST',
@@ -79,41 +79,37 @@ export function SignUp({
           setAccount(created)
         }}
       >
-        <Field label="Invite code" name="invite" autoComplete="off" />
+        <Field label={t.inviteCode} name="invite" autoComplete="off" />
         <Field
-          label="Username"
+          label={t.username}
           name="username"
           autoComplete="username"
-          hint="Only for logging in. Nobody else sees it."
+          hint={t.usernameHint}
         />
         <Field
-          label="Display name"
+          label={t.displayName}
           name="display_name"
           autoComplete="nickname"
-          hint="Other players see this one, so it can’t be your username. You can change it later."
+          hint={t.displayNameHint}
         />
         <PasswordField isNew />
       </Form>
-      <p>
-        Already have an account? <Link to="/account">Log in</Link>
-      </p>
+      <p>{t.haveAccount}</p>
     </div>
   )
 }
 
 export function Recover({ setAccount }: { setAccount: SetAccount }) {
+  const t = texts().account
   const [code, setCode] = useState('')
   if (code) return <RecoveryCode code={code} />
 
   return (
     <div className="narrow panel">
-      <h1>Forgot your password?</h1>
-      <p>
-        Use the recovery code you got when you signed up. It works once: you will get a new
-        one.
-      </p>
+      <h1>{t.forgotTitle}</h1>
+      <p>{t.useCode}</p>
       <Form
-        button="Set new password"
+        button={t.setPassword}
         onSend={async (fields) => {
           const { recovery_code, ...recovered } = await send<NewAccount>(
             'POST',
@@ -124,9 +120,9 @@ export function Recover({ setAccount }: { setAccount: SetAccount }) {
           setAccount(recovered)
         }}
       >
-        <Field label="Username" name="username" autoComplete="username" />
-        <Field label="Recovery code" name="recovery_code" autoComplete="off" />
-        <PasswordField label="New password" isNew />
+        <Field label={t.username} name="username" autoComplete="username" />
+        <Field label={t.recoveryCode} name="recovery_code" autoComplete="off" />
+        <PasswordField label={t.newPassword} isNew />
       </Form>
     </div>
   )
@@ -134,17 +130,15 @@ export function Recover({ setAccount }: { setAccount: SetAccount }) {
 
 /** The backend only keeps a hash of the code, so this is the one chance to save it. */
 function RecoveryCode({ code }: { code: string }) {
+  const t = texts().account
   const [saved, setSaved] = useState(false)
   const [copied, setCopied] = useState(false)
   const navigate = useNavigate()
 
   return (
     <div className="narrow panel">
-      <h1>Save your recovery code</h1>
-      <p>
-        If you forget your password, this code is the only way back into your account. We
-        can’t show it again.
-      </p>
+      <h1>{t.saveCode}</h1>
+      <p>{t.onlyWayBack}</p>
       <p className="recovery-code">{code}</p>
       <div className="actions">
         <button
@@ -154,13 +148,13 @@ function RecoveryCode({ code }: { code: string }) {
             setCopied(true)
           }}
         >
-          Copy
+          {t.copy}
         </button>
-        <span role="status">{copied && 'Copied. Now paste it somewhere safe.'}</span>
+        <span role="status">{copied && t.copied}</span>
       </div>
       <div>
         <Option type="checkbox" checked={saved} onChange={setSaved}>
-          I have saved it
+          {t.saved}
         </Option>
       </div>
       <button
@@ -169,7 +163,7 @@ function RecoveryCode({ code }: { code: string }) {
         disabled={!saved}
         onClick={() => navigate('/account')}
       >
-        Continue
+        {t.continue}
       </button>
     </div>
   )
@@ -182,59 +176,60 @@ function YourAccount({
   account: Account
   setAccount: SetAccount
 }) {
+  const t = texts().account
   return (
     <>
       <div className="you-top">
         <Avatar name={account.display_name} />
         <div>
           <h1>{account.display_name}</h1>
-          <p className="count">Username: {account.username}</p>
+          <p className="count">{t.username}: {account.username}</p>
         </div>
       </div>
       <YourDailies />
       <div className="side-by-side">
         <div className="column">
           <section className="panel">
-            <h2>Display name</h2>
+            <h2>{t.displayName}</h2>
             <Form
-              button="Change name"
+              button={t.changeName}
               onSend={async (fields) => {
                 setAccount(await send<Account>('PATCH', '/me', fields))
-                return 'Your name has changed.'
+                return t.nameChanged
               }}
             >
               <Field
-                label="New display name"
+                label={t.newDisplayName}
                 name="display_name"
                 autoComplete="nickname"
-                hint="Other players see this name."
+                hint={t.othersSee}
               />
             </Form>
           </section>
           <section className="panel">
-            <h2>Log out</h2>
+            <h2>{t.logOut}</h2>
             <Form
-              button="Log out"
+              button={t.logOut}
               onSend={async () => {
                 await send('POST', '/auth/logout')
                 setAccount(null)
               }}
             >
-              <p>On this device only. Your days and your streak stay.</p>
+              <p>{t.thisDevice}</p>
             </Form>
           </section>
         </div>
         <section className="panel">
-          <h2>Password</h2>
+          <h2>{t.password}</h2>
           <Form
-            button="Change password"
+            button={t.changePassword}
             onSend={async (fields) => {
               await send('POST', '/me/password', fields)
-              return 'Your password has changed. Other devices have been logged out.'
+              return t.passwordChanged
             }}
           >
-            <PasswordField label="Current password" name="current" />
-            <PasswordField label="New password" isNew />
+            <PasswordField label={t.currentPassword} name="current" />
+            <PasswordField label={t.newPassword} isNew />
           </Form>
         </section>
       </div>

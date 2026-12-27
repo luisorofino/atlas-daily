@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { texts } from './languages'
 import { Failed, Loading } from './Notice'
 import { useWorld } from './useWorld'
 import type { World } from './worldMap'
@@ -11,6 +12,6 @@ export default function WorldLoader({
 }) {
   const { world, failed, tryAgain } = useWorld()
 
-  if (failed) return <Failed onRetry={tryAgain}>The map could not be loaded.</Failed>
-  return world ? children(world) : <Loading>Loading the map…</Loading>
+  if (failed) return <Failed onRetry={tryAgain}>{texts().noMap}</Failed>
+  return world ? children(world) : <Loading>{texts().loadingMap}</Loading>
 }

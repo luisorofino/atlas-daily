@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { texts } from './languages'
 import Option from './Option'
 
 const SLOW_AFTER = 3_000
@@ -71,7 +72,7 @@ export function Form({
         </p>
       )}
       <p role="status">
-        {slow ? 'The server is waking up. This can take about a minute.' : done}
+        {slow ? texts().wakingUp : done}
       </p>
     </form>
   )
@@ -109,7 +110,7 @@ export function Field({
 
 /** A password box that can show what is typed, instead of asking for it twice. */
 export function PasswordField({
-  label = 'Password',
+  label = texts().account.password,
   name = 'password',
   isNew = false,
 }: {
@@ -127,11 +128,11 @@ export function PasswordField({
         type={shown ? 'text' : 'password'}
         autoComplete={isNew ? 'new-password' : 'current-password'}
         hint={
-          isNew ? 'At least 10 characters. Three or four random words work well.' : undefined
+          isNew ? texts().account.passwordHint : undefined
         }
       />
       <Option type="checkbox" checked={shown} onChange={setShown}>
-        Show {label.toLowerCase()}
+        {texts().account.show(label)}
       </Option>
     </>
   )

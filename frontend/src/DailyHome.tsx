@@ -6,13 +6,14 @@ import { formatDay, formatTime, nextStart, useGet, useSecondsLeft, type Summary 
 import DayNight from './DayNight'
 import Icon from './Icon'
 import { kindOf } from './kinds'
+import { texts } from './languages'
 import { Failed, Loading } from './Notice'
 import { challengeTint } from './tints'
 
 /** The front page: every daily challenge, and how you are doing in each today. */
 export default function DailyHome({ account }: { account: Account | null | undefined }) {
   if (account === undefined) {
-    return <Loading>Loading… If the server was asleep, this can take about a minute.</Loading>
+    return <Loading>{texts().loadingSlow}</Loading>
   }
   // Another key loads the list again, for the player who has just logged in or out.
   return <Challenges key={account?.username} loggedIn={!!account} />
@@ -29,10 +30,7 @@ function Challenges({ loggedIn }: { loggedIn: boolean }) {
     <>
       <Today day={today} onNew={reload} />
       {!loggedIn && (
-        <p className="join">
-          <Link to="/account">Log in</Link> or <Link to="/signup">sign up</Link> to play the
-          daily. You can <Link to="/practice">practise</Link> without an account.
-        </p>
+        <p className="join">{texts().challenge.join}</p>
       )}
       <div className="challenges">
         {data.map((challenge) => (
@@ -60,8 +58,7 @@ function Today({ day, onNew }: { day: string; onNew: () => void }) {
         <Countdown day={day} />
         <p className="today-note">
           {/* Underlined like the two lines on the map, so it is also its key. */}
-          It starts when <span className="key-midnight">midnight</span> reaches{' '}
-          <span className="key-greenwich">Greenwich</span>: {nextStart(day)}, your time.
+          {texts().challenge.starts(nextStart(day))}
         </p>
       </div>
     </section>
@@ -71,6 +68,9 @@ function Today({ day, onNew }: { day: string; onNew: () => void }) {
 /** One challenge. The whole card can be clicked, but only its name is the link. */
 function ChallengeCard({ challenge, loggedIn }: { challenge: Summary; loggedIn: boolean }) {
   const { slug, name, description, kinds, status } = challenge
+  const { score, length, seconds } = challenge
+  const t = texts().challenge
+  const progress = t.progress[status](score, length, formatTime(seconds))
   return (
     <section className={`challenge panel tinted ${challengeTint(slug)}`}>
       <div className="kinds">
@@ -83,32 +83,12 @@ function ChallengeCard({ challenge, loggedIn }: { challenge: Summary; loggedIn: 
       </h2>
       <p>{description}</p>
       <div className="challenge-foot">
-        {loggedIn && <p className={`progress ${status}`}>{progress(challenge)}</p>}
+        {loggedIn && <p className={`progress ${status}`}>{progress}</p>}
         <span className="go" aria-hidden="true">
-          {loggedIn ? ACTIONS[status] : 'Leaderboard'}
+          {loggedIn ? t.actions[status] : t.leaderboard}
           <Icon name="arrow" />
         </span>
       </div>
     </section>
   )
-}
-
-const ACTIONS: Record<Summary['status'], string> = {
-  'not started': 'Play',
-  playing: 'Continue',
-  finished: 'See result',
-  stopped: 'See answers',
-}
-
-function progress({ status, score, length, seconds }: Summary): string {
-  switch (status) {
-    case 'not started':
-      return 'Not played yet'
-    case 'playing':
-      return 'Started: the clock is running'
-    case 'finished':
-      return `✓ ${score} of ${length} in ${formatTime(seconds)}`
-    case 'stopped':
-      return 'Stopped'
-  }
 }

@@ -1,5 +1,6 @@
 import Icon from './Icon'
-import { kindOf } from './kinds'
+import { askKind, kindOf } from './kinds'
+import { texts } from './languages'
 
 /** The question itself. Practice and the daily both use it. */
 export function Ask({
@@ -15,18 +16,14 @@ export function Ask({
   return (
     <div className={`ask ask-${kind}`}>
       <Icon name={kindOf(kind).icon} />
-      <p id="prompt">
-        {kind === 'flag' && 'Whose flag is this?'}
-        {kind === 'capital' && `What is the capital of ${place}?`}
-        {kind === 'map' && `Where is ${place}? Click it on the map.`}
-      </p>
+      <p id="prompt">{askKind(kind, place ?? '')}</p>
       {kind === 'flag' && (
         // The key stops the previous flag showing while the new one loads.
         <img
           key={flag}
           className="quiz-flag"
           src={`/flags/${flag}.svg`}
-          alt="Flag to identify"
+          alt={texts().round.flagToIdentify}
         />
       )}
     </div>
@@ -46,6 +43,7 @@ export function Choices({
   answer: string | undefined
   onChoose: (option: string) => void
 }) {
+  const t = texts().round
   const done = chosen !== undefined
   return (
     <ul className="answers">
@@ -67,7 +65,7 @@ export function Choices({
               <span className="mark">
                 <span aria-hidden="true">{right ? '✓' : wrong ? '✗' : ''}</span>
                 <span className="hidden-text">
-                  {right ? ', right answer' : wrong ? ', your wrong answer' : ''}
+                  {right ? t.rightAnswer : wrong ? t.wrongAnswer : ''}
                 </span>
               </span>
             </button>

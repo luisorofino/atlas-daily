@@ -1,0 +1,317 @@
+import { Link } from 'react-router'
+import type { Texts } from './en'
+
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+
+// The names that take an article in a sentence, such as "la capital de los Países Bajos".
+const ARTICLES: [RegExp, string][] = [
+  [/^(Reino Unido|Sahara)/, 'el'],
+  [/^(República|Isla |Ciudad del|Polinesia|Guayana)/, 'la'],
+  [/^(Emiratos|Países)/, 'los'],
+  [/^(Islas|Bahamas|Maldivas|Bermudas|Comoras|Seychelles)/, 'las'],
+]
+const articleOf = (place: string) =>
+  ARTICLES.find(([names]) => names.test(place))?.[1] ?? ''
+const the = (place: string) => `${articleOf(place)} ${place}`.trim()
+const of = (place: string) => `de ${the(place)}`.replace(/^de el /, 'del ')
+const isPlural = (place: string) => /s$/.test(articleOf(place))
+
+const es: Texts = {
+  daily: 'Reto diario',
+  practice: 'Práctica',
+  map: 'Mapa',
+  countries: 'Países',
+  main: 'Principal',
+  explore: 'Explorar',
+  logIn: 'Entrar',
+  profile: 'Perfil',
+  credits: 'Créditos',
+  language: 'Idioma',
+
+  loading: 'Cargando…',
+  loadingSlow: 'Cargando… Si el servidor estaba dormido, puede tardar un minuto.',
+  wakingUp: 'El servidor se está despertando. Puede tardar un minuto.',
+  loadingMap: 'Cargando el mapa…',
+  noPlaces: 'No se han podido cargar los países.',
+  noMap: 'No se ha podido cargar el mapa.',
+  noConnection: 'No hemos podido conectar con el servidor. Comprueba tu conexión.',
+  notReady: 'El servidor no está listo. Vuelve a probar en un minuto.',
+  tryAgain: 'Volver a probar',
+  noPage: 'Esta página no existe.',
+  goToDaily: 'Ir al reto diario',
+
+  regions: {
+    Africa: 'África',
+    Americas: 'América',
+    Asia: 'Asia',
+    Europe: 'Europa',
+    Oceania: 'Oceanía',
+  },
+  dependencies: 'Territorios dependientes',
+  unrecognised: 'Sin reconocimiento o con reconocimiento parcial',
+
+  kinds: {
+    flag: { ask: () => '¿De dónde es esta bandera?', about: () => 'Esta bandera: ' },
+    capital: {
+      ask: (place) => `¿Cuál es la capital ${of(place)}?`,
+      about: (place) => `Capital ${of(place)}: `,
+    },
+    map: {
+      ask: (place) =>
+        `¿Dónde ${isPlural(place) ? 'están' : 'está'} ${the(place)}? Haz clic en el mapa.`,
+      about: () => 'En el mapa: ',
+    },
+  },
+
+  round: {
+    stop: 'Parar',
+    question: (n, length) => `Pregunta ${n} de ${length}`,
+    score: (score) => `Aciertos: ${score}`,
+    flagToIdentify: 'Bandera que hay que identificar',
+    rightAnswer: ', respuesta correcta',
+    wrongAnswer: ', tu respuesta, incorrecta',
+    answer: 'Responder',
+    dontKnow: 'No lo sé',
+    next: 'Siguiente',
+    seeResult: 'Ver resultado',
+    continue: 'Continuar',
+    right: '✓ ¡Correcto!',
+    wrong: (answer) => `✗ Incorrecto. La respuesta es ${answer}.`,
+    wrongOnMap: (place, picked) =>
+      `✗ Incorrecto.${picked ? ` Has elegido ${picked}.` : ''} El mapa muestra dónde ${isPlural(place) ? 'están' : 'está'} ${the(place)}.`,
+    sameFlag: (place, twin) =>
+      `Esta es la ${of(place)}, pero la ${of(twin)} se ve igual.`,
+    alsoCapital: (capitals) => `También es capital: ${capitals}.`,
+    placeMissing: 'Falta este lugar. Vuelve a cargar la página.',
+  },
+
+  result: {
+    score: (right, length) => `Has acertado ${right} de ${length}`,
+    scoreInTime: (right, length, time) => `Has acertado ${right} de ${length} en ${time}`,
+    stopped: (right) => `Has parado con ${count(right, 'acierto', 'aciertos')}`,
+    playAgain: 'Jugar otra vez',
+    practiseMistakes: 'Practicar los fallos',
+    change: 'Cambiar qué practicar',
+    toLearn: 'Para aprender',
+    answers: 'Respuestas',
+    right: '✓ Correcto',
+    notAnswered: '✗ Sin responder',
+    youAnswered: (choice) => `Has respondido ${choice}`,
+    didntKnow: 'No lo sabías',
+  },
+
+  setup: {
+    what: 'Qué practicar',
+    flags: 'Banderas',
+    capitals: 'Capitales',
+    map: 'Lugares en el mapa',
+    how: 'Cómo responder',
+    options: 'Elegir entre cuatro opciones',
+    typed: 'Escribir la respuesta (más difícil)',
+    howMany: 'Cuántas preguntas',
+    all: 'Todas',
+    include: 'Incluir también',
+    which: 'Qué lugares',
+    byRegion: 'Por región',
+    byHand: 'Elegir uno a uno',
+    regions: 'Regiones',
+    places: 'Lugares',
+    find: 'Buscar un lugar',
+    selectAll: 'Marcar todos los que se ven',
+    clear: 'Desmarcar todos',
+    noMatch: 'Ningún lugar coincide.',
+    start: 'Empezar',
+    summary: (places, questions) =>
+      `${count(places, 'lugar', 'lugares')}, ${count(questions, 'pregunta', 'preguntas')}`,
+    tickSomething: 'No hay nada que preguntar: marca qué practicar.',
+    chooseRegion: 'No hay nada que preguntar: elige al menos una región.',
+    choosePlace: 'No hay nada que preguntar: elige al menos un lugar.',
+    noneInRegions: (places) =>
+      `No hay nada que preguntar: ${count(places, 'lugar elegido', 'lugares elegidos')} sin preguntas de este tipo.`,
+    noneByHand: (places) =>
+      `No hay nada que preguntar: ${count(places, 'lugar marcado', 'lugares marcados')} sin preguntas de este tipo.`,
+    silent: (places) =>
+      `${count(places, 'lugar marcado', 'lugares marcados')} sin preguntas.`,
+  },
+
+  challenge: {
+    nextIn: 'Próximo reto en',
+    starts: (time) => (
+      <>
+        Empieza cuando la <span className="key-midnight">medianoche</span> llega a{' '}
+        <span className="key-greenwich">Greenwich</span>: {time} en tu hora local.
+      </>
+    ),
+    join: (
+      <>
+        <Link to="/account">Inicia sesión</Link> o <Link to="/signup">crea una cuenta</Link>{' '}
+        para jugar el reto diario. Puedes <Link to="/practice">practicar</Link> sin cuenta.
+      </>
+    ),
+    leaderboard: 'Clasificación',
+    progress: {
+      'not started': () => 'Sin jugar',
+      playing: () => 'Empezado: el reloj está en marcha',
+      finished: (score, length, time) => `✓ ${score} de ${length} en ${time}`,
+      stopped: () => 'Parado',
+    },
+    actions: {
+      'not started': 'Jugar',
+      playing: 'Continuar',
+      finished: 'Ver resultado',
+      stopped: 'Ver respuestas',
+    },
+    all: 'Todos los retos',
+    loggedOut:
+      'Se ha cerrado tu sesión. Si habías empezado, vuelve a iniciarla para seguir: el reloj no se para.',
+    oneAttempt: 'Tienes un solo intento.',
+    clockRuns:
+      'El reloj corre desde que empiezas hasta tu última respuesta, aunque cierres la página.',
+    start: 'Empezar',
+    goToNew: 'Ir al reto nuevo',
+    stopTitle: '¿Parar este reto?',
+    stopNoReplay: 'Verás las respuestas, así que hoy no podrás volver a jugarlo.',
+    stopNoRanking: 'No contará para la clasificación.',
+    stopStreak: 'Perderás tu racha.',
+    keepPlaying: 'Seguir jugando',
+    stopForToday: 'Parar por hoy',
+  },
+
+  days: {
+    day: 'Día',
+    today: 'Hoy',
+    yesterday: 'Ayer',
+    place: 'Puesto',
+    player: 'Jugador',
+    right: 'Aciertos',
+    time: 'Tiempo',
+    you: '(tú)',
+    nobody: 'Nadie lo ha terminado todavía.',
+    players: (n) => `${count(n, 'jugador', 'jugadores')}.`,
+    title: 'Tus días',
+    streak: 'Racha',
+    bestStreak: 'Mejor racha',
+    yourBest: 'Tu mejor racha',
+    days: (n) => count(n, 'día', 'días'),
+    score: (right, length) => `${right} de ${length}`,
+    notFinished: 'Sin terminar',
+    older: 'Ver días anteriores',
+  },
+
+  worldMap: {
+    choose: 'Elige un lugar del mapa para ver cuál es.',
+    alsoShow: 'Mostrar también',
+    toBeAsked: (
+      <>
+        Para que te preguntemos dónde está cada lugar, marca «Lugares en el mapa» en{' '}
+        <Link to="/practice">Práctica</Link>.
+      </>
+    ),
+    label: 'Mapa del mundo',
+    zoomIn: 'Acercar',
+    zoomOut: 'Alejar',
+    wholeWorld: 'Todo el mundo',
+    keys: 'Las flechas mueven el mapa, más y menos lo acercan y lo alejan, e Intro elige el lugar del centro.',
+  },
+
+  countryList: {
+    title: (n) => `${n} países`,
+  },
+
+  account: {
+    username: 'Usuario',
+    password: 'Contraseña',
+    displayName: 'Nombre visible',
+    inviteCode: 'Código de invitación',
+    recoveryCode: 'Código de recuperación',
+    newPassword: 'Contraseña nueva',
+    show: (field) => `Mostrar ${field.toLowerCase()}`,
+    passwordHint: 'Al menos 10 caracteres. Tres o cuatro palabras al azar funcionan bien.',
+    logIn: 'Iniciar sesión',
+    forgot: 'He olvidado mi contraseña',
+    noAccount: (
+      <>
+        ¿Aún no tienes cuenta? <Link to="/signup">Crea una</Link> con un código de
+        invitación. Para practicar no hace falta.
+      </>
+    ),
+    signUp: 'Crear una cuenta',
+    create: 'Crear cuenta',
+    usernameHint: 'Solo para iniciar sesión. Nadie más lo ve.',
+    displayNameHint:
+      'Es el que ven los demás jugadores, así que no puede ser tu usuario. Puedes cambiarlo después.',
+    haveAccount: (
+      <>
+        ¿Ya tienes cuenta? <Link to="/account">Inicia sesión</Link>
+      </>
+    ),
+    forgotTitle: '¿Has olvidado tu contraseña?',
+    useCode:
+      'Usa el código de recuperación que recibiste al crear la cuenta. Sirve una sola vez: te daremos otro.',
+    setPassword: 'Guardar la contraseña nueva',
+    saveCode: 'Guarda tu código de recuperación',
+    onlyWayBack:
+      'Si olvidas tu contraseña, este código es la única forma de recuperar tu cuenta. No podemos volver a mostrarlo.',
+    copy: 'Copiar',
+    copied: 'Copiado. Ahora pégalo en un lugar seguro.',
+    saved: 'Lo he guardado',
+    continue: 'Continuar',
+    changeName: 'Cambiar nombre',
+    nameChanged: 'Tu nombre ha cambiado.',
+    newDisplayName: 'Nombre visible nuevo',
+    othersSee: 'Los demás jugadores ven este nombre.',
+    logOut: 'Cerrar sesión',
+    thisDevice: 'Solo en este dispositivo. Tus días y tu racha se conservan.',
+    changePassword: 'Cambiar contraseña',
+    passwordChanged:
+      'Tu contraseña ha cambiado. Se ha cerrado la sesión en los demás dispositivos.',
+    currentPassword: 'Contraseña actual',
+  },
+
+  creditsPage: {
+    data: 'Datos de los países',
+    dataText: (
+      <>
+        Contiene información de{' '}
+        <a href="https://github.com/mledoze/countries">mledoze/countries</a>, que se ofrece
+        aquí con la licencia{' '}
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/">
+          Open Database License (ODbL) 1.0
+        </a>
+        . La hemos cambiado: tenemos nuestra propia lista y categorías, y hemos corregido
+        algunos nombres y capitales. Puedes{' '}
+        <a href="/api/places?lang=es">descargar nuestra versión</a> con la misma licencia. Las
+        capitales en español vienen de <a href="https://www.wikidata.org">Wikidata</a>, que
+        es de dominio público.
+      </>
+    ),
+    flags: 'Banderas',
+    flagsText: (
+      <>
+        De <a href="https://github.com/lipis/flag-icons">flag-icons</a>, de Panayiotis
+        Lipiridis, con la <a href="/flags/LICENSE.txt">licencia MIT</a>. Las banderas de
+        Abjasia, Chipre del Norte, Osetia del Sur, Somalilandia y Transnistria son archivos de
+        dominio público de{' '}
+        <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.
+      </>
+    ),
+    map: 'Mapa',
+    mapText: (
+      <>
+        Hecho con <a href="https://www.naturalearthdata.com">Natural Earth</a>, que es de
+        dominio público. Hemos cambiado algunas fronteras para seguir la posición de las
+        Naciones Unidas.
+      </>
+    ),
+    typefaces: 'Tipografías',
+    typefacesText: (
+      <>
+        <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a> y{' '}
+        <a href="https://github.com/indestructible-type/Besley">Besley</a>, ambas con la
+        licencia <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.
+      </>
+    ),
+  },
+}
+
+export default es

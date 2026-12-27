@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { texts } from './languages'
 import { answerKey, type Verdict } from './typed'
 
 /** The text box for one question. After the answer it only shows what was typed. */
@@ -37,10 +38,10 @@ export default function TypedAnswer({
       {!verdict && (
         <div className="actions">
           <button type="submit" className="primary">
-            Answer
+            {texts().round.answer}
           </button>
           <button type="button" onClick={() => onAnswer('')}>
-            I don’t know
+            {texts().round.dontKnow}
           </button>
         </div>
       )}

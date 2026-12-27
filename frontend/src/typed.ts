@@ -1,3 +1,4 @@
+import { language } from './languages'
 import type { Question } from './practice'
 import similar from './similar.json'
 import type { Place } from './usePlaces'
@@ -19,12 +20,31 @@ export type Verdict = {
  */
 export function answerKey(text: string): string {
   return text
-    .replaceAll('&', ' and ')
+    .replaceAll('&', ` ${language().and} `)
     .normalize('NFD') // splits letters from their accents
     .toLowerCase()
     .replace(/[^\p{Letter}\p{Number}]/gu, '')
     .replace(/^the/, '')
     .replace(/^saint/, 'st')
+}
+
+/** The text itself, and what is left without each article it may start with. */
+const withoutArticle = (text: string, gap: string) => [
+  text,
+  ...language()
+    .articles.map((article) => article + gap)
+    .filter((start) => text.toLowerCase().startsWith(start))
+    .map((start) => text.slice(start.length)),
+]
+
+/**
+ * Whether what was typed is this name, with or without the article: "La Habana" is also
+ * "Habana". In what is typed it may be stuck to the name. In a proper name it may not,
+ * because "Laos" isn't "os".
+ */
+export function isSameName(typed: string, proper: string): boolean {
+  const names = withoutArticle(proper, ' ').map(answerKey)
+  return withoutArticle(answerKey(typed), '').some((key) => names.includes(key))
 }
 
 const looksTheSame = (a: Place, b: Place) =>
@@ -33,8 +53,7 @@ const looksTheSame = (a: Place, b: Place) =>
 
 /** Decides whether a typed answer is right. `places` is every place there is. */
 export function judge({ kind, place }: Question, text: string, places: Place[]): Verdict {
-  const key = answerKey(text)
-  const matches = (other: string) => answerKey(other) === key
+  const matches = (other: string) => isSameName(text, other)
 
   if (kind === 'capital') {
     // Any of the capitals counts. The shortcuts are for the first one.

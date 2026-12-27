@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { LoggedOut, send } from './account'
 import type { DailyState } from './daily'
 import Icon from './Icon'
+import { texts } from './languages'
 
 /** The button to give up, which asks for confirmation first. */
 export default function StopDaily({
@@ -15,6 +16,7 @@ export default function StopDaily({
   onStopped: (daily: DailyState) => void
   onLoggedOut: () => void
 }) {
+  const t = texts().challenge
   // The browser's own dialog: it keeps the keyboard inside, and Escape closes it.
   const dialog = useRef<HTMLDialogElement>(null)
   const [stopping, setStopping] = useState(false)
@@ -37,14 +39,14 @@ export default function StopDaily({
     <>
       <button type="button" className="stop" onClick={() => dialog.current!.showModal()}>
         <Icon name="close" />
-        Stop
+        {texts().round.stop}
       </button>
       <dialog ref={dialog} aria-labelledby="stop-title">
-        <h2 id="stop-title">Stop this daily?</h2>
+        <h2 id="stop-title">{t.stopTitle}</h2>
         <ul>
-          <li>You will see the answers, so you can’t play it again today.</li>
-          <li>It won’t count for the leaderboard.</li>
-          <li>Your streak ends.</li>
+          <li>{t.stopNoReplay}</li>
+          <li>{t.stopNoRanking}</li>
+          <li>{t.stopStreak}</li>
         </ul>
         <p role="alert" className="form-error">
           {error}
@@ -55,10 +57,10 @@ export default function StopDaily({
             className="primary"
             onClick={() => dialog.current!.close()}
           >
-            Keep playing
+            {t.keepPlaying}
           </button>
           <button type="button" className="danger" aria-disabled={stopping || undefined} onClick={stop}>
-            Stop for today
+            {t.stopForToday}
           </button>
         </div>
       </dialog>

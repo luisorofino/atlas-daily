@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
+import { texts } from './languages'
 import MapQuestion from './MapQuestion'
 import type { Question } from './practice'
 import { Ask, Choices } from './Question'
@@ -30,6 +31,7 @@ export default function Round({
   onPractise: (mistakes: Question[]) => void
   onLeave: () => void
 }) {
+  const t = texts().round
   // One entry per question answered so far; the score is worked out from it.
   const [answers, setAnswers] = useState<Verdict[]>([])
   const [index, setIndex] = useState(0)
@@ -77,7 +79,7 @@ export default function Round({
         stop={
           <button type="button" className="stop" onClick={onLeave}>
             <Icon name="close" />
-            Stop
+            {t.stop}
           </button>
         }
       />
@@ -117,7 +119,7 @@ export default function Round({
         <Feedback
           right={verdict?.right}
           text={answered ? feedback(question, verdict) : ''}
-          button={index + 1 === questions.length ? 'See result' : 'Next'}
+          button={index + 1 === questions.length ? t.seeResult : t.next}
           next={next}
           onNext={() => setIndex(index + 1)}
         />
@@ -127,20 +129,19 @@ export default function Round({
 }
 
 function feedback({ kind, place, answer }: MultipleChoice, verdict: Verdict): string {
+  const t = texts().round
   const { right, accepted, twin } = verdict
   if (kind === 'map') {
-    if (right) return '✓ Right!'
-    const picked = verdict.text ? ` You picked ${verdict.text}.` : ''
-    return `✗ Wrong.${picked} ${place.name} is marked on the map.`
+    return right ? t.right : t.wrongOnMap(place.name, verdict.text)
   }
 
-  let text = right ? '✓ Right!' : `✗ Wrong. The answer is ${answer}.`
-  if (twin) text += ` This one is ${accepted}, but the flag of ${twin} looks the same.`
+  let text = right ? t.right : t.wrong(answer)
+  if (twin) text += ` ${t.sameFlag(place.name, twin)}`
   // Shows the proper spelling, or the full name after a shortcut.
   else if (accepted && accepted !== verdict.text) text += ` ${accepted}.`
 
   const named = accepted ?? answer
   const others = kind === 'capital' ? place.capitals.filter((c) => c !== named) : []
-  if (others.length > 0) text += ` Also a capital: ${others.join(', ')}.`
+  if (others.length > 0) text += ` ${t.alsoCapital(others.join(', '))}`
   return text
 }

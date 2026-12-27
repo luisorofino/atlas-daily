@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { send } from './account'
+import { language } from './languages'
 
 // What the backend sends. The same names are in backend/app/daily.py.
 export type DailyQuestion = {
@@ -96,13 +97,14 @@ export function addDays(day: string, days: number): string {
   return date.toISOString().slice(0, 10)
 }
 
-/** "2027-01-03" is "Sunday 3 January". */
+/** "2027-01-03" is "Sunday 3 January", or "Domingo 3 de enero". */
 export function formatDay(day: string): string {
   const parts = { weekday: 'long', day: 'numeric', month: 'long' } as const
   // Without the time zone, the west of the world would see the day before.
-  return midnight(day)
-    .toLocaleDateString('en-GB', { ...parts, timeZone: 'UTC' })
+  const text = midnight(day)
+    .toLocaleDateString(language().locale, { ...parts, timeZone: 'UTC' })
     .replace(',', '')
+  return text[0].toUpperCase() + text.slice(1)
 }
 
 /** How long until the next daily starts, going down. 0 once it has. */

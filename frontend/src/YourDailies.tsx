@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useGet, type PastDays, type Summary } from './daily'
+import { texts } from './languages'
 import { challengeTint } from './tints'
 
 /** The streak in every challenge, for the profile. */
@@ -24,11 +25,11 @@ function Streak({ challenge: { slug, name } }: { challenge: Summary }) {
       </h2>
       <dl>
         <div>
-          <dt>Streak</dt>
+          <dt>{texts().days.streak}</dt>
           <dd>{data?.streak ?? '–'}</dd>
         </div>
         <div>
-          <dt>Best streak</dt>
+          <dt>{texts().days.bestStreak}</dt>
           <dd>{data?.best_streak ?? '–'}</dd>
         </div>
       </dl>
