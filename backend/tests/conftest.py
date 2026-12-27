@@ -6,8 +6,15 @@ from alembic.config import Config
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
+from app import limits
 from app.db import engine
 from app.models import Place
+
+
+@pytest.fixture(autouse=True)
+def no_requests_yet():
+    """The tests share one visitor, who would otherwise reach the limit."""
+    limits.requests.clear()
 
 
 @pytest.fixture(scope="session")

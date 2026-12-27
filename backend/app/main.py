@@ -4,10 +4,12 @@ from collections.abc import Awaitable, Callable, Sequence
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request, Response
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from app import limits
 from app.config import settings
 from app.db import get_session
 from app.models import Place
@@ -23,6 +25,32 @@ app = FastAPI(
 DbSession = Annotated[Session, Depends(get_session)]
 
 
+def visitor(request: Request) -> str:
+    """The visitor's address, as the host passes it on.
+
+    Someone who tries can fake it, so this only stops simple floods. Limits that matter
+    for security must not depend on it.
+    """
+    forwarded = request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+    return forwarded[:45] or (request.client.host if request.client else "")
+
+
+@app.middleware("http")
+async def limit_requests(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    # The host checks our health all the time and must always get an answer.
+    checked = request.url.path != "/api/health"
+    if checked and (wait := limits.requests.use(visitor(request))):
+        return JSONResponse(
+            {"detail": "Too many requests. Try again in a moment."},
+            status_code=429,
+            headers={"Retry-After": str(wait)},
+        )
+    return await call_next(request)
+
+
+# The last one added runs first, so this also covers the answers of the one above.
 @app.middleware("http")
 async def protect(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
