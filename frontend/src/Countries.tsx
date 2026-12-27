@@ -1,42 +1,20 @@
-import { usePlaces, type Place } from './usePlaces'
+import { groupPlaces } from './groupPlaces'
+import PlacesLoader from './PlacesLoader'
+import type { Place } from './usePlaces'
 
 export default function Countries() {
-  const { result, tryAgain } = usePlaces()
+  return <PlacesLoader>{(places) => <CountryList places={places} />}</PlacesLoader>
+}
 
-  if (result.status === 'loading') {
-    return (
-      <p role="status">
-        {result.slow
-          ? 'The server is waking up. This can take about a minute.'
-          : 'Loading…'}
-      </p>
-    )
-  }
-
-  if (result.status === 'failed') {
-    return (
-      <div role="alert">
-        <p>The countries could not be loaded.</p>
-        <button onClick={tryAgain}>Try again</button>
-      </div>
-    )
-  }
-
-  const inCategory = (category: Place['category']) =>
-    result.places.filter((place) => place.category === category)
-  const countries = inCategory('sovereign')
+function CountryList({ places }: { places: Place[] }) {
+  const countries = places.filter((place) => place.category === 'sovereign')
 
   return (
     <>
       <h1>{countries.length} countries</h1>
-      {[...groupByRegion(countries)].map(([region, places]) => (
-        <PlaceList key={region} title={region} places={places} />
+      {groupPlaces(places).map((group) => (
+        <PlaceList key={group.title} title={group.title} places={group.places} />
       ))}
-      <PlaceList title="Dependencies" places={inCategory('dependency')} />
-      <PlaceList
-        title="Unrecognised or partly recognised"
-        places={inCategory('unrecognised')}
-      />
     </>
   )
 }
@@ -59,12 +37,4 @@ function PlaceList({ title, places }: { title: string; places: Place[] }) {
       </ul>
     </section>
   )
-}
-
-function groupByRegion(places: Place[]) {
-  const regions = new Map<string, Place[]>()
-  for (const place of places) {
-    regions.set(place.region, [...(regions.get(place.region) ?? []), place])
-  }
-  return new Map([...regions].sort(([a], [b]) => a.localeCompare(b)))
 }

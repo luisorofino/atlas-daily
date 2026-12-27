@@ -4,10 +4,13 @@
   --muted: light-dark(#5a6a74, #9fb0ba);
   --line: light-dark(#d5dde1, #37454e);
   --link: light-dark(#0b6073, #7cc8d8);
+  --background: light-dark(#fbfcfc, #142027);
   font-family: system-ui, sans-serif;
   line-height: 1.5;
   color: var(--text);
-  background: light-dark(#fbfcfc, #142027);
+  background: var(--background);
+  /* Keeps a focused control from hiding behind the practice summary. */
+  scroll-padding-bottom: 6rem;
 }
 
 body {
@@ -21,14 +24,39 @@ a {
 }
 
 header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
   padding: 1rem 0;
   border-bottom: 1px solid var(--line);
 }
 
-header a {
+.brand {
   color: inherit;
   font-weight: 700;
   text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a[aria-current='page'] {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
 }
 
 footer {
@@ -63,4 +91,67 @@ footer {
   margin-bottom: 0.35rem;
   /* An edge for flags with white sides, such as Japan's. */
   outline: 1px solid var(--line);
+}
+
+fieldset {
+  min-width: 0; /* lets it shrink on a narrow phone */
+  margin: 0 0 1rem;
+  border: 1px solid var(--line);
+}
+
+legend {
+  font-weight: 700;
+}
+
+input {
+  accent-color: var(--link);
+}
+
+/* One checkbox or radio button with its text; the whole row can be clicked. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+.option input {
+  flex: none;
+}
+
+.option img {
+  flex: none;
+  width: 1.5rem;
+  aspect-ratio: 4 / 3;
+  outline: 1px solid var(--line);
+}
+
+.picker-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.picker-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  column-gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Stays in view while scrolling through a long list. */
+.summary {
+  position: sticky;
+  bottom: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  background: var(--background);
+}
+
+.summary p {
+  margin: 0;
 }

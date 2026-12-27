@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
+import { place } from './testPlaces'
 
 const places = [
   place('Spain', 'sovereign', 'Europe', ['Madrid']),
@@ -10,10 +11,6 @@ const places = [
   place('Aruba', 'dependency', 'Americas', ['Oranjestad']),
   place('Kosovo', 'unrecognised', 'Europe', ['Pristina']),
 ]
-
-function place(name: string, category: string, region: string, capitals: string[]) {
-  return { code: name, name, category, region, capitals, flag: name.toLowerCase() }
-}
 
 const fetchMock = vi.fn()
 
@@ -86,4 +83,14 @@ test('the credits page names both sources', () => {
 
   expect(screen.getByRole('link', { name: 'mledoze/countries' })).toBeDefined()
   expect(screen.getByRole('link', { name: 'flag-icons' })).toBeDefined()
+})
+
+test('the navigation marks the current page', () => {
+  fetchMock.mockReturnValue(new Promise(() => {}))
+  open('/practice')
+
+  const current = (name: string) =>
+    screen.getByRole('link', { name }).getAttribute('aria-current')
+  expect(current('Practice')).toBe('page')
+  expect(current('Countries')).toBeNull()
 })
