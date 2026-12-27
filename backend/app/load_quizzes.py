@@ -3,12 +3,13 @@
 Safe to run on every start. Those of the players are left alone.
 """
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
-from app.models import Quiz, QuizScore
+from app.models import Quiz
 from app.our_quizzes import OUR_QUIZZES, OurQuiz
+from app.quizzes import clear_results
 
 
 def load_quizzes(session: Session, quizzes: list[OurQuiz]) -> None:
@@ -21,8 +22,7 @@ def load_quizzes(session: Session, quizzes: list[OurQuiz]) -> None:
             quiz = Quiz(slug=ours.slug)
             session.add(quiz)
         elif (quiz.recipe, quiz.seconds) != (recipe, ours.seconds):
-            # It is another quiz now, so the old results can't be compared.
-            session.execute(delete(QuizScore).where(QuizScore.quiz_id == quiz.id))
+            clear_results(session, quiz)
         quiz.titles, quiz.recipe = ours.title, recipe
         quiz.seconds, quiz.is_public = ours.seconds, True
     # Those we took off the list are hidden, not deleted, in case they come back.

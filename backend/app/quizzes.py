@@ -7,12 +7,12 @@ how can still cheat here. Only the daily is protected against that.
 
 import secrets
 import unicodedata
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, joinedload
 
@@ -58,8 +58,10 @@ class QuizOut(BaseModel):
     is_public: bool
     mine: bool
     can_delete: bool
-    # Your best result, if you have one.
+    # Your best result, if you have one, and when you last played it.
     best: BestOut | None
+    last_played: datetime | None
+    plays: int  # by everybody
 
 
 class QuizDetailOut(QuizOut):
@@ -75,7 +77,9 @@ class QuizIn(BaseModel):
 
 
 class GameOut(BaseModel):
-    game: str
+    # To send back at the end. Nothing if the result won't be kept: without an account,
+    # or without the clock.
+    game: str | None
 
 
 class FinishIn(BaseModel):
@@ -146,6 +150,8 @@ def describe(
         "mine": mine,
         "can_delete": mine or (is_admin(user) and quiz.owner_id is not None),
         "best": best_of(score),
+        "last_played": score.played_at if score else None,
+        "plays": quiz.plays,
     }
 
 
@@ -153,6 +159,13 @@ def best_of(score: QuizScore | None) -> BestOut | None:
     if score is None or score.found is None or score.seconds is None:
         return None
     return BestOut(found=score.found, seconds=score.seconds)
+
+
+def clear_results(session: Session, quiz: Quiz) -> None:
+    """It is another quiz now, so the old results can't be compared."""
+    nothing = {"game": None, "started_at": None, "found": None, "seconds": None}
+    query = update(QuizScore).where(QuizScore.quiz_id == quiz.id)
+    session.execute(query.values(**nothing))
 
 
 def detail(
@@ -200,18 +213,27 @@ def get_quiz(
     return detail(session, find_quiz(session, slug, user), language, user)
 
 
-# ---------- Playing for the leaderboard ----------
+# ---------- Playing ----------
 
 
 @router.post("/{slug}/start")
-def start(slug: str, session: DbSession, user: CurrentUser) -> GameOut:
+def start(
+    slug: str, session: DbSession, user: MaybeUser, timed: bool = True
+) -> GameOut:
     quiz = find_quiz(session, slug, user)
-    game = secrets.token_urlsafe(12)
-    row = {"game": game, "started_at": daily.now()}
-    statement = insert(QuizScore).values(quiz_id=quiz.id, user_id=user.id, **row)
-    session.execute(
-        statement.on_conflict_do_update(index_elements=["quiz_id", "user_id"], set_=row)
-    )
+    game = None
+    if user:
+        now = daily.now()
+        row: dict[str, Any] = {"played_at": now}
+        if timed:
+            game = secrets.token_urlsafe(12)
+            row |= {"game": game, "started_at": now}
+        statement = insert(QuizScore).values(quiz_id=quiz.id, user_id=user.id, **row)
+        keys = ["quiz_id", "user_id"]
+        session.execute(statement.on_conflict_do_update(index_elements=keys, set_=row))
+    # Added up by the database, so that two games at the same moment count as two.
+    more = update(Quiz).where(Quiz.id == quiz.id).values(plays=Quiz.plays + 1)
+    session.execute(more)
     session.commit()
     return GameOut(game=game)
 
@@ -378,8 +400,7 @@ def change(
     valid_answers(session, data.recipe, language)
     recipe = data.recipe.model_dump()
     if (quiz.recipe, quiz.seconds) != (recipe, data.seconds):
-        # It is another quiz now, so the old results can't be compared.
-        session.execute(delete(QuizScore).where(QuizScore.quiz_id == quiz.id))
+        clear_results(session, quiz)
     quiz.titles, quiz.recipe = {language: title}, recipe
     quiz.seconds, quiz.is_public = data.seconds, data.is_public
     session.commit()

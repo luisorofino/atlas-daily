@@ -88,6 +88,8 @@ class User(Base):
     # Only hashes: nobody can read the password or the code, not even us.
     password_hash: Mapped[str] = mapped_column(Text)
     recovery_hash: Mapped[str] = mapped_column(Text)
+    # Empty until they choose one: the page then uses the language of the browser.
+    language: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -204,6 +206,8 @@ class Quiz(Base):
     recipe: Mapped[dict[str, Any]] = mapped_column(JSONB)  # see recipes.py
     seconds: Mapped[int]  # to answer
     is_public: Mapped[bool]
+    # Every game started, by anybody, with or without the clock.
+    plays: Mapped[int] = mapped_column(server_default="0")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -212,7 +216,7 @@ class Quiz(Base):
 
 
 class QuizScore(Base):
-    """The best result of one player in one quiz, and the game they are playing."""
+    """One player in one quiz: when they last played, their best result, and their game."""
 
     __tablename__ = "quiz_scores"
 
@@ -222,6 +226,7 @@ class QuizScore(Base):
     user_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
     )
+    played_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Only the last game started counts. Without this, starting again in another tab
     # would shorten the time of the first one.
     game: Mapped[str | None] = mapped_column(Text)

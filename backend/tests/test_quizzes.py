@@ -260,9 +260,7 @@ def test_only_the_last_game_started_counts_and_only_once(player, clock):
     assert finish(second).status_code == 409
 
 
-def test_changing_the_recipe_clears_the_scores_but_the_title_does_not(
-    session, player, clock
-):
+def test_changing_the_recipe_clears_the_scores_but_the_title_does_not(player, clock):
     ana = player()
     address = f"{QUIZZES}/{make(ana)['slug']}"
     play(ana, clock, address.split("/")[-1], ["ES"], 10)
@@ -271,7 +269,9 @@ def test_changing_the_recipe_clears_the_scores_but_the_title_does_not(
     assert renamed.json()["best"] == {"found": 1, "seconds": 10}
     changed = ana.put(address, json=quiz_of(recipe=RECIPE))
     assert changed.json()["best"] is None
-    assert session.scalars(select(QuizScore)).all() == []
+    assert ana.get(f"{address}/leaderboard").json()["rows"] == []
+    # They did play it, so it stays in their history.
+    assert changed.json()["last_played"] is not None
 
 
 def test_deleting_a_quiz_deletes_its_scores(session, player, clock):
@@ -283,5 +283,36 @@ def test_deleting_a_quiz_deletes_its_scores(session, player, clock):
     assert session.scalars(select(QuizScore)).all() == []
 
 
+def test_every_game_started_counts_as_played(player, browser, clock):
+    ana, visitor = player(), browser()
+    address = f"{QUIZZES}/{make(ana)['slug']}"
+    assert ana.get(address).json()["plays"] == 0
+    assert ana.get(address).json()["last_played"] is None
+
+    assert visitor.post(f"{address}/start").json() == {"game": None}
+    assert visitor.post(f"{address}/start?timed=false").json() == {"game": None}
+    game = ana.post(f"{address}/start").json()["game"]
+    clock.wait(10)
+    # Without the clock it is remembered, and the other game goes on.
+    assert ana.post(f"{address}/start?timed=false").json() == {"game": None}
+    seen = ana.get(address).json()
+    assert (seen["plays"], seen["best"]) == (4, None)
+    assert seen["last_played"] is not None
+    assert visitor.get(address).json()["last_played"] is None
+    done = ana.post(f"{address}/finish", json={"game": game, "found": ["ES"]})
+    assert done.json()["seconds"] == 10
+
+
+def test_a_private_quiz_is_not_counted_for_others(player, browser):
+    address = f"{QUIZZES}/{make(player(), is_public=False)['slug']}"
+    assert browser().post(f"{address}/start").status_code == 404
+
+
 def test_scores_need_an_account(browser, ours):
-    assert browser().post(f"{QUIZZES}/biggest/start").status_code == 401
+    data = {"game": "x", "found": []}
+    assert browser().post(f"{QUIZZES}/biggest/finish", json=data).status_code == 401
+
+
+def test_a_blind_quiz(player):
+    blind = make(player(), recipe=RECIPE | {"clue": "none"})
+    assert (blind["clue"], len(blind["codes"])) == ("none", blind["answers"])

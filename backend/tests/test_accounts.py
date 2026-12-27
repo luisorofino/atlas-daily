@@ -37,7 +37,7 @@ def log_in(client, password=PASSWORD, username="ana.g"):
 
 
 def test_signing_up_logs_in(ana):
-    account = {"username": "ana.g", "display_name": "Ana Banana"}
+    account = {"username": "ana.g", "display_name": "Ana Banana", "language": None}
 
     assert ana.get("/api/me").json() == account
     assert len(ana.code) == 29
@@ -220,7 +220,17 @@ def test_changing_the_display_name(browser, ana):
     assert taken.status_code == 409
     # Your own name with other capitals is fine.
     changed = bea.patch("/api/me", json={"display_name": "BEA"})
-    assert changed.json() == {"username": "bea.l", "display_name": "BEA"}
+    assert changed.json()["display_name"] == "BEA"
+
+
+def test_the_language_follows_the_account(browser, ana):
+    assert ana.put("/api/me/language", json={"language": "es"}).status_code == 200
+    phone = browser()
+    assert log_in(phone).json()["language"] == "es"
+    assert phone.get("/api/me").json()["language"] == "es"
+    for wrong in ("xx", "", "../en"):
+        assert ana.put("/api/me/language", json={"language": wrong}).status_code == 422
+    assert ana.get("/api/me").json()["language"] == "es"
 
 
 def test_some_things_need_a_login(browser):
@@ -229,6 +239,7 @@ def test_some_things_need_a_login(browser):
 
     assert client.patch("/api/me", json={"display_name": "Eve"}).status_code == 401
     assert client.post("/api/me/password", json=data).status_code == 401
+    assert client.put("/api/me/language", json={"language": "es"}).status_code == 401
     client.cookies.set(COOKIE, "made up", domain="testserver.local")
     assert client.get("/api/me").json() is None
 

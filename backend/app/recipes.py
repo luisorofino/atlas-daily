@@ -55,7 +55,8 @@ class Recipe(Part):
     cut: Cut | None = None
     # What the player types, and what they see.
     answer: Literal["name", "capital"]
-    clue: Literal["list", "map", "flag", "shape", "capital"]
+    # "none" only says how many are found.
+    clue: Literal["list", "map", "flag", "shape", "capital", "none"]
 
     @model_validator(mode="after")
     def makes_sense(self) -> Recipe:

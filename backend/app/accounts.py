@@ -18,7 +18,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.config import settings
 from app.db import DbSession
-from app.languages import message
+from app.languages import LANGUAGES, message
 from app.limits import Limiter
 from app.models import LoginSession, User
 from app.passwords import (
@@ -58,6 +58,7 @@ Text = Annotated[str, Field(max_length=500)]
 class AccountOut(BaseModel):
     username: str
     display_name: str
+    language: str | None  # empty until they choose one
 
 
 class NewAccountOut(AccountOut):
@@ -86,6 +87,10 @@ class Recover(BaseModel):
 
 class ChangeName(BaseModel):
     display_name: Text
+
+
+class ChangeLanguage(BaseModel):
+    language: Text
 
 
 class ChangePassword(BaseModel):
@@ -261,7 +266,7 @@ def sign_up(data: SignUp, session: DbSession, response: Response) -> NewAccountO
     save_new_name(session)
     start_session(session, response, user)
     return NewAccountOut(
-        username=username, display_name=display_name, recovery_code=code
+        username=username, display_name=display_name, language=None, recovery_code=code
     )
 
 
@@ -309,7 +314,10 @@ def recover(data: Recover, session: DbSession, response: Response) -> NewAccount
     session.execute(delete(LoginSession).where(LoginSession.user_id == user.id))
     start_session(session, response, user)
     return NewAccountOut(
-        username=user.username, display_name=user.display_name, recovery_code=code
+        username=user.username,
+        display_name=user.display_name,
+        language=user.language,
+        recovery_code=code,
     )
 
 
@@ -333,6 +341,17 @@ def me(user: MaybeUser) -> User | None:
 def change_name(data: ChangeName, user: CurrentUser, session: DbSession) -> User:
     user.display_name = valid_display_name(data.display_name, user.username)
     save_new_name(session)
+    session.commit()
+    return user
+
+
+@router.put("/me/language", response_model=AccountOut)
+def change_language(
+    data: ChangeLanguage, user: CurrentUser, session: DbSession
+) -> User:
+    if data.language not in LANGUAGES:
+        raise HTTPException(422, "Some fields are missing or not valid.")
+    user.language = data.language
     session.commit()
     return user
 
