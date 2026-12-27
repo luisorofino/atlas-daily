@@ -6,7 +6,10 @@ export type Place = {
   category: 'sovereign' | 'dependency' | 'unrecognised'
   region: string
   subregion: string
+  capitals: string[]
+  ask_capital: boolean
   flag: string
+  ask_flag: boolean
 }
 
 type Result =
@@ -18,6 +21,10 @@ type Result =
 const SLOW_AFTER = 3_000
 const RETRY_EVERY = 3_000
 const GIVE_UP_AFTER = 120_000
+
+// Browsers keep the answer for an hour. Raise the number whenever the fields change,
+// so a new version of the page never gets a saved answer in the old form.
+const PLACES_URL = '/api/places?v=2'
 
 /** Loads the places, trying again while the backend wakes up. */
 export function usePlaces() {
@@ -35,7 +42,7 @@ export function usePlaces() {
 
     async function load() {
       try {
-        const response = await fetch('/api/places', { signal: controller.signal })
+        const response = await fetch(PLACES_URL, { signal: controller.signal })
         if (!response.ok) throw new Error(`The backend answered ${response.status}`)
         const places: Place[] = await response.json()
         window.clearTimeout(slowTimer)

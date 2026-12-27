@@ -50,6 +50,12 @@ footer {
   list-style: none;
 }
 
+.capitals {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .places img {
   display: block;
   width: 100%;

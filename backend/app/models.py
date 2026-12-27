@@ -16,15 +16,17 @@ class Place(Base):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    code: Mapped[str] = mapped_column(Text, unique=True)  # two letters, e.g. "ES"
+    code: Mapped[str] = mapped_column(Text, unique=True)  # such as "ES"
     name: Mapped[str] = mapped_column(Text)
     category: Mapped[str] = mapped_column(Text)
     region: Mapped[str] = mapped_column(Text)
     subregion: Mapped[str] = mapped_column(Text)
     flag: Mapped[str] = mapped_column(Text)  # file name in /flags, without ".svg"
+    # False when it has the same flag as its country, as Réunion does.
+    ask_flag: Mapped[bool]
     # False when there is no capital, or when the name gives it away.
     ask_capital: Mapped[bool]
-    ask_capital_daily: Mapped[bool]  # also False when the capital is disputed
+    ask_capital_daily: Mapped[bool]  # sovereign and undisputed only
 
     capital_rows: Mapped[list[Capital]] = relationship(order_by="Capital.position")
 

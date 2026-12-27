@@ -13,6 +13,7 @@ import tomllib
 import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,12 +28,13 @@ FLAG_URL = f"{RAW}/lipis/flag-icons/{FLAGS_COMMIT}/flags/4x3/{{}}.svg"
 
 ROOT = Path(__file__).resolve().parent.parent
 MANUAL_FILE = ROOT / "data" / "places.toml"
+MANUAL_FLAGS_DIR = ROOT / "data" / "flags"
 PLACES_FILE = ROOT / "backend" / "data" / "places.json"
 FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
 
 # What describes a place, in the order it is written to the file.
 FIELDS = ["name", "category", "region", "subregion", "capitals"]
-OPTIONAL_FIELDS = {"ask_capital_daily"}
+OPTIONAL_FIELDS = {"ask_capital_daily", "flag"}
 
 
 def download(url: str, attempts: int = 3) -> str:
@@ -86,12 +88,16 @@ def build_places(countries: list[dict], manual: dict[str, dict]) -> list[dict]:
 
 def finish_place(code: str, place: dict) -> dict:
     ask_capital = bool(place["capitals"]) and not gives_answer_away(place)
+    sovereign = place["category"] == "sovereign"
+    allowed_daily = sovereign and place.get("ask_capital_daily", True)
     return (
         {"code": code}
         | {field: place[field] for field in FIELDS}
         | {
             "ask_capital": ask_capital,
-            "ask_capital_daily": ask_capital and place.get("ask_capital_daily", True),
+            "ask_capital_daily": ask_capital and allowed_daily,
+            # The file to use. main() replaces it with the id of its content.
+            "flag": place.get("flag", code.lower()),
         }
     )
 
@@ -99,8 +105,8 @@ def finish_place(code: str, place: dict) -> dict:
 def gives_answer_away(place: dict) -> bool:
     """True if the name contains a capital or the other way round, as in Kuwait City."""
 
-    def plain(text: str) -> str:  # lower case, without accents
-        text = unicodedata.normalize("NFKD", text)
+    def plain(text: str) -> str:  # lower case, without accents or hyphens
+        text = unicodedata.normalize("NFKD", text).replace("-", " ")
         return "".join(c for c in text if not unicodedata.combining(c)).lower()
 
     name = plain(place["name"])
@@ -144,6 +150,13 @@ def clean_svg(svg: str, code: str) -> str:
     )
 
 
+def read_flag(place: dict) -> str:
+    by_hand = MANUAL_FLAGS_DIR / f"{place['code']}.svg"
+    if by_hand.exists():
+        return by_hand.read_text(encoding="utf-8")
+    return download(FLAG_URL.format(place["flag"]))
+
+
 def flag_id(svg: str) -> str:
     # Named after the content: the URL doesn't give the answer away, the file can
     # be cached forever, and places with identical flags automatically share an id.
@@ -156,13 +169,21 @@ def main() -> None:
     codes = [place["code"] for place in places]
 
     with ThreadPoolExecutor(max_workers=8) as pool:
-        svgs = pool.map(lambda code: download(FLAG_URL.format(code.lower())), codes)
+        svgs = pool.map(read_flag, places)
         cleaned = [clean_svg(svg, code) for code, svg in zip(codes, svgs, strict=True)]
     for place, svg in zip(places, cleaned, strict=True):
         place["flag"] = flag_id(svg)
 
+    # Some territories use the flag of their country, as Réunion does with France's.
+    # Only the country is asked about, or the question would have two right answers.
+    uses = Counter(place["flag"] for place in places)
+    for place in places:
+        shared = uses[place["flag"]] > 1
+        place["ask_flag"] = place["category"] == "sovereign" or not shared
+
     flags = {flag_id(svg): svg for svg in cleaned}
-    if len(flags) != len(places):
+    asked = [place["flag"] for place in places if place["ask_flag"]]
+    if len(asked) != len(set(asked)):
         sys.exit("Two sovereign states have the same flag file")
 
     # Everything is checked, so now write. Only *.svg files are removed, which

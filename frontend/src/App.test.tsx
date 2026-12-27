@@ -4,10 +4,17 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
 
 const places = [
-  { code: 'ES', name: 'Spain', region: 'Europe', flag: 'aaa' },
-  { code: 'KE', name: 'Kenya', region: 'Africa', flag: 'bbb' },
-  { code: 'MT', name: 'Malta', region: 'Europe', flag: 'ccc' },
+  place('Spain', 'sovereign', 'Europe', ['Madrid']),
+  place('Bolivia', 'sovereign', 'Americas', ['Sucre', 'La Paz']),
+  place('Malta', 'sovereign', 'Europe', ['Valletta']),
+  place('Aruba', 'dependency', 'Americas', ['Oranjestad']),
+  place('Kosovo', 'unrecognised', 'Europe', ['Pristina']),
 ]
+
+function place(name: string, category: string, region: string, capitals: string[]) {
+  return { code: name, name, category, region, capitals, flag: name.toLowerCase() }
+}
+
 const fetchMock = vi.fn()
 
 beforeEach(() => {
@@ -32,15 +39,22 @@ function open(path: string) {
 
 const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
 
-test('groups the countries by region', async () => {
+test('groups the countries by region, and the rest by category', async () => {
   fetchMock.mockResolvedValue(Response.json(places))
   open('/')
   await wait(0)
 
   const headings = screen.getAllByRole('heading').map((h) => h.textContent)
-  expect(headings).toEqual(['3 countries', 'Africa 1', 'Europe 2'])
+  expect(headings).toEqual([
+    '3 countries',
+    'Americas 1',
+    'Europe 2',
+    'Dependencies 1',
+    'Unrecognised or partly recognised 1',
+  ])
+  expect(screen.getByText('Sucre, La Paz')).toBeDefined()
   const spain = screen.getByText('Spain')
-  expect(spain.querySelector('img')?.getAttribute('src')).toBe('/flags/aaa.svg')
+  expect(spain.querySelector('img')?.getAttribute('src')).toBe('/flags/spain.svg')
 })
 
 test('says the server is waking up, and keeps trying until it answers', async () => {

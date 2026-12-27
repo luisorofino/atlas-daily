@@ -22,8 +22,8 @@ def test_lists_every_place_by_name(client, session):
 
     assert response.status_code == 200
     places = response.json()
-    assert len(places) == 195
-    assert places[0]["name"] == "Afghanistan"
+    assert len(places) == 252
+    assert places[0]["name"] == "Abkhazia"
     bolivia = next(place for place in places if place["code"] == "BO")
     expected = next(place for place in read_places() if place["code"] == "BO")
     # Which places the daily leaves out is the server's business.

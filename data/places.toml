@@ -12,6 +12,13 @@
 # are never offered as wrong answers. A place gets several when Wikidata lists
 # several current capitals. For no capital, write [].
 # "ask_capital_daily = false" keeps a place out of the daily capital questions.
+# "flag" is the file name in flag-icons, when it isn't simply the code. Places that
+# use the flag of another country name that country's file. A flag that
+# flag-icons doesn't have goes in data/flags, named after the code.
+#
+# Codes are the standard two letters where they exist. AC and TA are reserved for
+# Ascension and Tristan da Cunha. The three starting with BQ- are the standard codes
+# for the Dutch islands. Three letters starting with X are our own.
 
 [CG]
 name = "Republic of the Congo" # the source says "Congo", too close to "DR Congo"
@@ -75,3 +82,299 @@ source = "https://www.wikidata.org/wiki/Q711"
 [US]
 capitals = ["Washington, D.C."]
 source = "https://www.wikidata.org/wiki/Q30"
+
+# Unrecognised or partly recognised
+
+[EH]
+category = "unrecognised"
+source = "https://www.wikidata.org/wiki/Q6250"
+
+[TW]
+category = "unrecognised"
+source = "https://www.wikidata.org/wiki/Q865"
+
+[XK]
+category = "unrecognised"
+source = "https://www.wikidata.org/wiki/Q1246"
+
+[XAB]
+name = "Abkhazia"
+category = "unrecognised"
+region = "Asia"
+subregion = "Western Asia"
+capitals = ["Sukhumi"]
+source = "https://www.wikidata.org/wiki/Q31354462"
+
+[XNC]
+name = "Northern Cyprus"
+category = "unrecognised"
+region = "Europe"
+subregion = "Southern Europe"
+capitals = ["North Nicosia"]
+source = "https://www.wikidata.org/wiki/Q23681"
+
+[XSL]
+name = "Somaliland"
+category = "unrecognised"
+region = "Africa"
+subregion = "Eastern Africa"
+capitals = ["Hargeisa"]
+source = "https://www.wikidata.org/wiki/Q34754"
+
+[XSO]
+name = "South Ossetia"
+category = "unrecognised"
+region = "Asia"
+subregion = "Western Asia"
+capitals = ["Tskhinvali"]
+source = "https://www.wikidata.org/wiki/Q23427"
+
+[XTR]
+name = "Transnistria"
+category = "unrecognised"
+region = "Europe"
+subregion = "Eastern Europe"
+capitals = ["Tiraspol"]
+source = "https://www.wikidata.org/wiki/Q907112"
+
+# Dependencies the source groups together
+
+[AC]
+name = "Ascension Island"
+category = "dependency"
+region = "Africa"
+subregion = "Western Africa"
+capitals = ["Georgetown"]
+flag = "sh-ac"
+source = "https://www.wikidata.org/wiki/Q46197"
+
+[SH]
+name = "Saint Helena"
+category = "dependency"
+flag = "sh-hl"
+source = "https://www.wikidata.org/wiki/Q34497"
+
+[TA]
+name = "Tristan da Cunha"
+category = "dependency"
+region = "Africa"
+subregion = "Western Africa"
+capitals = ["Edinburgh of the Seven Seas"] # its only settlement
+flag = "sh-ta"
+source = "https://www.wikidata.org/wiki/Q220982"
+
+[BQ-BO]
+name = "Bonaire"
+category = "dependency"
+region = "Americas"
+subregion = "Caribbean"
+capitals = ["Kralendijk"]
+source = "https://www.wikidata.org/wiki/Q25396"
+
+[BQ-SA]
+name = "Saba"
+category = "dependency"
+region = "Americas"
+subregion = "Caribbean"
+capitals = ["The Bottom"]
+source = "https://www.wikidata.org/wiki/Q25528"
+
+[BQ-SE]
+name = "Sint Eustatius"
+category = "dependency"
+region = "Americas"
+subregion = "Caribbean"
+capitals = ["Oranjestad"]
+source = "https://www.wikidata.org/wiki/Q26180"
+
+[SJ]
+name = "Svalbard"
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q25231"
+
+# Dependencies with a correction
+
+[GG]
+category = "dependency"
+capitals = ["Saint Peter Port"]
+source = "https://www.wikidata.org/wiki/Q25230"
+
+[HK]
+category = "dependency"
+capitals = [] # the source gives a historical name
+source = "https://www.wikidata.org/wiki/Q8646"
+
+[MF]
+name = "Saint Martin (French side)"
+category = "dependency"
+flag = "fr"
+source = "https://www.wikidata.org/wiki/Q126125"
+
+[MS]
+category = "dependency"
+capitals = ["Plymouth", "Brades"] # Plymouth was abandoned after the eruption
+source = "https://www.wikidata.org/wiki/Q13353"
+
+[PF]
+category = "dependency"
+capitals = ["Papeete"]
+source = "https://www.wikidata.org/wiki/Q30971"
+
+[SX]
+name = "Sint Maarten (Dutch side)"
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q26273"
+
+[TK]
+category = "dependency"
+capitals = [] # the source gives an atoll
+source = "https://www.wikidata.org/wiki/Q36823"
+
+# Other dependencies
+
+[AI]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q25228"
+
+[AS]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q16641"
+
+[AW]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q21203"
+
+[AX]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q5689"
+
+[BL]
+category = "dependency"
+flag = "fr"
+source = "https://www.wikidata.org/wiki/Q25362"
+
+[BM]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q23635"
+
+[CC]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q36004"
+
+[CK]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q26988"
+
+[CW]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q25279"
+
+[CX]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q31063"
+
+[FK]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q9648"
+
+[FO]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q4628"
+
+[GF]
+category = "dependency"
+flag = "fr"
+source = "https://www.wikidata.org/wiki/Q3769"
+
+[GI]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q1410"
+
+[GL]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q223"
+
+[GP]
+category = "dependency"
+flag = "fr"
+source = "https://www.wikidata.org/wiki/Q17012"
+
+[GU]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q16635"
+
+[IM]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q9676"
+
+[JE]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q785"
+
+[KY]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q5785"
+
+[MO]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q14773"
+
+[MP]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q16644"
+
+[MQ]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q17054"
+
+[NC]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q33788"
+
+[NF]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q31057"
+
+[NU]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q34020"
+
+[PM]
+category = "dependency"
+flag = "fr"
+source = "https://www.wikidata.org/wiki/Q34617"
+
+[PN]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q35672"
+
+[PR]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q1183"
+
+[RE]
+category = "dependency"
+flag = "fr"
+source = "https://www.wikidata.org/wiki/Q17070"
+
+[TC]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q18221"
+
+[VG]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q25305"
+
+[VI]
+category = "dependency"
+source = "https://www.wikidata.org/wiki/Q11703"
+
+[WF]
+category = "dependency"
+flag = "fr"
+source = "https://www.wikidata.org/wiki/Q35555"
+
+[YT]
+category = "dependency"
+flag = "fr"
+source = "https://www.wikidata.org/wiki/Q17063"

@@ -1,5 +1,19 @@
 [
   {
+    "code": "AC",
+    "name": "Ascension Island",
+    "category": "dependency",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "capitals": [
+      "Georgetown"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "44c2ed0ef3e9",
+    "ask_flag": true
+  },
+  {
     "code": "AD",
     "name": "Andorra",
     "category": "sovereign",
@@ -10,7 +24,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "9c42005422d9"
+    "flag": "9c42005422d9",
+    "ask_flag": true
   },
   {
     "code": "AE",
@@ -23,7 +38,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1ba8f69d610c"
+    "flag": "1ba8f69d610c",
+    "ask_flag": true
   },
   {
     "code": "AF",
@@ -36,7 +52,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "9b4e38ad9750"
+    "flag": "9b4e38ad9750",
+    "ask_flag": true
   },
   {
     "code": "AG",
@@ -49,7 +66,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1adc7d3d3ec5"
+    "flag": "1adc7d3d3ec5",
+    "ask_flag": true
+  },
+  {
+    "code": "AI",
+    "name": "Anguilla",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "The Valley"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "8eb2046564bb",
+    "ask_flag": true
   },
   {
     "code": "AL",
@@ -62,7 +94,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "78dc95f928b9"
+    "flag": "78dc95f928b9",
+    "ask_flag": true
   },
   {
     "code": "AM",
@@ -75,7 +108,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "f4413f53a082"
+    "flag": "f4413f53a082",
+    "ask_flag": true
   },
   {
     "code": "AO",
@@ -88,7 +122,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "26f76a1f97f4"
+    "flag": "26f76a1f97f4",
+    "ask_flag": true
   },
   {
     "code": "AR",
@@ -101,7 +136,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "534e5fceac41"
+    "flag": "534e5fceac41",
+    "ask_flag": true
+  },
+  {
+    "code": "AS",
+    "name": "American Samoa",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capitals": [
+      "Pago Pago"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "1fd921b6c52e",
+    "ask_flag": true
   },
   {
     "code": "AT",
@@ -114,7 +164,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "fc0a73da12e8"
+    "flag": "fc0a73da12e8",
+    "ask_flag": true
   },
   {
     "code": "AU",
@@ -127,7 +178,36 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "460ee7863337"
+    "flag": "460ee7863337",
+    "ask_flag": true
+  },
+  {
+    "code": "AW",
+    "name": "Aruba",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Oranjestad"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "8ed26f87553d",
+    "ask_flag": true
+  },
+  {
+    "code": "AX",
+    "name": "Åland Islands",
+    "category": "dependency",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capitals": [
+      "Mariehamn"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "e56b467ca7c8",
+    "ask_flag": true
   },
   {
     "code": "AZ",
@@ -140,7 +220,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "21e102b32ff3"
+    "flag": "21e102b32ff3",
+    "ask_flag": true
   },
   {
     "code": "BA",
@@ -153,7 +234,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "72228ef05ba0"
+    "flag": "72228ef05ba0",
+    "ask_flag": true
   },
   {
     "code": "BB",
@@ -166,7 +248,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "e43c80b729b3"
+    "flag": "e43c80b729b3",
+    "ask_flag": true
   },
   {
     "code": "BD",
@@ -179,7 +262,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "db54db116574"
+    "flag": "db54db116574",
+    "ask_flag": true
   },
   {
     "code": "BE",
@@ -192,7 +276,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "74de31f8ba4e"
+    "flag": "74de31f8ba4e",
+    "ask_flag": true
   },
   {
     "code": "BF",
@@ -205,7 +290,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "af001279e2e8"
+    "flag": "af001279e2e8",
+    "ask_flag": true
   },
   {
     "code": "BG",
@@ -218,7 +304,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a7d9f343fc72"
+    "flag": "a7d9f343fc72",
+    "ask_flag": true
   },
   {
     "code": "BH",
@@ -231,7 +318,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "8945d24b6ca8"
+    "flag": "8945d24b6ca8",
+    "ask_flag": true
   },
   {
     "code": "BI",
@@ -244,7 +332,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "bf0526491edf"
+    "flag": "bf0526491edf",
+    "ask_flag": true
   },
   {
     "code": "BJ",
@@ -258,7 +347,36 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "4c58dda2760f"
+    "flag": "4c58dda2760f",
+    "ask_flag": true
+  },
+  {
+    "code": "BL",
+    "name": "Saint Barthélemy",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Gustavia"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4174dd017695",
+    "ask_flag": false
+  },
+  {
+    "code": "BM",
+    "name": "Bermuda",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "North America",
+    "capitals": [
+      "Hamilton"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "90a175ce579e",
+    "ask_flag": true
   },
   {
     "code": "BN",
@@ -271,7 +389,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1b68d23b8392"
+    "flag": "1b68d23b8392",
+    "ask_flag": true
   },
   {
     "code": "BO",
@@ -285,7 +404,50 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "889344bf6124"
+    "flag": "889344bf6124",
+    "ask_flag": true
+  },
+  {
+    "code": "BQ-BO",
+    "name": "Bonaire",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Kralendijk"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "7f9f551eb984",
+    "ask_flag": true
+  },
+  {
+    "code": "BQ-SA",
+    "name": "Saba",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "The Bottom"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "f72306d12692",
+    "ask_flag": true
+  },
+  {
+    "code": "BQ-SE",
+    "name": "Sint Eustatius",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Oranjestad"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "0535c7db9e3b",
+    "ask_flag": true
   },
   {
     "code": "BR",
@@ -298,7 +460,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "77f6a4401a4f"
+    "flag": "77f6a4401a4f",
+    "ask_flag": true
   },
   {
     "code": "BS",
@@ -311,7 +474,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "4a3b4998f12f"
+    "flag": "4a3b4998f12f",
+    "ask_flag": true
   },
   {
     "code": "BT",
@@ -324,7 +488,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "f5b6b40c6bcd"
+    "flag": "f5b6b40c6bcd",
+    "ask_flag": true
   },
   {
     "code": "BW",
@@ -337,7 +502,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1e89894c45b2"
+    "flag": "1e89894c45b2",
+    "ask_flag": true
   },
   {
     "code": "BY",
@@ -350,7 +516,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b182b12be2ac"
+    "flag": "b182b12be2ac",
+    "ask_flag": true
   },
   {
     "code": "BZ",
@@ -363,7 +530,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "3d0ad22a38fa"
+    "flag": "3d0ad22a38fa",
+    "ask_flag": true
   },
   {
     "code": "CA",
@@ -376,7 +544,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "17d71424b65f"
+    "flag": "17d71424b65f",
+    "ask_flag": true
+  },
+  {
+    "code": "CC",
+    "name": "Cocos (Keeling) Islands",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "capitals": [
+      "West Island"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "933951ea1a9a",
+    "ask_flag": true
   },
   {
     "code": "CD",
@@ -389,7 +572,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "618676ca1450"
+    "flag": "618676ca1450",
+    "ask_flag": true
   },
   {
     "code": "CF",
@@ -402,7 +586,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "e6e08f4e8158"
+    "flag": "e6e08f4e8158",
+    "ask_flag": true
   },
   {
     "code": "CG",
@@ -415,7 +600,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "9041ce6405c1"
+    "flag": "9041ce6405c1",
+    "ask_flag": true
   },
   {
     "code": "CH",
@@ -428,7 +614,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "50ee187ebea9"
+    "flag": "50ee187ebea9",
+    "ask_flag": true
   },
   {
     "code": "CI",
@@ -441,7 +628,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "65a39c038af0"
+    "flag": "65a39c038af0",
+    "ask_flag": true
+  },
+  {
+    "code": "CK",
+    "name": "Cook Islands",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capitals": [
+      "Avarua"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "1fd16c6cae72",
+    "ask_flag": true
   },
   {
     "code": "CL",
@@ -454,7 +656,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "67ffbc0771fe"
+    "flag": "67ffbc0771fe",
+    "ask_flag": true
   },
   {
     "code": "CM",
@@ -467,7 +670,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "3bd25ea0b3bd"
+    "flag": "3bd25ea0b3bd",
+    "ask_flag": true
   },
   {
     "code": "CN",
@@ -480,7 +684,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a4c4be4bcd1d"
+    "flag": "a4c4be4bcd1d",
+    "ask_flag": true
   },
   {
     "code": "CO",
@@ -493,7 +698,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "7ad0d4f8996c"
+    "flag": "7ad0d4f8996c",
+    "ask_flag": true
   },
   {
     "code": "CR",
@@ -506,7 +712,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a847dafc2b9b"
+    "flag": "a847dafc2b9b",
+    "ask_flag": true
   },
   {
     "code": "CU",
@@ -519,7 +726,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "0d391110e193"
+    "flag": "0d391110e193",
+    "ask_flag": true
   },
   {
     "code": "CV",
@@ -532,7 +740,36 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "61fb0eca0d07"
+    "flag": "61fb0eca0d07",
+    "ask_flag": true
+  },
+  {
+    "code": "CW",
+    "name": "Curaçao",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Willemstad"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "b48886f07c45",
+    "ask_flag": true
+  },
+  {
+    "code": "CX",
+    "name": "Christmas Island",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "capitals": [
+      "Flying Fish Cove"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "a7d29a88b5bf",
+    "ask_flag": true
   },
   {
     "code": "CY",
@@ -545,7 +782,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "66b48ec91844"
+    "flag": "66b48ec91844",
+    "ask_flag": true
   },
   {
     "code": "CZ",
@@ -558,7 +796,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "36e709738189"
+    "flag": "36e709738189",
+    "ask_flag": true
   },
   {
     "code": "DE",
@@ -571,7 +810,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b376cad8e6d2"
+    "flag": "b376cad8e6d2",
+    "ask_flag": true
   },
   {
     "code": "DJ",
@@ -584,7 +824,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "f0e4240cc3a7"
+    "flag": "f0e4240cc3a7",
+    "ask_flag": true
   },
   {
     "code": "DK",
@@ -597,7 +838,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "0b27e706aca5"
+    "flag": "0b27e706aca5",
+    "ask_flag": true
   },
   {
     "code": "DM",
@@ -610,7 +852,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "d9872b12b042"
+    "flag": "d9872b12b042",
+    "ask_flag": true
   },
   {
     "code": "DO",
@@ -623,7 +866,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1ac9189f0a6d"
+    "flag": "1ac9189f0a6d",
+    "ask_flag": true
   },
   {
     "code": "DZ",
@@ -636,7 +880,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "daa48b558305"
+    "flag": "daa48b558305",
+    "ask_flag": true
   },
   {
     "code": "EC",
@@ -649,7 +894,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "c392fa59281d"
+    "flag": "c392fa59281d",
+    "ask_flag": true
   },
   {
     "code": "EE",
@@ -662,7 +908,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "852cba132fd4"
+    "flag": "852cba132fd4",
+    "ask_flag": true
   },
   {
     "code": "EG",
@@ -675,7 +922,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "68bf64ccebba"
+    "flag": "68bf64ccebba",
+    "ask_flag": true
+  },
+  {
+    "code": "EH",
+    "name": "Western Sahara",
+    "category": "unrecognised",
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "capitals": [
+      "El Aaiún"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "73880e213bc8",
+    "ask_flag": true
   },
   {
     "code": "ER",
@@ -688,7 +950,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "ba6984ee25f0"
+    "flag": "ba6984ee25f0",
+    "ask_flag": true
   },
   {
     "code": "ES",
@@ -701,7 +964,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "cba40ab79e90"
+    "flag": "cba40ab79e90",
+    "ask_flag": true
   },
   {
     "code": "ET",
@@ -714,7 +978,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "843336c7528d"
+    "flag": "843336c7528d",
+    "ask_flag": true
   },
   {
     "code": "FI",
@@ -727,7 +992,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a05e9dbbf7b5"
+    "flag": "a05e9dbbf7b5",
+    "ask_flag": true
   },
   {
     "code": "FJ",
@@ -740,7 +1006,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a11fb357a838"
+    "flag": "a11fb357a838",
+    "ask_flag": true
+  },
+  {
+    "code": "FK",
+    "name": "Falkland Islands",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "South America",
+    "capitals": [
+      "Stanley"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "820d5ebb93f4",
+    "ask_flag": true
   },
   {
     "code": "FM",
@@ -753,7 +1034,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "2c10ed64bf37"
+    "flag": "2c10ed64bf37",
+    "ask_flag": true
+  },
+  {
+    "code": "FO",
+    "name": "Faroe Islands",
+    "category": "dependency",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capitals": [
+      "Tórshavn"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "9fad8ffd9b09",
+    "ask_flag": true
   },
   {
     "code": "FR",
@@ -766,7 +1062,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "4174dd017695"
+    "flag": "4174dd017695",
+    "ask_flag": true
   },
   {
     "code": "GA",
@@ -779,7 +1076,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a24973a5300f"
+    "flag": "a24973a5300f",
+    "ask_flag": true
   },
   {
     "code": "GB",
@@ -792,7 +1090,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "45b9ae8c598a"
+    "flag": "45b9ae8c598a",
+    "ask_flag": true
   },
   {
     "code": "GD",
@@ -805,7 +1104,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "32c57a2d0751"
+    "flag": "32c57a2d0751",
+    "ask_flag": true
   },
   {
     "code": "GE",
@@ -818,7 +1118,36 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "96367fc50798"
+    "flag": "96367fc50798",
+    "ask_flag": true
+  },
+  {
+    "code": "GF",
+    "name": "French Guiana",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "South America",
+    "capitals": [
+      "Cayenne"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4174dd017695",
+    "ask_flag": false
+  },
+  {
+    "code": "GG",
+    "name": "Guernsey",
+    "category": "dependency",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capitals": [
+      "Saint Peter Port"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "8525b77175b4",
+    "ask_flag": true
   },
   {
     "code": "GH",
@@ -831,7 +1160,36 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "2b20c9ba3a3d"
+    "flag": "2b20c9ba3a3d",
+    "ask_flag": true
+  },
+  {
+    "code": "GI",
+    "name": "Gibraltar",
+    "category": "dependency",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capitals": [
+      "Gibraltar"
+    ],
+    "ask_capital": false,
+    "ask_capital_daily": false,
+    "flag": "1d7b0f8173ed",
+    "ask_flag": true
+  },
+  {
+    "code": "GL",
+    "name": "Greenland",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "North America",
+    "capitals": [
+      "Nuuk"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "3bbceb8f4e4b",
+    "ask_flag": true
   },
   {
     "code": "GM",
@@ -844,7 +1202,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "da6a1c7fc093"
+    "flag": "da6a1c7fc093",
+    "ask_flag": true
   },
   {
     "code": "GN",
@@ -857,7 +1216,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "3e2821c26e6b"
+    "flag": "3e2821c26e6b",
+    "ask_flag": true
+  },
+  {
+    "code": "GP",
+    "name": "Guadeloupe",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Basse-Terre"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4174dd017695",
+    "ask_flag": false
   },
   {
     "code": "GQ",
@@ -870,7 +1244,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "952728bbe7a1"
+    "flag": "952728bbe7a1",
+    "ask_flag": true
   },
   {
     "code": "GR",
@@ -883,7 +1258,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "47c9fca65240"
+    "flag": "47c9fca65240",
+    "ask_flag": true
   },
   {
     "code": "GT",
@@ -896,7 +1272,22 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "eafdf3403adf"
+    "flag": "eafdf3403adf",
+    "ask_flag": true
+  },
+  {
+    "code": "GU",
+    "name": "Guam",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capitals": [
+      "Hagåtña"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "b267bb149f75",
+    "ask_flag": true
   },
   {
     "code": "GW",
@@ -909,7 +1300,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "0f8f449609cb"
+    "flag": "0f8f449609cb",
+    "ask_flag": true
   },
   {
     "code": "GY",
@@ -922,7 +1314,20 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "7f3561cc3b99"
+    "flag": "7f3561cc3b99",
+    "ask_flag": true
+  },
+  {
+    "code": "HK",
+    "name": "Hong Kong",
+    "category": "dependency",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capitals": [],
+    "ask_capital": false,
+    "ask_capital_daily": false,
+    "flag": "7b8cf3cc163f",
+    "ask_flag": true
   },
   {
     "code": "HN",
@@ -935,7 +1340,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "3246484ff32f"
+    "flag": "3246484ff32f",
+    "ask_flag": true
   },
   {
     "code": "HR",
@@ -948,7 +1354,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "8f5f00ff711d"
+    "flag": "8f5f00ff711d",
+    "ask_flag": true
   },
   {
     "code": "HT",
@@ -961,7 +1368,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1b3bee2753e3"
+    "flag": "1b3bee2753e3",
+    "ask_flag": true
   },
   {
     "code": "HU",
@@ -974,7 +1382,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "29395b24bb98"
+    "flag": "29395b24bb98",
+    "ask_flag": true
   },
   {
     "code": "ID",
@@ -987,7 +1396,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "9f2492a07a7b"
+    "flag": "9f2492a07a7b",
+    "ask_flag": true
   },
   {
     "code": "IE",
@@ -1000,7 +1410,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1efd2e4066ca"
+    "flag": "1efd2e4066ca",
+    "ask_flag": true
   },
   {
     "code": "IL",
@@ -1013,7 +1424,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": false,
-    "flag": "68a666e06728"
+    "flag": "68a666e06728",
+    "ask_flag": true
+  },
+  {
+    "code": "IM",
+    "name": "Isle of Man",
+    "category": "dependency",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capitals": [
+      "Douglas"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "dff482a03c7b",
+    "ask_flag": true
   },
   {
     "code": "IN",
@@ -1026,7 +1452,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "656dc8ec20b0"
+    "flag": "656dc8ec20b0",
+    "ask_flag": true
   },
   {
     "code": "IQ",
@@ -1039,7 +1466,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "9e036b1911fe"
+    "flag": "9e036b1911fe",
+    "ask_flag": true
   },
   {
     "code": "IR",
@@ -1052,7 +1480,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "3129aa1f6bdb"
+    "flag": "3129aa1f6bdb",
+    "ask_flag": true
   },
   {
     "code": "IS",
@@ -1065,7 +1494,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "03580d575b74"
+    "flag": "03580d575b74",
+    "ask_flag": true
   },
   {
     "code": "IT",
@@ -1078,7 +1508,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a89ee101d2c5"
+    "flag": "a89ee101d2c5",
+    "ask_flag": true
+  },
+  {
+    "code": "JE",
+    "name": "Jersey",
+    "category": "dependency",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capitals": [
+      "Saint Helier"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "ea47da7b37ae",
+    "ask_flag": true
   },
   {
     "code": "JM",
@@ -1091,7 +1536,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "178dc7d44e06"
+    "flag": "178dc7d44e06",
+    "ask_flag": true
   },
   {
     "code": "JO",
@@ -1104,7 +1550,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1ea9035b2d04"
+    "flag": "1ea9035b2d04",
+    "ask_flag": true
   },
   {
     "code": "JP",
@@ -1117,7 +1564,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b0a7b22f7dab"
+    "flag": "b0a7b22f7dab",
+    "ask_flag": true
   },
   {
     "code": "KE",
@@ -1130,7 +1578,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "2a7ad149daab"
+    "flag": "2a7ad149daab",
+    "ask_flag": true
   },
   {
     "code": "KG",
@@ -1143,7 +1592,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "8bc3ec0c148e"
+    "flag": "8bc3ec0c148e",
+    "ask_flag": true
   },
   {
     "code": "KH",
@@ -1156,7 +1606,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "1035bee6412b"
+    "flag": "1035bee6412b",
+    "ask_flag": true
   },
   {
     "code": "KI",
@@ -1169,7 +1620,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "d94ff08f1008"
+    "flag": "d94ff08f1008",
+    "ask_flag": true
   },
   {
     "code": "KM",
@@ -1182,7 +1634,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "11986ad60aeb"
+    "flag": "11986ad60aeb",
+    "ask_flag": true
   },
   {
     "code": "KN",
@@ -1195,7 +1648,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b41062288258"
+    "flag": "b41062288258",
+    "ask_flag": true
   },
   {
     "code": "KP",
@@ -1208,7 +1662,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "c02f070b43ce"
+    "flag": "c02f070b43ce",
+    "ask_flag": true
   },
   {
     "code": "KR",
@@ -1221,7 +1676,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "bf68f40775bb"
+    "flag": "bf68f40775bb",
+    "ask_flag": true
   },
   {
     "code": "KW",
@@ -1234,7 +1690,22 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "29588ae4e42d"
+    "flag": "29588ae4e42d",
+    "ask_flag": true
+  },
+  {
+    "code": "KY",
+    "name": "Cayman Islands",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "George Town"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "298671effafc",
+    "ask_flag": true
   },
   {
     "code": "KZ",
@@ -1247,7 +1718,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "c8a51ee52541"
+    "flag": "c8a51ee52541",
+    "ask_flag": true
   },
   {
     "code": "LA",
@@ -1260,7 +1732,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "44fd192e765d"
+    "flag": "44fd192e765d",
+    "ask_flag": true
   },
   {
     "code": "LB",
@@ -1273,7 +1746,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "554a7b45e118"
+    "flag": "554a7b45e118",
+    "ask_flag": true
   },
   {
     "code": "LC",
@@ -1286,7 +1760,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b9e7749f5d99"
+    "flag": "b9e7749f5d99",
+    "ask_flag": true
   },
   {
     "code": "LI",
@@ -1299,7 +1774,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "34c96440a77c"
+    "flag": "34c96440a77c",
+    "ask_flag": true
   },
   {
     "code": "LK",
@@ -1313,7 +1789,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a93a42f0eace"
+    "flag": "a93a42f0eace",
+    "ask_flag": true
   },
   {
     "code": "LR",
@@ -1326,7 +1803,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "842dd580e136"
+    "flag": "842dd580e136",
+    "ask_flag": true
   },
   {
     "code": "LS",
@@ -1339,7 +1817,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "ea9f0edc73bc"
+    "flag": "ea9f0edc73bc",
+    "ask_flag": true
   },
   {
     "code": "LT",
@@ -1352,7 +1831,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "523dfe70ed7a"
+    "flag": "523dfe70ed7a",
+    "ask_flag": true
   },
   {
     "code": "LU",
@@ -1365,7 +1845,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "2f9e96943c1f"
+    "flag": "2f9e96943c1f",
+    "ask_flag": true
   },
   {
     "code": "LV",
@@ -1378,7 +1859,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "93ebf7f878ce"
+    "flag": "93ebf7f878ce",
+    "ask_flag": true
   },
   {
     "code": "LY",
@@ -1391,7 +1873,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "df5eeabd0c5c"
+    "flag": "df5eeabd0c5c",
+    "ask_flag": true
   },
   {
     "code": "MA",
@@ -1404,7 +1887,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "3edee563a20e"
+    "flag": "3edee563a20e",
+    "ask_flag": true
   },
   {
     "code": "MC",
@@ -1417,7 +1901,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "7a6ecf626103"
+    "flag": "7a6ecf626103",
+    "ask_flag": true
   },
   {
     "code": "MD",
@@ -1430,7 +1915,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "903607e17278"
+    "flag": "903607e17278",
+    "ask_flag": true
   },
   {
     "code": "ME",
@@ -1443,7 +1929,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "87141eeb506f"
+    "flag": "87141eeb506f",
+    "ask_flag": true
+  },
+  {
+    "code": "MF",
+    "name": "Saint Martin (French side)",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Marigot"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4174dd017695",
+    "ask_flag": false
   },
   {
     "code": "MG",
@@ -1456,7 +1957,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "d8c6bfc63103"
+    "flag": "d8c6bfc63103",
+    "ask_flag": true
   },
   {
     "code": "MH",
@@ -1469,7 +1971,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "448c91601efb"
+    "flag": "448c91601efb",
+    "ask_flag": true
   },
   {
     "code": "MK",
@@ -1482,7 +1985,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "59357f5577a6"
+    "flag": "59357f5577a6",
+    "ask_flag": true
   },
   {
     "code": "ML",
@@ -1495,7 +1999,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "c9a1dfd11504"
+    "flag": "c9a1dfd11504",
+    "ask_flag": true
   },
   {
     "code": "MM",
@@ -1508,7 +2013,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "ef233003ec82"
+    "flag": "ef233003ec82",
+    "ask_flag": true
   },
   {
     "code": "MN",
@@ -1521,7 +2027,48 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b1d225fc55c4"
+    "flag": "b1d225fc55c4",
+    "ask_flag": true
+  },
+  {
+    "code": "MO",
+    "name": "Macau",
+    "category": "dependency",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capitals": [],
+    "ask_capital": false,
+    "ask_capital_daily": false,
+    "flag": "e976ded2818f",
+    "ask_flag": true
+  },
+  {
+    "code": "MP",
+    "name": "Northern Mariana Islands",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capitals": [
+      "Saipan"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4a63e00f90cb",
+    "ask_flag": true
+  },
+  {
+    "code": "MQ",
+    "name": "Martinique",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Fort-de-France"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "f3297e3a76b6",
+    "ask_flag": true
   },
   {
     "code": "MR",
@@ -1534,7 +2081,23 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "0572255ef97b"
+    "flag": "0572255ef97b",
+    "ask_flag": true
+  },
+  {
+    "code": "MS",
+    "name": "Montserrat",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Plymouth",
+      "Brades"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "e35f01634a77",
+    "ask_flag": true
   },
   {
     "code": "MT",
@@ -1547,7 +2110,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "77e7e4998afd"
+    "flag": "77e7e4998afd",
+    "ask_flag": true
   },
   {
     "code": "MU",
@@ -1560,7 +2124,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "5aaac9eff0db"
+    "flag": "5aaac9eff0db",
+    "ask_flag": true
   },
   {
     "code": "MV",
@@ -1573,7 +2138,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "bf17a0852fb0"
+    "flag": "bf17a0852fb0",
+    "ask_flag": true
   },
   {
     "code": "MW",
@@ -1586,7 +2152,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "0f7f7548acfa"
+    "flag": "0f7f7548acfa",
+    "ask_flag": true
   },
   {
     "code": "MX",
@@ -1599,7 +2166,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "9ccc446a7f1e"
+    "flag": "9ccc446a7f1e",
+    "ask_flag": true
   },
   {
     "code": "MY",
@@ -1613,7 +2181,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "917f102ca603"
+    "flag": "917f102ca603",
+    "ask_flag": true
   },
   {
     "code": "MZ",
@@ -1626,7 +2195,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "9dd8ee4d68e2"
+    "flag": "9dd8ee4d68e2",
+    "ask_flag": true
   },
   {
     "code": "NA",
@@ -1639,7 +2209,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a910d6271391"
+    "flag": "a910d6271391",
+    "ask_flag": true
+  },
+  {
+    "code": "NC",
+    "name": "New Caledonia",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "capitals": [
+      "Nouméa"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "f5378e8ef325",
+    "ask_flag": true
   },
   {
     "code": "NE",
@@ -1652,7 +2237,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "337aae653531"
+    "flag": "337aae653531",
+    "ask_flag": true
+  },
+  {
+    "code": "NF",
+    "name": "Norfolk Island",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "capitals": [
+      "Kingston"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "28adea048e4c",
+    "ask_flag": true
   },
   {
     "code": "NG",
@@ -1665,7 +2265,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "cb9b2fbb4260"
+    "flag": "cb9b2fbb4260",
+    "ask_flag": true
   },
   {
     "code": "NI",
@@ -1678,7 +2279,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "bb748eecfd39"
+    "flag": "bb748eecfd39",
+    "ask_flag": true
   },
   {
     "code": "NL",
@@ -1691,7 +2293,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "da3e9f0437dc"
+    "flag": "da3e9f0437dc",
+    "ask_flag": true
   },
   {
     "code": "NO",
@@ -1704,7 +2307,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b0d6c0f3c3af"
+    "flag": "b0d6c0f3c3af",
+    "ask_flag": true
   },
   {
     "code": "NP",
@@ -1717,7 +2321,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "8e24ba58a0bf"
+    "flag": "8e24ba58a0bf",
+    "ask_flag": true
   },
   {
     "code": "NR",
@@ -1730,7 +2335,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "bdf9927312b7"
+    "flag": "bdf9927312b7",
+    "ask_flag": true
+  },
+  {
+    "code": "NU",
+    "name": "Niue",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capitals": [
+      "Alofi"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "b503fdb5c973",
+    "ask_flag": true
   },
   {
     "code": "NZ",
@@ -1743,7 +2363,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "9b14b93e3322"
+    "flag": "9b14b93e3322",
+    "ask_flag": true
   },
   {
     "code": "OM",
@@ -1756,7 +2377,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "61f530e46475"
+    "flag": "61f530e46475",
+    "ask_flag": true
   },
   {
     "code": "PA",
@@ -1769,7 +2391,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "67fe5d427b5d"
+    "flag": "67fe5d427b5d",
+    "ask_flag": true
   },
   {
     "code": "PE",
@@ -1782,7 +2405,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "42d2f8e9e8fc"
+    "flag": "42d2f8e9e8fc",
+    "ask_flag": true
+  },
+  {
+    "code": "PF",
+    "name": "French Polynesia",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capitals": [
+      "Papeete"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "2404849b57cf",
+    "ask_flag": true
   },
   {
     "code": "PG",
@@ -1795,7 +2433,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "eb08133ba8b7"
+    "flag": "eb08133ba8b7",
+    "ask_flag": true
   },
   {
     "code": "PH",
@@ -1808,7 +2447,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "0d78d74612f1"
+    "flag": "0d78d74612f1",
+    "ask_flag": true
   },
   {
     "code": "PK",
@@ -1821,7 +2461,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "d45a23a5e8c5"
+    "flag": "d45a23a5e8c5",
+    "ask_flag": true
   },
   {
     "code": "PL",
@@ -1834,7 +2475,50 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "ed0aba1cd768"
+    "flag": "ed0aba1cd768",
+    "ask_flag": true
+  },
+  {
+    "code": "PM",
+    "name": "Saint Pierre and Miquelon",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "North America",
+    "capitals": [
+      "Saint-Pierre"
+    ],
+    "ask_capital": false,
+    "ask_capital_daily": false,
+    "flag": "4174dd017695",
+    "ask_flag": false
+  },
+  {
+    "code": "PN",
+    "name": "Pitcairn Islands",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capitals": [
+      "Adamstown"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "566be9d2617b",
+    "ask_flag": true
+  },
+  {
+    "code": "PR",
+    "name": "Puerto Rico",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "San Juan"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "ca066adc967a",
+    "ask_flag": true
   },
   {
     "code": "PS",
@@ -1848,7 +2532,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": false,
-    "flag": "4589f8b263d0"
+    "flag": "4589f8b263d0",
+    "ask_flag": true
   },
   {
     "code": "PT",
@@ -1861,7 +2546,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "3b6ec71b354a"
+    "flag": "3b6ec71b354a",
+    "ask_flag": true
   },
   {
     "code": "PW",
@@ -1874,7 +2560,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "81e70e95aabb"
+    "flag": "81e70e95aabb",
+    "ask_flag": true
   },
   {
     "code": "PY",
@@ -1887,7 +2574,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "5315c694b92c"
+    "flag": "5315c694b92c",
+    "ask_flag": true
   },
   {
     "code": "QA",
@@ -1900,7 +2588,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "808ec3b51a49"
+    "flag": "808ec3b51a49",
+    "ask_flag": true
+  },
+  {
+    "code": "RE",
+    "name": "Réunion",
+    "category": "dependency",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "capitals": [
+      "Saint-Denis"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4174dd017695",
+    "ask_flag": false
   },
   {
     "code": "RO",
@@ -1913,7 +2616,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "60c3682de344"
+    "flag": "60c3682de344",
+    "ask_flag": true
   },
   {
     "code": "RS",
@@ -1926,7 +2630,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "abb5b5bcf57c"
+    "flag": "abb5b5bcf57c",
+    "ask_flag": true
   },
   {
     "code": "RU",
@@ -1939,7 +2644,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b093bde2fba4"
+    "flag": "b093bde2fba4",
+    "ask_flag": true
   },
   {
     "code": "RW",
@@ -1952,7 +2658,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "c9af5fa5026b"
+    "flag": "c9af5fa5026b",
+    "ask_flag": true
   },
   {
     "code": "SA",
@@ -1965,7 +2672,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "cdc436118475"
+    "flag": "cdc436118475",
+    "ask_flag": true
   },
   {
     "code": "SB",
@@ -1978,7 +2686,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "c1d33c2aff9e"
+    "flag": "c1d33c2aff9e",
+    "ask_flag": true
   },
   {
     "code": "SC",
@@ -1991,7 +2700,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "66e9acce52eb"
+    "flag": "66e9acce52eb",
+    "ask_flag": true
   },
   {
     "code": "SD",
@@ -2004,7 +2714,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "4ecb87363a1e"
+    "flag": "4ecb87363a1e",
+    "ask_flag": true
   },
   {
     "code": "SE",
@@ -2017,7 +2728,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "e4beed0d1dce"
+    "flag": "e4beed0d1dce",
+    "ask_flag": true
   },
   {
     "code": "SG",
@@ -2030,7 +2742,22 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "9f1ce9bc282d"
+    "flag": "9f1ce9bc282d",
+    "ask_flag": true
+  },
+  {
+    "code": "SH",
+    "name": "Saint Helena",
+    "category": "dependency",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "capitals": [
+      "Jamestown"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4eb275f9cdf2",
+    "ask_flag": true
   },
   {
     "code": "SI",
@@ -2043,7 +2770,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "38c8c8f8f287"
+    "flag": "38c8c8f8f287",
+    "ask_flag": true
+  },
+  {
+    "code": "SJ",
+    "name": "Svalbard",
+    "category": "dependency",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capitals": [
+      "Longyearbyen"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "b0d6c0f3c3af",
+    "ask_flag": false
   },
   {
     "code": "SK",
@@ -2056,7 +2798,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "66a76d7a4122"
+    "flag": "66a76d7a4122",
+    "ask_flag": true
   },
   {
     "code": "SL",
@@ -2069,7 +2812,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "8625c2e25f93"
+    "flag": "8625c2e25f93",
+    "ask_flag": true
   },
   {
     "code": "SM",
@@ -2082,7 +2826,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "19b81f4a3239"
+    "flag": "19b81f4a3239",
+    "ask_flag": true
   },
   {
     "code": "SN",
@@ -2095,7 +2840,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "6a08b782a3a3"
+    "flag": "6a08b782a3a3",
+    "ask_flag": true
   },
   {
     "code": "SO",
@@ -2108,7 +2854,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "0a368865aae7"
+    "flag": "0a368865aae7",
+    "ask_flag": true
   },
   {
     "code": "SR",
@@ -2121,7 +2868,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "65ab3793caba"
+    "flag": "65ab3793caba",
+    "ask_flag": true
   },
   {
     "code": "SS",
@@ -2134,7 +2882,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "f9f2d9e439a4"
+    "flag": "f9f2d9e439a4",
+    "ask_flag": true
   },
   {
     "code": "ST",
@@ -2147,7 +2896,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "45acc1f1e35f"
+    "flag": "45acc1f1e35f",
+    "ask_flag": true
   },
   {
     "code": "SV",
@@ -2160,7 +2910,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "cdcdc219120f"
+    "flag": "cdcdc219120f",
+    "ask_flag": true
+  },
+  {
+    "code": "SX",
+    "name": "Sint Maarten (Dutch side)",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Philipsburg"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "601bc0f42e4c",
+    "ask_flag": true
   },
   {
     "code": "SY",
@@ -2173,7 +2938,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "a1423c6669bb"
+    "flag": "a1423c6669bb",
+    "ask_flag": true
   },
   {
     "code": "SZ",
@@ -2187,7 +2953,36 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "067c08a4d4b3"
+    "flag": "067c08a4d4b3",
+    "ask_flag": true
+  },
+  {
+    "code": "TA",
+    "name": "Tristan da Cunha",
+    "category": "dependency",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "capitals": [
+      "Edinburgh of the Seven Seas"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "731e5802b3ac",
+    "ask_flag": true
+  },
+  {
+    "code": "TC",
+    "name": "Turks and Caicos Islands",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Cockburn Town"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "e4af69892585",
+    "ask_flag": true
   },
   {
     "code": "TD",
@@ -2200,7 +2995,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "631af88e2744"
+    "flag": "631af88e2744",
+    "ask_flag": true
   },
   {
     "code": "TG",
@@ -2213,7 +3009,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "cddb593f924c"
+    "flag": "cddb593f924c",
+    "ask_flag": true
   },
   {
     "code": "TH",
@@ -2226,7 +3023,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "c58cde803015"
+    "flag": "c58cde803015",
+    "ask_flag": true
   },
   {
     "code": "TJ",
@@ -2239,7 +3037,20 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "5b77b2ba9dac"
+    "flag": "5b77b2ba9dac",
+    "ask_flag": true
+  },
+  {
+    "code": "TK",
+    "name": "Tokelau",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capitals": [],
+    "ask_capital": false,
+    "ask_capital_daily": false,
+    "flag": "8c77a03eee3f",
+    "ask_flag": true
   },
   {
     "code": "TL",
@@ -2252,7 +3063,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "0d9bc09fc13e"
+    "flag": "0d9bc09fc13e",
+    "ask_flag": true
   },
   {
     "code": "TM",
@@ -2265,7 +3077,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "fc157e8568bf"
+    "flag": "fc157e8568bf",
+    "ask_flag": true
   },
   {
     "code": "TN",
@@ -2278,7 +3091,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "ec9d174fddd0"
+    "flag": "ec9d174fddd0",
+    "ask_flag": true
   },
   {
     "code": "TO",
@@ -2291,7 +3105,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "56bcd2d92ff3"
+    "flag": "56bcd2d92ff3",
+    "ask_flag": true
   },
   {
     "code": "TR",
@@ -2304,7 +3119,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "80810464eb01"
+    "flag": "80810464eb01",
+    "ask_flag": true
   },
   {
     "code": "TT",
@@ -2317,7 +3133,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "86ccc421e2a8"
+    "flag": "86ccc421e2a8",
+    "ask_flag": true
   },
   {
     "code": "TV",
@@ -2330,7 +3147,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b8c505ff8c28"
+    "flag": "b8c505ff8c28",
+    "ask_flag": true
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "category": "unrecognised",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capitals": [
+      "Taipei"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "f6377c9b794c",
+    "ask_flag": true
   },
   {
     "code": "TZ",
@@ -2343,7 +3175,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "01afb95e5bb5"
+    "flag": "01afb95e5bb5",
+    "ask_flag": true
   },
   {
     "code": "UA",
@@ -2356,7 +3189,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "7822f52b4f10"
+    "flag": "7822f52b4f10",
+    "ask_flag": true
   },
   {
     "code": "UG",
@@ -2369,7 +3203,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "5ae34879593f"
+    "flag": "5ae34879593f",
+    "ask_flag": true
   },
   {
     "code": "US",
@@ -2382,7 +3217,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "f65d9a6428fd"
+    "flag": "f65d9a6428fd",
+    "ask_flag": true
   },
   {
     "code": "UY",
@@ -2395,7 +3231,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "26ed8979ef5a"
+    "flag": "26ed8979ef5a",
+    "ask_flag": true
   },
   {
     "code": "UZ",
@@ -2408,7 +3245,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "d3fbc9709644"
+    "flag": "d3fbc9709644",
+    "ask_flag": true
   },
   {
     "code": "VA",
@@ -2421,7 +3259,8 @@
     ],
     "ask_capital": false,
     "ask_capital_daily": false,
-    "flag": "008e022e052d"
+    "flag": "008e022e052d",
+    "ask_flag": true
   },
   {
     "code": "VC",
@@ -2434,7 +3273,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "4ce410ec8eaa"
+    "flag": "4ce410ec8eaa",
+    "ask_flag": true
   },
   {
     "code": "VE",
@@ -2447,7 +3287,36 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "8af8691f392e"
+    "flag": "8af8691f392e",
+    "ask_flag": true
+  },
+  {
+    "code": "VG",
+    "name": "British Virgin Islands",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Road Town"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "01ab55d8654a",
+    "ask_flag": true
+  },
+  {
+    "code": "VI",
+    "name": "United States Virgin Islands",
+    "category": "dependency",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capitals": [
+      "Charlotte Amalie"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "20dfecf6d95c",
+    "ask_flag": true
   },
   {
     "code": "VN",
@@ -2460,7 +3329,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "2ceabec47d5c"
+    "flag": "2ceabec47d5c",
+    "ask_flag": true
   },
   {
     "code": "VU",
@@ -2473,7 +3343,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "c248e472d815"
+    "flag": "c248e472d815",
+    "ask_flag": true
+  },
+  {
+    "code": "WF",
+    "name": "Wallis and Futuna",
+    "category": "dependency",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capitals": [
+      "Mata-Utu"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4174dd017695",
+    "ask_flag": false
   },
   {
     "code": "WS",
@@ -2486,7 +3371,92 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "b592d57edc94"
+    "flag": "b592d57edc94",
+    "ask_flag": true
+  },
+  {
+    "code": "XAB",
+    "name": "Abkhazia",
+    "category": "unrecognised",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capitals": [
+      "Sukhumi"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "197098212d4b",
+    "ask_flag": true
+  },
+  {
+    "code": "XK",
+    "name": "Kosovo",
+    "category": "unrecognised",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "capitals": [
+      "Pristina"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "097bc8858a2a",
+    "ask_flag": true
+  },
+  {
+    "code": "XNC",
+    "name": "Northern Cyprus",
+    "category": "unrecognised",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capitals": [
+      "North Nicosia"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "2869bddb1623",
+    "ask_flag": true
+  },
+  {
+    "code": "XSL",
+    "name": "Somaliland",
+    "category": "unrecognised",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "capitals": [
+      "Hargeisa"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "d4380a8a5002",
+    "ask_flag": true
+  },
+  {
+    "code": "XSO",
+    "name": "South Ossetia",
+    "category": "unrecognised",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capitals": [
+      "Tskhinvali"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "760022eae751",
+    "ask_flag": true
+  },
+  {
+    "code": "XTR",
+    "name": "Transnistria",
+    "category": "unrecognised",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capitals": [
+      "Tiraspol"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "6d9f7ad6cb81",
+    "ask_flag": true
   },
   {
     "code": "YE",
@@ -2500,7 +3470,22 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "111a0aee0301"
+    "flag": "111a0aee0301",
+    "ask_flag": true
+  },
+  {
+    "code": "YT",
+    "name": "Mayotte",
+    "category": "dependency",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "capitals": [
+      "Mamoudzou"
+    ],
+    "ask_capital": true,
+    "ask_capital_daily": false,
+    "flag": "4174dd017695",
+    "ask_flag": false
   },
   {
     "code": "ZA",
@@ -2515,7 +3500,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "027ace840ce5"
+    "flag": "027ace840ce5",
+    "ask_flag": true
   },
   {
     "code": "ZM",
@@ -2528,7 +3514,8 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "696708413f41"
+    "flag": "696708413f41",
+    "ask_flag": true
   },
   {
     "code": "ZW",
@@ -2541,6 +3528,7 @@
     ],
     "ask_capital": true,
     "ask_capital_daily": true,
-    "flag": "42ae3f317762"
+    "flag": "42ae3f317762",
+    "ask_flag": true
   }
 ]

@@ -11,14 +11,17 @@ export default function Credits() {
         <a href="https://opendatacommons.org/licenses/odbl/1-0/">
           Open Database License (ODbL) 1.0
         </a>
-        . We changed it: we keep our own list and categories. You can{' '}
+        . We changed it: we keep our own list and categories, and corrected some names and
+        capitals. You can{' '}
         <a href="/api/places">download our version</a> under the same licence.
       </p>
 
       <h2>Flags</h2>
       <p>
         From <a href="https://github.com/lipis/flag-icons">flag-icons</a> by Panayiotis
-        Lipiridis, under the <a href="/flags/LICENSE.txt">MIT licence</a>.
+        Lipiridis, under the <a href="/flags/LICENSE.txt">MIT licence</a>. The flags of Abkhazia,
+        Northern Cyprus, Somaliland, South Ossetia and Transnistria are public domain
+        files from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.
       </p>
     </>
   )

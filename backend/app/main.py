@@ -33,6 +33,7 @@ class PlaceOut(BaseModel):
     capitals: list[str]
     ask_capital: bool
     flag: str
+    ask_flag: bool
 
 
 @app.get("/api/health")

@@ -1,4 +1,5 @@
 import re
+from collections import Counter
 
 import pytest
 from sqlalchemy import select
@@ -13,17 +14,18 @@ def all_rows(session):
     return session.execute(query).all()
 
 
-def test_loads_the_195_sovereign_states(session):
+def test_loads_every_category(session):
     load_places(session, read_places())
 
     rows = all_rows(session)
-    assert len(rows) == 195
-    assert {row.category for row in rows} == {"sovereign"}
-    assert {"PS", "VA"} <= {row.code for row in rows}  # the two UN observers
+    categories = Counter(row.category for row in rows)
+    assert categories == {"sovereign": 195, "dependency": 49, "unrecognised": 8}
+    sovereign = {row.code for row in rows if row.category == "sovereign"}
+    assert {"PS", "VA"} <= sovereign  # the two UN observers
 
 
 def test_loading_twice_changes_nothing(session):
-    assert load_places(session, read_places()) == 195
+    assert load_places(session, read_places()) == 252
     first = all_rows(session)
 
     assert load_places(session, read_places()) == 0
@@ -61,7 +63,8 @@ def capitals_of(session, code):
 def test_capitals_follow_the_file(session):
     places = read_places()
     load_places(session, places)
-    assert load_capitals(session, places) == 195
+    with_capital = [place for place in places if place["capitals"]]
+    assert load_capitals(session, places) == len(with_capital)
     assert capitals_of(session, "ZA") == ["Pretoria", "Cape Town", "Bloemfontein"]
     assert load_capitals(session, places) == 0
 
@@ -74,15 +77,28 @@ def test_capitals_follow_the_file(session):
 # As in Kuwait and Kuwait City.
 # fmt: off
 NAME_GIVES_IT_AWAY = [
-    "AD", "DJ", "GT", "GW", "KW", "LU", "MC", "MX", "PA", "SG", "SM", "ST", "TN", "VA",
+    "AD", "DJ", "GI", "GT", "GW", "KW", "LU", "MC", "MX", "PA", "PM", "SG", "SM", "ST",
+    "TN", "VA",
 ]
 # fmt: on
 
 
 def test_which_capitals_are_asked():
     places = read_places()
-    never = {place["code"] for place in places if not place["ask_capital"]}
-    not_daily = {place["code"] for place in places if not place["ask_capital_daily"]}
+    sovereign = {p["code"] for p in places if p["category"] == "sovereign"}
+    never = {p["code"] for p in places if not p["ask_capital"]}
+    daily = {p["code"] for p in places if p["ask_capital_daily"]}
 
-    assert never == set(NAME_GIVES_IT_AWAY)
-    assert not_daily == never | {"IL", "PS"}
+    no_capital = {"HK", "MO", "TK"}
+    assert never == set(NAME_GIVES_IT_AWAY) | no_capital
+    assert daily == sovereign - never - {"IL", "PS"}
+
+
+def test_a_shared_flag_is_only_asked_for_the_country():
+    places = {place["code"]: place for place in read_places()}
+
+    assert places["RE"]["flag"] == places["FR"]["flag"]
+    assert places["FR"]["ask_flag"]
+    assert not places["RE"]["ask_flag"]
+    asked = [place["flag"] for place in places.values() if place["ask_flag"]]
+    assert len(asked) == len(set(asked))
