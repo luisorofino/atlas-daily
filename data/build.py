@@ -28,8 +28,15 @@ FLAG_URL = f"{RAW}/lipis/flag-icons/{FLAGS_COMMIT}/flags/4x3/{{}}.svg"
 
 ROOT = Path(__file__).resolve().parent.parent
 MANUAL_FILE = ROOT / "data" / "places.toml"
+SIMILAR_FILE = ROOT / "data" / "similar.toml"
 MANUAL_FLAGS_DIR = ROOT / "data" / "flags"
 PLACES_FILE = ROOT / "backend" / "data" / "places.json"
+# The same file twice: the backend and the frontend are built separately, and neither
+# sees the folder of the other.
+SIMILAR_COPIES = [
+    ROOT / "backend" / "data" / "similar.json",
+    ROOT / "frontend" / "src" / "similar.json",
+]
 FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
 
 # What describes a place, in the order it is written to the file.
@@ -137,6 +144,18 @@ def check_shortcuts(places: list[dict]) -> None:
             sys.exit(f"{code} has capital_shortcuts but no capital")
 
 
+def check_similar(similar: dict[str, list[list[str]]], codes: list[str]) -> None:
+    for name, groups in similar.items():
+        if unknown := {code for group in groups for code in group} - set(codes):
+            sys.exit(f"{name} in similar.toml has unknown codes: {sorted(unknown)}")
+
+
+def write_json(file: Path, data: object) -> None:
+    file.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    file.write_bytes(text.encode("utf-8"))
+
+
 def check_safe(svg: str, code: str) -> None:
     """Refuse an SVG that could run code or load something from elsewhere."""
     problems = []
@@ -191,6 +210,8 @@ def main() -> None:
     places = build_places(json.loads(download(COUNTRIES_URL)), manual)
     check_shortcuts(places)
     codes = [place["code"] for place in places]
+    similar = tomllib.loads(SIMILAR_FILE.read_text(encoding="utf-8"))
+    check_similar(similar, codes)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         svgs = pool.map(read_flag, places)
@@ -219,9 +240,9 @@ def main() -> None:
     for name, svg in flags.items():
         (FLAGS_DIR / f"{name}.svg").write_bytes(svg.encode("utf-8"))
 
-    PLACES_FILE.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(places, indent=2, ensure_ascii=False) + "\n"
-    PLACES_FILE.write_bytes(text.encode("utf-8"))
+    write_json(PLACES_FILE, places)
+    for copy in SIMILAR_COPIES:
+        write_json(copy, similar)
     print(f"Wrote {len(places)} places and {len(flags)} flags")
 
 

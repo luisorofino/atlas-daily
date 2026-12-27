@@ -23,6 +23,8 @@ ALLOWED = {
     "capitals": "SELECT",
     "users": "SELECT, INSERT, UPDATE",
     "sessions": "SELECT, INSERT, DELETE",
+    "daily_sets": "SELECT, INSERT",
+    "daily_questions": "SELECT, INSERT",
 }
 
 

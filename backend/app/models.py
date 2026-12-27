@@ -1,9 +1,10 @@
 """The database tables."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
     CheckConstraint,
+    Date,
     DateTime,
     ForeignKey,
     Index,
@@ -94,3 +95,36 @@ class LoginSession(Base):
         ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class DailySet(Base):
+    """The questions of one challenge on one day, the same for every player."""
+
+    __tablename__ = "daily_sets"
+    # The database itself refuses a second set for the same day.
+    __table_args__ = (UniqueConstraint("challenge", "day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    challenge: Mapped[str] = mapped_column(Text)  # a slug from challenges.py
+    day: Mapped[date] = mapped_column(Date)  # in UTC
+
+    questions: Mapped[list[DailyQuestion]] = relationship(
+        order_by="DailyQuestion.position"
+    )
+
+
+class DailyQuestion(Base):
+    """One question, stored as it is shown, so later changes to a place don't alter it."""
+
+    __tablename__ = "daily_questions"
+    __table_args__ = (UniqueConstraint("set_id", "position"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    set_id: Mapped[int] = mapped_column(ForeignKey("daily_sets.id", ondelete="CASCADE"))
+    position: Mapped[int]  # from 1
+    kind: Mapped[str] = mapped_column(Text)  # "flag" or "capital"
+    place_id: Mapped[int] = mapped_column(ForeignKey("places.id"))
+    options: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    answer: Mapped[str] = mapped_column(Text)
+
+    place: Mapped[Place] = relationship()

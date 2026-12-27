@@ -1,4 +1,5 @@
 import type { Question } from './practice'
+import similar from './similar.json'
 import { answerKey } from './typed'
 import type { Place } from './usePlaces'
 
@@ -11,22 +12,6 @@ export type MultipleChoice = Question & {
   // The right one of the options.
   answer: string
 }
-
-// Flags too alike to tell apart, by place code.
-const ALIKE_FLAGS = [
-  ['TD', 'RO'],
-  ['ID', 'MC', 'SG'],
-  ['EG', 'IQ', 'YE'],
-  ['AU', 'NZ', 'CK'],
-  // The blue British flags.
-  ['SH', 'AC', 'TC', 'AI', 'MS', 'PN', 'VG', 'NZ', 'AU'],
-]
-
-// Disputed: neither side's capital is offered as a wrong answer about the other.
-const DISPUTED = [
-  ['IL', 'PS'],
-  ['CY', 'XNC'],
-]
 
 const together = (groups: string[][], a: Place, b: Place) =>
   groups.some((group) => group.includes(a.code) && group.includes(b.code))
@@ -47,6 +32,8 @@ function distance(a: Place, b: Place): number {
 }
 
 /**
+ * make_options in backend/app/questions.py follows the same rules for the daily.
+ *
  * The right answer and up to three wrong ones, in random order.
  * `pool` holds the places wrong answers may come from.
  */
@@ -62,9 +49,9 @@ export function withOptions(
   const allowed = pool.filter((other) => {
     if (other.code === place.code) return false
     if (kind === 'flag') {
-      return other.flag !== place.flag && !together(ALIKE_FLAGS, place, other)
+      return other.flag !== place.flag && !together(similar.alike_flags, place, other)
     }
-    return other.ask_capital && !together(DISPUTED, place, other)
+    return other.ask_capital && !together(similar.disputed, place, other)
   })
   // Sorting keeps the shuffled order among places that are equally close.
   const closestFirst = shuffle(allowed, random).sort(

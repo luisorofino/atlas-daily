@@ -1,0 +1,28 @@
+# Places that are easy to mix up, by code. Written by hand, and used by the practice (in
+# the browser) and the daily (on the server). After editing: python3 data/build.py
+#
+# These lists are our own judgement, from looking at the flags next to each other.
+
+# Flags nobody can tell apart on a screen. When typing, either name is right.
+same_flags = [
+  ["TD", "RO"],
+  ["ID", "MC"],
+]
+
+# Flags too alike to be offered as answers to the same question.
+alike_flags = [
+  ["TD", "RO"],
+  ["ID", "MC", "SG"],
+  ["EG", "IQ", "YE"],
+  ["AU", "NZ", "CK"],
+  ["NL", "LU"],
+  ["NI", "SV"],
+  # The blue British flags.
+  ["SH", "AC", "TC", "AI", "MS", "PN", "VG", "NZ", "AU"],
+]
+
+# Disputed: neither side's capital is offered as a wrong answer about the other.
+disputed = [
+  ["IL", "PS"],
+  ["CY", "XNC"],
+]

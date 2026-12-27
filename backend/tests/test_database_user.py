@@ -37,6 +37,7 @@ def test_the_app_can_read_places(app_engine):
         "SELECT * FROM alembic_version",
         "DELETE FROM users",
         "TRUNCATE sessions",
+        "UPDATE daily_questions SET answer = 'x'",
         "CREATE ROLE another",
         "SET ROLE atlas",
     ],

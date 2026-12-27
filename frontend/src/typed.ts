@@ -1,4 +1,5 @@
 import type { Question } from './practice'
+import similar from './similar.json'
 import type { Place } from './usePlaces'
 
 export type Verdict = {
@@ -10,13 +11,6 @@ export type Verdict = {
   // Set when the player named another place whose flag looks the same.
   twin?: string
 }
-
-// Flags nobody can tell apart on a screen, by place code. ALIKE_FLAGS in questions.ts
-// is longer: it also has flags that are only similar.
-const SAME_FLAGS = [
-  ['TD', 'RO'],
-  ['ID', 'MC'],
-]
 
 /**
  * What is left of an answer when capital letters, accents, spaces and punctuation
@@ -35,7 +29,7 @@ export function answerKey(text: string): string {
 
 const looksTheSame = (a: Place, b: Place) =>
   a.flag === b.flag ||
-  SAME_FLAGS.some((codes) => codes.includes(a.code) && codes.includes(b.code))
+  similar.same_flags.some((codes) => codes.includes(a.code) && codes.includes(b.code))
 
 /** Decides whether a typed answer is right. `places` is every place there is. */
 export function judge({ kind, place }: Question, text: string, places: Place[]): Verdict {
