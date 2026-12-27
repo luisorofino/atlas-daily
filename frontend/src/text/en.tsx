@@ -220,6 +220,23 @@ const en = {
     title: (n: number) => `${n} countries`,
   },
 
+  // Everything about one place.
+  details: {
+    capital: (n: number): string => (n > 1 ? 'Capitals' : 'Capital'),
+    noCapital: 'None',
+    region: 'Region',
+    category: 'Category',
+    categories: {
+      sovereign: 'Country',
+      dependency: 'Dependency',
+      unrecognised: 'Unrecognised or partly recognised',
+    } as Record<string, string>,
+    population: (year: number | null) => (year ? `Population (${year})` : 'Population'),
+    area: 'Size',
+    seeOnMap: 'See it on the map',
+    close: 'Close',
+  },
+
   // Accounts.
   account: {
     username: 'Username',
@@ -283,7 +300,11 @@ const en = {
         . We changed it: we keep our own list and categories, and corrected some names and
         capitals. You can <a href="/api/places">download our version</a> under the same
         licence. The capitals in other languages come from{' '}
-        <a href="https://www.wikidata.org">Wikidata</a>, which is in the public domain.
+        <a href="https://www.wikidata.org">Wikidata</a>, which is in the public domain. The
+        population is mostly from the{' '}
+        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a> (
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), rounded, and
+        the rest from Wikidata and Statistics Norway.
       </>
     ),
     flags: 'Flags',

@@ -57,6 +57,59 @@ test('groups the countries by region, and the rest by category', async () => {
   expect(spain.querySelector('img')?.getAttribute('src')).toBe('/flags/spain.svg')
 })
 
+test('a click on a country opens a tile with everything about it', async () => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false
+    this.dispatchEvent(new Event('close'))
+  }
+  const spain = place('Spain', 'sovereign', 'Europe', ['Madrid'], {
+    population: 48_807_137,
+    area: 505_992,
+  })
+  const kosovo = place('Kosovo', 'unrecognised', 'Europe', [], {
+    population: null,
+    population_year: null,
+    area: 0.44,
+  })
+  fetchMock.mockImplementation(async (url: string) =>
+    Response.json(url === '/api/me' ? null : [spain, kosovo]),
+  )
+  open('/countries')
+  await wait(0)
+  const facts = () =>
+    [...screen.getByRole('dialog').querySelectorAll('dl div')].map((row) =>
+      [...row.children].map((part) => part.textContent).join(': '),
+    )
+
+  expect(screen.queryByRole('dialog')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: /Spain/ }))
+  expect(facts()).toEqual([
+    'Capital: Madrid',
+    'Region: Europe',
+    'Category: Country',
+    'Population (2024): 48.8 million',
+    'Size: 505,992 km²',
+  ])
+  expect(screen.getByRole('link', { name: 'See it on the map' }).getAttribute('href')).toBe(
+    '/map?place=Spain',
+  )
+
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+
+  // What we don't know is left out.
+  fireEvent.click(screen.getByRole('button', { name: /Kosovo/ }))
+  expect(facts()).toEqual([
+    'Capital: None',
+    'Region: Europe',
+    'Category: Unrecognised or partly recognised',
+    'Size: 0.44 km²',
+  ])
+})
+
 test('says the server is waking up, and keeps trying until it answers', async () => {
   fetchMock.mockImplementation(async () => new Response(null, { status: 502 }))
   open('/countries')

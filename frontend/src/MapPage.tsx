@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { texts } from './languages'
 import Option from './Option'
 import PlacesLoader from './PlacesLoader'
@@ -24,8 +25,11 @@ export default function MapPage() {
 function Explore({ places, world }: { places: Place[]; world: World }) {
   const t = texts().worldMap
   const [dependencies, setDependencies] = useState(true)
-  const [unrecognised, setUnrecognised] = useState(false)
-  const [chosen, setChosen] = useState<string>()
+  // The address can say which place to start with: /map?place=ES.
+  const [address] = useSearchParams()
+  const first = places.find(({ code }) => code === address.get('place'))
+  const [unrecognised, setUnrecognised] = useState(first?.category === 'unrecognised')
+  const [chosen, setChosen] = useState(first?.code)
 
   // Working out the shapes takes a moment, so only do it when a toggle changes.
   const shown = useMemo(() => {
@@ -42,7 +46,7 @@ function Explore({ places, world }: { places: Place[]; world: World }) {
   return (
     <>
       <div className="explore">
-        <WorldMap drawn={drawn} marks={marks} onPick={setChosen} />
+        <WorldMap drawn={drawn} marks={marks} onPick={setChosen} show={first?.code} />
         <div className="explore-foot">
           <div role="status" className="map-place panel">
             {place ? (

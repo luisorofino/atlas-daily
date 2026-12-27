@@ -220,6 +220,22 @@ const es: Texts = {
     title: (n) => `${n} países`,
   },
 
+  details: {
+    capital: (n) => (n > 1 ? 'Capitales' : 'Capital'),
+    noCapital: 'Ninguna',
+    region: 'Región',
+    category: 'Categoría',
+    categories: {
+      sovereign: 'País',
+      dependency: 'Territorio dependiente',
+      unrecognised: 'Sin reconocimiento o con reconocimiento parcial',
+    },
+    population: (year) => (year ? `Población (${year})` : 'Población'),
+    area: 'Superficie',
+    seeOnMap: 'Ver en el mapa',
+    close: 'Cerrar',
+  },
+
   account: {
     username: 'Usuario',
     password: 'Contraseña',
@@ -284,7 +300,10 @@ const es: Texts = {
         algunos nombres y capitales. Puedes{' '}
         <a href="/api/places?lang=es">descargar nuestra versión</a> con la misma licencia. Las
         capitales en español vienen de <a href="https://www.wikidata.org">Wikidata</a>, que
-        es de dominio público.
+        es de dominio público. La población es sobre todo del{' '}
+        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">Banco Mundial</a> (
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>),
+        redondeada, y el resto de Wikidata y del instituto de estadística de Noruega.
       </>
     ),
     flags: 'Banderas',

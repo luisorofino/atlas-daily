@@ -11,6 +11,10 @@ export type Place = {
   ask_capital: boolean
   flag: string
   ask_flag: boolean
+  // Roughly how many people live there, and when they were counted.
+  population: number | null
+  population_year: number | null
+  area: number | null // in square kilometres
   // Other answers to accept when the player types, such as "USA".
   name_shortcuts: string[]
   capital_shortcuts: string[]
@@ -28,7 +32,7 @@ const GIVE_UP_AFTER = 120_000
 
 // Browsers keep the answer for an hour. Raise the number whenever the fields change,
 // so a new version of the page never gets a saved answer in the old form.
-const PLACES_URL = '/api/places?v=3'
+const PLACES_URL = '/api/places?v=4'
 
 /** Loads the places, trying again while the backend wakes up. */
 export function usePlaces() {
