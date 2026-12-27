@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { texts } from './languages'
 import Option from './Option'
+import { PlaceFacts } from './PlaceDetails'
 import PlacesLoader from './PlacesLoader'
 import type { Place } from './usePlaces'
 import WorldLoader from './WorldLoader'
@@ -52,10 +53,8 @@ function Explore({ places, world }: { places: Place[]; world: World }) {
             {place ? (
               <>
                 <img src={`/flags/${place.flag}.svg`} alt="" />
-                <div>
-                  <strong>{place.name}</strong>
-                  <span className="capitals">{place.capitals.join(', ')}</span>
-                </div>
+                <strong>{place.name}</strong>
+                <PlaceFacts place={place} />
               </>
             ) : (
               <p>{t.choose}</p>

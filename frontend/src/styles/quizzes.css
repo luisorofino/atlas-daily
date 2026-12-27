@@ -154,7 +154,26 @@
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   background: var(--panel);
-  overflow-wrap: anywhere;
+}
+
+/* The text takes all the room that is left, and only breaks between words. */
+.slots li > div:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* These also have a figure below the name. An empty one is as high as a full one. */
+.numbered {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.numbered li {
+  min-height: 3.75rem;
+}
+
+.numbered small {
+  display: block;
 }
 
 .slots .empty {
@@ -188,11 +207,6 @@
 
 .slots small {
   color: var(--muted);
-}
-
-.slots li > small {
-  margin-left: auto;
-  white-space: nowrap;
 }
 
 .slots b {

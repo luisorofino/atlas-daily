@@ -159,7 +159,7 @@
   }
 }
 
-/* The slider takes the room that the number box leaves. */
+/* The box to type another number, below the options. */
 .how-many > div {
   display: flex;
   flex-wrap: wrap;
@@ -167,6 +167,19 @@
   gap: 0.75rem;
 }
 
+.how-many input[type='number'] {
+  width: 5.5rem;
+}
+
+.how-many div span {
+  color: var(--muted);
+}
+
+.how-many:disabled {
+  opacity: 0.5;
+}
+
+/* The time of a quiz. */
 .how-many input[type='range'] {
   flex: 1 1 5rem;
   min-width: 0;
@@ -176,15 +189,6 @@
   cursor: pointer;
 }
 
-.how-many input[type='number'] {
-  width: 5.5rem;
-}
-
-.how-many span {
+.how-many input[type='range'] + span {
   min-width: 3.5rem; /* the slider doesn't change length with the number */
-  color: var(--muted);
-}
-
-.how-many:disabled {
-  opacity: 0.5;
 }

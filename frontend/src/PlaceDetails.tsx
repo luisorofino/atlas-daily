@@ -21,6 +21,20 @@ function facts(place: Place): [title: string, value: string | undefined][] {
   ].filter((fact): fact is [string, string] => Boolean(fact[1]))
 }
 
+/** The list of facts, for the tile and for the map. */
+export function PlaceFacts({ place }: { place: Place }) {
+  return (
+    <dl>
+      {facts(place).map(([title, value]) => (
+        <div key={title}>
+          <dt>{title}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 /** A tile over the page with everything about one place. */
 export default function PlaceDetails({
   place,
@@ -46,14 +60,7 @@ export default function PlaceDetails({
       <div>
         <img src={`/flags/${place.flag}.svg`} alt="" />
         <h2 id="details-name">{place.name}</h2>
-        <dl>
-          {facts(place).map(([title, value]) => (
-            <div key={title}>
-              <dt>{title}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <PlaceFacts place={place} />
         <div className="actions">
           <button type="button" className="primary" onClick={() => dialog.current!.close()}>
             {t.close}

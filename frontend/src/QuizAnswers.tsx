@@ -41,16 +41,28 @@ function Slots({ quiz, places, found, over }: Props & { places: Place[] }) {
         return (
           <li key={place.code} className={right ? 'right' : over ? 'wrong' : 'empty'}>
             {cut && <b>{index + 1}</b>}
-            {right || over ? (
-              <Answer quiz={quiz} place={place} right={right} />
-            ) : (
-              <span className="hidden-text">{texts().quizzes.missing}</span>
-            )}
-            {cut && <small>{figure(place, cut)}</small>}
+            {(right || over) && <Picture quiz={quiz} place={place} />}
+            <div>
+              {right || over ? (
+                <Answer quiz={quiz} place={place} right={right} />
+              ) : (
+                <span className="hidden-text">{texts().quizzes.missing}</span>
+              )}
+              {/* Below the name, which needs all the width. */}
+              {cut && <small>{figure(place, cut)}</small>}
+            </div>
           </li>
         )
       })}
     </List>
+  )
+}
+
+function Picture({ quiz, place }: { quiz: QuizDetail; place: Place }) {
+  return quiz.clue === 'shape' && place.shape ? (
+    <Outline shape={place.shape} text="" />
+  ) : (
+    <img src={`/flags/${place.flag}.svg`} alt="" loading="lazy" />
   )
 }
 
@@ -59,17 +71,10 @@ function Answer({ quiz, place, right }: { quiz: QuizDetail; place: Place; right:
   const other =
     quiz.answer === 'capital' ? place.name : quiz.clue === 'capital' && place.capitals.join(', ')
   return (
-    <>
-      {quiz.clue === 'shape' && place.shape ? (
-        <Outline shape={place.shape} text="" />
-      ) : (
-        <img src={`/flags/${place.flag}.svg`} alt="" loading="lazy" />
-      )}
-      <span>
-        <span className="hidden-text">{right ? '' : `${texts().quizzes.missing}: `}</span>
-        {properAnswer(place, quiz.answer)}
-        {other && <small> {other}</small>}
-      </span>
-    </>
+    <span>
+      <span className="hidden-text">{right ? '' : `${texts().quizzes.missing}: `}</span>
+      {properAnswer(place, quiz.answer)}
+      {other && <small> {other}</small>}
+    </span>
   )
 }

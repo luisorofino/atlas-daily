@@ -113,6 +113,8 @@ const es: Texts = {
     options: 'Elegir entre cuatro opciones',
     typed: 'Escribir la respuesta (más difícil)',
     howMany: 'Cuántas preguntas',
+    all: 'Todas',
+    other: 'Otro número',
     typeHowMany: 'Escribir cuántas preguntas',
     ofAll: (most) => `de ${most}`,
     include: 'Incluir',

@@ -110,6 +110,8 @@ const en = {
     options: 'Choose from four options',
     typed: 'Type the answer (harder)',
     howMany: 'How many questions',
+    all: 'All',
+    other: 'Another number',
     typeHowMany: 'Type how many questions',
     ofAll: (most: number) => `of ${most}`,
     include: 'Include',

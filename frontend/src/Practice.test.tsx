@@ -70,30 +70,31 @@ test('without the countries, only the other places are asked', async () => {
   expect(summary()).toBe('1 place, 2 questions')
 })
 
-test('the number of questions can be slid or typed, up to all there are', async () => {
+test('asks 10, 20, all, or another number up to all there are', async () => {
   await open()
-  const slider = screen.getByRole<HTMLInputElement>('slider')
-  const number = screen.getByRole<HTMLInputElement>('spinbutton')
+  const radio = (name: string) => screen.getByRole<HTMLInputElement>('radio', { name })
+  const number = () => screen.queryByRole<HTMLInputElement>('spinbutton')
   const saved = () => JSON.parse(localStorage.getItem('atlas-daily.practice.v1')!).howMany
-  expect([slider.max, slider.value, number.value]).toEqual(['5', '5', '5'])
-
-  fireEvent.change(slider, { target: { value: '2' } })
-  expect([number.value, saved()]).toEqual(['2', 2])
-  fireEvent.change(number, { target: { value: '' } })
-  expect([slider.value, saved()]).toEqual(['2', 2])
-  fireEvent.change(number, { target: { value: '99' } })
-  fireEvent.blur(number)
-  expect([number.value, saved()]).toEqual(['5', 5])
-
-  // The end of the slider follows the choice of places.
-  fireEvent.change(slider, { target: { value: '4' } })
-  fireEvent.change(slider, { target: { value: '5' } })
+  expect(radio('10').checked).toBe(true)
+  expect(number()).toBeNull()
+  fireEvent.click(radio('All'))
   expect(saved()).toBe('all')
-  fireEvent.click(box('Capitals'))
-  expect([slider.max, number.value]).toEqual(['3', '3'])
 
+  fireEvent.click(radio('Another number'))
+  expect(number()!.value).toBe('5')
+  fireEvent.change(number()!, { target: { value: '2' } })
+  expect(saved()).toBe(2)
+  fireEvent.change(number()!, { target: { value: '' } })
+  expect(saved()).toBe(2)
+  fireEvent.change(number()!, { target: { value: '99' } })
+  fireEvent.blur(number()!)
+  expect([number()!.value, saved()]).toEqual(['5', 5])
+
+  fireEvent.click(radio('20'))
+  expect([saved(), number()]).toEqual([20, null])
   fireEvent.click(box('Flags'))
-  expect(slider.matches(':disabled')).toBe(true)
+  fireEvent.click(box('Capitals'))
+  expect(radio('10').matches(':disabled')).toBe(true)
 })
 
 test('says how many picked places cannot be asked about', async () => {
