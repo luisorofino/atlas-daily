@@ -334,10 +334,12 @@
   "BS": {
     "name": "Bahamas",
     "capitals": [
-      "Nassau"
+      "Nasáu"
     ],
     "name_shortcuts": [],
-    "capital_shortcuts": [],
+    "capital_shortcuts": [
+      "Nassau"
+    ],
     "ask_capital": true
   },
   "BT": {
@@ -729,7 +731,9 @@
       "Islas Falkland",
       "Falkland"
     ],
-    "capital_shortcuts": [],
+    "capital_shortcuts": [
+      "Puerto Argentino"
+    ],
     "ask_capital": true
   },
   "FM": {
@@ -909,10 +913,12 @@
   "GU": {
     "name": "Guam",
     "capitals": [
-      "Hagåtña"
+      "Agaña"
     ],
     "name_shortcuts": [],
-    "capital_shortcuts": [],
+    "capital_shortcuts": [
+      "Hagåtña"
+    ],
     "ask_capital": true
   },
   "GW": {
@@ -2193,7 +2199,7 @@
   "TO": {
     "name": "Tonga",
     "capitals": [
-      "Nuku'alofa"
+      "Nukualofa"
     ],
     "name_shortcuts": [],
     "capital_shortcuts": [],

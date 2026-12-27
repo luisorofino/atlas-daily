@@ -11,6 +11,9 @@ source = "https://www.wikidata.org: the Spanish label of each capital, seen on 2
 
 # By their name in English. One that isn't here is written as in English.
 [capitals]
+"Nassau" = "Nasáu"
+"Nuku'alofa" = "Nukualofa"
+"Hagåtña" = "Agaña"
 "St. John's" = "Saint John's"
 "Yerevan" = "Ereván"
 "Vienna" = "Viena"
@@ -261,6 +264,7 @@ source = "https://www.wikidata.org/wiki/Q712"
 
 [places.FK]
 name_shortcuts = ["Malvinas", "Islas Falkland", "Falkland"]
+capital_shortcuts = ["Puerto Argentino"]
 source = "https://www.wikidata.org/wiki/Q9648"
 
 [places.FM]
@@ -579,3 +583,11 @@ source = "https://www.wikidata.org/wiki/Q805"
 [places.ZW]
 name_shortcuts = ["Zimbabwe"]
 source = "https://www.wikidata.org/wiki/Q954"
+
+[places.BS]
+capital_shortcuts = ["Nassau"]
+source = "https://www.wikidata.org/wiki/Q2467"
+
+[places.GU]
+capital_shortcuts = ["Hagåtña"]
+source = "https://www.wikidata.org/wiki/Q30988"
