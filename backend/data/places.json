@@ -1,0 +1,1562 @@
+[
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "9c42005422d9"
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "1ba8f69d610c"
+  },
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "9b4e38ad9750"
+  },
+  {
+    "code": "AG",
+    "name": "Antigua and Barbuda",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "1adc7d3d3ec5"
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "flag": "78dc95f928b9"
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "f4413f53a082"
+  },
+  {
+    "code": "AO",
+    "name": "Angola",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "26f76a1f97f4"
+  },
+  {
+    "code": "AR",
+    "name": "Argentina",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "534e5fceac41"
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag": "fc0a73da12e8"
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "flag": "460ee7863337"
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "21e102b32ff3"
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia and Herzegovina",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "flag": "72228ef05ba0"
+  },
+  {
+    "code": "BB",
+    "name": "Barbados",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "e43c80b729b3"
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "db54db116574"
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag": "74de31f8ba4e"
+  },
+  {
+    "code": "BF",
+    "name": "Burkina Faso",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "af001279e2e8"
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "flag": "a7d9f343fc72"
+  },
+  {
+    "code": "BH",
+    "name": "Bahrain",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "8945d24b6ca8"
+  },
+  {
+    "code": "BI",
+    "name": "Burundi",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "bf0526491edf"
+  },
+  {
+    "code": "BJ",
+    "name": "Benin",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "4c58dda2760f"
+  },
+  {
+    "code": "BN",
+    "name": "Brunei",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "1b68d23b8392"
+  },
+  {
+    "code": "BO",
+    "name": "Bolivia",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "889344bf6124"
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "77f6a4401a4f"
+  },
+  {
+    "code": "BS",
+    "name": "Bahamas",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "4a3b4998f12f"
+  },
+  {
+    "code": "BT",
+    "name": "Bhutan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "f5b6b40c6bcd"
+  },
+  {
+    "code": "BW",
+    "name": "Botswana",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag": "1e89894c45b2"
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag": "b182b12be2ac"
+  },
+  {
+    "code": "BZ",
+    "name": "Belize",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag": "3d0ad22a38fa"
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "North America",
+    "flag": "17d71424b65f"
+  },
+  {
+    "code": "CD",
+    "name": "DR Congo",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "618676ca1450"
+  },
+  {
+    "code": "CF",
+    "name": "Central African Republic",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "e6e08f4e8158"
+  },
+  {
+    "code": "CG",
+    "name": "Congo",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "9041ce6405c1"
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag": "50ee187ebea9"
+  },
+  {
+    "code": "CI",
+    "name": "Ivory Coast",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "65a39c038af0"
+  },
+  {
+    "code": "CL",
+    "name": "Chile",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "67ffbc0771fe"
+  },
+  {
+    "code": "CM",
+    "name": "Cameroon",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "3bd25ea0b3bd"
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag": "a4c4be4bcd1d"
+  },
+  {
+    "code": "CO",
+    "name": "Colombia",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "7ad0d4f8996c"
+  },
+  {
+    "code": "CR",
+    "name": "Costa Rica",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag": "a847dafc2b9b"
+  },
+  {
+    "code": "CU",
+    "name": "Cuba",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "0d391110e193"
+  },
+  {
+    "code": "CV",
+    "name": "Cape Verde",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "61fb0eca0d07"
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "66b48ec91844"
+  },
+  {
+    "code": "CZ",
+    "name": "Czechia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag": "36e709738189"
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag": "b376cad8e6d2"
+  },
+  {
+    "code": "DJ",
+    "name": "Djibouti",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "f0e4240cc3a7"
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "0b27e706aca5"
+  },
+  {
+    "code": "DM",
+    "name": "Dominica",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "d9872b12b042"
+  },
+  {
+    "code": "DO",
+    "name": "Dominican Republic",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "1ac9189f0a6d"
+  },
+  {
+    "code": "DZ",
+    "name": "Algeria",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag": "daa48b558305"
+  },
+  {
+    "code": "EC",
+    "name": "Ecuador",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "c392fa59281d"
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "852cba132fd4"
+  },
+  {
+    "code": "EG",
+    "name": "Egypt",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag": "68bf64ccebba"
+  },
+  {
+    "code": "ER",
+    "name": "Eritrea",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "ba6984ee25f0"
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "cba40ab79e90"
+  },
+  {
+    "code": "ET",
+    "name": "Ethiopia",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "843336c7528d"
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "a05e9dbbf7b5"
+  },
+  {
+    "code": "FJ",
+    "name": "Fiji",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag": "a11fb357a838"
+  },
+  {
+    "code": "FM",
+    "name": "Micronesia",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag": "2c10ed64bf37"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag": "4174dd017695"
+  },
+  {
+    "code": "GA",
+    "name": "Gabon",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "a24973a5300f"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "45b9ae8c598a"
+  },
+  {
+    "code": "GD",
+    "name": "Grenada",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "32c57a2d0751"
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "96367fc50798"
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "2b20c9ba3a3d"
+  },
+  {
+    "code": "GM",
+    "name": "Gambia",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "da6a1c7fc093"
+  },
+  {
+    "code": "GN",
+    "name": "Guinea",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "3e2821c26e6b"
+  },
+  {
+    "code": "GQ",
+    "name": "Equatorial Guinea",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "952728bbe7a1"
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "47c9fca65240"
+  },
+  {
+    "code": "GT",
+    "name": "Guatemala",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag": "eafdf3403adf"
+  },
+  {
+    "code": "GW",
+    "name": "Guinea-Bissau",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "0f8f449609cb"
+  },
+  {
+    "code": "GY",
+    "name": "Guyana",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "7f3561cc3b99"
+  },
+  {
+    "code": "HN",
+    "name": "Honduras",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag": "3246484ff32f"
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "flag": "8f5f00ff711d"
+  },
+  {
+    "code": "HT",
+    "name": "Haiti",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "1b3bee2753e3"
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag": "29395b24bb98"
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "9f2492a07a7b"
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "1efd2e4066ca"
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "68a666e06728"
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "656dc8ec20b0"
+  },
+  {
+    "code": "IQ",
+    "name": "Iraq",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "9e036b1911fe"
+  },
+  {
+    "code": "IR",
+    "name": "Iran",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "3129aa1f6bdb"
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "03580d575b74"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "a89ee101d2c5"
+  },
+  {
+    "code": "JM",
+    "name": "Jamaica",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "178dc7d44e06"
+  },
+  {
+    "code": "JO",
+    "name": "Jordan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "1ea9035b2d04"
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag": "b0a7b22f7dab"
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "2a7ad149daab"
+  },
+  {
+    "code": "KG",
+    "name": "Kyrgyzstan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag": "8bc3ec0c148e"
+  },
+  {
+    "code": "KH",
+    "name": "Cambodia",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "1035bee6412b"
+  },
+  {
+    "code": "KI",
+    "name": "Kiribati",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag": "d94ff08f1008"
+  },
+  {
+    "code": "KM",
+    "name": "Comoros",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "11986ad60aeb"
+  },
+  {
+    "code": "KN",
+    "name": "Saint Kitts and Nevis",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "b41062288258"
+  },
+  {
+    "code": "KP",
+    "name": "North Korea",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag": "c02f070b43ce"
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag": "bf68f40775bb"
+  },
+  {
+    "code": "KW",
+    "name": "Kuwait",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "29588ae4e42d"
+  },
+  {
+    "code": "KZ",
+    "name": "Kazakhstan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag": "c8a51ee52541"
+  },
+  {
+    "code": "LA",
+    "name": "Laos",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "44fd192e765d"
+  },
+  {
+    "code": "LB",
+    "name": "Lebanon",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "554a7b45e118"
+  },
+  {
+    "code": "LC",
+    "name": "Saint Lucia",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "b9e7749f5d99"
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag": "34c96440a77c"
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "a93a42f0eace"
+  },
+  {
+    "code": "LR",
+    "name": "Liberia",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "842dd580e136"
+  },
+  {
+    "code": "LS",
+    "name": "Lesotho",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag": "ea9f0edc73bc"
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "523dfe70ed7a"
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag": "2f9e96943c1f"
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "93ebf7f878ce"
+  },
+  {
+    "code": "LY",
+    "name": "Libya",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag": "df5eeabd0c5c"
+  },
+  {
+    "code": "MA",
+    "name": "Morocco",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag": "3edee563a20e"
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag": "7a6ecf626103"
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag": "903607e17278"
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "flag": "87141eeb506f"
+  },
+  {
+    "code": "MG",
+    "name": "Madagascar",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "d8c6bfc63103"
+  },
+  {
+    "code": "MH",
+    "name": "Marshall Islands",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag": "448c91601efb"
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "flag": "59357f5577a6"
+  },
+  {
+    "code": "ML",
+    "name": "Mali",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "c9a1dfd11504"
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "ef233003ec82"
+  },
+  {
+    "code": "MN",
+    "name": "Mongolia",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag": "b1d225fc55c4"
+  },
+  {
+    "code": "MR",
+    "name": "Mauritania",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "0572255ef97b"
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "77e7e4998afd"
+  },
+  {
+    "code": "MU",
+    "name": "Mauritius",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "5aaac9eff0db"
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "bf17a0852fb0"
+  },
+  {
+    "code": "MW",
+    "name": "Malawi",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "0f7f7548acfa"
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "North America",
+    "flag": "9ccc446a7f1e"
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "917f102ca603"
+  },
+  {
+    "code": "MZ",
+    "name": "Mozambique",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "9dd8ee4d68e2"
+  },
+  {
+    "code": "NA",
+    "name": "Namibia",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag": "a910d6271391"
+  },
+  {
+    "code": "NE",
+    "name": "Niger",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "337aae653531"
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "cb9b2fbb4260"
+  },
+  {
+    "code": "NI",
+    "name": "Nicaragua",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag": "bb748eecfd39"
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag": "da3e9f0437dc"
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "b0d6c0f3c3af"
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "8e24ba58a0bf"
+  },
+  {
+    "code": "NR",
+    "name": "Nauru",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag": "bdf9927312b7"
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "flag": "9b14b93e3322"
+  },
+  {
+    "code": "OM",
+    "name": "Oman",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "61f530e46475"
+  },
+  {
+    "code": "PA",
+    "name": "Panama",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag": "67fe5d427b5d"
+  },
+  {
+    "code": "PE",
+    "name": "Peru",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "42d2f8e9e8fc"
+  },
+  {
+    "code": "PG",
+    "name": "Papua New Guinea",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag": "eb08133ba8b7"
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "0d78d74612f1"
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag": "d45a23a5e8c5"
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag": "ed0aba1cd768"
+  },
+  {
+    "code": "PS",
+    "name": "Palestine",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "4589f8b263d0"
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "3b6ec71b354a"
+  },
+  {
+    "code": "PW",
+    "name": "Palau",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag": "81e70e95aabb"
+  },
+  {
+    "code": "PY",
+    "name": "Paraguay",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "5315c694b92c"
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "808ec3b51a49"
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "flag": "60c3682de344"
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "flag": "abb5b5bcf57c"
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag": "b093bde2fba4"
+  },
+  {
+    "code": "RW",
+    "name": "Rwanda",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "c9af5fa5026b"
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "cdc436118475"
+  },
+  {
+    "code": "SB",
+    "name": "Solomon Islands",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag": "c1d33c2aff9e"
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "66e9acce52eb"
+  },
+  {
+    "code": "SD",
+    "name": "Sudan",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag": "4ecb87363a1e"
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag": "e4beed0d1dce"
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "9f1ce9bc282d"
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag": "38c8c8f8f287"
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag": "66a76d7a4122"
+  },
+  {
+    "code": "SL",
+    "name": "Sierra Leone",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "8625c2e25f93"
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "19b81f4a3239"
+  },
+  {
+    "code": "SN",
+    "name": "Senegal",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "6a08b782a3a3"
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "0a368865aae7"
+  },
+  {
+    "code": "SR",
+    "name": "Suriname",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "65ab3793caba"
+  },
+  {
+    "code": "SS",
+    "name": "South Sudan",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "f9f2d9e439a4"
+  },
+  {
+    "code": "ST",
+    "name": "São Tomé and Príncipe",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "45acc1f1e35f"
+  },
+  {
+    "code": "SV",
+    "name": "El Salvador",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag": "cdcdc219120f"
+  },
+  {
+    "code": "SY",
+    "name": "Syria",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "a1423c6669bb"
+  },
+  {
+    "code": "SZ",
+    "name": "Eswatini",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag": "067c08a4d4b3"
+  },
+  {
+    "code": "TD",
+    "name": "Chad",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag": "631af88e2744"
+  },
+  {
+    "code": "TG",
+    "name": "Togo",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag": "cddb593f924c"
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "c58cde803015"
+  },
+  {
+    "code": "TJ",
+    "name": "Tajikistan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag": "5b77b2ba9dac"
+  },
+  {
+    "code": "TL",
+    "name": "Timor-Leste",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "0d9bc09fc13e"
+  },
+  {
+    "code": "TM",
+    "name": "Turkmenistan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag": "fc157e8568bf"
+  },
+  {
+    "code": "TN",
+    "name": "Tunisia",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag": "ec9d174fddd0"
+  },
+  {
+    "code": "TO",
+    "name": "Tonga",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag": "56bcd2d92ff3"
+  },
+  {
+    "code": "TR",
+    "name": "Türkiye",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "80810464eb01"
+  },
+  {
+    "code": "TT",
+    "name": "Trinidad and Tobago",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "86ccc421e2a8"
+  },
+  {
+    "code": "TV",
+    "name": "Tuvalu",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag": "b8c505ff8c28"
+  },
+  {
+    "code": "TZ",
+    "name": "Tanzania",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "01afb95e5bb5"
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag": "7822f52b4f10"
+  },
+  {
+    "code": "UG",
+    "name": "Uganda",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "5ae34879593f"
+  },
+  {
+    "code": "US",
+    "name": "United States",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "North America",
+    "flag": "f65d9a6428fd"
+  },
+  {
+    "code": "UY",
+    "name": "Uruguay",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "26ed8979ef5a"
+  },
+  {
+    "code": "UZ",
+    "name": "Uzbekistan",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag": "d3fbc9709644"
+  },
+  {
+    "code": "VA",
+    "name": "Vatican City",
+    "category": "sovereign",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag": "008e022e052d"
+  },
+  {
+    "code": "VC",
+    "name": "Saint Vincent and the Grenadines",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag": "4ce410ec8eaa"
+  },
+  {
+    "code": "VE",
+    "name": "Venezuela",
+    "category": "sovereign",
+    "region": "Americas",
+    "subregion": "South America",
+    "flag": "8af8691f392e"
+  },
+  {
+    "code": "VN",
+    "name": "Vietnam",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag": "2ceabec47d5c"
+  },
+  {
+    "code": "VU",
+    "name": "Vanuatu",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag": "c248e472d815"
+  },
+  {
+    "code": "WS",
+    "name": "Samoa",
+    "category": "sovereign",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag": "b592d57edc94"
+  },
+  {
+    "code": "YE",
+    "name": "Yemen",
+    "category": "sovereign",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag": "111a0aee0301"
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag": "027ace840ce5"
+  },
+  {
+    "code": "ZM",
+    "name": "Zambia",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "696708413f41"
+  },
+  {
+    "code": "ZW",
+    "name": "Zimbabwe",
+    "category": "sovereign",
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag": "42ae3f317762"
+  }
+]

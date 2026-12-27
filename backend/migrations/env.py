@@ -4,9 +4,8 @@ from logging.config import fileConfig
 
 from alembic import context
 
+from app import models  # noqa: F401  (importing registers the tables on Base)
 from app.db import Base, engine
-
-# When models are added, import their module here so Alembic can see the tables.
 
 fileConfig(context.config.config_file_name)
 
