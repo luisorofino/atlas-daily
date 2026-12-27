@@ -268,7 +268,7 @@ const es: Texts = {
     private: 'Privada',
     all: 'Todas las pruebas',
     otherLanguage: (name) =>
-      `Esta prueba está en ${name}. Para jugarla, cambia el idioma al final de la página.`,
+      `Esta prueba está en ${name}. Para jugarla, cambia el idioma en tu perfil.`,
     start: 'Empezar',
     again: 'Jugar otra vez',
     untimed: 'Jugar sin tiempo',

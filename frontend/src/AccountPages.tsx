@@ -3,20 +3,24 @@ import { Link, Navigate, useNavigate } from 'react-router'
 import { send, type Account, type NewAccount } from './account'
 import Avatar from './Avatar'
 import { Field, Form, PasswordField } from './Form'
+import LanguagePicker from './LanguagePicker'
 import { texts } from './languages'
 import { Loading } from './Notice'
 import Option from './Option'
 import YourDailies from './YourDailies'
 
 type SetAccount = (account: Account | null) => void
+type ChooseLanguage = (code: string) => Promise<void>
 
 /** The login form, or your account when you are logged in. */
 export function AccountPage({
   account,
   setAccount,
+  chooseLanguage,
 }: {
   account: Account | null | undefined
   setAccount: SetAccount
+  chooseLanguage: ChooseLanguage
 }) {
   if (account === undefined) {
     return (
@@ -24,13 +28,19 @@ export function AccountPage({
     )
   }
   return account ? (
-    <YourAccount account={account} setAccount={setAccount} />
+    <YourAccount account={account} setAccount={setAccount} chooseLanguage={chooseLanguage} />
   ) : (
-    <LogIn setAccount={setAccount} />
+    <LogIn setAccount={setAccount} chooseLanguage={chooseLanguage} />
   )
 }
 
-function LogIn({ setAccount }: { setAccount: SetAccount }) {
+function LogIn({
+  setAccount,
+  chooseLanguage,
+}: {
+  setAccount: SetAccount
+  chooseLanguage: ChooseLanguage
+}) {
   const t = texts().account
   return (
     <div className="narrow panel">
@@ -48,6 +58,7 @@ function LogIn({ setAccount }: { setAccount: SetAccount }) {
         <Link to="/recover">{t.forgot}</Link>
       </p>
       <p>{t.noAccount}</p>
+      <LanguagePicker onChoose={chooseLanguage} />
     </div>
   )
 }
@@ -101,8 +112,11 @@ export function SignUp({
 
 export function Recover({ setAccount }: { setAccount: SetAccount }) {
   const t = texts().account
-  const [code, setCode] = useState('')
-  if (code) return <RecoveryCode code={code} />
+  const [recovered, setRecovered] = useState<NewAccount>()
+  if (recovered) {
+    const { recovery_code, ...account } = recovered
+    return <RecoveryCode code={recovery_code} onDone={() => setAccount(account)} />
+  }
 
   return (
     <div className="narrow panel">
@@ -111,13 +125,15 @@ export function Recover({ setAccount }: { setAccount: SetAccount }) {
       <Form
         button={t.setPassword}
         onSend={async (fields) => {
-          const { recovery_code, ...recovered } = await send<NewAccount>(
+          const { recovery_code, ...account } = await send<NewAccount>(
             'POST',
             '/auth/recover',
             fields,
           )
-          setCode(recovery_code)
-          setAccount(recovered)
+          setRecovered({ recovery_code, ...account })
+          // Changing the language draws the page again, and the code would be gone. So
+          // that waits until it is saved.
+          setAccount({ ...account, language: null })
         }}
       >
         <Field label={t.username} name="username" autoComplete="username" />
@@ -129,7 +145,7 @@ export function Recover({ setAccount }: { setAccount: SetAccount }) {
 }
 
 /** The backend only keeps a hash of the code, so this is the one chance to save it. */
-function RecoveryCode({ code }: { code: string }) {
+function RecoveryCode({ code, onDone }: { code: string; onDone?: () => void }) {
   const t = texts().account
   const [saved, setSaved] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -161,7 +177,10 @@ function RecoveryCode({ code }: { code: string }) {
         type="button"
         className="primary"
         disabled={!saved}
-        onClick={() => navigate('/account')}
+        onClick={() => {
+          navigate('/account')
+          onDone?.()
+        }}
       >
         {t.continue}
       </button>
@@ -172,9 +191,11 @@ function RecoveryCode({ code }: { code: string }) {
 function YourAccount({
   account,
   setAccount,
+  chooseLanguage,
 }: {
   account: Account
   setAccount: SetAccount
+  chooseLanguage: ChooseLanguage
 }) {
   const t = texts().account
   return (
@@ -186,6 +207,7 @@ function YourAccount({
           <p className="count">{t.username}: {account.username}</p>
         </div>
       </div>
+      <LanguagePicker onChoose={chooseLanguage} />
       <YourDailies />
       <div className="side-by-side">
         <div className="column">

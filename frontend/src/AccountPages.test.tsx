@@ -21,6 +21,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  localStorage.clear()
   vi.unstubAllGlobals()
 })
 
@@ -88,6 +89,45 @@ test('recovering an account shows a new code', async () => {
   await fill('New password', 'seven quiet lanterns')
   click('Set new password')
   await screen.findByText('NEW-CODE')
+})
+
+test('the language of the account is used anywhere, and changing it is saved', async () => {
+  answers['GET /api/me'] = () => Response.json({ ...ana, language: 'es' })
+  answers['GET /api/me/dailies?lang=es'] = () => Response.json([])
+  answers['GET /api/me/dailies'] = () => Response.json([])
+  answers['PUT /api/me/language?lang=es'] = () => Response.json({ ...ana, language: 'en' })
+  open('/account')
+  const spanish = await screen.findByRole('group', { name: 'Idioma' })
+  expect(localStorage.getItem('atlas-daily.language')).toBe('es')
+
+  fireEvent.click(within(spanish).getByRole('radio', { name: 'English' }))
+  await screen.findByRole('group', { name: 'Language' })
+  expect(sent['PUT /api/me/language?lang=es']).toEqual({ language: 'en' })
+  expect(localStorage.getItem('atlas-daily.language')).toBe('en')
+})
+
+test('if the language cannot be saved, it says so', async () => {
+  answers['GET /api/me'] = () => Response.json(ana)
+  answers['PUT /api/me/language'] = refuse('Not now.', 500)
+  open('/account')
+  fireEvent.click(await screen.findByRole('radio', { name: 'Español' }))
+  expect((await screen.findByRole('alert')).textContent).toBe('Not now.')
+  expect(screen.getByRole<HTMLInputElement>('radio', { name: 'English' }).checked).toBe(true)
+})
+
+test('recovering an account keeps the code on the screen, whatever its language', async () => {
+  answers['POST /api/auth/recover'] = () =>
+    Response.json({ ...ana, language: 'es', recovery_code: 'NEW-CODE' })
+  open('/recover')
+  await fill('Username', 'ana')
+  await fill('Recovery code', '7KQM-X2RD')
+  await fill('New password', 'seven quiet lanterns')
+  click('Set new password')
+  await screen.findByText('NEW-CODE')
+  fireEvent.click(screen.getByRole('checkbox', { name: 'I have saved it' }))
+  expect(screen.getByText('NEW-CODE')).toBeDefined()
+  click('Continue')
+  await screen.findByRole('group', { name: 'Idioma' })
 })
 
 test('changing the name and the password', async () => {

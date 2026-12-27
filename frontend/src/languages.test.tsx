@@ -32,18 +32,17 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const open = () =>
+const open = (path = '/countries') =>
   render(
-    <MemoryRouter initialEntries={['/countries']}>
+    <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
   )
 
 test('choosing a language changes the page and what is asked to the backend', async () => {
-  open()
-  await screen.findByRole('heading', { name: '3 countries' })
-
-  fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'es' } })
+  open('/account')
+  fireEvent.click(await screen.findByRole('radio', { name: 'Español' }))
+  fireEvent.click(await screen.findByRole('link', { name: 'Países' }))
   await screen.findByRole('heading', { name: '3 países' })
   screen.getByText('Alemania')
   screen.getByRole('link', { name: 'Práctica' })
@@ -55,7 +54,6 @@ test('choosing a language changes the page and what is asked to the backend', as
   cleanup()
   open()
   await screen.findByRole('heading', { name: '3 países' })
-  expect(screen.getByLabelText<HTMLSelectElement>('Idioma').value).toBe('es')
 })
 
 test.each([

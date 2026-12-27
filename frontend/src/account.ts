@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { inLanguage, texts } from './languages'
 
-export type Account = { username: string; display_name: string }
+export type Account = {
+  username: string
+  display_name: string
+  // Empty until they choose one.
+  language?: string | null
+}
 export type NewAccount = Account & { recovery_code: string }
 
 const RETRY_EVERY = 3_000

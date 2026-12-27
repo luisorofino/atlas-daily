@@ -1,14 +1,13 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router'
-import { useAccount } from './account'
+import { LoggedOut, send, useAccount, type Account } from './account'
 import { AccountPage, Recover, SignUp } from './AccountPages'
 import Countries from './Countries'
 import Credits from './Credits'
 import DailyChallenge from './DailyChallenge'
 import DailyHome from './DailyHome'
 import Header from './Header'
-import LanguagePicker from './LanguagePicker'
-import { firstLanguage, saveLanguage, setCurrentLanguage, texts } from './languages'
+import { firstLanguage, LANGUAGES, saveLanguage, setCurrentLanguage, texts } from './languages'
 import MapPage from './MapPage'
 import Practice from './Practice'
 import QuizEditor from './QuizEditor'
@@ -18,8 +17,32 @@ import QuizPage from './QuizPage'
 export default function App() {
   const [account, setAccount] = useAccount()
   const [language, setLanguage] = useState(firstLanguage)
+  // The language of the account wins, on any device, from the moment we know it.
+  const theirs = account?.language
+  const [known, setKnown] = useState(theirs)
+  if (theirs !== known) {
+    setKnown(theirs)
+    if (theirs && Object.hasOwn(LANGUAGES, theirs)) setLanguage(theirs)
+  }
+  // Also kept in this browser, so that the next visit starts in it.
+  useEffect(() => {
+    if (theirs) saveLanguage(theirs)
+  }, [theirs])
   // Before anything below asks for its texts.
   setCurrentLanguage(language)
+
+  async function chooseLanguage(code: string) {
+    if (account) {
+      try {
+        setAccount(await send<Account>('PUT', '/me/language', { language: code }))
+      } catch (problem) {
+        if (!(problem instanceof LoggedOut)) throw problem
+        setAccount(null)
+      }
+    }
+    saveLanguage(code)
+    setLanguage(code)
+  }
 
   return (
     // With another key, everything is drawn and loaded again in the new language.
@@ -46,7 +69,13 @@ export default function App() {
           <Route path="/countries" element={<Countries />} />
           <Route
             path="/account"
-            element={<AccountPage account={account} setAccount={setAccount} />}
+            element={
+              <AccountPage
+                account={account}
+                setAccount={setAccount}
+                chooseLanguage={chooseLanguage}
+              />
+            }
           />
           <Route
             path="/signup"
@@ -67,12 +96,6 @@ export default function App() {
       </main>
       <footer>
         <Link to="/credits">{texts().credits}</Link>
-        <LanguagePicker
-          onChange={(code) => {
-            saveLanguage(code)
-            setLanguage(code)
-          }}
-        />
       </footer>
     </Fragment>
   )

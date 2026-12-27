@@ -270,7 +270,7 @@ const en = {
     private: 'Private',
     all: 'All quizzes',
     otherLanguage: (name: string) =>
-      `This quiz is in ${name}. Change the language at the bottom of the page to play it.`,
+      `This quiz is in ${name}. Change the language in your profile to play it.`,
     start: 'Start',
     again: 'Play again',
     untimed: 'Play without a clock',
