@@ -16,6 +16,11 @@
 # use the flag of another country name that country's file. A flag that
 # flag-icons doesn't have goes in data/flags, named after the code.
 #
+# For the map (data/build_map.py):
+# "within" is the country an unrecognised place is drawn as part of when that category
+# is switched off. Without it, the place is drawn as land that belongs to nobody.
+# "marker" is [longitude, latitude], for a place the map has no shape for.
+#
 # Codes are the standard two letters where they exist. AC and TA are reserved for
 # Ascension and Tristan da Cunha. The three starting with BQ- are the standard codes
 # for the Dutch islands. Three letters starting with X are our own.
@@ -95,6 +100,7 @@ source = "https://www.wikidata.org/wiki/Q865"
 
 [XK]
 category = "unrecognised"
+within = "RS"
 source = "https://www.wikidata.org/wiki/Q1246"
 
 [XAB]
@@ -103,6 +109,7 @@ category = "unrecognised"
 region = "Asia"
 subregion = "Western Asia"
 capitals = ["Sukhumi"]
+within = "GE"
 source = "https://www.wikidata.org/wiki/Q31354462"
 
 [XNC]
@@ -111,6 +118,7 @@ category = "unrecognised"
 region = "Europe"
 subregion = "Southern Europe"
 capitals = ["North Nicosia"]
+within = "CY"
 source = "https://www.wikidata.org/wiki/Q23681"
 
 [XSL]
@@ -119,6 +127,7 @@ category = "unrecognised"
 region = "Africa"
 subregion = "Eastern Africa"
 capitals = ["Hargeisa"]
+within = "SO"
 source = "https://www.wikidata.org/wiki/Q34754"
 
 [XSO]
@@ -127,6 +136,7 @@ category = "unrecognised"
 region = "Asia"
 subregion = "Western Asia"
 capitals = ["Tskhinvali"]
+within = "GE"
 source = "https://www.wikidata.org/wiki/Q23427"
 
 [XTR]
@@ -135,6 +145,7 @@ category = "unrecognised"
 region = "Europe"
 subregion = "Eastern Europe"
 capitals = ["Tiraspol"]
+within = "MD"
 source = "https://www.wikidata.org/wiki/Q907112"
 
 # Dependencies the source groups together
@@ -146,6 +157,7 @@ region = "Africa"
 subregion = "Western Africa"
 capitals = ["Georgetown"]
 flag = "sh-ac"
+marker = [-14.36, -7.94]
 source = "https://www.wikidata.org/wiki/Q46197"
 
 [SH]
@@ -161,6 +173,7 @@ region = "Africa"
 subregion = "Western Africa"
 capitals = ["Edinburgh of the Seven Seas"] # its only settlement
 flag = "sh-ta"
+marker = [-12.28, -37.11]
 source = "https://www.wikidata.org/wiki/Q220982"
 
 [BQ-BO]
@@ -288,6 +301,7 @@ source = "https://www.wikidata.org/wiki/Q3769"
 
 [GI]
 category = "dependency"
+marker = [-5.35, 36.14]
 source = "https://www.wikidata.org/wiki/Q1410"
 
 [GL]

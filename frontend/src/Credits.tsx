@@ -23,6 +23,13 @@ export default function Credits() {
         Northern Cyprus, Somaliland, South Ossetia and Transnistria are public domain
         files from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.
       </p>
+
+      <h2>Map</h2>
+      <p>
+        Made with <a href="https://www.naturalearthdata.com">Natural Earth</a>, which is
+        in the public domain. We changed some borders to follow the position of the
+        United Nations.
+      </p>
     </>
   )
 }

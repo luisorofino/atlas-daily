@@ -7,6 +7,8 @@
 | `places.json` | [mledoze/countries](https://github.com/mledoze/countries) | `56dd5860118b8cdb1110a133bd0481e8ab72a194` | [ODbL 1.0](LICENSE) |
 | Most flags, in `frontend/public/flags/` | [lipis/flag-icons](https://github.com/lipis/flag-icons) | `800b69b1fdc022f14592d15ee4335d1db3b0f723` | MIT |
 
+The map, `frontend/public/map/world.json`, is made by `data/build_map.py` from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. That script names the pinned commit and the borders we changed.
+
 Six flags were added by hand. `data/flags/README.md` lists where they come from.
 
 The country data is from mledoze/countries and is made available under the Open Database License (ODbL) 1.0. That licence covers the data only, separately from the licence of the code.

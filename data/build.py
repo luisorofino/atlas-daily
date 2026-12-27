@@ -34,7 +34,7 @@ FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
 
 # What describes a place, in the order it is written to the file.
 FIELDS = ["name", "category", "region", "subregion", "capitals"]
-OPTIONAL_FIELDS = {"ask_capital_daily", "flag"}
+OPTIONAL_FIELDS = {"ask_capital_daily", "flag", "within", "marker"}
 
 
 def download(url: str, attempts: int = 3) -> str:
