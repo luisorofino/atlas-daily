@@ -24,13 +24,13 @@ export default function Result({
     .filter(({ verdict }) => !verdict.right)
 
   return (
-    <div className="round">
+    <div className="round result">
       <h2 ref={heading} tabIndex={-1}>
         You got {questions.length - mistakes.length} of {questions.length}
       </h2>
 
       {mistakes.length > 0 && (
-        <>
+        <section className="band">
           <h3>To learn</h3>
           <ul className="mistakes">
             {mistakes.map(({ kind, place, answer, verdict }) => (
@@ -48,7 +48,7 @@ export default function Result({
               </li>
             ))}
           </ul>
-        </>
+        </section>
       )}
 
       <div className="actions">
@@ -56,11 +56,11 @@ export default function Result({
           Play again
         </button>
         {mistakes.length > 0 && (
-          <button type="button" className="primary" onClick={() => onPractise(mistakes)}>
+          <button type="button" onClick={() => onPractise(mistakes)}>
             Practise the mistakes
           </button>
         )}
-        <button type="button" className="primary" onClick={onLeave}>
+        <button type="button" onClick={onLeave}>
           Change what to practise
         </button>
       </div>

@@ -24,7 +24,7 @@ export default function App() {
           <Route path="/practice" element={<Practice />} />
           <Route path="/map" element={<MapPage />} />
           <Route path="/credits" element={<Credits />} />
-          <Route path="*" element={<p>This page doesn’t exist.</p>} />
+          <Route path="*" element={<p className="notice">This page doesn’t exist.</p>} />
         </Routes>
       </main>
       <footer>

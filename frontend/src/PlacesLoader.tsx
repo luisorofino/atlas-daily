@@ -11,7 +11,7 @@ export default function PlacesLoader({
 
   if (result.status === 'loading') {
     return (
-      <p role="status">
+      <p role="status" className="notice">
         {result.slow
           ? 'The server is waking up. This can take about a minute.'
           : 'Loading…'}
@@ -21,9 +21,9 @@ export default function PlacesLoader({
 
   if (result.status === 'failed') {
     return (
-      <div role="alert">
+      <div role="alert" className="notice">
         <p>The countries could not be loaded.</p>
-        <button onClick={tryAgain}>Try again</button>
+        <button className="primary" onClick={tryAgain}>Try again</button>
       </div>
     )
   }

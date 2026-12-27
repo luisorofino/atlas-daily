@@ -99,6 +99,8 @@
   bottom: 0.5rem;
   display: flex;
   gap: 0.25rem;
+  border-radius: 4px;
+  background: var(--background);
 }
 
 .map-buttons button {
@@ -106,9 +108,10 @@
   min-height: 2.75rem;
 }
 
-/* A map question uses the whole width of the page. */
-.round:has(.map) {
-  max-width: none;
+/* In a round, the question and the Next button have to fit on the screen too. */
+.round .map svg {
+  min-height: min(26rem, 50svh);
+  max-height: max(20rem, 100svh - 21rem);
 }
 
 .map-skip {

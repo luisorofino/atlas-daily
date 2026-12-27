@@ -21,7 +21,7 @@ function CountryList({ places }: { places: Place[] }) {
 
 function PlaceList({ title, places }: { title: string; places: Place[] }) {
   return (
-    <section>
+    <section className="band">
       <h2>
         {title} <span className="count">{places.length}</span>
       </h2>

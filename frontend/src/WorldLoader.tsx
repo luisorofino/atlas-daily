@@ -12,11 +12,13 @@ export default function WorldLoader({
 
   if (failed) {
     return (
-      <div role="alert">
+      <div role="alert" className="notice">
         <p>The map could not be loaded.</p>
-        <button onClick={tryAgain}>Try again</button>
+        <button className="primary" onClick={tryAgain}>
+          Try again
+        </button>
       </div>
     )
   }
-  return world ? children(world) : <p>Loading the map…</p>
+  return world ? children(world) : <p className="notice">Loading the map…</p>
 }
