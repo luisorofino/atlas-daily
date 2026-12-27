@@ -8,6 +8,7 @@ from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 from zxcvbn import zxcvbn
 
+# The messages below and their translations have these numbers too.
 SHORTEST = 10
 LONGEST = 128
 
@@ -50,9 +51,9 @@ def is_right(stored: str | None, password: str) -> bool:
 def problem_with(password: str, *names: str) -> str | None:
     """Why this password can't be used, or None. The names are easy guesses too."""
     if len(password) < SHORTEST:
-        return f"The password needs at least {SHORTEST} characters."
+        return "The password needs at least 10 characters."
     if len(password) > LONGEST:
-        return f"The password can have at most {LONGEST} characters."
+        return "The password can have at most 128 characters."
     # zxcvbn knows common passwords, words, names, dates and keyboard patterns, and
     # estimates how many guesses are needed. 3 of 4 means "safe if the hash is slow".
     # It reads at most 72 characters.

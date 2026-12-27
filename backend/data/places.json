@@ -1,4191 +1,2268 @@
 [
   {
     "code": "AC",
-    "name": "Ascension Island",
     "category": "dependency",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Georgetown"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "44c2ed0ef3e9",
     "ask_flag": true
   },
   {
     "code": "AD",
-    "name": "Andorra",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Andorra la Vella"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "9c42005422d9",
     "ask_flag": true
   },
   {
     "code": "AE",
-    "name": "United Arab Emirates",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Abu Dhabi"
-    ],
-    "name_shortcuts": [
-      "UAE",
-      "Emirates"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1ba8f69d610c",
     "ask_flag": true
   },
   {
     "code": "AF",
-    "name": "Afghanistan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "Kabul"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "9b4e38ad9750",
     "ask_flag": true
   },
   {
     "code": "AG",
-    "name": "Antigua and Barbuda",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "St. John's"
-    ],
-    "name_shortcuts": [
-      "Antigua"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1adc7d3d3ec5",
     "ask_flag": true
   },
   {
     "code": "AI",
-    "name": "Anguilla",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "The Valley"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "8eb2046564bb",
     "ask_flag": true
   },
   {
     "code": "AL",
-    "name": "Albania",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Tirana"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "78dc95f928b9",
     "ask_flag": true
   },
   {
     "code": "AM",
-    "name": "Armenia",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Yerevan"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "f4413f53a082",
     "ask_flag": true
   },
   {
     "code": "AO",
-    "name": "Angola",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "Luanda"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "26f76a1f97f4",
     "ask_flag": true
   },
   {
     "code": "AR",
-    "name": "Argentina",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Buenos Aires"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "534e5fceac41",
     "ask_flag": true
   },
   {
     "code": "AS",
-    "name": "American Samoa",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Pago Pago"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "1fd921b6c52e",
     "ask_flag": true
   },
   {
     "code": "AT",
-    "name": "Austria",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Central Europe",
-    "capitals": [
-      "Vienna"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "fc0a73da12e8",
     "ask_flag": true
   },
   {
     "code": "AU",
-    "name": "Australia",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Australia and New Zealand",
-    "capitals": [
-      "Canberra"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "460ee7863337",
     "ask_flag": true
   },
   {
     "code": "AW",
-    "name": "Aruba",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Oranjestad"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "8ed26f87553d",
     "ask_flag": true
   },
   {
     "code": "AX",
-    "name": "Åland Islands",
     "category": "dependency",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Mariehamn"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "e56b467ca7c8",
     "ask_flag": true
   },
   {
     "code": "AZ",
-    "name": "Azerbaijan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Baku"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "21e102b32ff3",
     "ask_flag": true
   },
   {
     "code": "BA",
-    "name": "Bosnia and Herzegovina",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Sarajevo"
-    ],
-    "name_shortcuts": [
-      "Bosnia"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "72228ef05ba0",
     "ask_flag": true
   },
   {
     "code": "BB",
-    "name": "Barbados",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Bridgetown"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "e43c80b729b3",
     "ask_flag": true
   },
   {
     "code": "BD",
-    "name": "Bangladesh",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "Dhaka"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "db54db116574",
     "ask_flag": true
   },
   {
     "code": "BE",
-    "name": "Belgium",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Western Europe",
-    "capitals": [
-      "Brussels"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "74de31f8ba4e",
     "ask_flag": true
   },
   {
     "code": "BF",
-    "name": "Burkina Faso",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Ouagadougou"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Ouaga"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "af001279e2e8",
     "ask_flag": true
   },
   {
     "code": "BG",
-    "name": "Bulgaria",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Sofia"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a7d9f343fc72",
     "ask_flag": true
   },
   {
     "code": "BH",
-    "name": "Bahrain",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Manama"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "8945d24b6ca8",
     "ask_flag": true
   },
   {
     "code": "BI",
-    "name": "Burundi",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Gitega"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "bf0526491edf",
     "ask_flag": true
   },
   {
     "code": "BJ",
-    "name": "Benin",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Porto-Novo",
-      "Cotonou"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "4c58dda2760f",
     "ask_flag": true
   },
   {
     "code": "BL",
-    "name": "Saint Barthélemy",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Gustavia"
-    ],
-    "name_shortcuts": [
-      "St Barts",
-      "St Barths"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4174dd017695",
     "ask_flag": false
   },
   {
     "code": "BM",
-    "name": "Bermuda",
     "category": "dependency",
     "region": "Americas",
     "subregion": "North America",
-    "capitals": [
-      "Hamilton"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "90a175ce579e",
     "ask_flag": true
   },
   {
     "code": "BN",
-    "name": "Brunei",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Bandar Seri Begawan"
-    ],
-    "name_shortcuts": [
-      "Brunei Darussalam"
-    ],
-    "capital_shortcuts": [
-      "BSB"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1b68d23b8392",
     "ask_flag": true
   },
   {
     "code": "BO",
-    "name": "Bolivia",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Sucre",
-      "La Paz"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "889344bf6124",
     "ask_flag": true
   },
   {
     "code": "BQ-BO",
-    "name": "Bonaire",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Kralendijk"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "7f9f551eb984",
     "ask_flag": true
   },
   {
     "code": "BQ-SA",
-    "name": "Saba",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "The Bottom"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "f72306d12692",
     "ask_flag": true
   },
   {
     "code": "BQ-SE",
-    "name": "Sint Eustatius",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Oranjestad"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "0535c7db9e3b",
     "ask_flag": true
   },
   {
     "code": "BR",
-    "name": "Brazil",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Brasília"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "77f6a4401a4f",
     "ask_flag": true
   },
   {
     "code": "BS",
-    "name": "Bahamas",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Nassau"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "4a3b4998f12f",
     "ask_flag": true
   },
   {
     "code": "BT",
-    "name": "Bhutan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "Thimphu"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "f5b6b40c6bcd",
     "ask_flag": true
   },
   {
     "code": "BW",
-    "name": "Botswana",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Southern Africa",
-    "capitals": [
-      "Gaborone"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1e89894c45b2",
     "ask_flag": true
   },
   {
     "code": "BY",
-    "name": "Belarus",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Eastern Europe",
-    "capitals": [
-      "Minsk"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b182b12be2ac",
     "ask_flag": true
   },
   {
     "code": "BZ",
-    "name": "Belize",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Central America",
-    "capitals": [
-      "Belmopan"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "3d0ad22a38fa",
     "ask_flag": true
   },
   {
     "code": "CA",
-    "name": "Canada",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "North America",
-    "capitals": [
-      "Ottawa"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "17d71424b65f",
     "ask_flag": true
   },
   {
     "code": "CC",
-    "name": "Cocos (Keeling) Islands",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Australia and New Zealand",
-    "capitals": [
-      "West Island"
-    ],
-    "name_shortcuts": [
-      "Cocos Islands",
-      "Keeling Islands"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "933951ea1a9a",
     "ask_flag": true
   },
   {
     "code": "CD",
-    "name": "DR Congo",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "Kinshasa"
-    ],
-    "name_shortcuts": [
-      "DRC",
-      "Democratic Republic of the Congo",
-      "Democratic Republic of Congo",
-      "Congo-Kinshasa"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "618676ca1450",
     "ask_flag": true
   },
   {
     "code": "CF",
-    "name": "Central African Republic",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "Bangui"
-    ],
-    "name_shortcuts": [
-      "CAR"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "e6e08f4e8158",
     "ask_flag": true
   },
   {
     "code": "CG",
-    "name": "Republic of the Congo",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "Brazzaville"
-    ],
-    "name_shortcuts": [
-      "Congo-Brazzaville",
-      "Congo Republic"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "9041ce6405c1",
     "ask_flag": true
   },
   {
     "code": "CH",
-    "name": "Switzerland",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Western Europe",
-    "capitals": [
-      "Bern"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Berne"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "50ee187ebea9",
     "ask_flag": true
   },
   {
     "code": "CI",
-    "name": "Ivory Coast",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Yamoussoukro"
-    ],
-    "name_shortcuts": [
-      "Côte d'Ivoire"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "65a39c038af0",
     "ask_flag": true
   },
   {
     "code": "CK",
-    "name": "Cook Islands",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Avarua"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "1fd16c6cae72",
     "ask_flag": true
   },
   {
     "code": "CL",
-    "name": "Chile",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Santiago"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Santiago de Chile"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "67ffbc0771fe",
     "ask_flag": true
   },
   {
     "code": "CM",
-    "name": "Cameroon",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "Yaoundé"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "3bd25ea0b3bd",
     "ask_flag": true
   },
   {
     "code": "CN",
-    "name": "China",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Eastern Asia",
-    "capitals": [
-      "Beijing"
-    ],
-    "name_shortcuts": [
-      "PRC",
-      "People's Republic of China"
-    ],
-    "capital_shortcuts": [
-      "Peking"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a4c4be4bcd1d",
     "ask_flag": true
   },
   {
     "code": "CO",
-    "name": "Colombia",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Bogotá"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "7ad0d4f8996c",
     "ask_flag": true
   },
   {
     "code": "CR",
-    "name": "Costa Rica",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Central America",
-    "capitals": [
-      "San José"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a847dafc2b9b",
     "ask_flag": true
   },
   {
     "code": "CU",
-    "name": "Cuba",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Havana"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "0d391110e193",
     "ask_flag": true
   },
   {
     "code": "CV",
-    "name": "Cape Verde",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Praia"
-    ],
-    "name_shortcuts": [
-      "Cabo Verde"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "61fb0eca0d07",
     "ask_flag": true
   },
   {
     "code": "CW",
-    "name": "Curaçao",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Willemstad"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "b48886f07c45",
     "ask_flag": true
   },
   {
     "code": "CX",
-    "name": "Christmas Island",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Australia and New Zealand",
-    "capitals": [
-      "Flying Fish Cove"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "a7d29a88b5bf",
     "ask_flag": true
   },
   {
     "code": "CY",
-    "name": "Cyprus",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Nicosia"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "66b48ec91844",
     "ask_flag": true
   },
   {
     "code": "CZ",
-    "name": "Czechia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Central Europe",
-    "capitals": [
-      "Prague"
-    ],
-    "name_shortcuts": [
-      "Czech Republic"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "36e709738189",
     "ask_flag": true
   },
   {
     "code": "DE",
-    "name": "Germany",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Western Europe",
-    "capitals": [
-      "Berlin"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b376cad8e6d2",
     "ask_flag": true
   },
   {
     "code": "DJ",
-    "name": "Djibouti",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Djibouti"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "f0e4240cc3a7",
     "ask_flag": true
   },
   {
     "code": "DK",
-    "name": "Denmark",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Copenhagen"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "0b27e706aca5",
     "ask_flag": true
   },
   {
     "code": "DM",
-    "name": "Dominica",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Roseau"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "d9872b12b042",
     "ask_flag": true
   },
   {
     "code": "DO",
-    "name": "Dominican Republic",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Santo Domingo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1ac9189f0a6d",
     "ask_flag": true
   },
   {
     "code": "DZ",
-    "name": "Algeria",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Northern Africa",
-    "capitals": [
-      "Algiers"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "daa48b558305",
     "ask_flag": true
   },
   {
     "code": "EC",
-    "name": "Ecuador",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Quito"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "c392fa59281d",
     "ask_flag": true
   },
   {
     "code": "EE",
-    "name": "Estonia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Tallinn"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "852cba132fd4",
     "ask_flag": true
   },
   {
     "code": "EG",
-    "name": "Egypt",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Northern Africa",
-    "capitals": [
-      "Cairo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "68bf64ccebba",
     "ask_flag": true
   },
   {
     "code": "EH",
-    "name": "Western Sahara",
     "category": "unrecognised",
     "region": "Africa",
     "subregion": "Northern Africa",
-    "capitals": [
-      "El Aaiún"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Laayoune"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "73880e213bc8",
     "ask_flag": true
   },
   {
     "code": "ER",
-    "name": "Eritrea",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Asmara"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "ba6984ee25f0",
     "ask_flag": true
   },
   {
     "code": "ES",
-    "name": "Spain",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Madrid"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "cba40ab79e90",
     "ask_flag": true
   },
   {
     "code": "ET",
-    "name": "Ethiopia",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Addis Ababa"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Addis"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "843336c7528d",
     "ask_flag": true
   },
   {
     "code": "FI",
-    "name": "Finland",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Helsinki"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a05e9dbbf7b5",
     "ask_flag": true
   },
   {
     "code": "FJ",
-    "name": "Fiji",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Melanesia",
-    "capitals": [
-      "Suva"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a11fb357a838",
     "ask_flag": true
   },
   {
     "code": "FK",
-    "name": "Falkland Islands",
     "category": "dependency",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Stanley"
-    ],
-    "name_shortcuts": [
-      "Falklands",
-      "Malvinas"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "820d5ebb93f4",
     "ask_flag": true
   },
   {
     "code": "FM",
-    "name": "Micronesia",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Micronesia",
-    "capitals": [
-      "Palikir"
-    ],
-    "name_shortcuts": [
-      "Federated States of Micronesia"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "2c10ed64bf37",
     "ask_flag": true
   },
   {
     "code": "FO",
-    "name": "Faroe Islands",
     "category": "dependency",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Tórshavn"
-    ],
-    "name_shortcuts": [
-      "Faroes",
-      "Faeroe Islands"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "9fad8ffd9b09",
     "ask_flag": true
   },
   {
     "code": "FR",
-    "name": "France",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Western Europe",
-    "capitals": [
-      "Paris"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "4174dd017695",
     "ask_flag": true
   },
   {
     "code": "GA",
-    "name": "Gabon",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "Libreville"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a24973a5300f",
     "ask_flag": true
   },
   {
     "code": "GB",
-    "name": "United Kingdom",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "London"
-    ],
-    "name_shortcuts": [
-      "UK",
-      "Great Britain",
-      "Britain"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "45b9ae8c598a",
     "ask_flag": true
   },
   {
     "code": "GD",
-    "name": "Grenada",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "St. George's"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "32c57a2d0751",
     "ask_flag": true
   },
   {
     "code": "GE",
-    "name": "Georgia",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Tbilisi"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "96367fc50798",
     "ask_flag": true
   },
   {
     "code": "GF",
-    "name": "French Guiana",
     "category": "dependency",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Cayenne"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4174dd017695",
     "ask_flag": false
   },
   {
     "code": "GG",
-    "name": "Guernsey",
     "category": "dependency",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Saint Peter Port"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "8525b77175b4",
     "ask_flag": true
   },
   {
     "code": "GH",
-    "name": "Ghana",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Accra"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "2b20c9ba3a3d",
     "ask_flag": true
   },
   {
     "code": "GI",
-    "name": "Gibraltar",
     "category": "dependency",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Gibraltar"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
     "ask_capital_daily": false,
     "flag": "1d7b0f8173ed",
     "ask_flag": true
   },
   {
     "code": "GL",
-    "name": "Greenland",
     "category": "dependency",
     "region": "Americas",
     "subregion": "North America",
-    "capitals": [
-      "Nuuk"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "3bbceb8f4e4b",
     "ask_flag": true
   },
   {
     "code": "GM",
-    "name": "Gambia",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Banjul"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "da6a1c7fc093",
     "ask_flag": true
   },
   {
     "code": "GN",
-    "name": "Guinea",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Conakry"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "3e2821c26e6b",
     "ask_flag": true
   },
   {
     "code": "GP",
-    "name": "Guadeloupe",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Basse-Terre"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4174dd017695",
     "ask_flag": false
   },
   {
     "code": "GQ",
-    "name": "Equatorial Guinea",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "Ciudad de la Paz"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Oyala"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "952728bbe7a1",
     "ask_flag": true
   },
   {
     "code": "GR",
-    "name": "Greece",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Athens"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "47c9fca65240",
     "ask_flag": true
   },
   {
     "code": "GT",
-    "name": "Guatemala",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Central America",
-    "capitals": [
-      "Guatemala City"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "eafdf3403adf",
     "ask_flag": true
   },
   {
     "code": "GU",
-    "name": "Guam",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Micronesia",
-    "capitals": [
-      "Hagåtña"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Agana"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "b267bb149f75",
     "ask_flag": true
   },
   {
     "code": "GW",
-    "name": "Guinea-Bissau",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Bissau"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "0f8f449609cb",
     "ask_flag": true
   },
   {
     "code": "GY",
-    "name": "Guyana",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Georgetown"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "7f3561cc3b99",
     "ask_flag": true
   },
   {
     "code": "HK",
-    "name": "Hong Kong",
     "category": "dependency",
     "region": "Asia",
     "subregion": "Eastern Asia",
-    "capitals": [],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
     "ask_capital_daily": false,
     "flag": "7b8cf3cc163f",
     "ask_flag": true
   },
   {
     "code": "HN",
-    "name": "Honduras",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Central America",
-    "capitals": [
-      "Tegucigalpa"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "3246484ff32f",
     "ask_flag": true
   },
   {
     "code": "HR",
-    "name": "Croatia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Zagreb"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "8f5f00ff711d",
     "ask_flag": true
   },
   {
     "code": "HT",
-    "name": "Haiti",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Port-au-Prince"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1b3bee2753e3",
     "ask_flag": true
   },
   {
     "code": "HU",
-    "name": "Hungary",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Central Europe",
-    "capitals": [
-      "Budapest"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "29395b24bb98",
     "ask_flag": true
   },
   {
     "code": "ID",
-    "name": "Indonesia",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Jakarta"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "9f2492a07a7b",
     "ask_flag": true
   },
   {
     "code": "IE",
-    "name": "Ireland",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Dublin"
-    ],
-    "name_shortcuts": [
-      "Republic of Ireland"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1efd2e4066ca",
     "ask_flag": true
   },
   {
     "code": "IL",
-    "name": "Israel",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Jerusalem"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "68a666e06728",
     "ask_flag": true
   },
   {
     "code": "IM",
-    "name": "Isle of Man",
     "category": "dependency",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Douglas"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "dff482a03c7b",
     "ask_flag": true
   },
   {
     "code": "IN",
-    "name": "India",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "New Delhi"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "656dc8ec20b0",
     "ask_flag": true
   },
   {
     "code": "IQ",
-    "name": "Iraq",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Baghdad"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "9e036b1911fe",
     "ask_flag": true
   },
   {
     "code": "IR",
-    "name": "Iran",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "Tehran"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "3129aa1f6bdb",
     "ask_flag": true
   },
   {
     "code": "IS",
-    "name": "Iceland",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Reykjavík"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "03580d575b74",
     "ask_flag": true
   },
   {
     "code": "IT",
-    "name": "Italy",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Rome"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a89ee101d2c5",
     "ask_flag": true
   },
   {
     "code": "JE",
-    "name": "Jersey",
     "category": "dependency",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Saint Helier"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "ea47da7b37ae",
     "ask_flag": true
   },
   {
     "code": "JM",
-    "name": "Jamaica",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Kingston"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "178dc7d44e06",
     "ask_flag": true
   },
   {
     "code": "JO",
-    "name": "Jordan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Amman"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1ea9035b2d04",
     "ask_flag": true
   },
   {
     "code": "JP",
-    "name": "Japan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Eastern Asia",
-    "capitals": [
-      "Tokyo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b0a7b22f7dab",
     "ask_flag": true
   },
   {
     "code": "KE",
-    "name": "Kenya",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Nairobi"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "2a7ad149daab",
     "ask_flag": true
   },
   {
     "code": "KG",
-    "name": "Kyrgyzstan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Central Asia",
-    "capitals": [
-      "Bishkek"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "8bc3ec0c148e",
     "ask_flag": true
   },
   {
     "code": "KH",
-    "name": "Cambodia",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Phnom Penh"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "1035bee6412b",
     "ask_flag": true
   },
   {
     "code": "KI",
-    "name": "Kiribati",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Micronesia",
-    "capitals": [
-      "South Tarawa"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Tarawa"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "d94ff08f1008",
     "ask_flag": true
   },
   {
     "code": "KM",
-    "name": "Comoros",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Moroni"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "11986ad60aeb",
     "ask_flag": true
   },
   {
     "code": "KN",
-    "name": "Saint Kitts and Nevis",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Basseterre"
-    ],
-    "name_shortcuts": [
-      "St Kitts"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b41062288258",
     "ask_flag": true
   },
   {
     "code": "KP",
-    "name": "North Korea",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Eastern Asia",
-    "capitals": [
-      "Pyongyang"
-    ],
-    "name_shortcuts": [
-      "DPRK",
-      "N Korea"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "c02f070b43ce",
     "ask_flag": true
   },
   {
     "code": "KR",
-    "name": "South Korea",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Eastern Asia",
-    "capitals": [
-      "Seoul"
-    ],
-    "name_shortcuts": [
-      "ROK",
-      "Republic of Korea",
-      "S Korea"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "bf68f40775bb",
     "ask_flag": true
   },
   {
     "code": "KW",
-    "name": "Kuwait",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Kuwait City"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "29588ae4e42d",
     "ask_flag": true
   },
   {
     "code": "KY",
-    "name": "Cayman Islands",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "George Town"
-    ],
-    "name_shortcuts": [
-      "Caymans"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "298671effafc",
     "ask_flag": true
   },
   {
     "code": "KZ",
-    "name": "Kazakhstan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Central Asia",
-    "capitals": [
-      "Astana"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Nur-Sultan"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "c8a51ee52541",
     "ask_flag": true
   },
   {
     "code": "LA",
-    "name": "Laos",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Vientiane"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "44fd192e765d",
     "ask_flag": true
   },
   {
     "code": "LB",
-    "name": "Lebanon",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Beirut"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "554a7b45e118",
     "ask_flag": true
   },
   {
     "code": "LC",
-    "name": "Saint Lucia",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Castries"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b9e7749f5d99",
     "ask_flag": true
   },
   {
     "code": "LI",
-    "name": "Liechtenstein",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Western Europe",
-    "capitals": [
-      "Vaduz"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "34c96440a77c",
     "ask_flag": true
   },
   {
     "code": "LK",
-    "name": "Sri Lanka",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "Sri Jayawardenepura Kotte",
-      "Colombo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Kotte",
-      "Sri Jayawardenapura Kotte"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a93a42f0eace",
     "ask_flag": true
   },
   {
     "code": "LR",
-    "name": "Liberia",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Monrovia"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "842dd580e136",
     "ask_flag": true
   },
   {
     "code": "LS",
-    "name": "Lesotho",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Southern Africa",
-    "capitals": [
-      "Maseru"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "ea9f0edc73bc",
     "ask_flag": true
   },
   {
     "code": "LT",
-    "name": "Lithuania",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Vilnius"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "523dfe70ed7a",
     "ask_flag": true
   },
   {
     "code": "LU",
-    "name": "Luxembourg",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Western Europe",
-    "capitals": [
-      "Luxembourg"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "2f9e96943c1f",
     "ask_flag": true
   },
   {
     "code": "LV",
-    "name": "Latvia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Riga"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "93ebf7f878ce",
     "ask_flag": true
   },
   {
     "code": "LY",
-    "name": "Libya",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Northern Africa",
-    "capitals": [
-      "Tripoli"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "df5eeabd0c5c",
     "ask_flag": true
   },
   {
     "code": "MA",
-    "name": "Morocco",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Northern Africa",
-    "capitals": [
-      "Rabat"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "3edee563a20e",
     "ask_flag": true
   },
   {
     "code": "MC",
-    "name": "Monaco",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Western Europe",
-    "capitals": [
-      "Monaco"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "7a6ecf626103",
     "ask_flag": true
   },
   {
     "code": "MD",
-    "name": "Moldova",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Eastern Europe",
-    "capitals": [
-      "Chișinău"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "903607e17278",
     "ask_flag": true
   },
   {
     "code": "ME",
-    "name": "Montenegro",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Podgorica"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "87141eeb506f",
     "ask_flag": true
   },
   {
     "code": "MF",
-    "name": "Saint Martin (French side)",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Marigot"
-    ],
-    "name_shortcuts": [
-      "Saint Martin"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4174dd017695",
     "ask_flag": false
   },
   {
     "code": "MG",
-    "name": "Madagascar",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Antananarivo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "d8c6bfc63103",
     "ask_flag": true
   },
   {
     "code": "MH",
-    "name": "Marshall Islands",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Micronesia",
-    "capitals": [
-      "Majuro"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "448c91601efb",
     "ask_flag": true
   },
   {
     "code": "MK",
-    "name": "North Macedonia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Skopje"
-    ],
-    "name_shortcuts": [
-      "Macedonia"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "59357f5577a6",
     "ask_flag": true
   },
   {
     "code": "ML",
-    "name": "Mali",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Bamako"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "c9a1dfd11504",
     "ask_flag": true
   },
   {
     "code": "MM",
-    "name": "Myanmar",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Naypyidaw"
-    ],
-    "name_shortcuts": [
-      "Burma"
-    ],
-    "capital_shortcuts": [
-      "Naypyitaw",
-      "Nay Pyi Taw"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "ef233003ec82",
     "ask_flag": true
   },
   {
     "code": "MN",
-    "name": "Mongolia",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Eastern Asia",
-    "capitals": [
-      "Ulaanbaatar"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Ulan Bator"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b1d225fc55c4",
     "ask_flag": true
   },
   {
     "code": "MO",
-    "name": "Macau",
     "category": "dependency",
     "region": "Asia",
     "subregion": "Eastern Asia",
-    "capitals": [],
-    "name_shortcuts": [
-      "Macao"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": false,
     "ask_capital_daily": false,
     "flag": "e976ded2818f",
     "ask_flag": true
   },
   {
     "code": "MP",
-    "name": "Northern Mariana Islands",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Micronesia",
-    "capitals": [
-      "Saipan"
-    ],
-    "name_shortcuts": [
-      "Northern Marianas"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4a63e00f90cb",
     "ask_flag": true
   },
   {
     "code": "MQ",
-    "name": "Martinique",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Fort-de-France"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "f3297e3a76b6",
     "ask_flag": true
   },
   {
     "code": "MR",
-    "name": "Mauritania",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Nouakchott"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "0572255ef97b",
     "ask_flag": true
   },
   {
     "code": "MS",
-    "name": "Montserrat",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Plymouth",
-      "Brades"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "e35f01634a77",
     "ask_flag": true
   },
   {
     "code": "MT",
-    "name": "Malta",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Valletta"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "77e7e4998afd",
     "ask_flag": true
   },
   {
     "code": "MU",
-    "name": "Mauritius",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Port Louis"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "5aaac9eff0db",
     "ask_flag": true
   },
   {
     "code": "MV",
-    "name": "Maldives",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "Malé"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "bf17a0852fb0",
     "ask_flag": true
   },
   {
     "code": "MW",
-    "name": "Malawi",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Lilongwe"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "0f7f7548acfa",
     "ask_flag": true
   },
   {
     "code": "MX",
-    "name": "Mexico",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "North America",
-    "capitals": [
-      "Mexico City"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "9ccc446a7f1e",
     "ask_flag": true
   },
   {
     "code": "MY",
-    "name": "Malaysia",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Kuala Lumpur",
-      "Putrajaya"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "KL"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "917f102ca603",
     "ask_flag": true
   },
   {
     "code": "MZ",
-    "name": "Mozambique",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Maputo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "9dd8ee4d68e2",
     "ask_flag": true
   },
   {
     "code": "NA",
-    "name": "Namibia",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Southern Africa",
-    "capitals": [
-      "Windhoek"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a910d6271391",
     "ask_flag": true
   },
   {
     "code": "NC",
-    "name": "New Caledonia",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Melanesia",
-    "capitals": [
-      "Nouméa"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "f5378e8ef325",
     "ask_flag": true
   },
   {
     "code": "NE",
-    "name": "Niger",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Niamey"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "337aae653531",
     "ask_flag": true
   },
   {
     "code": "NF",
-    "name": "Norfolk Island",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Australia and New Zealand",
-    "capitals": [
-      "Kingston"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "28adea048e4c",
     "ask_flag": true
   },
   {
     "code": "NG",
-    "name": "Nigeria",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Abuja"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "cb9b2fbb4260",
     "ask_flag": true
   },
   {
     "code": "NI",
-    "name": "Nicaragua",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Central America",
-    "capitals": [
-      "Managua"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "bb748eecfd39",
     "ask_flag": true
   },
   {
     "code": "NL",
-    "name": "Netherlands",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Western Europe",
-    "capitals": [
-      "Amsterdam"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "da3e9f0437dc",
     "ask_flag": true
   },
   {
     "code": "NO",
-    "name": "Norway",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Oslo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b0d6c0f3c3af",
     "ask_flag": true
   },
   {
     "code": "NP",
-    "name": "Nepal",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "Kathmandu"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "8e24ba58a0bf",
     "ask_flag": true
   },
   {
     "code": "NR",
-    "name": "Nauru",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Micronesia",
-    "capitals": [
-      "Yaren"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "bdf9927312b7",
     "ask_flag": true
   },
   {
     "code": "NU",
-    "name": "Niue",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Alofi"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "b503fdb5c973",
     "ask_flag": true
   },
   {
     "code": "NZ",
-    "name": "New Zealand",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Australia and New Zealand",
-    "capitals": [
-      "Wellington"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "9b14b93e3322",
     "ask_flag": true
   },
   {
     "code": "OM",
-    "name": "Oman",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Muscat"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "61f530e46475",
     "ask_flag": true
   },
   {
     "code": "PA",
-    "name": "Panama",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Central America",
-    "capitals": [
-      "Panama City"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "67fe5d427b5d",
     "ask_flag": true
   },
   {
     "code": "PE",
-    "name": "Peru",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Lima"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "42d2f8e9e8fc",
     "ask_flag": true
   },
   {
     "code": "PF",
-    "name": "French Polynesia",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Papeete"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "2404849b57cf",
     "ask_flag": true
   },
   {
     "code": "PG",
-    "name": "Papua New Guinea",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Melanesia",
-    "capitals": [
-      "Port Moresby"
-    ],
-    "name_shortcuts": [
-      "PNG"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "eb08133ba8b7",
     "ask_flag": true
   },
   {
     "code": "PH",
-    "name": "Philippines",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Manila"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "0d78d74612f1",
     "ask_flag": true
   },
   {
     "code": "PK",
-    "name": "Pakistan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Southern Asia",
-    "capitals": [
-      "Islamabad"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "d45a23a5e8c5",
     "ask_flag": true
   },
   {
     "code": "PL",
-    "name": "Poland",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Central Europe",
-    "capitals": [
-      "Warsaw"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "ed0aba1cd768",
     "ask_flag": true
   },
   {
     "code": "PM",
-    "name": "Saint Pierre and Miquelon",
     "category": "dependency",
     "region": "Americas",
     "subregion": "North America",
-    "capitals": [
-      "Saint-Pierre"
-    ],
-    "name_shortcuts": [
-      "Saint Pierre"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": false,
     "ask_capital_daily": false,
     "flag": "4174dd017695",
     "ask_flag": false
   },
   {
     "code": "PN",
-    "name": "Pitcairn Islands",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Adamstown"
-    ],
-    "name_shortcuts": [
-      "Pitcairn"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "566be9d2617b",
     "ask_flag": true
   },
   {
     "code": "PR",
-    "name": "Puerto Rico",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "San Juan"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "ca066adc967a",
     "ask_flag": true
   },
   {
     "code": "PS",
-    "name": "Palestine",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Ramallah",
-      "East Jerusalem"
-    ],
-    "name_shortcuts": [
-      "State of Palestine"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4589f8b263d0",
     "ask_flag": true
   },
   {
     "code": "PT",
-    "name": "Portugal",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Lisbon"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "3b6ec71b354a",
     "ask_flag": true
   },
   {
     "code": "PW",
-    "name": "Palau",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Micronesia",
-    "capitals": [
-      "Ngerulmud"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "81e70e95aabb",
     "ask_flag": true
   },
   {
     "code": "PY",
-    "name": "Paraguay",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Asunción"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "5315c694b92c",
     "ask_flag": true
   },
   {
     "code": "QA",
-    "name": "Qatar",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Doha"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "808ec3b51a49",
     "ask_flag": true
   },
   {
     "code": "RE",
-    "name": "Réunion",
     "category": "dependency",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Saint-Denis"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4174dd017695",
     "ask_flag": false
   },
   {
     "code": "RO",
-    "name": "Romania",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Bucharest"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "60c3682de344",
     "ask_flag": true
   },
   {
     "code": "RS",
-    "name": "Serbia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Belgrade"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "abb5b5bcf57c",
     "ask_flag": true
   },
   {
     "code": "RU",
-    "name": "Russia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Eastern Europe",
-    "capitals": [
-      "Moscow"
-    ],
-    "name_shortcuts": [
-      "Russian Federation"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b093bde2fba4",
     "ask_flag": true
   },
   {
     "code": "RW",
-    "name": "Rwanda",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Kigali"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "c9af5fa5026b",
     "ask_flag": true
   },
   {
     "code": "SA",
-    "name": "Saudi Arabia",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Riyadh"
-    ],
-    "name_shortcuts": [
-      "KSA"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "cdc436118475",
     "ask_flag": true
   },
   {
     "code": "SB",
-    "name": "Solomon Islands",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Melanesia",
-    "capitals": [
-      "Honiara"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "c1d33c2aff9e",
     "ask_flag": true
   },
   {
     "code": "SC",
-    "name": "Seychelles",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Victoria"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "66e9acce52eb",
     "ask_flag": true
   },
   {
     "code": "SD",
-    "name": "Sudan",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Northern Africa",
-    "capitals": [
-      "Khartoum"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "4ecb87363a1e",
     "ask_flag": true
   },
   {
     "code": "SE",
-    "name": "Sweden",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Stockholm"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "e4beed0d1dce",
     "ask_flag": true
   },
   {
     "code": "SG",
-    "name": "Singapore",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Singapore"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "9f1ce9bc282d",
     "ask_flag": true
   },
   {
     "code": "SH",
-    "name": "Saint Helena",
     "category": "dependency",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Jamestown"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4eb275f9cdf2",
     "ask_flag": true
   },
   {
     "code": "SI",
-    "name": "Slovenia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Central Europe",
-    "capitals": [
-      "Ljubljana"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "38c8c8f8f287",
     "ask_flag": true
   },
   {
     "code": "SJ",
-    "name": "Svalbard",
     "category": "dependency",
     "region": "Europe",
     "subregion": "Northern Europe",
-    "capitals": [
-      "Longyearbyen"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "b0d6c0f3c3af",
     "ask_flag": false
   },
   {
     "code": "SK",
-    "name": "Slovakia",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Central Europe",
-    "capitals": [
-      "Bratislava"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "66a76d7a4122",
     "ask_flag": true
   },
   {
     "code": "SL",
-    "name": "Sierra Leone",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Freetown"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "8625c2e25f93",
     "ask_flag": true
   },
   {
     "code": "SM",
-    "name": "San Marino",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "City of San Marino"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "19b81f4a3239",
     "ask_flag": true
   },
   {
     "code": "SN",
-    "name": "Senegal",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Dakar"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "6a08b782a3a3",
     "ask_flag": true
   },
   {
     "code": "SO",
-    "name": "Somalia",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Mogadishu"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "0a368865aae7",
     "ask_flag": true
   },
   {
     "code": "SR",
-    "name": "Suriname",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Paramaribo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "65ab3793caba",
     "ask_flag": true
   },
   {
     "code": "SS",
-    "name": "South Sudan",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "Juba"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "f9f2d9e439a4",
     "ask_flag": true
   },
   {
     "code": "ST",
-    "name": "São Tomé and Príncipe",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "São Tomé"
-    ],
-    "name_shortcuts": [
-      "São Tomé"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "45acc1f1e35f",
     "ask_flag": true
   },
   {
     "code": "SV",
-    "name": "El Salvador",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Central America",
-    "capitals": [
-      "San Salvador"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "cdcdc219120f",
     "ask_flag": true
   },
   {
     "code": "SX",
-    "name": "Sint Maarten (Dutch side)",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Philipsburg"
-    ],
-    "name_shortcuts": [
-      "Sint Maarten"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "601bc0f42e4c",
     "ask_flag": true
   },
   {
     "code": "SY",
-    "name": "Syria",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Damascus"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "a1423c6669bb",
     "ask_flag": true
   },
   {
     "code": "SZ",
-    "name": "Eswatini",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Southern Africa",
-    "capitals": [
-      "Mbabane",
-      "Lobamba"
-    ],
-    "name_shortcuts": [
-      "Swaziland"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "067c08a4d4b3",
     "ask_flag": true
   },
   {
     "code": "TA",
-    "name": "Tristan da Cunha",
     "category": "dependency",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Edinburgh of the Seven Seas"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Edinburgh"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "731e5802b3ac",
     "ask_flag": true
   },
   {
     "code": "TC",
-    "name": "Turks and Caicos Islands",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Cockburn Town"
-    ],
-    "name_shortcuts": [
-      "Turks and Caicos"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "e4af69892585",
     "ask_flag": true
   },
   {
     "code": "TD",
-    "name": "Chad",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Middle Africa",
-    "capitals": [
-      "N'Djamena"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "631af88e2744",
     "ask_flag": true
   },
   {
     "code": "TG",
-    "name": "Togo",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Western Africa",
-    "capitals": [
-      "Lomé"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "cddb593f924c",
     "ask_flag": true
   },
   {
     "code": "TH",
-    "name": "Thailand",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Bangkok"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "c58cde803015",
     "ask_flag": true
   },
   {
     "code": "TJ",
-    "name": "Tajikistan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Central Asia",
-    "capitals": [
-      "Dushanbe"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "5b77b2ba9dac",
     "ask_flag": true
   },
   {
     "code": "TK",
-    "name": "Tokelau",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
     "ask_capital_daily": false,
     "flag": "8c77a03eee3f",
     "ask_flag": true
   },
   {
     "code": "TL",
-    "name": "Timor-Leste",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Dili"
-    ],
-    "name_shortcuts": [
-      "East Timor"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "0d9bc09fc13e",
     "ask_flag": true
   },
   {
     "code": "TM",
-    "name": "Turkmenistan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Central Asia",
-    "capitals": [
-      "Ashgabat"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "fc157e8568bf",
     "ask_flag": true
   },
   {
     "code": "TN",
-    "name": "Tunisia",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Northern Africa",
-    "capitals": [
-      "Tunis"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "ec9d174fddd0",
     "ask_flag": true
   },
   {
     "code": "TO",
-    "name": "Tonga",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Nuku'alofa"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "56bcd2d92ff3",
     "ask_flag": true
   },
   {
     "code": "TR",
-    "name": "Türkiye",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Ankara"
-    ],
-    "name_shortcuts": [
-      "Turkey"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "80810464eb01",
     "ask_flag": true
   },
   {
     "code": "TT",
-    "name": "Trinidad and Tobago",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Port of Spain"
-    ],
-    "name_shortcuts": [
-      "Trinidad"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "86ccc421e2a8",
     "ask_flag": true
   },
   {
     "code": "TV",
-    "name": "Tuvalu",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Funafuti"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b8c505ff8c28",
     "ask_flag": true
   },
   {
     "code": "TW",
-    "name": "Taiwan",
     "category": "unrecognised",
     "region": "Asia",
     "subregion": "Eastern Asia",
-    "capitals": [
-      "Taipei"
-    ],
-    "name_shortcuts": [
-      "Republic of China",
-      "Chinese Taipei"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "f6377c9b794c",
     "ask_flag": true
   },
   {
     "code": "TZ",
-    "name": "Tanzania",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Dodoma"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "01afb95e5bb5",
     "ask_flag": true
   },
   {
     "code": "UA",
-    "name": "Ukraine",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Eastern Europe",
-    "capitals": [
-      "Kyiv"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Kiev"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "7822f52b4f10",
     "ask_flag": true
   },
   {
     "code": "UG",
-    "name": "Uganda",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Kampala"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "5ae34879593f",
     "ask_flag": true
   },
   {
     "code": "US",
-    "name": "United States",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "North America",
-    "capitals": [
-      "Washington, D.C."
-    ],
-    "name_shortcuts": [
-      "USA",
-      "US",
-      "United States of America"
-    ],
-    "capital_shortcuts": [
-      "Washington",
-      "DC"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "f65d9a6428fd",
     "ask_flag": true
   },
   {
     "code": "UY",
-    "name": "Uruguay",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Montevideo"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "26ed8979ef5a",
     "ask_flag": true
   },
   {
     "code": "UZ",
-    "name": "Uzbekistan",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Central Asia",
-    "capitals": [
-      "Tashkent"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "d3fbc9709644",
     "ask_flag": true
   },
   {
     "code": "VA",
-    "name": "Vatican City",
     "category": "sovereign",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "Vatican City"
-    ],
-    "name_shortcuts": [
-      "Vatican",
-      "Holy See"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": false,
-    "ask_capital_daily": false,
+    "ask_capital_daily": true,
     "flag": "008e022e052d",
     "ask_flag": true
   },
   {
     "code": "VC",
-    "name": "Saint Vincent and the Grenadines",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Kingstown"
-    ],
-    "name_shortcuts": [
-      "Saint Vincent"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "4ce410ec8eaa",
     "ask_flag": true
   },
   {
     "code": "VE",
-    "name": "Venezuela",
     "category": "sovereign",
     "region": "Americas",
     "subregion": "South America",
-    "capitals": [
-      "Caracas"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "8af8691f392e",
     "ask_flag": true
   },
   {
     "code": "VG",
-    "name": "British Virgin Islands",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Road Town"
-    ],
-    "name_shortcuts": [
-      "BVI"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "01ab55d8654a",
     "ask_flag": true
   },
   {
     "code": "VI",
-    "name": "United States Virgin Islands",
     "category": "dependency",
     "region": "Americas",
     "subregion": "Caribbean",
-    "capitals": [
-      "Charlotte Amalie"
-    ],
-    "name_shortcuts": [
-      "US Virgin Islands",
-      "USVI"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "20dfecf6d95c",
     "ask_flag": true
   },
   {
     "code": "VN",
-    "name": "Vietnam",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "South-Eastern Asia",
-    "capitals": [
-      "Hanoi"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "2ceabec47d5c",
     "ask_flag": true
   },
   {
     "code": "VU",
-    "name": "Vanuatu",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Melanesia",
-    "capitals": [
-      "Port Vila"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "c248e472d815",
     "ask_flag": true
   },
   {
     "code": "WF",
-    "name": "Wallis and Futuna",
     "category": "dependency",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Mata-Utu"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4174dd017695",
     "ask_flag": false
   },
   {
     "code": "WS",
-    "name": "Samoa",
     "category": "sovereign",
     "region": "Oceania",
     "subregion": "Polynesia",
-    "capitals": [
-      "Apia"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "b592d57edc94",
     "ask_flag": true
   },
   {
     "code": "XAB",
-    "name": "Abkhazia",
     "category": "unrecognised",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Sukhumi"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "197098212d4b",
     "ask_flag": true
   },
   {
     "code": "XK",
-    "name": "Kosovo",
     "category": "unrecognised",
     "region": "Europe",
     "subregion": "Southeast Europe",
-    "capitals": [
-      "Pristina"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [
-      "Prishtina"
-    ],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "097bc8858a2a",
     "ask_flag": true
   },
   {
     "code": "XNC",
-    "name": "Northern Cyprus",
     "category": "unrecognised",
     "region": "Europe",
     "subregion": "Southern Europe",
-    "capitals": [
-      "North Nicosia"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "2869bddb1623",
     "ask_flag": true
   },
   {
     "code": "XSL",
-    "name": "Somaliland",
     "category": "unrecognised",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Hargeisa"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "d4380a8a5002",
     "ask_flag": true
   },
   {
     "code": "XSO",
-    "name": "South Ossetia",
     "category": "unrecognised",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Tskhinvali"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "760022eae751",
     "ask_flag": true
   },
   {
     "code": "XTR",
-    "name": "Transnistria",
     "category": "unrecognised",
     "region": "Europe",
     "subregion": "Eastern Europe",
-    "capitals": [
-      "Tiraspol"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "6d9f7ad6cb81",
     "ask_flag": true
   },
   {
     "code": "YE",
-    "name": "Yemen",
     "category": "sovereign",
     "region": "Asia",
     "subregion": "Western Asia",
-    "capitals": [
-      "Sanaa",
-      "Aden"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "111a0aee0301",
     "ask_flag": true
   },
   {
     "code": "YT",
-    "name": "Mayotte",
     "category": "dependency",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Mamoudzou"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": false,
     "flag": "4174dd017695",
     "ask_flag": false
   },
   {
     "code": "ZA",
-    "name": "South Africa",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Southern Africa",
-    "capitals": [
-      "Pretoria",
-      "Cape Town",
-      "Bloemfontein"
-    ],
-    "name_shortcuts": [
-      "RSA"
-    ],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "027ace840ce5",
     "ask_flag": true
   },
   {
     "code": "ZM",
-    "name": "Zambia",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Lusaka"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "696708413f41",
     "ask_flag": true
   },
   {
     "code": "ZW",
-    "name": "Zimbabwe",
     "category": "sovereign",
     "region": "Africa",
     "subregion": "Eastern Africa",
-    "capitals": [
-      "Harare"
-    ],
-    "name_shortcuts": [],
-    "capital_shortcuts": [],
-    "ask_capital": true,
     "ask_capital_daily": true,
     "flag": "42ae3f317762",
     "ask_flag": true

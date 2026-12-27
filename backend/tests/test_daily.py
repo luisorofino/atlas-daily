@@ -9,7 +9,8 @@ from app import daily
 from app.challenges import CHALLENGES, Part
 from app.config import settings
 from app.db import SessionLocal
-from app.models import Answer, Attempt, DailySet, User
+from app.models import Answer, Attempt, DailyQuestion, DailySet, Place, User
+from app.questions import answer_texts
 from tests.player import DAILY, Player
 
 
@@ -169,7 +170,7 @@ def wrong_code(place):
 def test_finding_places_on_the_map(player, places):
     ana = player()
     state = ana.post(f"{MAP}/start").json()
-    by_name = {place.name: place for place in places.values()}
+    by_name = {place.names["en"].name: place for place in places.values()}
     asked = []
     for number in range(10):
         question = state["question"]
@@ -193,10 +194,10 @@ def test_finding_places_on_the_map(player, places):
     )
     assert state["score"] == 8
     review = state["review"]
-    assert [r["answer"] for r in review] == [place.name for place in asked]
-    assert review[0]["choice"] == places[wrong_code(asked[0])].name
+    assert [r["answer"] for r in review] == [place.names["en"].name for place in asked]
+    assert review[0]["choice"] == places[wrong_code(asked[0])].names["en"].name
     assert review[1]["choice"] is None
-    assert review[2]["choice"] == asked[2].name
+    assert review[2]["choice"] == asked[2].names["en"].name
 
 
 def test_the_overview_shows_every_challenge(player, browser, right_answers):
@@ -323,3 +324,48 @@ def test_reading_while_the_last_answer_is_saved(real_ana, monkeypatch):
     assert seen.status_code == 200
     assert seen.json()["question"]["number"] == 10
     assert real_ana.get(DAILY).json()["status"] == "finished"
+
+
+def test_the_same_daily_in_two_languages(player, right_answers):
+    ana, blas = player("ana"), player("blas")
+    ana.play(right_answers)
+
+    state = blas.post(f"{DAILY}/start?lang=es").json()
+    assert state["name"] == "Clásico"
+    english = right_answers(state)
+    for number, right in enumerate(right_answers(state, "es")):
+        # Changing the language in the middle shows the same question in the other one.
+        if number == 5:
+            other = blas.get(DAILY).json()["question"]
+            assert english[5] in other["options"]
+            assert len(other["options"]) == len(state["question"]["options"])
+        question = state["question"]
+        data = {"day": state["day"], "number": question["number"], "choice": right}
+        answered = blas.post(f"{DAILY}/answers?lang=es", json=data).json()
+        assert (answered["right"], answered["answer"]) == (True, right)
+        state = answered["daily"]
+
+    assert state["score"] == 10
+    assert [r["choice"] for r in state["review"]] == right_answers(state, "es")
+    assert [r["choice"] for r in blas.get(DAILY).json()["review"]] == english
+    assert ana.get(f"{DAILY}/leaderboard").json()["players"] == 2
+
+
+def test_a_set_from_before_there_were_languages(player, right_answers, session):
+    """It has the English words instead of codes, and can still be played."""
+    ana = player()
+    state = ana.post(f"{DAILY}/start").json()
+    places = {place.code: place for place in session.scalars(select(Place))}
+    for question in session.scalars(select(DailyQuestion)):
+
+        def word(code, kind=question.kind):
+            return answer_texts(kind, places[code].names["en"])[0]
+
+        question.options = [word(code) for code in question.options]
+        question.answer = word(question.answer)
+    session.commit()
+
+    assert ana.get(DAILY).json() == state
+    final = ana.play(right_answers, wrong=2)
+    assert final["score"] == 8
+    assert [r["answer"] for r in final["review"]] == right_answers(final)

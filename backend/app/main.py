@@ -1,18 +1,20 @@
 """The web application."""
 
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable
+from typing import Any
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select
-from sqlalchemy.orm import selectinload
+from starlette.exceptions import HTTPException
 
 from app import accounts, daily, history, leaderboard, limits
 from app.config import settings
 from app.db import DbSession
-from app.models import Place
+from app.languages import ChosenLanguage, known_language, translate
+from app.models import Place, PlaceName
 
 # Everything lives under /api, because the frontend passes only /api/* on to us.
 app = FastAPI(
@@ -30,11 +32,27 @@ app.include_router(history.router)
 app.add_middleware(limits.SmallRequests, most=10_000)
 
 
+def explain(
+    request: Request, status: int, detail: Any, headers: Any = None
+) -> JSONResponse:
+    """Say what went wrong, in the language of the page.
+
+    All the messages go through here, so the code that raises them doesn't have to
+    know about languages.
+    """
+    language = known_language(request.query_params.get("lang"))
+    return JSONResponse({"detail": translate(language, detail)}, status, headers)
+
+
+@app.exception_handler(HTTPException)
+async def explain_problem(request: Request, error: HTTPException) -> Response:
+    return explain(request, error.status_code, error.detail, error.headers)
+
+
 @app.exception_handler(RequestValidationError)
 async def explain_invalid(request: Request, error: RequestValidationError) -> Response:
     """The standard answer repeats what was sent, which can be a password."""
-    detail = "Some fields are missing or not valid."
-    return JSONResponse({"detail": detail}, status_code=422)
+    return explain(request, 422, "Some fields are missing or not valid.")
 
 
 def visitor(request: Request) -> str:
@@ -54,11 +72,8 @@ async def limit_requests(
     # The host checks our health all the time and must always get an answer.
     checked = request.url.path != "/api/health"
     if checked and (wait := limits.requests.use(visitor(request))):
-        return JSONResponse(
-            {"detail": "Too many requests. Try again in a moment."},
-            status_code=429,
-            headers={"Retry-After": str(wait)},
-        )
+        text = "Too many requests. Try again in a moment."
+        return explain(request, 429, text, {"Retry-After": str(wait)})
     return await call_next(request)
 
 
@@ -81,7 +96,7 @@ async def protect(
 
 
 class PlaceOut(BaseModel):
-    """What the browser gets for each place. The database id stays private."""
+    """A place, with its words in one language. The database id stays private."""
 
     code: str
     name: str
@@ -103,12 +118,28 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/api/places", response_model=list[PlaceOut])
-def list_places(session: DbSession, response: Response) -> Sequence[Place]:
+@app.get("/api/places")
+def list_places(
+    session: DbSession, response: Response, language: ChosenLanguage
+) -> list[PlaceOut]:
     # The list only changes when we publish a new version, so browsers may keep it
-    # for an hour.
+    # for an hour. Each language has its own address, so they aren't mixed up.
     response.headers["Cache-Control"] = "public, max-age=3600"
-    # selectinload fetches all the capitals in one extra query. Without it there
-    # would be one more query for every place.
-    query = select(Place).options(selectinload(Place.capital_rows))
-    return session.scalars(query.order_by(Place.name)).all()
+    query = select(Place, PlaceName).join(PlaceName)
+    query = query.where(PlaceName.language == language).order_by(PlaceName.name)
+    return [
+        PlaceOut(
+            code=place.code,
+            name=words.name,
+            category=place.category,
+            region=place.region,
+            subregion=place.subregion,
+            capitals=words.capitals,
+            ask_capital=words.ask_capital,
+            flag=place.flag,
+            ask_flag=place.ask_flag,
+            name_shortcuts=words.name_shortcuts,
+            capital_shortcuts=words.capital_shortcuts,
+        )
+        for place, words in session.execute(query)
+    ]

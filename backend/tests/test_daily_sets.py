@@ -10,7 +10,7 @@ from app.challenges import CHALLENGES, Challenge, Part
 from app.daily_sets import get_or_create_set
 from app.db import SessionLocal
 from app.models import DailyQuestion, DailySet
-from app.questions import SIMILAR, answer_key, make_options
+from app.questions import SIMILAR, answer_key, can_ask, make_options
 
 DAY = date(2027, 1, 3)
 CLASSIC = CHALLENGES["classic"]
@@ -84,31 +84,36 @@ def test_a_challenge_with_too_few_places_is_refused(session, places):
 def test_the_options_are_fair(places):
     """Every question the daily can ask, several times."""
     pool = [place for place in places.values() if place.category == "sovereign"]
-    by_name = {place.name: place for place in pool}
+    by_code = {place.code: place for place in pool}
     random = Random(7)
     for place in pool:
         for _ in range(10):
             options = make_options("flag", place, pool, random)
-            codes = {by_name[option].code for option in options}
+            codes = set(options)
             assert len(options) == 4
             assert place.code in codes
             for group in SIMILAR["alike_flags"]:
                 assert place.code not in group or codes & set(group) == {place.code}
 
-            if place.ask_capital_daily:
-                options = make_options("capital", place, pool, random)
-                keys = {answer_key(option) for option in options}
+            if not can_ask("capital", place):
+                continue
+            options = make_options("capital", place, pool, random)
+            for language, words in place.names.items():
+                capitals = [
+                    by_code[code].names[language].capitals[0] for code in options
+                ]
+                keys = {answer_key(capital) for capital in capitals}
                 assert len(keys) == 4
                 # Only the first capital, never another one that is right as well.
-                right = {answer_key(capital) for capital in place.capitals}
-                assert keys & right == {answer_key(place.capitals[0])}
+                right = {answer_key(capital) for capital in words.capitals}
+                assert keys & right == {answer_key(words.capitals[0])}
 
 
 def test_disputed_capitals_are_not_offered(places):
     pool = list(places.values())
     for number in range(50):
         options = make_options("capital", places["CY"], pool, Random(number))
-        assert places["XNC"].capitals[0] not in options
+        assert "XNC" not in options
 
 
 @pytest.mark.parametrize(

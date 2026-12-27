@@ -29,8 +29,10 @@ FLAG_URL = f"{RAW}/lipis/flag-icons/{FLAGS_COMMIT}/flags/4x3/{{}}.svg"
 ROOT = Path(__file__).resolve().parent.parent
 MANUAL_FILE = ROOT / "data" / "places.toml"
 SIMILAR_FILE = ROOT / "data" / "similar.toml"
+LANGUAGES_DIR = ROOT / "data" / "languages"
 MANUAL_FLAGS_DIR = ROOT / "data" / "flags"
 PLACES_FILE = ROOT / "backend" / "data" / "places.json"
+NAMES_DIR = ROOT / "backend" / "data" / "names"  # one file per language
 # The same file twice: the backend and the frontend are built separately, and neither
 # sees the folder of the other.
 SIMILAR_COPIES = [
@@ -43,6 +45,8 @@ FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
 FIELDS = ["name", "category", "region", "subregion", "capitals"]
 # Other answers to accept when the player types.
 SHORTCUTS = ["name_shortcuts", "capital_shortcuts"]
+# What is different in each language. The rest is the same for all of them.
+WORDS = ["name", "capitals", *SHORTCUTS]
 OPTIONAL_FIELDS = {"ask_capital_daily", "flag", "within", "marker", *SHORTCUTS}
 
 
@@ -96,16 +100,13 @@ def build_places(countries: list[dict], manual: dict[str, dict]) -> list[dict]:
 
 
 def finish_place(code: str, place: dict) -> dict:
-    ask_capital = bool(place["capitals"]) and not gives_answer_away(place)
     sovereign = place["category"] == "sovereign"
-    allowed_daily = sovereign and place.get("ask_capital_daily", True)
     return (
         {"code": code}
         | {field: place[field] for field in FIELDS}
         | {field: place.get(field, []) for field in SHORTCUTS}
         | {
-            "ask_capital": ask_capital,
-            "ask_capital_daily": ask_capital and allowed_daily,
+            "ask_capital_daily": sovereign and place.get("ask_capital_daily", True),
             # The file to use. main() replaces it with the id of its content.
             "flag": place.get("flag", code.lower()),
         }
@@ -124,6 +125,42 @@ def gives_answer_away(place: dict) -> bool:
     return any(name in capital or capital in name for capital in capitals)
 
 
+def translate(places: list[dict], countries: list[dict], words: dict) -> list[dict]:
+    """The places with the names of another language, from a file in data/languages."""
+    if not words.get("source"):
+        sys.exit("Every language file needs a source")
+    from_source = {
+        c["cca2"]: c["translations"].get(words["code_in_source"], {}).get("common")
+        for c in countries
+    }
+    capitals, changes = words["capitals"], words["places"]
+    in_use = {capital for place in places for capital in place["capitals"]}
+    if unknown := capitals.keys() - in_use:
+        sys.exit(f"These capitals aren't in the English list: {sorted(unknown)}")
+    if unknown := changes.keys() - {place["code"] for place in places}:
+        sys.exit(f"The language file has unknown codes: {sorted(unknown)}")
+
+    translated = []
+    for place in places:
+        code = place["code"]
+        entry = {"name": from_source.get(code)} | changes.get(code, {})
+        if unknown := entry.keys() - set(WORDS) - {"source"}:
+            sys.exit(f"{code} has unknown fields: {sorted(unknown)}")
+        if not entry["name"]:
+            sys.exit(f"{code} needs a name in the language file")
+        translated.append(
+            {
+                "code": code,
+                "name": entry["name"],
+                # A capital that isn't in the file is written as in English.
+                "capitals": [capitals.get(name, name) for name in place["capitals"]],
+                "name_shortcuts": entry.get("name_shortcuts", []),
+                "capital_shortcuts": entry.get("capital_shortcuts", []),
+            }
+        )
+    return translated
+
+
 def answer_key(text: str) -> str:
     """What is left of a typed answer when spaces, accents and so on don't matter."""
     text = unicodedata.normalize("NFD", text.replace("&", " and ").lower())
@@ -132,8 +169,11 @@ def answer_key(text: str) -> str:
 
 
 def check_shortcuts(places: list[dict]) -> None:
-    """Stop if a shortcut could mean two places, or belongs to no capital."""
+    """Stop if a name could mean two places, or a shortcut belongs to no capital."""
     owners = {answer_key(place["name"]): place["code"] for place in places}
+    if len(owners) != len(places):
+        repeated = {p["name"] for p in places if owners[answer_key(p["name"])] != p["code"]}
+        sys.exit(f"Two places have the same name: {sorted(repeated)}")
     for place in places:
         code = place["code"]
         for shortcut in place["name_shortcuts"]:
@@ -207,8 +247,14 @@ def flag_id(svg: str) -> str:
 
 def main() -> None:
     manual = tomllib.loads(MANUAL_FILE.read_text(encoding="utf-8"))
-    places = build_places(json.loads(download(COUNTRIES_URL)), manual)
-    check_shortcuts(places)
+    countries = json.loads(download(COUNTRIES_URL))
+    places = build_places(countries, manual)
+    names = {"en": places}
+    for file in sorted(LANGUAGES_DIR.glob("*.toml")):
+        words = tomllib.loads(file.read_text(encoding="utf-8"))
+        names[file.stem] = translate(places, countries, words)
+    for translated in names.values():
+        check_shortcuts(translated)
     codes = [place["code"] for place in places]
     similar = tomllib.loads(SIMILAR_FILE.read_text(encoding="utf-8"))
     check_similar(similar, codes)
@@ -240,10 +286,20 @@ def main() -> None:
     for name, svg in flags.items():
         (FLAGS_DIR / f"{name}.svg").write_bytes(svg.encode("utf-8"))
 
-    write_json(PLACES_FILE, places)
+    for language, translated in names.items():
+        words = {
+            place["code"]: {field: place[field] for field in WORDS}
+            # The name can give the capital away in one language and not in another, as
+            # Argel (Algiers) does in Argelia (Algeria).
+            | {"ask_capital": bool(place["capitals"]) and not gives_answer_away(place)}
+            for place in translated
+        }
+        write_json(NAMES_DIR / f"{language}.json", words)
+    facts = [{k: v for k, v in p.items() if k not in WORDS} for p in places]
+    write_json(PLACES_FILE, facts)
     for copy in SIMILAR_COPIES:
         write_json(copy, similar)
-    print(f"Wrote {len(places)} places and {len(flags)} flags")
+    print(f"Wrote {len(places)} places, {len(flags)} flags and names in {list(names)}")
 
 
 if __name__ == "__main__":

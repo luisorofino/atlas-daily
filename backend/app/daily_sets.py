@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.challenges import Challenge, Part
 from app.models import DailyQuestion, DailySet, Place
-from app.questions import answer_to, can_ask, make_options
+from app.questions import can_ask, make_options
 
 # A place isn't asked about again in the same way for this long.
 NO_REPEATS = timedelta(days=30)
@@ -43,7 +43,7 @@ def choose_places(
 def make_questions(
     session: Session, challenge: Challenge, day: date, random: Random
 ) -> list[DailyQuestion]:
-    query = select(Place).options(selectinload(Place.capital_rows)).order_by(Place.id)
+    query = select(Place).options(selectinload(Place.names)).order_by(Place.id)
     places = session.scalars(query).all()
 
     questions = []
@@ -59,7 +59,7 @@ def make_questions(
                     kind=part.kind,
                     place_id=place.id,
                     options=make_options(part.kind, place, pool, random),
-                    answer=answer_to(part.kind, place),
+                    answer=place.code,
                 )
             )
     if len(questions) != challenge.length:

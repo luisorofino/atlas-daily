@@ -9,7 +9,7 @@ import unicodedata
 from pathlib import Path
 from random import Random
 
-from app.models import Place
+from app.models import Place, PlaceName
 
 SIMILAR_FILE = Path(__file__).resolve().parent.parent / "data" / "similar.json"
 SIMILAR = json.loads(SIMILAR_FILE.read_text(encoding="utf-8"))
@@ -33,15 +33,22 @@ def can_ask(kind: str, place: Place) -> bool:
     if kind == "flag":
         return place.ask_flag
     # Only countries have the stricter rule for the daily.
-    if place.category == "sovereign":
-        return place.ask_capital_daily
-    return place.ask_capital
+    if place.category == "sovereign" and not place.ask_capital_daily:
+        return False
+    return has_fair_capital(place)
 
 
-def answer_to(kind: str, place: Place) -> str:
-    if kind == "map":
-        return place.code
-    return place.name if kind == "flag" else place.capitals[0]
+def has_fair_capital(place: Place) -> bool:
+    """Whether there is a capital, and the name doesn't give it away.
+
+    In no language: everyone plays the same daily, each in their own.
+    """
+    return all(words.ask_capital for words in place.names.values())
+
+
+def answer_texts(kind: str, words: PlaceName) -> list[str]:
+    """The right answers about a place in one language. The first one is expected."""
+    return [words.name] if kind == "flag" else words.capitals
 
 
 def together(groups: list[list[str]], a: Place, b: Place) -> bool:
@@ -55,7 +62,7 @@ def fair_wrong_answer(kind: str, place: Place, other: Place) -> bool:
     if kind == "flag":
         same = other.flag == place.flag
         return not (same or together(SIMILAR["alike_flags"], place, other))
-    return other.ask_capital and not together(SIMILAR["disputed"], place, other)
+    return has_fair_capital(other) and not together(SIMILAR["disputed"], place, other)
 
 
 def distance(a: Place, b: Place) -> int:
@@ -68,25 +75,33 @@ def distance(a: Place, b: Place) -> int:
 def make_options(
     kind: str, place: Place, pool: list[Place], random: Random
 ) -> list[str]:
-    """The right answer and up to three wrong ones, in random order."""
+    """The codes of the right place and up to three wrong ones, in random order.
+
+    Codes, because the words depend on the language of each player.
+    """
     if kind == "map":
         return []  # the whole map is the choice
-    answer = answer_to(kind, place)
     allowed = [other for other in pool if fair_wrong_answer(kind, place, other)]
     random.shuffle(allowed)
     # Sorting keeps the shuffled order among places that are equally close.
     allowed.sort(key=lambda other: distance(place, other))
 
-    # Texts that would read as right, or that are on the list already.
-    right = [answer] if kind == "flag" else place.capitals
-    taken = {answer_key(text) for text in right}
-    options = [answer]
+    # Texts that would read as right, or that are on the list already, in any language.
+    taken = {
+        (language, answer_key(text))
+        for language, words in place.names.items()
+        for text in answer_texts(kind, words)
+    }
+    options = [place.code]
     for other in allowed:
         if len(options) > WRONG_OPTIONS:
             break
-        text = answer_to(kind, other)
-        if answer_key(text) not in taken:
-            taken.add(answer_key(text))
-            options.append(text)
+        keys = {
+            (language, answer_key(answer_texts(kind, words)[0]))
+            for language, words in other.names.items()
+        }
+        if not keys & taken:
+            taken |= keys
+            options.append(other.code)
     random.shuffle(options)
     return options

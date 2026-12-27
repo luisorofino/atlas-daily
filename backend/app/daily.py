@@ -18,7 +18,9 @@ from app.accounts import CurrentUser, MaybeUser, Text, same_site
 from app.challenges import CHALLENGES, Challenge
 from app.daily_sets import get_or_create_set
 from app.db import DbSession
-from app.models import Answer, Attempt, DailyQuestion, DailySet, Place, User
+from app.languages import ChosenLanguage
+from app.models import Answer, Attempt, DailyQuestion, DailySet, Place, PlaceName, User
+from app.questions import answer_texts
 
 # Someone who started before midnight (UTC) can still finish for this long after it.
 EXTRA_TIME = timedelta(minutes=15)
@@ -147,12 +149,16 @@ def current_attempt(
 
 
 def summarise(
-    challenge: Challenge, day: date, attempt: Attempt | None, moment: datetime
+    challenge: Challenge,
+    language: str,
+    day: date,
+    attempt: Attempt | None,
+    moment: datetime,
 ) -> SummaryOut:
     summary = SummaryOut(
         slug=challenge.slug,
-        name=challenge.name,
-        description=challenge.description,
+        name=challenge.name[language],
+        description=challenge.description[language],
         kinds=challenge.kinds,
         length=challenge.length,
         day=day,
@@ -176,63 +182,83 @@ def summarise(
 def describe(
     session: DbSession,
     challenge: Challenge,
+    language: str,
     day: date,
     attempt: Attempt | None,
     moment: datetime,
 ) -> DailyOut:
-    summary = summarise(challenge, day, attempt, moment)
+    summary = summarise(challenge, language, day, attempt, moment)
     daily = DailyOut(**summary.model_dump(), question=None, review=[])
     if attempt and attempt.ended_at is None:
-        daily.question = show(attempt.daily_set.questions[len(attempt.answers)])
+        question = attempt.daily_set.questions[len(attempt.answers)]
+        daily.question = show(question, read_names(session, language))
     elif attempt:
-        daily.review = review(session, attempt)
+        daily.review = review(attempt, read_names(session, language))
     return daily
 
 
-def show(question: DailyQuestion) -> QuestionOut:
+# The words about each place in one language, by code.
+Names = dict[str, PlaceName]
+
+
+def read_names(session: DbSession, language: str) -> Names:
+    query = select(Place.code, PlaceName).join(PlaceName)
+    query = query.where(PlaceName.language == language)
+    return {code: words for code, words in session.execute(query)}
+
+
+def in_words(kind: str, saved: str, names: Names) -> str:
+    """What the player reads for an option or an answer in the database."""
+    # A set from before there were languages has words already.
+    return answer_texts(kind, names[saved])[0] if saved in names else saved
+
+
+def show(question: DailyQuestion, names: Names) -> QuestionOut:
     is_flag = question.kind == "flag"
     return QuestionOut(
         number=question.position,
         kind=question.kind,
-        place=None if is_flag else question.place.name,
+        place=None if is_flag else names[question.place.code].name,
         flag=question.place.flag if is_flag else None,
-        options=question.options,
+        options=[in_words(question.kind, code, names) for code in question.options],
     )
 
 
-def review(session: DbSession, attempt: Attempt) -> list[ReviewOut]:
+def review(attempt: Attempt, names: Names) -> list[ReviewOut]:
     """Every question with its answer. Only for an attempt that can't go on."""
     given = {answer.question_id: answer for answer in attempt.answers}
-    # On the map the player chose a code, which says little to a reader.
-    codes = [answer.choice for answer in attempt.answers]
-    query = select(Place.code, Place.name).where(Place.code.in_(codes))
-    names = {code: name for code, name in session.execute(query)}
-
     questions = []
     for question in attempt.daily_set.questions:
-        on_map = question.kind == "map"
+        # On the map, what the player reads afterwards is the name of the place.
+        kind = "flag" if question.kind == "map" else question.kind
         answer = given.get(question.id)
-        choice = answer.choice if answer else None
+        # An empty choice is "I don't know".
+        choice = answer.choice if answer else ""
         questions.append(
             ReviewOut(
                 number=question.position,
                 kind=question.kind,
-                place=question.place.name,
+                place=names[question.place.code].name,
                 flag=question.place.flag,
-                choice=names.get(choice) if on_map else choice,
-                answer=question.place.name if on_map else question.answer,
+                choice=in_words(kind, choice, names) if choice else None,
+                answer=in_words(kind, question.answer, names),
                 right=bool(answer and answer.is_right),
             )
         )
     return questions
 
 
-def is_possible(session: DbSession, question: DailyQuestion, choice: str) -> bool:
-    """Whether the page could have sent this. An empty one means "I don't know"."""
-    if question.kind != "map":
-        return choice in question.options
-    known = select(Place.id).where(Place.code == choice)
-    return choice == "" or session.scalar(known) is not None
+def find_choice(question: DailyQuestion, choice: str, names: Names) -> str | None:
+    """What to save for the player's choice, or None if the page can't have sent it."""
+    if question.kind == "map":
+        # The page sends the code of the place, or nothing for "I don't know".
+        return choice if choice == "" or choice in names else None
+    # Otherwise it sends the words, in the language of the player. No two options read
+    # the same in any language.
+    options = question.options
+    return next(
+        (o for o in options if in_words(question.kind, o, names) == choice), None
+    )
 
 
 def lock_open_attempt(
@@ -254,26 +280,41 @@ def lock_open_attempt(
 
 
 @overview_router.get("")
-def overview(user: MaybeUser, session: DbSession) -> list[SummaryOut]:
+def overview(
+    user: MaybeUser, session: DbSession, language: ChosenLanguage
+) -> list[SummaryOut]:
     """Every challenge. A new one in challenges.py appears here by itself."""
     moment = now()
     return [
-        summarise(challenge, *current_attempt(session, user, challenge, moment), moment)
+        summarise(
+            challenge,
+            language,
+            *current_attempt(session, user, challenge, moment),
+            moment,
+        )
         for challenge in CHALLENGES.values()
     ]
 
 
 @router.get("")
-def daily(challenge: ChosenChallenge, user: MaybeUser, session: DbSession) -> DailyOut:
+def daily(
+    challenge: ChosenChallenge,
+    user: MaybeUser,
+    session: DbSession,
+    language: ChosenLanguage,
+) -> DailyOut:
     """Works without an account too, for the page that explains the daily."""
     moment = now()
     day, attempt = current_attempt(session, user, challenge, moment)
-    return describe(session, challenge, day, attempt, moment)
+    return describe(session, challenge, language, day, attempt, moment)
 
 
 @router.post("/start")
 def start(
-    challenge: ChosenChallenge, user: CurrentUser, session: DbSession
+    challenge: ChosenChallenge,
+    user: CurrentUser,
+    session: DbSession,
+    language: ChosenLanguage,
 ) -> DailyOut:
     """Start the clock. Starting again only returns the attempt there already is."""
     day, attempt = current_attempt(session, user, challenge, now())
@@ -287,23 +328,29 @@ def start(
         session.execute(row.on_conflict_do_nothing())
         session.commit()
         attempt = find_attempt(session, user, challenge, day)
-    return describe(session, challenge, day, attempt, now())
+    return describe(session, challenge, language, day, attempt, now())
 
 
 @router.post("/answers")
 def answer(
-    data: AnswerIn, challenge: ChosenChallenge, user: CurrentUser, session: DbSession
+    data: AnswerIn,
+    challenge: ChosenChallenge,
+    user: CurrentUser,
+    session: DbSession,
+    language: ChosenLanguage,
 ) -> AnswerOut:
     attempt, moment = lock_open_attempt(session, user, challenge, data.day)
     question = attempt.daily_set.questions[len(attempt.answers)]
     if data.number != question.position:
         raise HTTPException(409, "You have already answered this question.")
-    if not is_possible(session, question, data.choice):
+    names = read_names(session, language)
+    choice = find_choice(question, data.choice, names)
+    if choice is None:
         raise HTTPException(422, "Choose one of the options.")
 
-    right = data.choice == question.answer
+    right = choice == question.answer
     attempt.answers.append(
-        Answer(question_id=question.id, choice=data.choice, is_right=right)
+        Answer(question_id=question.id, choice=choice, is_right=right)
     )
     attempt.score += right
     if len(attempt.answers) == len(attempt.daily_set.questions):
@@ -311,17 +358,24 @@ def answer(
     session.commit()
     return AnswerOut(
         right=right,
-        answer=question.answer,
-        daily=describe(session, challenge, data.day, attempt, moment),
+        # The page needs the code to mark the place on the map.
+        answer=question.answer
+        if question.kind == "map"
+        else in_words(question.kind, question.answer, names),
+        daily=describe(session, challenge, language, data.day, attempt, moment),
     )
 
 
 @router.post("/stop")
 def stop(
-    data: StopIn, challenge: ChosenChallenge, user: CurrentUser, session: DbSession
+    data: StopIn,
+    challenge: ChosenChallenge,
+    user: CurrentUser,
+    session: DbSession,
+    language: ChosenLanguage,
 ) -> DailyOut:
     """Give up. The player then sees the answers, so there is no way back."""
     attempt, moment = lock_open_attempt(session, user, challenge, data.day)
     attempt.stopped_at = moment
     session.commit()
-    return describe(session, challenge, data.day, attempt, moment)
+    return describe(session, challenge, language, data.day, attempt, moment)

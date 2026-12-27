@@ -1,0 +1,2429 @@
+{
+  "AC": {
+    "name": "Ascension Island",
+    "capitals": [
+      "Georgetown"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AD": {
+    "name": "Andorra",
+    "capitals": [
+      "Andorra la Vella"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "AE": {
+    "name": "United Arab Emirates",
+    "capitals": [
+      "Abu Dhabi"
+    ],
+    "name_shortcuts": [
+      "UAE",
+      "Emirates"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AF": {
+    "name": "Afghanistan",
+    "capitals": [
+      "Kabul"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AG": {
+    "name": "Antigua and Barbuda",
+    "capitals": [
+      "St. John's"
+    ],
+    "name_shortcuts": [
+      "Antigua"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AI": {
+    "name": "Anguilla",
+    "capitals": [
+      "The Valley"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AL": {
+    "name": "Albania",
+    "capitals": [
+      "Tirana"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AM": {
+    "name": "Armenia",
+    "capitals": [
+      "Yerevan"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AO": {
+    "name": "Angola",
+    "capitals": [
+      "Luanda"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AR": {
+    "name": "Argentina",
+    "capitals": [
+      "Buenos Aires"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AS": {
+    "name": "American Samoa",
+    "capitals": [
+      "Pago Pago"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AT": {
+    "name": "Austria",
+    "capitals": [
+      "Vienna"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AU": {
+    "name": "Australia",
+    "capitals": [
+      "Canberra"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AW": {
+    "name": "Aruba",
+    "capitals": [
+      "Oranjestad"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AX": {
+    "name": "Åland Islands",
+    "capitals": [
+      "Mariehamn"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "AZ": {
+    "name": "Azerbaijan",
+    "capitals": [
+      "Baku"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BA": {
+    "name": "Bosnia and Herzegovina",
+    "capitals": [
+      "Sarajevo"
+    ],
+    "name_shortcuts": [
+      "Bosnia"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BB": {
+    "name": "Barbados",
+    "capitals": [
+      "Bridgetown"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BD": {
+    "name": "Bangladesh",
+    "capitals": [
+      "Dhaka"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BE": {
+    "name": "Belgium",
+    "capitals": [
+      "Brussels"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BF": {
+    "name": "Burkina Faso",
+    "capitals": [
+      "Ouagadougou"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Ouaga"
+    ],
+    "ask_capital": true
+  },
+  "BG": {
+    "name": "Bulgaria",
+    "capitals": [
+      "Sofia"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BH": {
+    "name": "Bahrain",
+    "capitals": [
+      "Manama"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BI": {
+    "name": "Burundi",
+    "capitals": [
+      "Gitega"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BJ": {
+    "name": "Benin",
+    "capitals": [
+      "Porto-Novo",
+      "Cotonou"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BL": {
+    "name": "Saint Barthélemy",
+    "capitals": [
+      "Gustavia"
+    ],
+    "name_shortcuts": [
+      "St Barts",
+      "St Barths"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BM": {
+    "name": "Bermuda",
+    "capitals": [
+      "Hamilton"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BN": {
+    "name": "Brunei",
+    "capitals": [
+      "Bandar Seri Begawan"
+    ],
+    "name_shortcuts": [
+      "Brunei Darussalam"
+    ],
+    "capital_shortcuts": [
+      "BSB"
+    ],
+    "ask_capital": true
+  },
+  "BO": {
+    "name": "Bolivia",
+    "capitals": [
+      "Sucre",
+      "La Paz"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BQ-BO": {
+    "name": "Bonaire",
+    "capitals": [
+      "Kralendijk"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BQ-SA": {
+    "name": "Saba",
+    "capitals": [
+      "The Bottom"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BQ-SE": {
+    "name": "Sint Eustatius",
+    "capitals": [
+      "Oranjestad"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BR": {
+    "name": "Brazil",
+    "capitals": [
+      "Brasília"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BS": {
+    "name": "Bahamas",
+    "capitals": [
+      "Nassau"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BT": {
+    "name": "Bhutan",
+    "capitals": [
+      "Thimphu"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BW": {
+    "name": "Botswana",
+    "capitals": [
+      "Gaborone"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BY": {
+    "name": "Belarus",
+    "capitals": [
+      "Minsk"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "BZ": {
+    "name": "Belize",
+    "capitals": [
+      "Belmopan"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CA": {
+    "name": "Canada",
+    "capitals": [
+      "Ottawa"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CC": {
+    "name": "Cocos (Keeling) Islands",
+    "capitals": [
+      "West Island"
+    ],
+    "name_shortcuts": [
+      "Cocos Islands",
+      "Keeling Islands"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CD": {
+    "name": "DR Congo",
+    "capitals": [
+      "Kinshasa"
+    ],
+    "name_shortcuts": [
+      "DRC",
+      "Democratic Republic of the Congo",
+      "Democratic Republic of Congo",
+      "Congo-Kinshasa"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CF": {
+    "name": "Central African Republic",
+    "capitals": [
+      "Bangui"
+    ],
+    "name_shortcuts": [
+      "CAR"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CG": {
+    "name": "Republic of the Congo",
+    "capitals": [
+      "Brazzaville"
+    ],
+    "name_shortcuts": [
+      "Congo-Brazzaville",
+      "Congo Republic"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CH": {
+    "name": "Switzerland",
+    "capitals": [
+      "Bern"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Berne"
+    ],
+    "ask_capital": true
+  },
+  "CI": {
+    "name": "Ivory Coast",
+    "capitals": [
+      "Yamoussoukro"
+    ],
+    "name_shortcuts": [
+      "Côte d'Ivoire"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CK": {
+    "name": "Cook Islands",
+    "capitals": [
+      "Avarua"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CL": {
+    "name": "Chile",
+    "capitals": [
+      "Santiago"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Santiago de Chile"
+    ],
+    "ask_capital": true
+  },
+  "CM": {
+    "name": "Cameroon",
+    "capitals": [
+      "Yaoundé"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CN": {
+    "name": "China",
+    "capitals": [
+      "Beijing"
+    ],
+    "name_shortcuts": [
+      "PRC",
+      "People's Republic of China"
+    ],
+    "capital_shortcuts": [
+      "Peking"
+    ],
+    "ask_capital": true
+  },
+  "CO": {
+    "name": "Colombia",
+    "capitals": [
+      "Bogotá"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CR": {
+    "name": "Costa Rica",
+    "capitals": [
+      "San José"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CU": {
+    "name": "Cuba",
+    "capitals": [
+      "Havana"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CV": {
+    "name": "Cape Verde",
+    "capitals": [
+      "Praia"
+    ],
+    "name_shortcuts": [
+      "Cabo Verde"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CW": {
+    "name": "Curaçao",
+    "capitals": [
+      "Willemstad"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CX": {
+    "name": "Christmas Island",
+    "capitals": [
+      "Flying Fish Cove"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CY": {
+    "name": "Cyprus",
+    "capitals": [
+      "Nicosia"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "CZ": {
+    "name": "Czechia",
+    "capitals": [
+      "Prague"
+    ],
+    "name_shortcuts": [
+      "Czech Republic"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "DE": {
+    "name": "Germany",
+    "capitals": [
+      "Berlin"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "DJ": {
+    "name": "Djibouti",
+    "capitals": [
+      "Djibouti"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "DK": {
+    "name": "Denmark",
+    "capitals": [
+      "Copenhagen"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "DM": {
+    "name": "Dominica",
+    "capitals": [
+      "Roseau"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "DO": {
+    "name": "Dominican Republic",
+    "capitals": [
+      "Santo Domingo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "DZ": {
+    "name": "Algeria",
+    "capitals": [
+      "Algiers"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "EC": {
+    "name": "Ecuador",
+    "capitals": [
+      "Quito"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "EE": {
+    "name": "Estonia",
+    "capitals": [
+      "Tallinn"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "EG": {
+    "name": "Egypt",
+    "capitals": [
+      "Cairo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "EH": {
+    "name": "Western Sahara",
+    "capitals": [
+      "El Aaiún"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Laayoune"
+    ],
+    "ask_capital": true
+  },
+  "ER": {
+    "name": "Eritrea",
+    "capitals": [
+      "Asmara"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ES": {
+    "name": "Spain",
+    "capitals": [
+      "Madrid"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ET": {
+    "name": "Ethiopia",
+    "capitals": [
+      "Addis Ababa"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Addis"
+    ],
+    "ask_capital": true
+  },
+  "FI": {
+    "name": "Finland",
+    "capitals": [
+      "Helsinki"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "FJ": {
+    "name": "Fiji",
+    "capitals": [
+      "Suva"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "FK": {
+    "name": "Falkland Islands",
+    "capitals": [
+      "Stanley"
+    ],
+    "name_shortcuts": [
+      "Falklands",
+      "Malvinas"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "FM": {
+    "name": "Micronesia",
+    "capitals": [
+      "Palikir"
+    ],
+    "name_shortcuts": [
+      "Federated States of Micronesia"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "FO": {
+    "name": "Faroe Islands",
+    "capitals": [
+      "Tórshavn"
+    ],
+    "name_shortcuts": [
+      "Faroes",
+      "Faeroe Islands"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "FR": {
+    "name": "France",
+    "capitals": [
+      "Paris"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GA": {
+    "name": "Gabon",
+    "capitals": [
+      "Libreville"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GB": {
+    "name": "United Kingdom",
+    "capitals": [
+      "London"
+    ],
+    "name_shortcuts": [
+      "UK",
+      "Great Britain",
+      "Britain"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GD": {
+    "name": "Grenada",
+    "capitals": [
+      "St. George's"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GE": {
+    "name": "Georgia",
+    "capitals": [
+      "Tbilisi"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GF": {
+    "name": "French Guiana",
+    "capitals": [
+      "Cayenne"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GG": {
+    "name": "Guernsey",
+    "capitals": [
+      "Saint Peter Port"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GH": {
+    "name": "Ghana",
+    "capitals": [
+      "Accra"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GI": {
+    "name": "Gibraltar",
+    "capitals": [
+      "Gibraltar"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "GL": {
+    "name": "Greenland",
+    "capitals": [
+      "Nuuk"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GM": {
+    "name": "Gambia",
+    "capitals": [
+      "Banjul"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GN": {
+    "name": "Guinea",
+    "capitals": [
+      "Conakry"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GP": {
+    "name": "Guadeloupe",
+    "capitals": [
+      "Basse-Terre"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GQ": {
+    "name": "Equatorial Guinea",
+    "capitals": [
+      "Ciudad de la Paz"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Oyala"
+    ],
+    "ask_capital": true
+  },
+  "GR": {
+    "name": "Greece",
+    "capitals": [
+      "Athens"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "GT": {
+    "name": "Guatemala",
+    "capitals": [
+      "Guatemala City"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "GU": {
+    "name": "Guam",
+    "capitals": [
+      "Hagåtña"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Agana"
+    ],
+    "ask_capital": true
+  },
+  "GW": {
+    "name": "Guinea-Bissau",
+    "capitals": [
+      "Bissau"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "GY": {
+    "name": "Guyana",
+    "capitals": [
+      "Georgetown"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "HK": {
+    "name": "Hong Kong",
+    "capitals": [],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "HN": {
+    "name": "Honduras",
+    "capitals": [
+      "Tegucigalpa"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "HR": {
+    "name": "Croatia",
+    "capitals": [
+      "Zagreb"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "HT": {
+    "name": "Haiti",
+    "capitals": [
+      "Port-au-Prince"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "HU": {
+    "name": "Hungary",
+    "capitals": [
+      "Budapest"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ID": {
+    "name": "Indonesia",
+    "capitals": [
+      "Jakarta"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "IE": {
+    "name": "Ireland",
+    "capitals": [
+      "Dublin"
+    ],
+    "name_shortcuts": [
+      "Republic of Ireland"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "IL": {
+    "name": "Israel",
+    "capitals": [
+      "Jerusalem"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "IM": {
+    "name": "Isle of Man",
+    "capitals": [
+      "Douglas"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "IN": {
+    "name": "India",
+    "capitals": [
+      "New Delhi"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "IQ": {
+    "name": "Iraq",
+    "capitals": [
+      "Baghdad"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "IR": {
+    "name": "Iran",
+    "capitals": [
+      "Tehran"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "IS": {
+    "name": "Iceland",
+    "capitals": [
+      "Reykjavík"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "IT": {
+    "name": "Italy",
+    "capitals": [
+      "Rome"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "JE": {
+    "name": "Jersey",
+    "capitals": [
+      "Saint Helier"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "JM": {
+    "name": "Jamaica",
+    "capitals": [
+      "Kingston"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "JO": {
+    "name": "Jordan",
+    "capitals": [
+      "Amman"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "JP": {
+    "name": "Japan",
+    "capitals": [
+      "Tokyo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KE": {
+    "name": "Kenya",
+    "capitals": [
+      "Nairobi"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KG": {
+    "name": "Kyrgyzstan",
+    "capitals": [
+      "Bishkek"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KH": {
+    "name": "Cambodia",
+    "capitals": [
+      "Phnom Penh"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KI": {
+    "name": "Kiribati",
+    "capitals": [
+      "South Tarawa"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Tarawa"
+    ],
+    "ask_capital": true
+  },
+  "KM": {
+    "name": "Comoros",
+    "capitals": [
+      "Moroni"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KN": {
+    "name": "Saint Kitts and Nevis",
+    "capitals": [
+      "Basseterre"
+    ],
+    "name_shortcuts": [
+      "St Kitts"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KP": {
+    "name": "North Korea",
+    "capitals": [
+      "Pyongyang"
+    ],
+    "name_shortcuts": [
+      "DPRK",
+      "N Korea"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KR": {
+    "name": "South Korea",
+    "capitals": [
+      "Seoul"
+    ],
+    "name_shortcuts": [
+      "ROK",
+      "Republic of Korea",
+      "S Korea"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KW": {
+    "name": "Kuwait",
+    "capitals": [
+      "Kuwait City"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "KY": {
+    "name": "Cayman Islands",
+    "capitals": [
+      "George Town"
+    ],
+    "name_shortcuts": [
+      "Caymans"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "KZ": {
+    "name": "Kazakhstan",
+    "capitals": [
+      "Astana"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Nur-Sultan"
+    ],
+    "ask_capital": true
+  },
+  "LA": {
+    "name": "Laos",
+    "capitals": [
+      "Vientiane"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "LB": {
+    "name": "Lebanon",
+    "capitals": [
+      "Beirut"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "LC": {
+    "name": "Saint Lucia",
+    "capitals": [
+      "Castries"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "LI": {
+    "name": "Liechtenstein",
+    "capitals": [
+      "Vaduz"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "LK": {
+    "name": "Sri Lanka",
+    "capitals": [
+      "Sri Jayawardenepura Kotte",
+      "Colombo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Kotte",
+      "Sri Jayawardenapura Kotte"
+    ],
+    "ask_capital": true
+  },
+  "LR": {
+    "name": "Liberia",
+    "capitals": [
+      "Monrovia"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "LS": {
+    "name": "Lesotho",
+    "capitals": [
+      "Maseru"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "LT": {
+    "name": "Lithuania",
+    "capitals": [
+      "Vilnius"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "LU": {
+    "name": "Luxembourg",
+    "capitals": [
+      "Luxembourg"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "LV": {
+    "name": "Latvia",
+    "capitals": [
+      "Riga"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "LY": {
+    "name": "Libya",
+    "capitals": [
+      "Tripoli"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MA": {
+    "name": "Morocco",
+    "capitals": [
+      "Rabat"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MC": {
+    "name": "Monaco",
+    "capitals": [
+      "Monaco"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "MD": {
+    "name": "Moldova",
+    "capitals": [
+      "Chișinău"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ME": {
+    "name": "Montenegro",
+    "capitals": [
+      "Podgorica"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MF": {
+    "name": "Saint Martin (French side)",
+    "capitals": [
+      "Marigot"
+    ],
+    "name_shortcuts": [
+      "Saint Martin"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MG": {
+    "name": "Madagascar",
+    "capitals": [
+      "Antananarivo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MH": {
+    "name": "Marshall Islands",
+    "capitals": [
+      "Majuro"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MK": {
+    "name": "North Macedonia",
+    "capitals": [
+      "Skopje"
+    ],
+    "name_shortcuts": [
+      "Macedonia"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ML": {
+    "name": "Mali",
+    "capitals": [
+      "Bamako"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MM": {
+    "name": "Myanmar",
+    "capitals": [
+      "Naypyidaw"
+    ],
+    "name_shortcuts": [
+      "Burma"
+    ],
+    "capital_shortcuts": [
+      "Naypyitaw",
+      "Nay Pyi Taw"
+    ],
+    "ask_capital": true
+  },
+  "MN": {
+    "name": "Mongolia",
+    "capitals": [
+      "Ulaanbaatar"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Ulan Bator"
+    ],
+    "ask_capital": true
+  },
+  "MO": {
+    "name": "Macau",
+    "capitals": [],
+    "name_shortcuts": [
+      "Macao"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "MP": {
+    "name": "Northern Mariana Islands",
+    "capitals": [
+      "Saipan"
+    ],
+    "name_shortcuts": [
+      "Northern Marianas"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MQ": {
+    "name": "Martinique",
+    "capitals": [
+      "Fort-de-France"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MR": {
+    "name": "Mauritania",
+    "capitals": [
+      "Nouakchott"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MS": {
+    "name": "Montserrat",
+    "capitals": [
+      "Plymouth",
+      "Brades"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MT": {
+    "name": "Malta",
+    "capitals": [
+      "Valletta"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MU": {
+    "name": "Mauritius",
+    "capitals": [
+      "Port Louis"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MV": {
+    "name": "Maldives",
+    "capitals": [
+      "Malé"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MW": {
+    "name": "Malawi",
+    "capitals": [
+      "Lilongwe"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "MX": {
+    "name": "Mexico",
+    "capitals": [
+      "Mexico City"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "MY": {
+    "name": "Malaysia",
+    "capitals": [
+      "Kuala Lumpur",
+      "Putrajaya"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "KL"
+    ],
+    "ask_capital": true
+  },
+  "MZ": {
+    "name": "Mozambique",
+    "capitals": [
+      "Maputo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NA": {
+    "name": "Namibia",
+    "capitals": [
+      "Windhoek"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NC": {
+    "name": "New Caledonia",
+    "capitals": [
+      "Nouméa"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NE": {
+    "name": "Niger",
+    "capitals": [
+      "Niamey"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NF": {
+    "name": "Norfolk Island",
+    "capitals": [
+      "Kingston"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NG": {
+    "name": "Nigeria",
+    "capitals": [
+      "Abuja"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NI": {
+    "name": "Nicaragua",
+    "capitals": [
+      "Managua"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NL": {
+    "name": "Netherlands",
+    "capitals": [
+      "Amsterdam"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NO": {
+    "name": "Norway",
+    "capitals": [
+      "Oslo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NP": {
+    "name": "Nepal",
+    "capitals": [
+      "Kathmandu"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NR": {
+    "name": "Nauru",
+    "capitals": [
+      "Yaren"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NU": {
+    "name": "Niue",
+    "capitals": [
+      "Alofi"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "NZ": {
+    "name": "New Zealand",
+    "capitals": [
+      "Wellington"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "OM": {
+    "name": "Oman",
+    "capitals": [
+      "Muscat"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PA": {
+    "name": "Panama",
+    "capitals": [
+      "Panama City"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "PE": {
+    "name": "Peru",
+    "capitals": [
+      "Lima"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PF": {
+    "name": "French Polynesia",
+    "capitals": [
+      "Papeete"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PG": {
+    "name": "Papua New Guinea",
+    "capitals": [
+      "Port Moresby"
+    ],
+    "name_shortcuts": [
+      "PNG"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PH": {
+    "name": "Philippines",
+    "capitals": [
+      "Manila"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PK": {
+    "name": "Pakistan",
+    "capitals": [
+      "Islamabad"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PL": {
+    "name": "Poland",
+    "capitals": [
+      "Warsaw"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PM": {
+    "name": "Saint Pierre and Miquelon",
+    "capitals": [
+      "Saint-Pierre"
+    ],
+    "name_shortcuts": [
+      "Saint Pierre"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "PN": {
+    "name": "Pitcairn Islands",
+    "capitals": [
+      "Adamstown"
+    ],
+    "name_shortcuts": [
+      "Pitcairn"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PR": {
+    "name": "Puerto Rico",
+    "capitals": [
+      "San Juan"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PS": {
+    "name": "Palestine",
+    "capitals": [
+      "Ramallah",
+      "East Jerusalem"
+    ],
+    "name_shortcuts": [
+      "State of Palestine"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PT": {
+    "name": "Portugal",
+    "capitals": [
+      "Lisbon"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PW": {
+    "name": "Palau",
+    "capitals": [
+      "Ngerulmud"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "PY": {
+    "name": "Paraguay",
+    "capitals": [
+      "Asunción"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "QA": {
+    "name": "Qatar",
+    "capitals": [
+      "Doha"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "RE": {
+    "name": "Réunion",
+    "capitals": [
+      "Saint-Denis"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "RO": {
+    "name": "Romania",
+    "capitals": [
+      "Bucharest"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "RS": {
+    "name": "Serbia",
+    "capitals": [
+      "Belgrade"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "RU": {
+    "name": "Russia",
+    "capitals": [
+      "Moscow"
+    ],
+    "name_shortcuts": [
+      "Russian Federation"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "RW": {
+    "name": "Rwanda",
+    "capitals": [
+      "Kigali"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SA": {
+    "name": "Saudi Arabia",
+    "capitals": [
+      "Riyadh"
+    ],
+    "name_shortcuts": [
+      "KSA"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SB": {
+    "name": "Solomon Islands",
+    "capitals": [
+      "Honiara"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SC": {
+    "name": "Seychelles",
+    "capitals": [
+      "Victoria"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SD": {
+    "name": "Sudan",
+    "capitals": [
+      "Khartoum"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SE": {
+    "name": "Sweden",
+    "capitals": [
+      "Stockholm"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SG": {
+    "name": "Singapore",
+    "capitals": [
+      "Singapore"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "SH": {
+    "name": "Saint Helena",
+    "capitals": [
+      "Jamestown"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SI": {
+    "name": "Slovenia",
+    "capitals": [
+      "Ljubljana"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SJ": {
+    "name": "Svalbard",
+    "capitals": [
+      "Longyearbyen"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SK": {
+    "name": "Slovakia",
+    "capitals": [
+      "Bratislava"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SL": {
+    "name": "Sierra Leone",
+    "capitals": [
+      "Freetown"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SM": {
+    "name": "San Marino",
+    "capitals": [
+      "City of San Marino"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "SN": {
+    "name": "Senegal",
+    "capitals": [
+      "Dakar"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SO": {
+    "name": "Somalia",
+    "capitals": [
+      "Mogadishu"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SR": {
+    "name": "Suriname",
+    "capitals": [
+      "Paramaribo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SS": {
+    "name": "South Sudan",
+    "capitals": [
+      "Juba"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ST": {
+    "name": "São Tomé and Príncipe",
+    "capitals": [
+      "São Tomé"
+    ],
+    "name_shortcuts": [
+      "São Tomé"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "SV": {
+    "name": "El Salvador",
+    "capitals": [
+      "San Salvador"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SX": {
+    "name": "Sint Maarten (Dutch side)",
+    "capitals": [
+      "Philipsburg"
+    ],
+    "name_shortcuts": [
+      "Sint Maarten"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SY": {
+    "name": "Syria",
+    "capitals": [
+      "Damascus"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "SZ": {
+    "name": "Eswatini",
+    "capitals": [
+      "Mbabane",
+      "Lobamba"
+    ],
+    "name_shortcuts": [
+      "Swaziland"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TA": {
+    "name": "Tristan da Cunha",
+    "capitals": [
+      "Edinburgh of the Seven Seas"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Edinburgh"
+    ],
+    "ask_capital": true
+  },
+  "TC": {
+    "name": "Turks and Caicos Islands",
+    "capitals": [
+      "Cockburn Town"
+    ],
+    "name_shortcuts": [
+      "Turks and Caicos"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TD": {
+    "name": "Chad",
+    "capitals": [
+      "N'Djamena"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TG": {
+    "name": "Togo",
+    "capitals": [
+      "Lomé"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TH": {
+    "name": "Thailand",
+    "capitals": [
+      "Bangkok"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TJ": {
+    "name": "Tajikistan",
+    "capitals": [
+      "Dushanbe"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TK": {
+    "name": "Tokelau",
+    "capitals": [],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "TL": {
+    "name": "Timor-Leste",
+    "capitals": [
+      "Dili"
+    ],
+    "name_shortcuts": [
+      "East Timor"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TM": {
+    "name": "Turkmenistan",
+    "capitals": [
+      "Ashgabat"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TN": {
+    "name": "Tunisia",
+    "capitals": [
+      "Tunis"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "TO": {
+    "name": "Tonga",
+    "capitals": [
+      "Nuku'alofa"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TR": {
+    "name": "Türkiye",
+    "capitals": [
+      "Ankara"
+    ],
+    "name_shortcuts": [
+      "Turkey"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TT": {
+    "name": "Trinidad and Tobago",
+    "capitals": [
+      "Port of Spain"
+    ],
+    "name_shortcuts": [
+      "Trinidad"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TV": {
+    "name": "Tuvalu",
+    "capitals": [
+      "Funafuti"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TW": {
+    "name": "Taiwan",
+    "capitals": [
+      "Taipei"
+    ],
+    "name_shortcuts": [
+      "Republic of China",
+      "Chinese Taipei"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "TZ": {
+    "name": "Tanzania",
+    "capitals": [
+      "Dodoma"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "UA": {
+    "name": "Ukraine",
+    "capitals": [
+      "Kyiv"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Kiev"
+    ],
+    "ask_capital": true
+  },
+  "UG": {
+    "name": "Uganda",
+    "capitals": [
+      "Kampala"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "US": {
+    "name": "United States",
+    "capitals": [
+      "Washington, D.C."
+    ],
+    "name_shortcuts": [
+      "USA",
+      "US",
+      "United States of America"
+    ],
+    "capital_shortcuts": [
+      "Washington",
+      "DC"
+    ],
+    "ask_capital": true
+  },
+  "UY": {
+    "name": "Uruguay",
+    "capitals": [
+      "Montevideo"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "UZ": {
+    "name": "Uzbekistan",
+    "capitals": [
+      "Tashkent"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "VA": {
+    "name": "Vatican City",
+    "capitals": [
+      "Vatican City"
+    ],
+    "name_shortcuts": [
+      "Vatican",
+      "Holy See"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": false
+  },
+  "VC": {
+    "name": "Saint Vincent and the Grenadines",
+    "capitals": [
+      "Kingstown"
+    ],
+    "name_shortcuts": [
+      "Saint Vincent"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "VE": {
+    "name": "Venezuela",
+    "capitals": [
+      "Caracas"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "VG": {
+    "name": "British Virgin Islands",
+    "capitals": [
+      "Road Town"
+    ],
+    "name_shortcuts": [
+      "BVI"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "VI": {
+    "name": "United States Virgin Islands",
+    "capitals": [
+      "Charlotte Amalie"
+    ],
+    "name_shortcuts": [
+      "US Virgin Islands",
+      "USVI"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "VN": {
+    "name": "Vietnam",
+    "capitals": [
+      "Hanoi"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "VU": {
+    "name": "Vanuatu",
+    "capitals": [
+      "Port Vila"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "WF": {
+    "name": "Wallis and Futuna",
+    "capitals": [
+      "Mata-Utu"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "WS": {
+    "name": "Samoa",
+    "capitals": [
+      "Apia"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "XAB": {
+    "name": "Abkhazia",
+    "capitals": [
+      "Sukhumi"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "XK": {
+    "name": "Kosovo",
+    "capitals": [
+      "Pristina"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [
+      "Prishtina"
+    ],
+    "ask_capital": true
+  },
+  "XNC": {
+    "name": "Northern Cyprus",
+    "capitals": [
+      "North Nicosia"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "XSL": {
+    "name": "Somaliland",
+    "capitals": [
+      "Hargeisa"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "XSO": {
+    "name": "South Ossetia",
+    "capitals": [
+      "Tskhinvali"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "XTR": {
+    "name": "Transnistria",
+    "capitals": [
+      "Tiraspol"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "YE": {
+    "name": "Yemen",
+    "capitals": [
+      "Sanaa",
+      "Aden"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "YT": {
+    "name": "Mayotte",
+    "capitals": [
+      "Mamoudzou"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ZA": {
+    "name": "South Africa",
+    "capitals": [
+      "Pretoria",
+      "Cape Town",
+      "Bloemfontein"
+    ],
+    "name_shortcuts": [
+      "RSA"
+    ],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ZM": {
+    "name": "Zambia",
+    "capitals": [
+      "Lusaka"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  },
+  "ZW": {
+    "name": "Zimbabwe",
+    "capitals": [
+      "Harare"
+    ],
+    "name_shortcuts": [],
+    "capital_shortcuts": [],
+    "ask_capital": true
+  }
+}

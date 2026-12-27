@@ -11,9 +11,10 @@ from sqlalchemy.orm import Session
 from app import accounts, daily, limits
 from app.config import settings
 from app.db import SessionLocal, engine, get_session
-from app.load_places import load_capitals, load_places, read_places
+from app.load_places import load_names, load_places, read_names, read_places
 from app.main import app
 from app.models import DailyQuestion, DailySet, Place
+from app.questions import answer_texts
 from tests.player import Player
 
 
@@ -57,7 +58,7 @@ def places(session):
     """The real places, by code."""
     data = read_places()
     load_places(session, data)
-    load_capitals(session, data)
+    load_names(session, read_names())
     return {place.code: place for place in session.scalars(select(Place))}
 
 
@@ -67,7 +68,7 @@ def real_places(migrated_database):
     data = read_places()
     with SessionLocal.begin() as session:
         load_places(session, data)
-        load_capitals(session, data)
+        load_names(session, read_names())
     yield
     with SessionLocal.begin() as session:
         session.execute(delete(DailySet))
@@ -116,10 +117,13 @@ def player(browser, places, clock):
 def right_answers(session):
     """The answers of the day a player is at, which they can't see."""
 
-    def find(state):
+    def find(state, language="en"):
         day = date.fromisoformat(state["day"])
         query = select(DailyQuestion).join(DailySet).where(DailySet.day == day)
         questions = session.scalars(query.order_by(DailyQuestion.position))
-        return [question.answer for question in questions]
+        return [
+            answer_texts(question.kind, question.place.names[language])[0]
+            for question in questions
+        ]
 
     return find

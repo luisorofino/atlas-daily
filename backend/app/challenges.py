@@ -22,8 +22,9 @@ class Part:
 class Challenge:
     # Used in addresses and in the database. Never change it once people have played.
     slug: str
-    name: str
-    description: str
+    # By language. A new challenge needs both in all of them.
+    name: dict[str, str]
+    description: dict[str, str]
     parts: tuple[Part, ...]
 
     @property
@@ -40,15 +41,22 @@ CHALLENGES = {
     for challenge in [
         Challenge(
             slug="classic",
-            name="Classic",
-            description="5 flags and 5 capitals, the same for everyone.",
+            name={"en": "Classic", "es": "Clásico"},
+            description={
+                "en": "5 flags and 5 capitals, the same for everyone.",
+                "es": "5 banderas y 5 capitales, las mismas para todos.",
+            },
             parts=(Part("flag", 5), Part("capital", 5)),
         ),
         Challenge(
             slug="map",
-            name="On the map",
-            description="Find 10 places on the map: countries, territories and "
-            "unrecognised places.",
+            name={"en": "On the map", "es": "En el mapa"},
+            description={
+                "en": "Find 10 places on the map: countries, territories and "
+                "unrecognised places.",
+                "es": "Encuentra 10 lugares en el mapa: países, territorios y "
+                "lugares no reconocidos.",
+            },
             # Some of each. Only 8 places are unrecognised, so with more than one a day
             # they would come back very often.
             parts=(

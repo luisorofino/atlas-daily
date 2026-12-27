@@ -18,6 +18,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.config import settings
 from app.db import DbSession
+from app.languages import message
 from app.limits import Limiter
 from app.models import LoginSession, User
 from app.passwords import (
@@ -144,8 +145,11 @@ def limit(limiter: Limiter, key: str) -> None:
         minutes = -(-wait // 60)  # rounded up
         raise HTTPException(
             429,
-            f"Too many attempts. Try again in {minutes} "
-            f"{'minute' if minutes == 1 else 'minutes'}.",
+            "Too many attempts. Try again in a minute."
+            if minutes == 1
+            else message(
+                "Too many attempts. Try again in {minutes} minutes.", minutes=minutes
+            ),
             headers={"Retry-After": str(wait)},
         )
 
@@ -228,8 +232,9 @@ def save_new_name(session: DbSession) -> None:
         session.rollback()
         # Both names are unique, so the message has to say which one it was.
         rule = error.orig.diag.constraint_name
-        taken = "display name" if rule == "uq_users_display_name" else "username"
-        raise HTTPException(409, f"That {taken} is taken.") from None
+        if rule == "uq_users_display_name":
+            raise HTTPException(409, "That display name is taken.") from None
+        raise HTTPException(409, "That username is taken.") from None
 
 
 @router.post("/auth/signup", status_code=201)

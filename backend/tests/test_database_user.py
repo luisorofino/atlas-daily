@@ -23,7 +23,9 @@ def app_engine(migrated_database):
 def test_the_app_can_read_places(app_engine):
     with app_engine.connect() as connection:
         assert connection.scalar(text("SELECT current_user")) == "atlas_app"
-        connection.execute(text("SELECT * FROM places JOIN capitals ON true LIMIT 1"))
+        connection.execute(
+            text("SELECT * FROM places JOIN place_names ON true LIMIT 1")
+        )
 
 
 @pytest.mark.parametrize(

@@ -1,0 +1,581 @@
+# The Spanish names. After editing, run: python3 data/build.py
+# README.md in this folder explains how it works, and how to add a language.
+#
+# Spelling: the one the Spanish language academies recommend, such as "Catar". Other
+# common spellings, such as "Qatar", are shortcuts.
+
+# What the country data calls this language. Its names are used for every place that
+# doesn't have another "name" below.
+code_in_source = "spa"
+source = "https://www.wikidata.org: the Spanish label of each capital, seen on 2026-12-27"
+
+# By their name in English. One that isn't here is written as in English.
+[capitals]
+"St. John's" = "Saint John's"
+"Yerevan" = "Ereván"
+"Vienna" = "Viena"
+"Baku" = "Bakú"
+"Dhaka" = "Daca"
+"Brussels" = "Bruselas"
+"Ouagadougou" = "Uagadugú"
+"Sofia" = "Sofía"
+"Gitega" = "Guitega"
+"Porto-Novo" = "Porto Novo"
+"Cotonou" = "Cotonú"
+"Brasília" = "Brasilia"
+"Thimphu" = "Timbu"
+"Belmopan" = "Belmopán"
+"Kinshasa" = "Kinsasa"
+"Bern" = "Berna"
+"Yamoussoukro" = "Yamusukro"
+"Yaoundé" = "Yaundé"
+"Beijing" = "Pekín"
+"Havana" = "La Habana"
+"Prague" = "Praga"
+"Berlin" = "Berlín"
+"Djibouti" = "Yibuti"
+"Copenhagen" = "Copenhague"
+"Algiers" = "Argel"
+"Tallinn" = "Tallin"
+"Cairo" = "El Cairo"
+"Addis Ababa" = "Adís Abeba"
+"Paris" = "París"
+"London" = "Londres"
+"Tbilisi" = "Tiflis"
+"Cayenne" = "Cayena"
+"Accra" = "Acra"
+"Conakry" = "Conakri"
+"Athens" = "Atenas"
+"Guatemala City" = "Ciudad de Guatemala"
+"Bissau" = "Bisáu"
+"Port-au-Prince" = "Puerto Príncipe"
+"Jakarta" = "Yakarta"
+"Dublin" = "Dublín"
+"Jerusalem" = "Jerusalén"
+"New Delhi" = "Nueva Delhi"
+"Baghdad" = "Bagdad"
+"Tehran" = "Teherán"
+"Reykjavík" = "Reikiavik"
+"Rome" = "Roma"
+"Amman" = "Amán"
+"Tokyo" = "Tokio"
+"Bishkek" = "Biskek"
+"Phnom Penh" = "Nom Pen"
+"South Tarawa" = "Tarawa Sur"
+"Pyongyang" = "Pionyang"
+"Seoul" = "Seúl"
+"Kuwait City" = "Ciudad de Kuwait"
+"Astana" = "Astaná"
+"Vientiane" = "Vientián"
+"Sri Jayawardenepura Kotte" = "Sri Jayawardenapura Kotte"
+"Vilnius" = "Vilna"
+"Luxembourg" = "Luxemburgo"
+"Tripoli" = "Trípoli"
+"Monaco" = "Mónaco"
+"Chișinău" = "Chisináu"
+"Skopje" = "Skopie"
+"Naypyidaw" = "Naipyidó"
+"Ulaanbaatar" = "Ulán Bator"
+"Nouakchott" = "Nuakchot"
+"Valletta" = "La Valeta"
+"Lilongwe" = "Lilongüe"
+"Mexico City" = "Ciudad de México"
+"Nouméa" = "Numea"
+"Abuja" = "Abuya"
+"Amsterdam" = "Ámsterdam"
+"Kathmandu" = "Katmandú"
+"Muscat" = "Mascate"
+"Panama City" = "Ciudad de Panamá"
+"Port Moresby" = "Puerto Moresby"
+"Warsaw" = "Varsovia"
+"Ramallah" = "Ramala"
+"East Jerusalem" = "Jerusalén Este"
+"Lisbon" = "Lisboa"
+"Bucharest" = "Bucarest"
+"Belgrade" = "Belgrado"
+"Moscow" = "Moscú"
+"Riyadh" = "Riad"
+"Khartoum" = "Jartum"
+"Stockholm" = "Estocolmo"
+"Singapore" = "Singapur"
+"Ljubljana" = "Liubliana"
+"City of San Marino" = "San Marino"
+"Mogadishu" = "Mogadiscio"
+"Juba" = "Yuba"
+"São Tomé" = "Santo Tomé"
+"Damascus" = "Damasco"
+"Edinburgh of the Seven Seas" = "Edimburgo de los Siete Mares"
+"N'Djamena" = "Yamena"
+"Dushanbe" = "Dusambé"
+"Ashgabat" = "Asjabad"
+"Tunis" = "Túnez"
+"Port of Spain" = "Puerto España"
+"Taipei" = "Taipéi"
+"Kyiv" = "Kiev"
+"Washington, D.C." = "Washington D. C."
+"Tashkent" = "Taskent"
+"Vatican City" = "Ciudad del Vaticano"
+"Hanoi" = "Hanói"
+"Sukhumi" = "Sujumi"
+"North Nicosia" = "Nicosia del Norte"
+"Tskhinvali" = "Tsjinval"
+"Tiraspol" = "Tiráspol"
+"Sanaa" = "Saná"
+"Aden" = "Adén"
+"Cape Town" = "Ciudad del Cabo"
+"Abu Dhabi" = "Abu Dabi"
+"St. George's" = "Saint George"
+"Andorra la Vella" = "Andorra la Vieja"
+
+[places.AC]
+name = "Isla Ascensión"
+name_shortcuts = ["Ascensión", "Isla de la Ascensión"]
+source = "https://www.wikidata.org/wiki/Q46197"
+
+[places.AD]
+capital_shortcuts = ["Andorra la Vella"]
+source = "https://www.wikidata.org/wiki/Q228"
+
+[places.AE]
+name_shortcuts = ["EAU", "Emiratos Árabes", "Emiratos"]
+capital_shortcuts = ["Abu Dhabi"]
+source = "https://www.wikidata.org/wiki/Q878"
+
+[places.AG]
+name_shortcuts = ["Antigua"]
+source = "https://www.wikidata.org/wiki/Q781"
+
+[places.AI]
+name = "Anguila"
+name_shortcuts = ["Anguilla"]
+source = "https://www.wikidata.org/wiki/Q25228"
+
+[places.AX]
+name = "Islas Åland"
+name_shortcuts = ["Åland", "Alandia"]
+source = "https://www.wikidata.org/wiki/Q5689"
+
+[places.BD]
+name = "Bangladés"
+name_shortcuts = ["Bangladesh"]
+capital_shortcuts = ["Dhaka"]
+source = "https://www.wikidata.org/wiki/Q902"
+
+[places.BF]
+capital_shortcuts = ["Ouagadougou"]
+source = "https://www.wikidata.org/wiki/Q965"
+
+[places.BH]
+name = "Baréin"
+name_shortcuts = ["Bahréin", "Bahráin"]
+source = "https://www.wikidata.org/wiki/Q398"
+
+[places.BI]
+capital_shortcuts = ["Gitega"]
+source = "https://www.wikidata.org/wiki/Q967"
+
+[places.BL]
+name_shortcuts = ["Saint-Barthélemy"]
+source = "https://www.wikidata.org/wiki/Q25362"
+
+[places.BN]
+name = "Brunéi"
+source = "https://www.wikidata.org/wiki/Q921"
+
+[places."BQ-BO"]
+name = "Bonaire"
+source = "https://www.wikidata.org/wiki/Q25396"
+
+[places."BQ-SA"]
+name = "Saba"
+source = "https://www.wikidata.org/wiki/Q25528"
+
+[places."BQ-SE"]
+name = "San Eustaquio"
+name_shortcuts = ["Sint Eustatius"]
+source = "https://www.wikidata.org/wiki/Q26180"
+
+[places.BT]
+capital_shortcuts = ["Thimphu"]
+source = "https://www.wikidata.org/wiki/Q917"
+
+[places.BW]
+name = "Botsuana"
+name_shortcuts = ["Botswana"]
+source = "https://www.wikidata.org/wiki/Q963"
+
+[places.BY]
+name_shortcuts = ["Belarús"]
+source = "https://www.wikidata.org/wiki/Q184"
+
+[places.CC]
+name = "Islas Cocos (Keeling)"
+name_shortcuts = ["Islas Cocos", "Islas Keeling"]
+source = "https://www.wikidata.org/wiki/Q36004"
+
+[places.CD]
+name = "República Democrática del Congo"
+name_shortcuts = ["RD del Congo", "RD Congo", "RDC", "Congo-Kinsasa", "Congo-Kinshasa"]
+capital_shortcuts = ["Kinshasa"]
+source = "https://www.wikidata.org/wiki/Q974"
+
+[places.CG]
+name = "República del Congo"
+name_shortcuts = ["Congo-Brazzaville"]
+source = "https://www.wikidata.org/wiki/Q971"
+
+[places.CI]
+capital_shortcuts = ["Yamoussoukro"]
+source = "https://www.wikidata.org/wiki/Q1008"
+
+[places.CL]
+# The long name would give the country away.
+capital_shortcuts = ["Santiago de Chile"]
+source = "https://www.wikidata.org/wiki/Q298"
+
+[places.CM]
+capital_shortcuts = ["Yaoundé"]
+source = "https://www.wikidata.org/wiki/Q1009"
+
+[places.CW]
+name_shortcuts = ["Curaçao"]
+source = "https://www.wikidata.org/wiki/Q25279"
+
+[places.CZ]
+name_shortcuts = ["República Checa"]
+source = "https://www.wikidata.org/wiki/Q213"
+
+[places.DJ]
+name = "Yibuti"
+name_shortcuts = ["Djibouti"]
+capital_shortcuts = ["Djibouti"]
+source = "https://www.wikidata.org/wiki/Q977"
+
+[places.EE]
+capital_shortcuts = ["Tallinn"]
+source = "https://www.wikidata.org/wiki/Q191"
+
+[places.FJ]
+name_shortcuts = ["Fiji"]
+source = "https://www.wikidata.org/wiki/Q712"
+
+[places.FK]
+name_shortcuts = ["Malvinas", "Islas Falkland", "Falkland"]
+source = "https://www.wikidata.org/wiki/Q9648"
+
+[places.FM]
+name_shortcuts = ["Estados Federados de Micronesia"]
+source = "https://www.wikidata.org/wiki/Q702"
+
+[places.FO]
+name = "Islas Feroe"
+name_shortcuts = ["Feroe"]
+source = "https://www.wikidata.org/wiki/Q4628"
+
+[places.GD]
+name = "Granada"
+name_shortcuts = ["Grenada"]
+capital_shortcuts = ["Saint George's"]
+source = "https://www.wikidata.org/wiki/Q769"
+
+[places.GH]
+capital_shortcuts = ["Accra"]
+source = "https://www.wikidata.org/wiki/Q117"
+
+[places.GN]
+capital_shortcuts = ["Conakry"]
+source = "https://www.wikidata.org/wiki/Q1006"
+
+[places.GW]
+name_shortcuts = ["Guinea-Bissau"]
+capital_shortcuts = ["Bissau"]
+source = "https://www.wikidata.org/wiki/Q1007"
+
+[places.ID]
+capital_shortcuts = ["Jakarta"]
+source = "https://www.wikidata.org/wiki/Q252"
+
+[places.IQ]
+name_shortcuts = ["Iraq"]
+source = "https://www.wikidata.org/wiki/Q796"
+
+[places.IR]
+name = "Irán"
+source = "https://www.wikidata.org/wiki/Q794"
+
+[places.IS]
+capital_shortcuts = ["Reykjavík"]
+source = "https://www.wikidata.org/wiki/Q189"
+
+[places.KE]
+name_shortcuts = ["Kenya"]
+source = "https://www.wikidata.org/wiki/Q114"
+
+[places.KG]
+name = "Kirguistán"
+name_shortcuts = ["Kirguizistán"]
+capital_shortcuts = ["Bishkek"]
+source = "https://www.wikidata.org/wiki/Q813"
+
+[places.KH]
+capital_shortcuts = ["Phnom Penh"]
+source = "https://www.wikidata.org/wiki/Q424"
+
+[places.KP]
+name_shortcuts = ["Norcorea"]
+capital_shortcuts = ["Pyongyang"]
+source = "https://www.wikidata.org/wiki/Q423"
+
+[places.KR]
+name_shortcuts = ["Surcorea"]
+source = "https://www.wikidata.org/wiki/Q884"
+
+[places.KY]
+name_shortcuts = ["Caimán"]
+source = "https://www.wikidata.org/wiki/Q5785"
+
+[places.KZ]
+name_shortcuts = ["Kazajstán"]
+source = "https://www.wikidata.org/wiki/Q232"
+
+[places.LA]
+capital_shortcuts = ["Vientiane"]
+source = "https://www.wikidata.org/wiki/Q819"
+
+[places.LK]
+capital_shortcuts = ["Kotte", "Sri Jayawardenepura Kotte"]
+source = "https://www.wikidata.org/wiki/Q854"
+
+[places.LS]
+name = "Lesoto"
+name_shortcuts = ["Lesotho"]
+source = "https://www.wikidata.org/wiki/Q1013"
+
+[places.MD]
+name_shortcuts = ["Moldova"]
+source = "https://www.wikidata.org/wiki/Q217"
+
+[places.MF]
+name = "San Martín (parte francesa)"
+name_shortcuts = ["San Martín", "Saint-Martin"]
+source = "https://www.wikidata.org/wiki/Q126125"
+
+[places.MK]
+name_shortcuts = ["Macedonia"]
+capital_shortcuts = ["Skopje"]
+source = "https://www.wikidata.org/wiki/Q221"
+
+[places.MM]
+name = "Birmania"
+name_shortcuts = ["Myanmar"]
+capital_shortcuts = ["Naypyidaw"]
+source = "https://www.wikidata.org/wiki/Q836"
+
+[places.MP]
+name_shortcuts = ["Marianas del Norte"]
+source = "https://www.wikidata.org/wiki/Q16644"
+
+[places.MR]
+capital_shortcuts = ["Nouakchott"]
+source = "https://www.wikidata.org/wiki/Q1025"
+
+[places.MW]
+name = "Malaui"
+name_shortcuts = ["Malawi"]
+capital_shortcuts = ["Lilongwe"]
+source = "https://www.wikidata.org/wiki/Q1020"
+
+[places.MY]
+capital_shortcuts = ["KL"]
+source = "https://www.wikidata.org/wiki/Q833"
+
+[places.NC]
+capital_shortcuts = ["Nouméa"]
+source = "https://www.wikidata.org/wiki/Q33788"
+
+[places.NF]
+name = "Isla Norfolk"
+name_shortcuts = ["Norfolk", "Isla de Norfolk"]
+source = "https://www.wikidata.org/wiki/Q31057"
+
+[places.NG]
+capital_shortcuts = ["Abuja"]
+source = "https://www.wikidata.org/wiki/Q1033"
+
+[places.NZ]
+name_shortcuts = ["Nueva Zelandia"]
+source = "https://www.wikidata.org/wiki/Q664"
+
+[places.PM]
+name_shortcuts = ["San Pedro"]
+source = "https://www.wikidata.org/wiki/Q34617"
+
+[places.PN]
+name_shortcuts = ["Pitcairn"]
+source = "https://www.wikidata.org/wiki/Q35672"
+
+[places.PS]
+name_shortcuts = ["Estado de Palestina"]
+capital_shortcuts = ["Ramallah"]
+source = "https://www.wikidata.org/wiki/Q219060"
+
+[places.PW]
+name = "Palaos"
+name_shortcuts = ["Palau"]
+source = "https://www.wikidata.org/wiki/Q695"
+
+[places.QA]
+name_shortcuts = ["Qatar"]
+source = "https://www.wikidata.org/wiki/Q846"
+
+[places.RO]
+name_shortcuts = ["Rumanía"]
+source = "https://www.wikidata.org/wiki/Q218"
+
+[places.RW]
+name_shortcuts = ["Rwanda"]
+source = "https://www.wikidata.org/wiki/Q1037"
+
+[places.SA]
+name_shortcuts = ["Arabia Saudita"]
+capital_shortcuts = ["Riyad"]
+source = "https://www.wikidata.org/wiki/Q851"
+
+[places.SB]
+name_shortcuts = ["Salomón"]
+source = "https://www.wikidata.org/wiki/Q685"
+
+[places.SH]
+name = "Santa Elena"
+source = "https://www.wikidata.org/wiki/Q34497"
+
+[places.SJ]
+name = "Svalbard"
+source = "https://www.wikidata.org/wiki/Q25231"
+
+[places.SL]
+name = "Sierra Leona"
+source = "https://www.wikidata.org/wiki/Q1044"
+
+[places.SO]
+capital_shortcuts = ["Mogadishu"]
+source = "https://www.wikidata.org/wiki/Q1045"
+
+[places.SR]
+name_shortcuts = ["Suriname"]
+source = "https://www.wikidata.org/wiki/Q730"
+
+[places.SS]
+capital_shortcuts = ["Juba"]
+source = "https://www.wikidata.org/wiki/Q958"
+
+[places.SX]
+name = "San Martín (parte neerlandesa)"
+name_shortcuts = ["Sint Maarten", "San Martín neerlandés"]
+source = "https://www.wikidata.org/wiki/Q26273"
+
+[places.SZ]
+name_shortcuts = ["Suazilandia", "Eswatini"]
+source = "https://www.wikidata.org/wiki/Q1050"
+
+[places.TA]
+name = "Tristán de Acuña"
+name_shortcuts = ["Tristán da Cunha"]
+capital_shortcuts = ["Edimburgo"]
+source = "https://www.wikidata.org/wiki/Q220982"
+
+[places.TC]
+name = "Islas Turcas y Caicos"
+name_shortcuts = ["Turcas y Caicos"]
+source = "https://www.wikidata.org/wiki/Q18221"
+
+[places.TD]
+capital_shortcuts = ["N'Djamena"]
+source = "https://www.wikidata.org/wiki/Q657"
+
+[places.TJ]
+capital_shortcuts = ["Dushanbe"]
+source = "https://www.wikidata.org/wiki/Q863"
+
+[places.TK]
+name = "Tokelau"
+source = "https://www.wikidata.org/wiki/Q36823"
+
+[places.TL]
+name_shortcuts = ["Timor-Leste"]
+source = "https://www.wikidata.org/wiki/Q574"
+
+[places.TM]
+capital_shortcuts = ["Ashgabat"]
+source = "https://www.wikidata.org/wiki/Q874"
+
+[places.TW]
+name_shortcuts = ["República de China", "China Taipéi"]
+capital_shortcuts = ["Taipei"]
+source = "https://www.wikidata.org/wiki/Q865"
+
+[places.UA]
+capital_shortcuts = ["Kyiv"]
+source = "https://www.wikidata.org/wiki/Q212"
+
+[places.US]
+name_shortcuts = ["EE. UU.", "EUA", "USA", "Estados Unidos de América"]
+capital_shortcuts = ["Washington", "Washington DC"]
+source = "https://www.wikidata.org/wiki/Q30"
+
+[places.UZ]
+capital_shortcuts = ["Tashkent"]
+source = "https://www.wikidata.org/wiki/Q265"
+
+[places.VA]
+name_shortcuts = ["Vaticano"]
+source = "https://www.wikidata.org/wiki/Q237"
+
+[places.VC]
+name = "San Vicente y las Granadinas"
+name_shortcuts = ["San Vicente y Granadinas"]
+source = "https://www.wikidata.org/wiki/Q757"
+
+[places.VG]
+name = "Islas Vírgenes Británicas"
+source = "https://www.wikidata.org/wiki/Q25305"
+
+[places.VI]
+name_shortcuts = ["Islas Vírgenes Estadounidenses", "Islas Vírgenes Americanas"]
+source = "https://www.wikidata.org/wiki/Q11703"
+
+[places.XAB]
+name = "Abjasia"
+name_shortcuts = ["Abkhasia"]
+capital_shortcuts = ["Sukhumi"]
+source = "https://www.wikidata.org/wiki/Q31354462"
+
+[places.XK]
+capital_shortcuts = ["Prishtina"]
+source = "https://www.wikidata.org/wiki/Q1246"
+
+[places.XNC]
+name = "Chipre del Norte"
+name_shortcuts = ["Norte de Chipre"]
+source = "https://www.wikidata.org/wiki/Q23681"
+
+[places.XSL]
+name = "Somalilandia"
+name_shortcuts = ["Somaliland"]
+source = "https://www.wikidata.org/wiki/Q34754"
+
+[places.XSO]
+name = "Osetia del Sur"
+source = "https://www.wikidata.org/wiki/Q23427"
+
+[places.XTR]
+name = "Transnistria"
+source = "https://www.wikidata.org/wiki/Q907112"
+
+[places.YE]
+capital_shortcuts = ["Sanaa"]
+source = "https://www.wikidata.org/wiki/Q805"
+
+[places.ZW]
+name_shortcuts = ["Zimbabwe"]
+source = "https://www.wikidata.org/wiki/Q954"

@@ -3,6 +3,7 @@
 from datetime import date, datetime
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
@@ -13,7 +14,13 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import (
+    Mapped,
+    attribute_keyed_dict,
+    deferred,
+    mapped_column,
+    relationship,
+)
 
 from app.db import Base
 
@@ -29,40 +36,58 @@ class Place(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     code: Mapped[str] = mapped_column(Text, unique=True)  # such as "ES"
-    name: Mapped[str] = mapped_column(Text)
     category: Mapped[str] = mapped_column(Text)
     region: Mapped[str] = mapped_column(Text)
     subregion: Mapped[str] = mapped_column(Text)
     flag: Mapped[str] = mapped_column(Text)  # file name in /flags, without ".svg"
     # False when it has the same flag as its country, as Réunion does.
     ask_flag: Mapped[bool]
-    # False when there is no capital, or when the name gives it away.
-    ask_capital: Mapped[bool]
-    ask_capital_daily: Mapped[bool]  # sovereign and undisputed only
+    # Countries whose capital isn't disputed. The names also have a say: see PlaceName.
+    ask_capital_daily: Mapped[bool]
 
-    # Other answers to accept when the player types, such as "USA". Plain lists rather
-    # than a table, because they are only ever read together with their place.
+    # By language: place.names["es"].name
+    names: Mapped[dict[str, PlaceName]] = relationship(
+        collection_class=attribute_keyed_dict("language")
+    )
+
+    # Not used any more, now that the words are in place_names. The next migration
+    # removes them. Until every server runs the new version, an old one may read them.
+    name: Mapped[str | None] = deferred(mapped_column(Text))
+    ask_capital: Mapped[bool | None] = deferred(mapped_column(Boolean))
+    name_shortcuts: Mapped[list[str] | None] = deferred(mapped_column(ARRAY(Text)))
+    capital_shortcuts: Mapped[list[str] | None] = deferred(mapped_column(ARRAY(Text)))
+
+
+class PlaceName(Base):
+    """All the words about a place in one language. Every place has a row in each."""
+
+    __tablename__ = "place_names"
+
+    place_id: Mapped[int] = mapped_column(
+        ForeignKey("places.id", ondelete="CASCADE"), primary_key=True
+    )
+    language: Mapped[str] = mapped_column(Text, primary_key=True)  # such as "es"
+    name: Mapped[str] = mapped_column(Text)
+    # None, one or several, in the same order in every language. The first one is the
+    # answer a question expects.
+    capitals: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    # Other answers to accept when the player types, such as "USA".
     name_shortcuts: Mapped[list[str]] = mapped_column(ARRAY(Text))
     capital_shortcuts: Mapped[list[str]] = mapped_column(ARRAY(Text))
-
-    capital_rows: Mapped[list[Capital]] = relationship(order_by="Capital.position")
-
-    @property
-    def capitals(self) -> list[str]:
-        return [row.name for row in self.capital_rows]
+    # False when there is no capital, or when the name gives it away.
+    ask_capital: Mapped[bool]
 
 
 class Capital(Base):
-    """A separate table, because a place can have none, one or several."""
+    """Not used any more either: the capitals are in place_names."""
 
     __tablename__ = "capitals"
     __table_args__ = (UniqueConstraint("place_id", "position"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    # The link to the place. The database refuses a capital without one.
     place_id: Mapped[int] = mapped_column(ForeignKey("places.id", ondelete="CASCADE"))
     name: Mapped[str] = mapped_column(Text)
-    position: Mapped[int]  # 1 is the answer a question expects
+    position: Mapped[int]
 
 
 class User(Base):
@@ -124,8 +149,10 @@ class DailyQuestion(Base):
     position: Mapped[int]  # from 1
     kind: Mapped[str] = mapped_column(Text)  # "flag", "capital" or "map"
     place_id: Mapped[int] = mapped_column(ForeignKey("places.id"))
+    # Codes of places, so that each player can see them in their language. Sets from
+    # before there were languages have the English words instead.
     options: Mapped[list[str]] = mapped_column(ARRAY(Text))  # none for the map
-    answer: Mapped[str] = mapped_column(Text)  # for the map, the code of the place
+    answer: Mapped[str] = mapped_column(Text)
 
     place: Mapped[Place] = relationship()
 

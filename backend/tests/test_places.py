@@ -5,8 +5,9 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from app.load_places import load_capitals, load_places, read_places
-from app.models import Capital, Place
+from app.languages import LANGUAGES
+from app.load_places import load_names, load_places, read_names, read_places
+from app.models import Place, PlaceName
 
 
 def all_rows(session):
@@ -36,12 +37,12 @@ def test_reload_corrects_a_changed_row(session):
     load_places(session, read_places())
     spain = session.scalars(select(Place).where(Place.code == "ES")).one()
     original_id = spain.id
-    spain.name = "Wrong"
+    spain.region = "Wrong"
     session.commit()
 
     assert load_places(session, read_places()) == 1
     session.refresh(spain)
-    assert (spain.id, spain.name) == (original_id, "Spain")
+    assert (spain.id, spain.region) == (original_id, "Europe")
 
 
 def test_database_rejects_an_unknown_category(session):
@@ -55,23 +56,32 @@ def test_flag_ids_are_12_hex_characters():
     assert all(re.fullmatch(r"[0-9a-f]{12}", p["flag"]) for p in read_places())
 
 
-def capitals_of(session, code):
-    query = select(Capital.name).join(Place).where(Place.code == code)
-    return session.scalars(query.order_by(Capital.position)).all()
+def capitals_of(session, code, language="en"):
+    query = select(PlaceName.capitals).join(Place).where(Place.code == code)
+    return session.scalars(query.where(PlaceName.language == language)).one()
 
 
-def test_capitals_follow_the_file(session):
-    places = read_places()
-    load_places(session, places)
-    with_capital = [place for place in places if place["capitals"]]
-    assert load_capitals(session, places) == len(with_capital)
+def test_names_follow_the_files(session):
+    load_places(session, read_places())
+    names = read_names()
+    assert load_names(session, names) == 252 * len(LANGUAGES)
     assert capitals_of(session, "ZA") == ["Pretoria", "Cape Town", "Bloemfontein"]
-    assert load_capitals(session, places) == 0
+    assert capitals_of(session, "ZA", "es")[1] == "Ciudad del Cabo"
+    assert load_names(session, names) == 0
 
-    south_africa = next(place for place in places if place["code"] == "ZA")
-    south_africa["capitals"] = ["Cape Town", "Pretoria"]
-    assert load_capitals(session, places) == 1
+    names["en"]["ZA"]["capitals"] = ["Cape Town", "Pretoria"]
+    assert load_names(session, names) == 1
     assert capitals_of(session, "ZA") == ["Cape Town", "Pretoria"]
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_every_language_is_complete(language):
+    english, names = read_names()["en"], read_names()[language]
+    assert names.keys() == {place["code"] for place in read_places()}
+    for code, words in names.items():
+        assert words["name"]
+        # The same capitals in the same order, because the first one is the answer.
+        assert len(words["capitals"]) == len(english[code]["capitals"])
 
 
 # As in Kuwait and Kuwait City.
@@ -86,12 +96,16 @@ NAME_GIVES_IT_AWAY = [
 def test_which_capitals_are_asked():
     places = read_places()
     sovereign = {p["code"] for p in places if p["category"] == "sovereign"}
-    never = {p["code"] for p in places if not p["ask_capital"]}
+    names = read_names()
+    never = {code for code, words in names["en"].items() if not words["ask_capital"]}
     daily = {p["code"] for p in places if p["ask_capital_daily"]}
 
     no_capital = {"HK", "MO", "TK"}
     assert never == set(NAME_GIVES_IT_AWAY) | no_capital
-    assert daily == sovereign - never - {"IL", "PS"}
+    assert daily == sovereign - {"IL", "PS"}
+    # Argel is the capital of Argelia, but Algiers and Algeria are different enough.
+    assert names["en"]["DZ"]["ask_capital"]
+    assert not names["es"]["DZ"]["ask_capital"]
 
 
 def test_a_shared_flag_is_only_asked_for_the_country():
@@ -106,7 +120,9 @@ def test_a_shared_flag_is_only_asked_for_the_country():
 
 def test_shortcuts_are_loaded(session):
     load_places(session, read_places())
-    query = select(Place.name_shortcuts, Place.capital_shortcuts)
+    load_names(session, read_names())
+    query = select(PlaceName.name_shortcuts, PlaceName.capital_shortcuts).join(Place)
+    query = query.where(PlaceName.language == "en")
 
     usa = session.execute(query.where(Place.code == "US")).one()
     assert "USA" in usa.name_shortcuts
