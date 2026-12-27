@@ -1,0 +1,40 @@
+# What Render runs for us. Changing this file on main changes the hosting.
+services:
+  # The backend: rules and data. Sleeps after 15 idle minutes on the free plan.
+  - type: web
+    name: atlas-daily-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    region: frankfurt # same region as the Neon database
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass # only after the GitHub checks pass
+    envVars:
+      - key: DATABASE_URL
+        sync: false # a secret: entered in Render, never stored here
+
+  # The site: ready-made files, always awake. Visitors only ever see this address.
+  - type: web
+    name: atlas-daily
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      # Order matters: API requests go to the backend...
+      - type: rewrite
+        source: /api/*
+        destination: https://atlas-daily-api.onrender.com/api/*
+      # ...and any other address opens the app, which picks the page.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      # Flag files are named after their content, so they never change.
+      - path: /flags/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
