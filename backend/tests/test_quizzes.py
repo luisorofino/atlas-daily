@@ -162,6 +162,11 @@ def test_refuses_a_quiz_that_is_not_right(player, wrong):
     assert slugs(ana) == []
 
 
+def test_an_address_with_strange_signs_is_just_not_found(browser, places):
+    for slug in ("%00", "a%00b", "%F0%9F%8C%8D", "nothing"):
+        assert browser().get(f"{QUIZZES}/{slug}").status_code == 404
+
+
 def test_making_quizzes_needs_an_account_and_has_limits(player, browser, monkeypatch):
     visitor = browser()
     assert visitor.post(QUIZZES, json=quiz_of()).status_code == 401

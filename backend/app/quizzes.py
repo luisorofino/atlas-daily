@@ -109,7 +109,8 @@ def is_admin(user: User | None) -> bool:
 
 def find_quiz(session: Session, slug: str, user: User | None) -> Quiz:
     query = select(Quiz).options(joinedload(Quiz.owner)).where(Quiz.slug == slug)
-    quiz = session.scalar(query)
+    # Postgres refuses some signs, such as \0. No address of ours has them.
+    quiz = session.scalar(query) if slug.isprintable() else None
     # The same answer for one that is private, so nobody can find out that it exists.
     hidden = quiz and not quiz.is_public and not (user and quiz.owner_id == user.id)
     if quiz is None or hidden:

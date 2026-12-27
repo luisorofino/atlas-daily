@@ -54,7 +54,6 @@ def test_words_follow_the_language(answers):
     every = ["sovereign", "dependency", "unrecognised"]
     saints = {"field": "capital", "how": "contains", "text": "saint"}
     assert "RE" in answers(categories=every, words=saints)
-    assert answers(words=starts | {"text": "."}) == answers()
 
 
 def test_picked_by_hand(answers):
@@ -80,6 +79,8 @@ def test_leaves_out_what_cannot_be_shown_or_answered(answers):
         {"cut": {"by": "area", "order": "most", "count": 0}},
         {"cut": {"by": "id", "order": "most", "count": 1}},
         {"words": {"field": "name", "how": "starts", "text": ""}},
+        {"words": {"field": "name", "how": "starts", "text": "."}},
+        {"words": {"field": "name", "how": "starts", "text": "a\0"}},
         {"extra": 1},
     ],
 )

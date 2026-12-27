@@ -9,7 +9,7 @@ from collections.abc import Callable
 from functools import cache
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.models import Place, PlaceName
 
@@ -28,6 +28,14 @@ class Words(Part):
     field: Literal["name", "capital"]
     how: Literal["starts", "contains"]
     text: Annotated[str, Field(min_length=1, max_length=30)]
+
+    @field_validator("text")
+    @classmethod
+    def has_letters(cls, text: str) -> str:
+        # Without letters every place would fit. Postgres refuses invisible signs.
+        if not text.isprintable() or not plain(text):
+            raise ValueError("There are no letters to look for")
+        return text
 
 
 class Cut(Part):
