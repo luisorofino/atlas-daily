@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import HowMany from './HowMany'
 import Icon from './Icon'
 import { texts } from './languages'
 import Option from './Option'
@@ -106,7 +107,7 @@ function Setup({
   )
 
   // An option of which only one can be on.
-  const pick = <Name extends 'mode' | 'answerWith' | 'howMany'>(
+  const pick = <Name extends 'mode' | 'answerWith'>(
     name: Name,
     value: Choice[Name],
     text: string,
@@ -138,12 +139,11 @@ function Setup({
           {pick('answerWith', 'text', t.typed)}
         </fieldset>
 
-        <fieldset>
-          <legend>{t.howMany}</legend>
-          {pick('howMany', 10, '10')}
-          {pick('howMany', 20, '20')}
-          {pick('howMany', 'all', t.all)}
-        </fieldset>
+        <HowMany
+          value={choice.howMany}
+          most={possibleQuestions(places, choice).length}
+          onChange={(howMany) => change({ howMany })}
+        />
 
         <fieldset>
           <legend>{t.include}</legend>

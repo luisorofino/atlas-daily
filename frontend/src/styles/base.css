@@ -296,6 +296,7 @@ button:not(:disabled, [aria-disabled]):active {
 /* Text of at least 16px, or phones zoom in when the box gets the focus. */
 input[type='text'],
 input[type='password'],
+input[type='number'],
 input[type='search'] {
   box-sizing: border-box;
   min-height: 2.75rem;

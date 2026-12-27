@@ -70,6 +70,32 @@ test('without the countries, only the other places are asked', async () => {
   expect(summary()).toBe('1 place, 2 questions')
 })
 
+test('the number of questions can be slid or typed, up to all there are', async () => {
+  await open()
+  const slider = screen.getByRole<HTMLInputElement>('slider')
+  const number = screen.getByRole<HTMLInputElement>('spinbutton')
+  const saved = () => JSON.parse(localStorage.getItem('atlas-daily.practice.v1')!).howMany
+  expect([slider.max, slider.value, number.value]).toEqual(['5', '5', '5'])
+
+  fireEvent.change(slider, { target: { value: '2' } })
+  expect([number.value, saved()]).toEqual(['2', 2])
+  fireEvent.change(number, { target: { value: '' } })
+  expect([slider.value, saved()]).toEqual(['2', 2])
+  fireEvent.change(number, { target: { value: '99' } })
+  fireEvent.blur(number)
+  expect([number.value, saved()]).toEqual(['5', 5])
+
+  // The end of the slider follows the choice of places.
+  fireEvent.change(slider, { target: { value: '4' } })
+  fireEvent.change(slider, { target: { value: '5' } })
+  expect(saved()).toBe('all')
+  fireEvent.click(box('Capitals'))
+  expect([slider.max, number.value]).toEqual(['3', '3'])
+
+  fireEvent.click(box('Flags'))
+  expect(slider.matches(':disabled')).toBe(true)
+})
+
 test('says how many picked places cannot be asked about', async () => {
   await open()
   fireEvent.click(screen.getByRole('radio', { name: 'Choose by hand' }))

@@ -96,8 +96,10 @@ test('keeps the good parts of partly damaged data', () => {
 test.each([
   [20, 20],
   ['all', 'all'],
-  [15, 10],
+  [15, 15],
   ['20', 10],
+  [0, 10],
+  [2.5, 10],
 ])('a stored number of questions %s is read as %s', (stored, read) => {
   localStorage.setItem('atlas-daily.practice.v1', JSON.stringify({ howMany: stored }))
   expect(loadChoice().howMany).toBe(read)

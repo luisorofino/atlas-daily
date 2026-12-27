@@ -16,8 +16,8 @@ export type Choice = {
   picked: string[]
   // Pick one of four options, or type the answer.
   answerWith: 'options' | 'text'
-  // Questions per round.
-  howMany: 10 | 20 | 'all'
+  // Questions per round. Can be more than there are: then all of them are asked.
+  howMany: number | 'all'
 }
 
 // "map" asks to find the place on the map.
@@ -92,7 +92,7 @@ export function loadChoice(): Choice {
       picked: texts(saved.picked),
       answerWith: saved.answerWith === 'text' ? 'text' : 'options',
       howMany:
-        saved.howMany === 20 || saved.howMany === 'all'
+        saved.howMany === 'all' || (Number.isInteger(saved.howMany) && saved.howMany >= 1)
           ? saved.howMany
           : defaultChoice.howMany,
     }

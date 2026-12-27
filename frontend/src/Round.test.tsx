@@ -109,11 +109,11 @@ test('an answer cannot be changed', async () => {
 
 test('stopping returns to the setup with the choice kept', async () => {
   await open()
-  fireEvent.click(screen.getByRole('radio', { name: '20' }))
+  fireEvent.change(screen.getByRole('slider'), { target: { value: '2' } })
   click('Start')
   click('Stop')
 
-  expect(screen.getByRole<HTMLInputElement>('radio', { name: '20' }).checked).toBe(true)
+  expect(screen.getByRole<HTMLInputElement>('slider').value).toBe('2')
   expect(document.activeElement).toBe(button('Start'))
 })
 
