@@ -18,6 +18,8 @@ export function place(
     ask_capital: true,
     flag: name.toLowerCase(),
     ask_flag: true,
+    name_shortcuts: [],
+    capital_shortcuts: [],
     ...extra,
   }
 }

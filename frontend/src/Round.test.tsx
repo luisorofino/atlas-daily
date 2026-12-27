@@ -123,3 +123,38 @@ test('Start is off when there is nothing to ask', async () => {
   click('Clear')
   expect(button('Start').disabled).toBe(true)
 })
+
+/** Types an answer and sends it, as Enter does. */
+function type(text: string) {
+  const box = screen.getByRole<HTMLInputElement>('textbox')
+  fireEvent.change(box, { target: { value: text } })
+  fireEvent.submit(box.form!)
+}
+
+test('typing the answers', async () => {
+  await open()
+  fireEvent.click(screen.getByRole('radio', { name: /Type the answer/ }))
+  click('Start')
+  expect(document.activeElement).toBe(screen.getByRole('textbox'))
+  expect(screen.queryByRole('button', { name: 'Peru' })).toBeNull() // no options
+
+  type('  ') // nothing typed is not an answer
+  expect(screen.getByRole('status').textContent).toBe('')
+  const first = shown()
+  type(first.toUpperCase())
+  expect(screen.getByRole('status').textContent).toBe(`✓ Right! ${first}.`)
+  type('Malta') // too late to change it
+  expect(screen.getByText('Score 1')).toBeDefined()
+
+  click('Next')
+  expect(screen.getByRole<HTMLInputElement>('textbox').value).toBe('')
+  expect(document.activeElement).toBe(screen.getByRole('textbox'))
+  click('I don’t know')
+  expect(screen.getByRole('status').textContent).toContain('✗ Wrong. The answer is')
+  click('See result')
+  expect(heading().textContent).toBe('You got 1 of 2')
+  expect(screen.getByRole('listitem').textContent).toContain('You didn’t know')
+
+  click('Practise the mistakes')
+  expect(screen.getByRole('textbox')).toBeDefined() // still typing
+})

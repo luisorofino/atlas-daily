@@ -10,6 +10,9 @@ export type Place = {
   ask_capital: boolean
   flag: string
   ask_flag: boolean
+  // Other answers to accept when the player types, such as "USA".
+  name_shortcuts: string[]
+  capital_shortcuts: string[]
 }
 
 type Result =
@@ -24,7 +27,7 @@ const GIVE_UP_AFTER = 120_000
 
 // Browsers keep the answer for an hour. Raise the number whenever the fields change,
 // so a new version of the page never gets a saved answer in the old form.
-const PLACES_URL = '/api/places?v=2'
+const PLACES_URL = '/api/places?v=3'
 
 /** Loads the places, trying again while the backend wakes up. */
 export function usePlaces() {

@@ -12,7 +12,7 @@
 # are never offered as wrong answers. A place gets several when Wikidata lists
 # several current capitals. For no capital, write [].
 # "name_shortcuts" and "capital_shortcuts" are other answers to accept when the player
-# types, such as "USA" or "Kotte". Capital letters, accents, spaces and punctuation
+# types, such as "USA" or "Kotte". Those for the capital mean the first one. Capital letters, accents, spaces and punctuation
 # never matter, nor does "The" at the start or "St" for "Saint", so those need no
 # shortcut. Leave out anything that could mean another place, such as "Congo".
 # "ask_capital_daily = false" keeps a place out of the daily capital questions.

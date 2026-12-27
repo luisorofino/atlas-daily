@@ -215,6 +215,36 @@ button {
   list-style: none;
 }
 
+.typed {
+  margin: 1rem 0 0.75rem;
+}
+
+/* Text of at least 16px, or phones zoom in when the box gets the focus. */
+.typed input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  border: 2px solid var(--muted);
+  border-radius: 0.5rem;
+  background: transparent;
+}
+
+.typed input.right {
+  border-color: var(--right);
+}
+
+.typed input.wrong {
+  border-color: var(--wrong);
+  border-style: dashed;
+}
+
+.typed .actions {
+  margin-top: 0.75rem;
+}
+
 .answers button {
   display: flex;
   align-items: center;

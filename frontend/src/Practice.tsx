@@ -45,6 +45,8 @@ function Game({ places }: { places: Place[] }) {
       <Round
         key={round.number}
         questions={round.questions}
+        places={places}
+        typed={choice.answerWith === 'text'}
         onPlayAgain={startNew}
         onPractise={(mistakes) => start(mistakes, 'all')}
         onLeave={() => {
@@ -107,6 +109,18 @@ function Setup({
     </label>
   )
 
+  const answerWith = (value: Choice['answerWith'], label: string) => (
+    <label className="option">
+      <input
+        type="radio"
+        name="answer-with"
+        checked={choice.answerWith === value}
+        onChange={() => change({ answerWith: value })}
+      />
+      {label}
+    </label>
+  )
+
   const howMany = (value: Choice['howMany'], label: string) => (
     <label className="option">
       <input
@@ -125,6 +139,12 @@ function Setup({
         <legend>What to practise</legend>
         {toggle('flags', 'Flags')}
         {toggle('capitals', 'Capitals')}
+      </fieldset>
+
+      <fieldset>
+        <legend>How to answer</legend>
+        {answerWith('options', 'Choose from four options')}
+        {answerWith('text', 'Type the answer (harder)')}
       </fieldset>
 
       <fieldset>

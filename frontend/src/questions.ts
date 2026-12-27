@@ -1,4 +1,5 @@
 import type { Question } from './practice'
+import { answerKey } from './typed'
 import type { Place } from './usePlaces'
 
 // A function like Math.random. Passed in, so tests can repeat a round exactly.
@@ -28,13 +29,6 @@ const DISPUTED = [
 
 const together = (groups: string[][], a: Place, b: Place) =>
   groups.some((group) => group.includes(a.code) && group.includes(b.code))
-
-/** What counts as the same answer: "George Town" is "Georgetown". */
-const sameAs = (text: string) =>
-  text
-    .normalize('NFD')
-    .toLowerCase()
-    .replace(/[^\p{Letter}\p{Number}]/gu, '')
 
 export function shuffle<T>(items: T[], random: Random): T[] {
   const result = [...items]
@@ -75,16 +69,17 @@ export function withOptions(
     (a, b) => distance(place, a) - distance(place, b),
   )
 
-  // Texts that would read as right, or that are on the list already.
+  // Texts that would read as right, or that are on the list already. Comparing keys
+  // makes "George Town" the same as "Georgetown".
   const taken = new Set(
-    (kind === 'flag' ? [answer] : place.capitals).map((text) => sameAs(text)),
+    (kind === 'flag' ? [answer] : place.capitals).map(answerKey),
   )
   const wrong: string[] = []
   for (const other of closestFirst) {
     if (wrong.length === 3) break
     const text = textOf(other)
-    if (taken.has(sameAs(text))) continue
-    taken.add(sameAs(text))
+    if (taken.has(answerKey(text))) continue
+    taken.add(answerKey(text))
     wrong.push(text)
   }
 

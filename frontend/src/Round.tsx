@@ -2,30 +2,41 @@ import { useEffect, useRef, useState } from 'react'
 import type { Question } from './practice'
 import type { MultipleChoice } from './questions'
 import Result from './Result'
+import TypedAnswer from './TypedAnswer'
+import { judge, type Verdict } from './typed'
+import type { Place } from './usePlaces'
 
 /** Asks the questions one at a time, then shows the result. */
 export default function Round({
   questions,
+  places,
+  typed,
   onPlayAgain,
   onPractise,
   onLeave,
 }: {
   questions: MultipleChoice[]
+  places: Place[]
+  // Whether the player types the answers instead of choosing from the options.
+  typed: boolean
   onPlayAgain: () => void
   onPractise: (mistakes: Question[]) => void
   onLeave: () => void
 }) {
   // One entry per question answered so far; the score is worked out from it.
-  const [answers, setAnswers] = useState<string[]>([])
+  const [answers, setAnswers] = useState<Verdict[]>([])
   const [index, setIndex] = useState(0)
 
   const heading = useRef<HTMLHeadingElement>(null)
   const next = useRef<HTMLButtonElement>(null)
-  const picked = answers[index]
-  const answered = picked !== undefined
+  const verdict = answers[index]
+  const answered = verdict !== undefined
 
-  // Keyboard and screen reader users start each question from its heading.
-  useEffect(() => heading.current?.focus(), [index])
+  // Keyboard and screen reader users start each question from its heading. When
+  // typing, TypedAnswer takes the focus instead, so you can start writing at once.
+  useEffect(() => {
+    if (!typed) heading.current?.focus()
+  }, [index, typed])
   useEffect(() => {
     if (answered) next.current?.focus({ preventScroll: true })
   }, [answered])
@@ -42,9 +53,9 @@ export default function Round({
     )
   }
 
-  const { kind, place, options, answer } = questions[index]
-  const score = answers.filter((text, i) => text === questions[i].answer).length
-  const others = kind === 'capital' ? place.capitals.slice(1) : []
+  const question = questions[index]
+  const { kind, place, options, answer } = question
+  const score = answers.filter(({ right }) => right).length
 
   return (
     <div className="round">
@@ -73,43 +84,48 @@ export default function Round({
         />
       )}
 
-      <ul className="answers">
-        {options.map((option) => {
-          const right = answered && option === answer
-          const wrong = option === picked && option !== answer
-          return (
-            <li key={option}>
-              {/* aria-disabled, not disabled: a disabled button loses the focus. */}
-              <button
-                type="button"
-                className={right ? 'right' : wrong ? 'wrong' : undefined}
-                aria-disabled={answered || undefined}
-                onClick={() => {
-                  if (!answered) setAnswers([...answers, option])
-                }}
-              >
-                {option}
-                <span className="mark">
-                  <span aria-hidden="true">{right ? '✓' : wrong ? '✗' : ''}</span>
-                  <span className="hidden-text">
-                    {right ? ', right answer' : wrong ? ', your wrong answer' : ''}
+      {typed ? (
+        <TypedAnswer
+          key={index}
+          verdict={verdict}
+          onAnswer={(text) => setAnswers([...answers, judge(question, text, places)])}
+        />
+      ) : (
+        <ul className="answers">
+          {options.map((option) => {
+            const right = answered && option === answer
+            const wrong = option === verdict?.text && option !== answer
+            return (
+              <li key={option}>
+                {/* aria-disabled, not disabled: a disabled button loses the focus. */}
+                <button
+                  type="button"
+                  className={right ? 'right' : wrong ? 'wrong' : undefined}
+                  aria-disabled={answered || undefined}
+                  onClick={() => {
+                    if (answered) return
+                    const right = option === answer
+                    setAnswers([...answers, { text: option, right }])
+                  }}
+                >
+                  {option}
+                  <span className="mark">
+                    <span aria-hidden="true">{right ? '✓' : wrong ? '✗' : ''}</span>
+                    <span className="hidden-text">
+                      {right ? ', right answer' : wrong ? ', your wrong answer' : ''}
+                    </span>
                   </span>
-                </span>
-              </button>
-            </li>
-          )
-        })}
-      </ul>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
 
       <div className="feedback">
         {/* Always on the page, so screen readers notice when text arrives. */}
         <div role="status">
-          {answered && (
-            <>
-              {picked === answer ? '✓ Right!' : `✗ Wrong. The answer is ${answer}.`}
-              {others.length > 0 && ` Also a capital: ${others.join(', ')}.`}
-            </>
-          )}
+          {answered && feedback(question, verdict)}
         </div>
         {answered && (
           <p>
@@ -126,4 +142,17 @@ export default function Round({
       </div>
     </div>
   )
+}
+
+function feedback({ kind, place, answer }: MultipleChoice, verdict: Verdict): string {
+  const { right, accepted, twin } = verdict
+  let text = right ? '✓ Right!' : `✗ Wrong. The answer is ${answer}.`
+  if (twin) text += ` This one is ${accepted}, but the flag of ${twin} looks the same.`
+  // Shows the proper spelling, or the full name after a shortcut.
+  else if (accepted && accepted !== verdict.text) text += ` ${accepted}.`
+
+  const named = accepted ?? answer
+  const others = kind === 'capital' ? place.capitals.filter((c) => c !== named) : []
+  if (others.length > 0) text += ` Also a capital: ${others.join(', ')}.`
+  return text
 }

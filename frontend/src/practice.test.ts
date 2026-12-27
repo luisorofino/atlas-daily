@@ -74,9 +74,15 @@ test.each(['not json', 'null', '7', '"text"', '[]', '{}'])(
 test('keeps the good parts of partly damaged data', () => {
   localStorage.setItem(
     'atlas-daily.practice.v1',
-    JSON.stringify({ flags: false, capitals: 'no', mode: 'x', picked: ['Spain', 3] }),
+    JSON.stringify({
+      flags: false,
+      capitals: 'no',
+      mode: 'x',
+      picked: ['Spain', 3],
+      answerWith: 'text',
+    }),
   )
-  expect(loadChoice()).toEqual(choose({ flags: false, picked: ['Spain'] }))
+  expect(loadChoice()).toEqual(choose({ flags: false, picked: ['Spain'], answerWith: 'text' }))
 })
 
 test.each([

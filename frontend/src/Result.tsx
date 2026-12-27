@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Question } from './practice'
 import type { MultipleChoice } from './questions'
+import type { Verdict } from './typed'
 
 export default function Result({
   questions,
@@ -10,7 +11,7 @@ export default function Result({
   onLeave,
 }: {
   questions: MultipleChoice[]
-  answers: string[]
+  answers: Verdict[]
   onPlayAgain: () => void
   onPractise: (mistakes: Question[]) => void
   onLeave: () => void
@@ -19,8 +20,8 @@ export default function Result({
   useEffect(() => heading.current?.focus(), [])
 
   const mistakes = questions
-    .map((question, i) => ({ ...question, picked: answers[i] }))
-    .filter((question) => question.picked !== question.answer)
+    .map((question, i) => ({ ...question, verdict: answers[i] }))
+    .filter(({ verdict }) => !verdict.right)
 
   return (
     <div className="round">
@@ -32,13 +33,15 @@ export default function Result({
         <>
           <h3>To learn</h3>
           <ul className="mistakes">
-            {mistakes.map(({ kind, place, answer, picked }) => (
+            {mistakes.map(({ kind, place, answer, verdict }) => (
               <li key={`${kind} ${place.code}`}>
                 <img src={`/flags/${place.flag}.svg`} alt="" />
                 <div>
                   {kind === 'flag' ? 'This flag: ' : `Capital of ${place.name}: `}
                   <strong>{answer}</strong>
-                  <div className="count">You answered {picked}</div>
+                  <div className="count">
+                    {verdict.text ? `You answered ${verdict.text}` : 'You didn’t know'}
+                  </div>
                 </div>
               </li>
             ))}
