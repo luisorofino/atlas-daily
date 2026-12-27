@@ -6,6 +6,9 @@ export type NewAccount = Account & { recovery_code: string }
 const RETRY_EVERY = 3_000
 const GIVE_UP_AFTER = 120_000
 
+/** The session ended, for example because the password was changed elsewhere. */
+export class LoggedOut extends Error {}
+
 /** Sends something to the backend. Its explanation of what went wrong is thrown. */
 export async function send<T>(method: string, path: string, body?: object): Promise<T> {
   let response
@@ -21,6 +24,9 @@ export async function send<T>(method: string, path: string, body?: object): Prom
   if (response.status === 204) return undefined as T
   const answer = await response.json().catch(() => null)
   if (response.ok) return answer
+  if (response.status === 401 && !path.startsWith('/auth/')) {
+    throw new LoggedOut(answer?.detail)
+  }
   // Without an explanation, the answer didn't come from our code but from the host.
   throw new Error(
     typeof answer?.detail === 'string'

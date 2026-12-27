@@ -3,6 +3,7 @@ import { useAccount } from './account'
 import { AccountPage, Recover, SignUp } from './AccountPages'
 import Countries from './Countries'
 import Credits from './Credits'
+import Daily from './Daily'
 import MapPage from './MapPage'
 import Practice from './Practice'
 
@@ -17,6 +18,7 @@ export default function App() {
         </Link>
         {/* NavLink marks the link of the current page with aria-current. */}
         <nav>
+          <NavLink to="/daily">Daily</NavLink>
           <NavLink to="/">Countries</NavLink>
           <NavLink to="/practice">Practice</NavLink>
           <NavLink to="/map">Map</NavLink>
@@ -26,6 +28,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Countries />} />
+          <Route path="/daily" element={<Daily account={account} setAccount={setAccount} />} />
           <Route path="/practice" element={<Practice />} />
           <Route path="/map" element={<MapPage />} />
           <Route

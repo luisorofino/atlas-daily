@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import MapQuestion from './MapQuestion'
 import type { Question } from './practice'
+import { Ask, Choices } from './Question'
 import type { MultipleChoice } from './questions'
 import Result from './Result'
 import TypedAnswer from './TypedAnswer'
@@ -75,22 +76,7 @@ export default function Round({
         </button>
       </div>
 
-      <div className="ask">
-        <p id="prompt">
-          {kind === 'flag' && 'Whose flag is this?'}
-          {kind === 'capital' && `What is the capital of ${place.name}?`}
-          {kind === 'map' && `Where is ${place.name}? Click it on the map.`}
-        </p>
-        {kind === 'flag' && (
-          // The key stops the previous flag showing while the new one loads.
-          <img
-            key={place.flag}
-            className="quiz-flag"
-            src={`/flags/${place.flag}.svg`}
-            alt="Flag to identify"
-          />
-        )}
-      </div>
+      <Ask kind={kind} place={place.name} flag={place.flag} />
 
       <div className="reply">
         {kind === 'map' && (
@@ -110,35 +96,12 @@ export default function Round({
           />
         )}
         {kind !== 'map' && !typed && (
-          <ul className="answers">
-            {options.map((option) => {
-              const right = answered && option === answer
-              const wrong = option === verdict?.text && option !== answer
-              return (
-                <li key={option}>
-                  {/* aria-disabled, not disabled: a disabled button loses the focus. */}
-                  <button
-                    type="button"
-                    className={right ? 'right' : wrong ? 'wrong' : undefined}
-                    aria-disabled={answered || undefined}
-                    onClick={() => {
-                      if (answered) return
-                      const right = option === answer
-                      setAnswers([...answers, { text: option, right }])
-                    }}
-                  >
-                    {option}
-                    <span className="mark">
-                      <span aria-hidden="true">{right ? '✓' : wrong ? '✗' : ''}</span>
-                      <span className="hidden-text">
-                        {right ? ', right answer' : wrong ? ', your wrong answer' : ''}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
+          <Choices
+            options={options}
+            chosen={verdict?.text}
+            answer={answered ? answer : undefined}
+            onChoose={(text) => setAnswers([...answers, { text, right: text === answer }])}
+          />
         )}
 
         <div className="feedback">

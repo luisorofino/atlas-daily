@@ -1,0 +1,255 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import App from './App'
+import { addDays, formatDay, formatTime, type DailyState } from './daily'
+
+const fresh: DailyState = {
+  name: 'Daily',
+  description: '2 questions.',
+  length: 2,
+  day: '2027-01-03',
+  status: 'not started',
+  score: 0,
+  seconds: 0,
+  question: null,
+  review: [],
+}
+const first: DailyState = {
+  ...fresh,
+  status: 'playing',
+  question: {
+    number: 1,
+    kind: 'flag',
+    place: null,
+    flag: 'abc',
+    options: ['Spain', 'France', 'Italy', 'Malta'],
+  },
+}
+const second: DailyState = {
+  ...first,
+  score: 1,
+  seconds: 65,
+  question: {
+    number: 2,
+    kind: 'capital',
+    place: 'Peru',
+    flag: null,
+    options: ['Quito', 'Lima', 'La Paz', 'Bogotá'],
+  },
+}
+const finished: DailyState = {
+  ...second,
+  status: 'finished',
+  question: null,
+  seconds: 70,
+  review: [
+    {
+      number: 1,
+      kind: 'flag',
+      place: 'Spain',
+      flag: 'abc',
+      choice: 'Spain',
+      answer: 'Spain',
+      right: true,
+    },
+    {
+      number: 2,
+      kind: 'capital',
+      place: 'Peru',
+      flag: 'def',
+      choice: 'Quito',
+      answer: 'Lima',
+      right: false,
+    },
+  ],
+}
+
+// What the pretend backend answers, by request, and what it was sent.
+let answers: Record<string, () => Response | Promise<Response>>
+let sent: { request: string; body: unknown }[]
+
+const DAILY = '/api/daily/classic'
+const POST_ANSWER = `POST ${DAILY}/answers`
+
+beforeEach(() => {
+  answers = {
+    'GET /api/me': () => Response.json({ username: 'ana', display_name: 'The Ana' }),
+    [`GET ${DAILY}`]: () => Response.json(fresh),
+    [`POST ${DAILY}/start`]: () => Response.json(first),
+    [`GET ${DAILY}/leaderboard?day=2027-01-03`]: () =>
+      Response.json({
+        day: '2027-01-03',
+        players: 1,
+        rows: [{ place: 1, name: 'The Ana', score: 1, seconds: 70, you: true }],
+      }),
+    [`GET ${DAILY}/leaderboard?day=2027-01-02`]: () =>
+      Response.json({ day: '2027-01-02', players: 0, rows: [] }),
+    [`GET ${DAILY}/history`]: () =>
+      Response.json({
+        streak: 1,
+        best_streak: 4,
+        days: [{ day: '2027-01-02', score: 1, length: 3, seconds: null }],
+      }),
+  }
+  sent = []
+  vi.stubGlobal('fetch', async (path: string, { method, body }: RequestInit) => {
+    const request = `${method} ${path}`
+    sent.push({ request, body: body && JSON.parse(String(body)) })
+    return answers[request]()
+  })
+})
+
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+const open = () =>
+  render(
+    <MemoryRouter initialEntries={['/daily']}>
+      <App />
+    </MemoryRouter>,
+  )
+const click = async (name: string) =>
+  fireEvent.click(await screen.findByRole('button', { name }))
+const reply = (right: boolean, answer: string, daily: DailyState) => () =>
+  Response.json({ right, answer, daily })
+
+test('playing the daily until the result', async () => {
+  open()
+  await click('Start')
+  await screen.findByText('Whose flag is this?')
+  // Nothing else on the page may distract or help.
+  expect(screen.queryByRole('heading', { name: 'Leaderboard' })).toBeNull()
+
+  answers[POST_ANSWER] = reply(true, 'Spain', second)
+  await click('Spain')
+  await screen.findByText('✓ Right!')
+  expect(sent.at(-1)).toEqual({
+    request: POST_ANSWER,
+    body: { day: '2027-01-03', number: 1, choice: 'Spain' },
+  })
+  // The next question waits until the player goes on.
+  expect(screen.getByText('Whose flag is this?')).toBeDefined()
+  await click('Next')
+  await screen.findByText('What is the capital of Peru?')
+
+  answers[POST_ANSWER] = reply(false, 'Lima', finished)
+  await click('Quito')
+  await screen.findByText('✗ Wrong. The answer is Lima.')
+  expect(screen.getByRole('button', { name: /^Lima.*right answer$/ })).toBeDefined()
+  await click('See result')
+  await screen.findByRole('heading', { name: 'You got 1 of 2 in 1:10' })
+  expect(screen.getByText('✗ You answered Quito')).toBeDefined()
+  await screen.findByText('The Ana (you)')
+})
+
+test('only the first click on an option is sent', async () => {
+  answers[`GET ${DAILY}`] = () => Response.json(first)
+  answers[POST_ANSWER] = () => new Promise(() => {}) // the server is slow
+  open()
+  await click('Spain')
+  await click('France')
+  await click('Spain')
+
+  expect(sent.filter(({ request }) => request === POST_ANSWER)).toHaveLength(1)
+})
+
+test('coming back continues at the current question, with the clock running', async () => {
+  answers[`GET ${DAILY}`] = () => Response.json(second)
+  open()
+  await screen.findByRole('heading', { name: 'Question 2 of 2' })
+  expect(screen.getByRole('timer').textContent).toBe('1:05')
+})
+
+test('after a lost connection, the backend says where to continue', async () => {
+  answers[`GET ${DAILY}`] = () => Response.json(first)
+  answers[POST_ANSWER] = () => Promise.reject(new TypeError('offline'))
+  open()
+  await click('Spain')
+  await screen.findByText(/could not reach the server/)
+
+  // It had been saved after all.
+  answers[`GET ${DAILY}`] = () => Response.json(second)
+  await click('Continue')
+  await screen.findByText('What is the capital of Peru?')
+})
+
+test('an error on the same question keeps the keyboard on the page', async () => {
+  answers[`GET ${DAILY}`] = () => Response.json(first)
+  answers[POST_ANSWER] = () => Promise.reject(new TypeError('offline'))
+  open()
+  await click('Spain')
+  await click('Continue')
+  const heading = await screen.findByRole('heading', { name: 'Question 1 of 2' })
+  await vi.waitFor(() => expect(document.activeElement).toBe(heading))
+})
+
+test('when the session has ended, the page asks to log in again', async () => {
+  answers[`GET ${DAILY}`] = () => Response.json(first)
+  answers[POST_ANSWER] = () => Response.json({ detail: 'Log in first.' }, { status: 401 })
+  open()
+  await screen.findByText('Whose flag is this?')
+  answers[`GET ${DAILY}`] = () => Response.json(fresh)
+  await click('Spain')
+
+  await screen.findByText(/You were logged out/)
+  const main = within(screen.getByRole('main'))
+  expect(await main.findByRole('link', { name: 'Log in' })).toBeDefined()
+  expect(screen.queryByRole('button', { name: 'Start' })).toBeNull()
+})
+
+test('a page left open offers the new daily', async () => {
+  // Only the clock is pretended; the waiting in the test stays real.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-04T00:05:00Z') })
+  answers[`GET ${DAILY}`] = () => Response.json(finished)
+  answers[`GET ${DAILY}/leaderboard?day=2027-01-04`] = () =>
+    Response.json({ day: '2027-01-04', players: 0, rows: [] })
+  open()
+  await screen.findByRole('button', { name: 'Go to the new daily' })
+  answers[`GET ${DAILY}`] = () => Response.json({ ...fresh, day: '2027-01-04' })
+  await click('Go to the new daily')
+  await screen.findByRole('button', { name: 'Start' })
+  await screen.findByText('Monday 4 January. Nobody has finished it yet.')
+})
+
+test('the link of the page loads it again', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-03T12:00:00Z') })
+  answers[`GET ${DAILY}`] = () => Response.json(finished)
+  open()
+  await screen.findByRole('heading', { name: /^You got/ })
+  expect(screen.getByText(/^The next one starts at/)).toBeDefined()
+  answers[`GET ${DAILY}`] = () => Response.json(fresh)
+  fireEvent.click(screen.getByRole('link', { name: 'Daily' }))
+  await screen.findByRole('button', { name: 'Start' })
+})
+
+test('without an account you see the leaderboard but cannot start', async () => {
+  answers['GET /api/me'] = () => Response.json(null)
+  open()
+  await screen.findByText('The Ana (you)')
+  expect(screen.queryByRole('button', { name: 'Start' })).toBeNull()
+  const main = within(screen.getByRole('main'))
+  expect(main.getByRole('link', { name: 'Log in' })).toBeDefined()
+  expect(sent.some(({ request }) => request.endsWith('/history'))).toBe(false)
+
+  await click('Yesterday')
+  await screen.findByText('Saturday 2 January. Nobody has finished it yet.')
+})
+
+test('your days show the streak and what was not finished', async () => {
+  open()
+  await screen.findByText('1 day')
+  expect(screen.getByText(/Your best: 4 days/)).toBeDefined()
+  expect(screen.getByText('Not finished')).toBeDefined()
+  expect(screen.getByText('1 of 3')).toBeDefined()
+})
+
+test('times and days', () => {
+  expect([5, 65, 3725].map(formatTime)).toEqual(['0:05', '1:05', '1:02:05'])
+  expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
+  expect(addDays('2027-03-01', -1)).toBe('2027-02-28')
+  expect(formatDay('2027-01-03')).toBe('Sunday 3 January')
+})

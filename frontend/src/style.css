@@ -131,11 +131,28 @@ nav {
   gap: 0.75rem;
 }
 
-/* Room for four links on a phone. */
-@media (width < 26rem) {
+/* Five links don't fit next to the name on a phone, so they go below it. */
+@media (width < 30rem) {
   header {
-    gap: 0.5rem;
-    font-size: 0.9375rem;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  header .brand {
+    min-height: 2.25rem;
+  }
+
+  nav {
+    justify-content: space-between;
+  }
+
+  nav a {
+    min-height: 2.75rem;
+  }
+
+  /* While playing, the room is needed for the answers and the Next button. */
+  body:has(.round:not(.result)) .brand {
+    display: none;
   }
 }
 
@@ -680,6 +697,97 @@ main:has(.round) h1 {
   font-size: var(--small);
 }
 
+/* ---------- Daily ---------- */
+
+.daily-intro {
+  max-width: 38rem;
+  padding-bottom: 2.5rem;
+}
+
+.logged-out {
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+}
+
+.daily-intro p {
+  margin: 0 0 1.25rem;
+}
+
+.daily-intro .primary {
+  margin-bottom: 1.25rem;
+}
+
+.lead {
+  font-size: var(--large);
+}
+
+.daily-intro .form-error:empty {
+  margin: 0;
+}
+
+/* Digits of the same width, so the clock and the columns don't jump about. */
+.clock,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.round-top .clock {
+  margin-left: auto;
+  color: var(--text);
+}
+
+.was-right,
+.was-wrong {
+  color: var(--right);
+  font-size: var(--small);
+}
+
+.was-wrong {
+  color: var(--wrong);
+}
+
+/* The day that is shown. */
+[aria-pressed='true'] {
+  color: var(--on-link);
+  border-color: var(--link);
+  background: var(--link);
+}
+
+.band > h2 + div > * {
+  margin: 0 0 1rem;
+}
+
+.band > h2 + div {
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  max-width: 38rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem 0.375rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 400;
+}
+
+td {
+  overflow-wrap: anywhere;
+}
+
+.you td {
+  font-weight: 700;
+}
+
 /* ---------- Tablets and computers ---------- */
 
 @media (min-width: 48rem) {
@@ -703,6 +811,7 @@ main:has(.round) h1 {
   }
 
   .band > ul,
+  .band > h2 + div,
   .band > .form,
   .band > p {
     margin-top: 0;
