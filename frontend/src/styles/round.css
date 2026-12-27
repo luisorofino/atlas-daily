@@ -336,17 +336,17 @@ dialog li {
   }
 
   /* The question on the left, the answers always in the same place on the right. */
-  .playing {
+  .round.playing {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 0 1.5rem;
   }
 
-  .playing .round-top {
+  .round.playing .round-top {
     grid-column: 1 / -1;
   }
 
-  .playing .ask {
+  .round.playing .ask {
     display: grid;
     align-content: center;
     justify-items: center;
@@ -355,16 +355,16 @@ dialog li {
     padding: 2rem;
   }
 
-  .playing .ask-capital #prompt {
+  .round.playing .ask-capital #prompt {
     font-size: var(--display);
   }
 
-  .playing .ask-capital > .icon {
+  .round.playing .ask-capital > .icon {
     width: 4rem;
     height: 4rem;
   }
 
-  .playing .quiz-flag {
+  .round.playing .quiz-flag {
     width: min(100%, 60svh);
     margin-top: 0;
   }
