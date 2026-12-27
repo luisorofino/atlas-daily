@@ -1,3 +1,4 @@
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -7,12 +8,13 @@ from fastapi.testclient import TestClient
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app import accounts, limits
+from app import accounts, daily, limits
 from app.config import settings
 from app.db import SessionLocal, engine, get_session
 from app.load_places import load_capitals, load_places, read_places
 from app.main import app
-from app.models import DailySet, Place
+from app.models import DailyQuestion, DailySet, Place
+from tests.player import Player
 
 
 @pytest.fixture(autouse=True)
@@ -70,3 +72,54 @@ def real_places(migrated_database):
     with SessionLocal.begin() as session:
         session.execute(delete(DailySet))
         session.execute(delete(Place))
+
+
+NOON = datetime(2027, 1, 3, 12, tzinfo=UTC)
+
+
+class Clock:
+    """The time the server believes it is."""
+
+    def __init__(self):
+        self.time = NOON
+
+    def __call__(self):
+        return self.time
+
+    def set(self, day, hour, minute, second=0):
+        self.time = datetime(2027, 1, day, hour, minute, second, tzinfo=UTC)
+
+    def wait(self, seconds):
+        self.time += timedelta(seconds=seconds)
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    clock = Clock()
+    monkeypatch.setattr(daily, "now", clock)
+    return clock
+
+
+@pytest.fixture
+def player(browser, places, clock):
+    """Signs up players."""
+
+    def sign_up(name="ana"):
+        new = Player()
+        new.sign_up(name)
+        return new
+
+    return sign_up
+
+
+@pytest.fixture
+def right_answers(session):
+    """The answers of the day a player is at, which they can't see."""
+
+    def find(state):
+        day = date.fromisoformat(state["day"])
+        query = select(DailyQuestion).join(DailySet).where(DailySet.day == day)
+        questions = session.scalars(query.order_by(DailyQuestion.position))
+        return [question.answer for question in questions]
+
+    return find
