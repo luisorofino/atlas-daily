@@ -107,7 +107,7 @@ const en = {
     typed: 'Type the answer (harder)',
     howMany: 'How many questions',
     all: 'All',
-    include: 'Also include',
+    include: 'Include',
     which: 'Which places',
     byRegion: 'By region',
     byHand: 'Choose by hand',
@@ -121,6 +121,7 @@ const en = {
     summary: (places: number, questions: number) =>
       `${count(places, 'place')}, ${count(questions, 'question')}`,
     tickSomething: 'Nothing to ask: tick what to practise.',
+    tickCategory: 'Nothing to ask: tick which places to include.',
     chooseRegion: 'Nothing to ask: choose at least one region.',
     choosePlace: 'Nothing to ask: choose at least one place.',
     noneInRegions: (places: number) =>

@@ -5,6 +5,8 @@ export type Choice = {
   flags: boolean
   capitals: boolean
   map: boolean
+  // Which categories of places to include.
+  countries: boolean
   dependencies: boolean
   unrecognised: boolean
   mode: 'region' | 'hand'
@@ -25,6 +27,7 @@ export const defaultChoice: Choice = {
   flags: true,
   capitals: true,
   map: false,
+  countries: true,
   dependencies: false,
   unrecognised: false,
   mode: 'region',
@@ -37,7 +40,7 @@ export const defaultChoice: Choice = {
 /** The places in the categories that are switched on. */
 export function availablePlaces(places: Place[], choice: Choice): Place[] {
   const on = {
-    sovereign: true,
+    sovereign: choice.countries,
     dependency: choice.dependencies,
     unrecognised: choice.unrecognised,
   }
@@ -81,6 +84,7 @@ export function loadChoice(): Choice {
       flags: flag(saved.flags, defaultChoice.flags),
       capitals: flag(saved.capitals, defaultChoice.capitals),
       map: flag(saved.map, defaultChoice.map),
+      countries: flag(saved.countries, defaultChoice.countries),
       dependencies: flag(saved.dependencies, defaultChoice.dependencies),
       unrecognised: flag(saved.unrecognised, defaultChoice.unrecognised),
       mode: saved.mode === 'hand' ? 'hand' : 'region',

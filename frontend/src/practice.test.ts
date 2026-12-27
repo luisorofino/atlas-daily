@@ -25,10 +25,15 @@ const asked = (choice: Choice) =>
 beforeEach(() => localStorage.clear())
 afterEach(() => vi.restoreAllMocks())
 
-test('the toggles add categories to the sovereign states', () => {
+test('each category of places can be switched on and off', () => {
   expect(names(availablePlaces(places, defaultChoice))).toEqual(['Spain', 'Kuwait'])
   const all = choose({ dependencies: true, unrecognised: true })
   expect(availablePlaces(places, all)).toEqual(places)
+  expect(names(availablePlaces(places, { ...all, countries: false }))).toEqual([
+    'Réunion',
+    'Kosovo',
+  ])
+  expect(availablePlaces(places, choose({ countries: false }))).toEqual([])
 })
 
 test('by region leaves out the skipped regions and keeps the hand picks apart', () => {
@@ -61,7 +66,7 @@ test('only asks what a place allows and what was ticked', () => {
 })
 
 test('a saved choice comes back', () => {
-  const choice = choose({ flags: false, mode: 'hand', picked: ['Spain'] })
+  const choice = choose({ countries: false, flags: false, mode: 'hand', picked: ['Spain'] })
   saveChoice(choice)
   expect(loadChoice()).toEqual(choice)
 })

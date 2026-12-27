@@ -110,7 +110,7 @@ const es: Texts = {
     typed: 'Escribir la respuesta (más difícil)',
     howMany: 'Cuántas preguntas',
     all: 'Todas',
-    include: 'Incluir también',
+    include: 'Incluir',
     which: 'Qué lugares',
     byRegion: 'Por región',
     byHand: 'Elegir uno a uno',
@@ -124,6 +124,7 @@ const es: Texts = {
     summary: (places, questions) =>
       `${count(places, 'lugar', 'lugares')}, ${count(questions, 'pregunta', 'preguntas')}`,
     tickSomething: 'No hay nada que preguntar: marca qué practicar.',
+    tickCategory: 'No hay nada que preguntar: marca qué lugares incluir.',
     chooseRegion: 'No hay nada que preguntar: elige al menos una región.',
     choosePlace: 'No hay nada que preguntar: elige al menos un lugar.',
     noneInRegions: (places) =>

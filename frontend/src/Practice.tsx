@@ -49,7 +49,8 @@ function Game({ places }: { places: Place[] }) {
         key={round.number}
         questions={round.questions}
         places={places}
-        pool={availablePlaces(places, choice)}
+        // The map always has the countries: without them there would be no borders.
+        onMap={availablePlaces(places, { ...choice, countries: true })}
         typed={choice.answerWith === 'text'}
         onPlayAgain={startNew}
         onPractise={(mistakes) => start(mistakes, 'all')}
@@ -90,7 +91,7 @@ function Setup({
 
   // An option that is on or off.
   const toggle = (
-    name: 'flags' | 'capitals' | 'map' | 'dependencies' | 'unrecognised',
+    name: 'flags' | 'capitals' | 'map' | 'countries' | 'dependencies' | 'unrecognised',
     text: ReactNode,
     look: string,
   ) => (
@@ -146,6 +147,7 @@ function Setup({
 
         <fieldset>
           <legend>{t.include}</legend>
+          {toggle('countries', texts().countries, 'chip')}
           {toggle('dependencies', texts().dependencies, 'chip')}
           {toggle('unrecognised', texts().unrecognised, 'chip')}
         </fieldset>
@@ -241,6 +243,8 @@ function Summary({
   let text = t.summary(asked, questions.length)
   if (!choice.flags && !choice.capitals && !choice.map) {
     text = t.tickSomething
+  } else if (!choice.countries && !choice.dependencies && !choice.unrecognised) {
+    text = t.tickCategory
   } else if (chosen.length === 0) {
     text = choice.mode === 'region' ? t.chooseRegion : t.choosePlace
   } else if (questions.length === 0) {

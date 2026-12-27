@@ -60,6 +60,16 @@ test('the filter ignores accents, and both ways of choosing are remembered', asy
   expect(box('São Tomé and Príncipe').checked).toBe(true)
 })
 
+test('without the countries, only the other places are asked', async () => {
+  const more = [...places, place('Kosovo', 'unrecognised', 'Europe', ['Pristina'])]
+  vi.stubGlobal('fetch', async () => Response.json(more))
+  await open()
+  fireEvent.click(box('Countries'))
+  expect(summary()).toBe('Nothing to ask: tick which places to include.')
+  fireEvent.click(box('Unrecognised or partly recognised'))
+  expect(summary()).toBe('1 place, 2 questions')
+})
+
 test('says how many picked places cannot be asked about', async () => {
   await open()
   fireEvent.click(screen.getByRole('radio', { name: 'Choose by hand' }))

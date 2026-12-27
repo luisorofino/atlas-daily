@@ -15,7 +15,7 @@ import type { Place } from './usePlaces'
 export default function Round({
   questions,
   places,
-  pool,
+  onMap,
   typed,
   onPlayAgain,
   onPractise,
@@ -23,8 +23,8 @@ export default function Round({
 }: {
   questions: MultipleChoice[]
   places: Place[]
-  // The places in the categories that are switched on.
-  pool: Place[]
+  // The places that can be clicked on the map.
+  onMap: Place[]
   // Whether the player types the answers instead of choosing from the options.
   typed: boolean
   onPlayAgain: () => void
@@ -90,12 +90,12 @@ export default function Round({
         {kind === 'map' && (
           <MapQuestion
             place={place}
-            pool={pool}
+            pool={onMap}
             number={index}
-            picked={verdict && (pool.find(({ name }) => name === verdict.text)?.code ?? '')}
+            picked={verdict && (onMap.find(({ name }) => name === verdict.text)?.code ?? '')}
             answered={answered}
             onPick={(code) => {
-              const text = pool.find((other) => other.code === code)?.name ?? ''
+              const text = onMap.find((other) => other.code === code)?.name ?? ''
               setAnswers([...answers, { text, right: code === place.code }])
             }}
           />
