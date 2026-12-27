@@ -11,6 +11,7 @@ import LanguagePicker from './LanguagePicker'
 import { firstLanguage, saveLanguage, setCurrentLanguage, texts } from './languages'
 import MapPage from './MapPage'
 import Practice from './Practice'
+import QuizEditor from './QuizEditor'
 import QuizHome from './QuizHome'
 import QuizPage from './QuizPage'
 
@@ -35,6 +36,8 @@ export default function App() {
           />
           <Route path="/practice" element={<Practice />} />
           <Route path="/quizzes" element={<QuizHome account={account} />} />
+          <Route path="/quizzes/new" element={<QuizEditor account={account} />} />
+          <Route path="/quizzes/:slug/edit" element={<QuizEditor account={account} />} />
           <Route
             path="/quizzes/:slug"
             element={<QuizPage account={account} setAccount={setAccount} />}

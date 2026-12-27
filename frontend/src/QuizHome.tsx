@@ -27,7 +27,13 @@ function Quizzes() {
   return (
     <>
       <h1>{texts().quizzesTitle}</h1>
-      <p className="lead">{t.lead}</p>
+      <div className="actions quiz-lead">
+        <p className="lead">{t.lead}</p>
+        <Link to="/quizzes/new">
+          <Icon name="plus" />
+          {texts().maker.make}
+        </Link>
+      </div>
       {groups
         .filter(({ quizzes }) => quizzes.length > 0)
         .map(({ title, quizzes }) => (

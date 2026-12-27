@@ -43,6 +43,7 @@ const icons = {
   ),
   list: <path d="m3 6 1.5 1.5L7 4.5M3 13l1.5 1.5L7 11.5M3 20l1.5 1.5L7 18.5M11 6h10M11 13h10M11 20h10" />,
   map: <path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" />,
+  plus: <path d="M12 5v14M5 12h14" />,
   once: (
     <>
       <circle cx="12" cy="12" r="9" />

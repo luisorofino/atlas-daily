@@ -12,15 +12,18 @@ export default function PlacePicker({
   places,
   picked,
   onChange,
+  detail = () => '',
 }: {
   places: Place[]
   picked: string[]
   onChange: (picked: string[]) => void
+  // Shown after the name, and found too, such as the capitals.
+  detail?: (place: Place) => string
 }) {
   const t = texts().setup
   const [filter, setFilter] = useState('')
   const wanted = plain(filter.trim())
-  const shown = places.filter((place) => plain(place.name).includes(wanted))
+  const shown = places.filter((place) => plain(`${place.name} ${detail(place)}`).includes(wanted))
 
   return (
     <fieldset>
@@ -68,7 +71,9 @@ export default function PlacePicker({
                     }
                   >
                     <img src={`/flags/${place.flag}.svg`} alt="" loading="lazy" />
-                    {place.name}
+                    <span>
+                      {place.name} <small className="count">{detail(place)}</small>
+                    </span>
                   </Option>
                 </li>
               ))}

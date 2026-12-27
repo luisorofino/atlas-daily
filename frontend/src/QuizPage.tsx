@@ -9,6 +9,7 @@ import PlacesLoader from './PlacesLoader'
 import QuizAnswers from './QuizAnswers'
 import QuizRound from './QuizRound'
 import type { Finished, QuizDetail, QuizRanking } from './quizzes'
+import QuizTools from './QuizTools'
 import RankingTable from './RankingTable'
 import type { Place } from './usePlaces'
 
@@ -206,6 +207,7 @@ function QuizGame({
         {/* Another key loads it again with the result that was just saved. */}
         <Highscores key={saved?.record ? run : 0} path={path} length={asked.length} />
       </div>
+      <QuizTools quiz={quiz} />
       {over && (
         <section className="section">
           <h2>{t.answers}</h2>
