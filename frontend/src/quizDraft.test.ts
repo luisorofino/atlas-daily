@@ -14,6 +14,8 @@ const saved = (recipe: Partial<QuizDetail['recipe']>): QuizDetail => ({
   mine: true,
   can_delete: true,
   best: null,
+  last_played: null,
+  plays: 0,
   codes: [],
   recipe: {
     categories: ['sovereign'],

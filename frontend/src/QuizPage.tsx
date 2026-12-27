@@ -77,11 +77,15 @@ function QuizGame({
   async function start(timed: boolean) {
     if (waiting) return
     let game
-    if (timed && loggedIn) {
+    const address = `${path}/start?timed=${timed}`
+    if (!timed || !loggedIn) {
+      // Only to count it as played, so the game doesn't wait for it or mind an error.
+      send('POST', address).catch(() => {})
+    } else {
       setWaiting(true)
       setError('')
       try {
-        game = (await send<{ game: string }>('POST', `${path}/start`)).game
+        game = (await send<{ game: string }>('POST', address)).game
       } catch (problem) {
         if (problem instanceof LoggedOut) return onLoggedOut()
         setError((problem as Error).message)
@@ -115,8 +119,9 @@ function QuizGame({
         asked={asked}
         places={places}
         timed={stage.timed}
-        onEnd={(found, seconds) => {
-          const { timed, game } = stage
+        onEnd={(found, seconds, timed) => {
+          // Without the clock at the end, it isn't for the leaderboard.
+          const game = timed ? stage.game : undefined
           setStage({ name: 'over', timed, game, found, seconds })
           if (game && found.length > 0) save(game, found)
         }}

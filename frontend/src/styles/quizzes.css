@@ -39,6 +39,67 @@
   }
 }
 
+/* The short lists: at the side if there is room, and above the quizzes if not. */
+.with-lists aside {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.with-lists aside h2 {
+  margin: 0 0 0.5rem;
+  font-size: var(--large);
+}
+
+.with-lists aside ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.with-lists aside li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0 0.5rem;
+  line-height: 1.3;
+  border-top: 1px solid var(--line);
+}
+
+.with-lists aside .icon {
+  flex: none;
+}
+
+.with-lists aside li div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.with-lists aside a {
+  font-weight: 700;
+}
+
+.with-lists aside small {
+  display: block;
+  color: var(--muted);
+}
+
+@media (min-width: 60rem) {
+  .with-lists {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .with-lists aside {
+    grid-template-columns: 1fr;
+    order: 1;
+  }
+}
+
 .quiz-facts li {
   overflow-wrap: anywhere;
 }
@@ -58,7 +119,8 @@
   background: var(--page);
 }
 
-.quiz-bar p {
+.quiz-bar > p,
+.quiz-below > p {
   margin: 0;
 }
 
@@ -95,11 +157,38 @@
   font-size: var(--large);
 }
 
-.quiz-message {
+/* What happened with the answer, and a quiet button to go on without a clock. */
+.quiz-below {
   grid-column: 1 / -1;
-  min-height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+}
+
+.quiz-below > p {
   color: var(--muted);
   font-weight: 700;
+}
+
+.quiz-below .stop {
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem 0.25rem;
+  font-size: var(--small);
+}
+
+/* All there is to see in a blind quiz. */
+.quiz-blind {
+  max-width: 34rem;
+  margin: 0.75rem auto;
+  padding: 2.5rem 1rem 2rem;
+  font-family: var(--headings);
+  font-size: clamp(3rem, 14vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
 }
 
 .quiz .ask {

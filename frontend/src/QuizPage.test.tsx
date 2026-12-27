@@ -22,6 +22,8 @@ const QUIZ = {
   mine: false,
   can_delete: false,
   best: null,
+  last_played: null,
+  plays: 0,
   codes: ['Niger', 'Nigeria', 'Peru'],
   recipe: { categories: [], regions: [], picked: null, words: null, cut: null, answer: 'name', clue: 'list' },
 }
@@ -30,23 +32,33 @@ const ANA = { username: 'ana', display_name: 'Ana' }
 let account: typeof ANA | null
 let quiz: object
 let finished: unknown[]
+let started: string[]
+let list: object[]
 
 beforeEach(() => {
   account = null
   quiz = QUIZ
   finished = []
+  started = []
+  list = [QUIZ]
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true
+  }
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false
   }
   vi.stubGlobal('fetch', async (url: string, options?: RequestInit) => {
     const path = url.split('?')[0]
     const answers: Record<string, () => unknown> = {
       '/api/me': () => account,
       '/api/places': () => PLACES,
-      '/api/quizzes': () => [QUIZ],
+      '/api/quizzes': () => list,
       '/api/quizzes/three': () => quiz,
       '/api/quizzes/three/leaderboard': () => ({ players: 0, rows: [] }),
-      '/api/quizzes/three/start': () => ({ game: 'run-1' }),
+      '/api/quizzes/three/start': () => {
+        started.push(url.split('?')[1])
+        return { game: account ? 'run-1' : null }
+      },
       '/api/quizzes/three/finish': () => {
         const sent = JSON.parse(String(options!.body))
         finished.push(sent)
@@ -117,6 +129,7 @@ test('when the time is up it ends, and without an account nothing is sent', asyn
   expect(await screen.findByRole('heading', { name: '1 of 3' })).toBeTruthy()
   expect(screen.getByText('In 1:00.')).toBeTruthy()
   expect(finished).toEqual([])
+  expect(started).toEqual(['timed=true']) // only to count it as played
   vi.restoreAllMocks()
 })
 
@@ -155,4 +168,74 @@ test('the list shows ours, and links to each quiz', async () => {
   const link = await screen.findByRole('link', { name: 'Three countries' })
   expect(link.getAttribute('href')).toBe('/quizzes/three')
   expect(screen.getByText('Name the places. 3 answers in 1:00.')).toBeTruthy()
+  // Nobody has played anything yet.
+  expect(screen.queryByRole('heading', { name: 'Most played' })).toBeNull()
+})
+
+test('the clock can be dropped halfway, and then it does not count', async () => {
+  account = ANA
+  const box = await open('Start')
+  type(box, 'peru')
+  fireEvent.click(screen.getByRole('button', { name: 'Drop the clock' }))
+  expect(screen.getByRole('heading', { name: 'Go on without a clock?' })).toBeTruthy()
+  expect(screen.getByRole('timer').textContent).toBe('1:00') // it still counts down
+  fireEvent.click(screen.getAllByRole('button', { name: 'Drop the clock' }).at(-1)!)
+  expect(screen.queryByRole('button', { name: 'Drop the clock' })).toBeNull()
+  expect(document.activeElement).toBe(box)
+
+  const start = Date.now()
+  vi.spyOn(Date, 'now').mockReturnValue(start + 90_000) // more than there was
+  expect(await screen.findByText('1:30')).toBeTruthy()
+  expect(screen.getByText('1/3')).toBeTruthy()
+  type(box, 'nigeria')
+  type(box, 'niger')
+  expect(await screen.findByRole('heading', { name: '3 of 3' })).toBeTruthy()
+  expect(screen.getByText('In 1:30.')).toBeTruthy()
+  expect(finished).toEqual([])
+  vi.restoreAllMocks()
+})
+
+test('a blind quiz only shows how many you have', async () => {
+  quiz = { ...QUIZ, clue: 'none', recipe: { ...QUIZ.recipe, clue: 'none' } }
+  const box = await open('Start')
+  type(box, 'peru')
+  expect(screen.getByText('1/3')).toBeTruthy()
+  expect(screen.getByRole('status').textContent).toBe('✓ Right')
+  expect(document.body.textContent).not.toMatch(/Peru|Niger/)
+
+  type(box, 'peru')
+  fireEvent.submit(box.closest('form')!)
+  expect(screen.getByRole('status').textContent).toBe('You already have that one.')
+  expect(screen.getByText('1/3')).toBeTruthy()
+
+  type(box, 'nigeria')
+  type(box, 'niger')
+  await screen.findByRole('heading', { name: '3 of 3' })
+  expect(screen.getByText('Peru')).toBeTruthy()
+})
+
+test('the short lists show what you played last, and what everybody plays most', async () => {
+  const other = (slug: string, changes: object) => ({ ...QUIZ, slug, title: slug, ...changes })
+  list = [
+    other('never', {}),
+    other('old', { plays: 9, last_played: '2026-12-01T10:00:00Z' }),
+    other('new', { plays: 1, last_played: '2026-12-27T10:00:00Z', best: { found: 2, seconds: 9 } }),
+    other('secret', { plays: 50, is_public: false, mine: true, author: 'Ana' }),
+    other('a', { plays: 3 }),
+    other('b', { plays: 4 }),
+  ]
+  render(
+    <MemoryRouter initialEntries={['/quizzes']}>
+      <App />
+    </MemoryRouter>,
+  )
+  const heading = await screen.findByRole('heading', { name: 'Recently played' })
+  const shown = (title: HTMLElement) =>
+    [...title.parentElement!.querySelectorAll('li')].map((item) => item.textContent)
+  expect(shown(heading)).toEqual(['new2 of 3', 'old'])
+  expect(shown(screen.getByRole('heading', { name: 'Most played' }))).toEqual([
+    'oldPlayed 9 times',
+    'bPlayed 4 times',
+    'aPlayed 3 times',
+  ])
 })

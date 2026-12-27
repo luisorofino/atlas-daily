@@ -30,6 +30,9 @@ export type Quiz = {
   mine: boolean
   can_delete: boolean
   best: Best | null
+  // When you last played it, if you have an account, and how often everybody has.
+  last_played: string | null
+  plays: number
 }
 
 export type QuizDetail = Quiz & { recipe: Recipe; codes: string[] }
@@ -46,6 +49,20 @@ export type QuizRanking = Pick<Ranking, 'players' | 'rows'>
 
 /** With these clues you see one place at a time. With the others, all of them at once. */
 export const isOneByOne = (clue: string) => ['flag', 'shape', 'capital'].includes(clue)
+
+/** The few that you played last, the newest first. */
+export const recentlyPlayed = (quizzes: Quiz[], most: number) =>
+  quizzes
+    .filter((quiz) => quiz.last_played)
+    .sort((a, b) => Date.parse(b.last_played!) - Date.parse(a.last_played!))
+    .slice(0, most)
+
+/** The few that everybody has played most, of all time. */
+export const mostPlayed = (quizzes: Quiz[], most: number) =>
+  quizzes
+    .filter((quiz) => quiz.is_public && quiz.plays > 0)
+    .sort((a, b) => b.plays - a.plays)
+    .slice(0, most)
 
 type Asked = Pick<Quiz, 'answer' | 'clue'>
 

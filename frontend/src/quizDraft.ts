@@ -2,7 +2,7 @@ import type { Quiz, QuizDetail, Recipe } from './quizzes'
 
 export const CATEGORIES = ['sovereign', 'dependency', 'unrecognised']
 export const REGIONS = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania']
-export const CLUES = ['list', 'map', 'flag', 'shape', 'capital']
+export const CLUES = ['list', 'map', 'flag', 'shape', 'capital', 'none']
 export const CUTS = ['population most', 'population least', 'area most', 'area least'] as const
 
 const SHORTEST = 30

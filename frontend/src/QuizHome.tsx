@@ -4,7 +4,7 @@ import { formatTime, useGet } from './daily'
 import Icon from './Icon'
 import { texts } from './languages'
 import { Failed, Loading } from './Notice'
-import type { Quiz } from './quizzes'
+import { mostPlayed, recentlyPlayed, type Quiz } from './quizzes'
 import { tintOf } from './tints'
 
 /** Every quiz in the language of the page: ours, yours and those of other players. */
@@ -13,6 +13,9 @@ export default function QuizHome({ account }: { account: Account | null | undefi
   // Another key loads the list again, for the player who has just logged in or out.
   return <Quizzes key={account?.username} />
 }
+
+// How many the short lists at the side have.
+const SHORT = 3
 
 function Quizzes() {
   const t = texts().quizzes
@@ -24,6 +27,19 @@ function Quizzes() {
     { title: t.ours, quizzes: data.filter((quiz) => quiz.author === null) },
     { title: t.players, quizzes: data.filter((quiz) => quiz.author !== null && !quiz.mine) },
   ]
+  // The short lists. Another one is a line here.
+  const lists = [
+    {
+      title: t.recent,
+      quizzes: recentlyPlayed(data, SHORT),
+      note: ({ best, answers }: Quiz) => best && texts().days.score(best.found, answers),
+    },
+    {
+      title: t.mostPlayed,
+      quizzes: mostPlayed(data, SHORT),
+      note: ({ plays }: Quiz) => t.plays(plays),
+    },
+  ].filter(({ quizzes }) => quizzes.length > 0)
   return (
     <>
       <h1>{texts().quizzesTitle}</h1>
@@ -34,24 +50,55 @@ function Quizzes() {
           {texts().maker.make}
         </Link>
       </div>
-      {groups
-        .filter(({ quizzes }) => quizzes.length > 0)
-        .map(({ title, quizzes }) => (
-          <section key={title} className="section">
-            <h2>{title}</h2>
-            <div className="challenges quizzes">
-              {quizzes.map((quiz) => (
-                <QuizCard key={quiz.slug} quiz={quiz} />
-              ))}
-            </div>
-          </section>
-        ))}
+      <div className={lists.length > 0 ? 'with-lists' : undefined}>
+        {lists.length > 0 && (
+          <aside>
+            {lists.map(({ title, quizzes, note }) => (
+              <section key={title} className="panel">
+                <h2>{title}</h2>
+                <ul>
+                  {quizzes.map((quiz) => (
+                    <li key={quiz.slug}>
+                      <Icon name={iconOf(quiz.clue)} />
+                      <div>
+                        <Link to={`/quizzes/${quiz.slug}`}>{quiz.title}</Link>
+                        <small>{note(quiz)}</small>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </aside>
+        )}
+        <div>
+          {groups
+            .filter(({ quizzes }) => quizzes.length > 0)
+            .map(({ title, quizzes }) => (
+              <section key={title} className="section">
+                <h2>{title}</h2>
+                <div className="challenges quizzes">
+                  {quizzes.map((quiz) => (
+                    <QuizCard key={quiz.slug} quiz={quiz} />
+                  ))}
+                </div>
+              </section>
+            ))}
+        </div>
+      </div>
     </>
   )
 }
 
 // A clue that isn't here gets the first one.
-const ICONS = { list: 'list', map: 'pin', flag: 'flag', shape: 'shape', capital: 'capital' } as const
+const ICONS = {
+  list: 'list',
+  map: 'pin',
+  flag: 'flag',
+  shape: 'shape',
+  capital: 'capital',
+  none: 'hidden',
+} as const
 const iconOf = (clue: string) => ICONS[clue as keyof typeof ICONS] ?? 'list'
 
 /** The whole card can be clicked, but only the title is the link. */

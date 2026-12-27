@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { formatTime } from './daily'
-import Icon from './Icon'
+import Icon, { type IconName } from './Icon'
 import { texts } from './languages'
 import Outline from './Outline'
 import QuizAnswers from './QuizAnswers'
@@ -27,7 +27,7 @@ export default function QuizRound({
   quiz,
   asked,
   places,
-  timed,
+  timed: startsTimed,
   onEnd,
 }: {
   quiz: QuizDetail
@@ -35,10 +35,14 @@ export default function QuizRound({
   // Every place there is.
   places: Place[]
   timed: boolean
-  onEnd: (found: string[], seconds: number) => void
+  // `timed` is whether it still had the clock at the end.
+  onEnd: (found: string[], seconds: number, timed: boolean) => void
 }) {
   const t = texts().quizzes
   const oneByOne = isOneByOne(quiz.clue)
+  // Only the number of answers can be seen, not which ones.
+  const blind = quiz.clue === 'none'
+  const [timed, setTimed] = useState(startsTimed)
   const [found, setFound] = useState<string[]>([])
   const [text, setText] = useState('')
   const [message, setMessage] = useState('')
@@ -54,14 +58,15 @@ export default function QuizRound({
     if (ended.current) return
     ended.current = true
     const seconds = Math.floor((Date.now() - startedAt) / 1000)
-    onEnd(now, timed ? Math.min(seconds, quiz.seconds) : seconds)
+    onEnd(now, timed ? Math.min(seconds, quiz.seconds) : seconds, timed)
   }
 
   function take(hits: Place[]) {
     const now = [...found, ...hits.map(({ code }) => code)]
     setFound(now)
     setText('')
-    setMessage(`✓ ${hits.map((place) => properAnswer(place, quiz.answer)).join(', ')}`)
+    const names = hits.map((place) => properAnswer(place, quiz.answer)).join(', ')
+    setMessage(`✓ ${blind ? t.right : names}`)
     setQueue(queue.filter((place) => !hits.includes(place)))
     if (now.length === asked.length) end(now)
   }
@@ -96,9 +101,15 @@ export default function QuizRound({
     <div className="round quiz">
       <h1 className="hidden-text">{quiz.title}</h1>
       <div className="quiz-bar">
-        <GiveUp onGiveUp={() => end(found)} />
+        <AskFirst
+          button={t.giveUp}
+          icon="close"
+          title={t.giveUpTitle}
+          note={t.giveUpNote}
+          onYes={() => end(found)}
+        />
         <p className="quiz-count">
-          {found.length}/{asked.length}
+          {!blind && `${found.length}/${asked.length}`}
         </p>
         <Clock
           startedAt={startedAt}
@@ -135,9 +146,20 @@ export default function QuizRound({
             </button>
           )}
         </form>
-        <p role="status" className="quiz-message">
-          {message}
-        </p>
+        <div className="quiz-below">
+          <p role="status">{message}</p>
+          {timed && (
+            <AskFirst
+              button={t.dropClock}
+              title={t.dropClockTitle}
+              note={t.dropClockNote}
+              onYes={() => {
+                setTimed(false)
+                input.current!.focus()
+              }}
+            />
+          )}
+        </div>
       </div>
 
       {oneByOne && queue[0] && <Clue clue={quiz.clue} place={queue[0]} />}
@@ -145,6 +167,11 @@ export default function QuizRound({
         <WorldLoader>
           {(world) => <FilledMap world={world} asked={asked} found={found} />}
         </WorldLoader>
+      )}
+      {blind && (
+        <p className="quiz-blind panel tinted yellow">
+          {found.length}/{asked.length}
+        </p>
       )}
       {quiz.clue === 'list' && <QuizAnswers quiz={quiz} asked={asked} found={found} />}
     </div>
@@ -185,25 +212,45 @@ function Clock({
   )
 }
 
-/** Asks first: one wrong click would end a long quiz. */
-function GiveUp({ onGiveUp }: { onGiveUp: () => void }) {
-  const t = texts().quizzes
+/** A button that asks first, for what can't be undone. The clock doesn't stop for it. */
+function AskFirst({
+  button,
+  icon,
+  title,
+  note,
+  onYes,
+}: {
+  button: string
+  icon?: IconName
+  title: string
+  note: string
+  onYes: () => void
+}) {
+  const id = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   return (
     <>
       <button type="button" className="stop" onClick={() => dialog.current!.showModal()}>
-        <Icon name="close" />
-        {t.giveUp}
+        {icon && <Icon name={icon} />}
+        {button}
       </button>
-      <dialog ref={dialog} aria-labelledby="give-up-title">
-        <h2 id="give-up-title">{t.giveUpTitle}</h2>
-        <p>{t.giveUpNote}</p>
+      <dialog ref={dialog} aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        <p>{note}</p>
         <div className="actions">
           <button type="button" className="primary" onClick={() => dialog.current!.close()}>
             {texts().challenge.keepPlaying}
           </button>
-          <button type="button" className="danger" onClick={onGiveUp}>
-            {t.giveUp}
+          <button
+            type="button"
+            className="danger"
+            onClick={() => {
+              // First, or the page behind it can't be focused.
+              dialog.current!.close()
+              onYes()
+            }}
+          >
+            {button}
           </button>
         </div>
       </dialog>

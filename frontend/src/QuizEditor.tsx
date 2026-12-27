@@ -130,6 +130,8 @@ function Editor({ places, before }: { places: Place[]; before?: QuizDetail }) {
       mine: true,
       can_delete: false,
       best: null,
+      last_played: null,
+      plays: 0,
       recipe,
       codes: codes ?? [],
     }
