@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import Icon from './Icon'
 import MapQuestion from './MapQuestion'
 import type { Question } from './practice'
 import { Ask, Choices } from './Question'
 import type { MultipleChoice } from './questions'
 import Result from './Result'
+import { Feedback, RoundTop } from './RoundParts'
 import TypedAnswer from './TypedAnswer'
 import { judge, type Verdict } from './typed'
 import type { Place } from './usePlaces'
@@ -66,15 +68,19 @@ export default function Round({
   return (
     // Side by side on a wide screen, except for the map, which needs all the width.
     <div className={kind === 'map' ? 'round' : 'round playing'}>
-      <div className="round-top">
-        <h2 ref={heading} tabIndex={-1} aria-describedby="prompt">
-          Question {index + 1} of {questions.length}
-        </h2>
-        <p>Score {score}</p>
-        <button type="button" onClick={onLeave}>
-          Stop
-        </button>
-      </div>
+      <RoundTop
+        heading={heading}
+        number={index + 1}
+        length={questions.length}
+        score={score}
+        answered={answered}
+        stop={
+          <button type="button" className="stop" onClick={onLeave}>
+            <Icon name="close" />
+            Stop
+          </button>
+        }
+      />
 
       <Ask kind={kind} place={place.name} flag={place.flag} />
 
@@ -108,24 +114,13 @@ export default function Round({
           />
         )}
 
-        <div className="feedback">
-          {/* Always on the page, so screen readers notice when text arrives. */}
-          <div role="status">
-            {answered && feedback(question, verdict)}
-          </div>
-          {answered && (
-            <p>
-              <button
-                ref={next}
-                type="button"
-                className="primary"
-                onClick={() => setIndex(index + 1)}
-              >
-                {index + 1 === questions.length ? 'See result' : 'Next'}
-              </button>
-            </p>
-          )}
-        </div>
+        <Feedback
+          right={verdict?.right}
+          text={answered ? feedback(question, verdict) : ''}
+          button={index + 1 === questions.length ? 'See result' : 'Next'}
+          next={next}
+          onNext={() => setIndex(index + 1)}
+        />
       </div>
     </div>
   )

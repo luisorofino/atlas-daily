@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react'
 import Countdown from './Countdown'
 import { formatTime, useSecondsLeft, type DailyState, type Reviewed } from './daily'
+import Pips from './Pips'
+import { Review, Reviews } from './Reviews'
+import { challengeTint } from './tints'
 
-/** The score, and every question with its answer. */
-export default function DailyResult({
+/** The score, and what comes next. */
+export function DailyScore({
   daily,
   onNew,
 }: {
@@ -16,47 +19,38 @@ export default function DailyResult({
   useEffect(() => heading.current?.focus(), [])
 
   return (
-    <div className="round result">
+    <div className={`score panel tinted ${challengeTint(daily.slug)}`}>
       <h2 ref={heading} tabIndex={-1}>
         {daily.status === 'stopped'
           ? `You stopped with ${daily.score} right`
           : `You got ${daily.score} of ${daily.length} in ${formatTime(daily.seconds)}`}
       </h2>
+      <Pips results={daily.review.map(({ right, choice }) => (choice ? right : null))} />
       {over ? (
-        <p>
-          <button type="button" className="primary" onClick={onNew}>
-            Go to the new daily
-          </button>
-        </p>
+        <button type="button" className="primary" onClick={onNew}>
+          Go to the new daily
+        </button>
       ) : (
         <Countdown day={daily.day} />
       )}
-
-      <section className="band">
-        <h3>Answers</h3>
-        <ul className="mistakes">
-          {daily.review.map((question) => (
-            <li key={question.number}>
-              <img src={`/flags/${question.flag}.svg`} alt="" />
-              <div>
-                {about(question)}
-                <strong>{question.answer}</strong>
-                <div className={question.right ? 'was-right' : 'was-wrong'}>
-                  {verdict(question)}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   )
 }
 
-function about({ kind, place }: Reviewed): string {
-  if (kind === 'flag') return 'This flag: '
-  if (kind === 'map') return 'On the map: '
-  return `Capital of ${place}: `
+/** Every question with its answer. */
+export function DailyAnswers({ review }: { review: Reviewed[] }) {
+  return (
+    <section className="section">
+      <h2>Answers</h2>
+      <Reviews>
+        {review.map((question) => (
+          <Review key={question.number} {...question}>
+            {verdict(question)}
+          </Review>
+        ))}
+      </Reviews>
+    </section>
+  )
 }
 
 function verdict({ right, choice }: Reviewed): string {

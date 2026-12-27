@@ -1,0 +1,138 @@
+/* Logging in, signing up, the profile, and the credits. */
+
+.narrow {
+  max-width: 30rem;
+  margin: 1.5rem auto 0;
+}
+
+.narrow h1 {
+  margin: 0 0 1.25rem;
+  font-size: var(--title);
+}
+
+.form {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.panel > h2 + .form {
+  margin-top: 1rem;
+}
+
+.form p {
+  margin: 0;
+}
+
+.field {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.field:first-child {
+  margin-top: 0;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.field .hint {
+  margin-top: 0.375rem;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.form .primary {
+  margin: 0.5rem 0;
+}
+
+.narrow .form .primary {
+  width: 100%;
+}
+
+.form .primary[aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+.recovery-code {
+  padding: 1rem;
+  font-family: ui-monospace, monospace;
+  font-size: 1.125rem;
+  text-align: center;
+  border: 2px dashed var(--control);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Profile ---------- */
+
+.you-top {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.you-top h1,
+.you-top p {
+  margin: 0;
+}
+
+.you-top .avatar {
+  width: 4rem;
+  height: 4rem;
+  font-family: var(--headings);
+  font-size: 1.75rem;
+}
+
+/* Room for the longest name there can be, without breaking its words. */
+@media (width < 48rem) {
+  .you-top h1 {
+    font-size: var(--title);
+  }
+}
+
+.streaks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.streaks a {
+  color: inherit;
+}
+
+.streaks dl {
+  display: flex;
+  gap: 2.5rem;
+  margin: 1rem 0 0;
+}
+
+.streaks dd {
+  margin: 0;
+  font-family: var(--headings);
+  font-size: var(--display);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- Credits ---------- */
+
+.reading {
+  max-width: 44rem;
+}
+
+.reading .panel {
+  margin-top: 1rem;
+}
+
+.reading .panel p {
+  margin: 0.5rem 0 0;
+}

@@ -1,8 +1,9 @@
-/* The colours of the map come from style.css: --sea, --land and --land-edge. */
+/* The world map. Its colours are in base.css: --sea, --land-off and the five tints. */
+
 .map {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border-radius: var(--round);
 }
 
 .map svg {
@@ -20,7 +21,9 @@
 }
 
 .land {
-  fill: var(--land-off);
+  --fill: var(--tint, var(--land-off));
+
+  fill: var(--fill);
   stroke: var(--land-edge);
   stroke-width: 0.6px;
   stroke-linejoin: round;
@@ -28,23 +31,28 @@
 }
 
 .land.place {
-  fill: var(--land);
   cursor: pointer;
 }
 
-.land.chosen {
-  fill: var(--link);
+/* When a place is marked, the colours of the others would compete with it. */
+.marked .land {
+  fill: color-mix(in srgb, var(--fill) 45%, var(--land-off));
+}
+
+.marked .land.chosen {
+  fill: var(--action);
   cursor: pointer;
 }
 
 /* Right and wrong also differ in their border, not only in colour. */
-.land.right {
+.marked .land.right {
   fill: var(--right);
 }
 
-.land.wrong {
-  fill: color-mix(in srgb, var(--wrong) 45%, var(--land));
+.marked .land.wrong {
+  fill: color-mix(in srgb, var(--wrong) 60%, var(--panel));
   stroke: var(--wrong);
+  stroke-width: 1.5px;
   stroke-dasharray: 4 3;
 }
 
@@ -64,12 +72,13 @@
 }
 
 .dot-fill {
-  stroke: var(--background);
+  stroke: var(--panel);
   stroke-width: 6px;
 }
 
-.dot.chosen .dot-fill {
-  stroke: var(--link);
+.dot.chosen .dot-edge {
+  stroke: var(--action);
+  stroke-width: 16px;
 }
 
 /* The answer has to be found at a glance, even when it is one dot among many. */
@@ -80,6 +89,7 @@
 
 .dot.wrong .dot-edge {
   stroke: var(--wrong);
+  stroke-width: 12px;
 }
 
 @media (width < 40rem) {
@@ -95,29 +105,31 @@
 /* Over the South Pacific, where they hide the least. */
 .map-buttons {
   position: absolute;
-  left: 0.5rem;
-  bottom: 0.5rem;
+  left: 0.75rem;
+  bottom: 0.75rem;
   display: flex;
   gap: 0.25rem;
-  border-radius: 4px;
-  background: var(--background);
 }
 
 .map-buttons button {
   min-width: 2.75rem;
-  min-height: 2.75rem;
 }
 
 /* In a round, the question and the Next button have to fit on the screen too. */
 .round .map svg {
   min-height: min(26rem, 50svh);
-  max-height: max(20rem, 100svh - 21rem);
+  max-height: max(20rem, 100svh - 20rem);
+}
+
+.round .map {
+  margin-top: 0.75rem;
 }
 
 .map-skip {
   margin-top: 0.75rem;
 }
 
+/* In the middle, for whoever moves the map with the keyboard. */
 .crosshair {
   position: absolute;
   top: 50%;
@@ -133,23 +145,55 @@
 }
 
 .map svg:focus-visible {
-  outline-offset: -2px; /* inside, where the frame doesn't hide it */
+  outline-offset: -3px; /* inside, where the frame doesn't hide it */
+  border-radius: var(--round);
 }
 
 .map svg:focus-visible + .crosshair {
   display: block;
 }
 
-/* Keeps its height, so nothing moves when a place is chosen. */
+/* ---------- The page to explore it ---------- */
+
+/* What was clicked. Keeps its height, so nothing moves when a place is chosen. */
 .map-place {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 4.5rem;
+  gap: 1rem;
+  min-height: 5.5rem;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.map-place p {
+  margin: 0;
 }
 
 .map-place img {
-  width: 4rem;
+  width: 4.5rem;
   aspect-ratio: 4 / 3;
-  outline: 1px solid var(--line);
+}
+
+.map-place strong {
+  font-family: var(--headings);
+  font-size: var(--large);
+  line-height: 1.2;
+}
+
+/* What was clicked, and what to show, next to each other below the map. */
+@media (min-width: 48rem) {
+  .explore .map svg {
+    max-height: max(26rem, 100svh - 19rem);
+  }
+
+  .explore-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .map-place {
+    margin-bottom: 0.75rem;
+  }
 }

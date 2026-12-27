@@ -1,6 +1,7 @@
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
-import { feature, merge } from 'topojson-client'
+import { feature, merge, neighbors } from 'topojson-client'
 import type { MultiPolygon, Point, Polygon, Topology } from 'topojson-specification'
+import { TINTS, type Tint } from './tints'
 
 // The file made by data/build_map.py. Neighbours share their border lines in it.
 type Shape = (Polygon | MultiPolygon) & { id?: string; properties?: { within?: string } }
@@ -12,7 +13,8 @@ export type World = Omit<Topology, 'objects'> & {
 
 export type DrawnMap = {
   // One SVG path for each place, and one without a code for all the other land.
-  shapes: { code?: string; path: string }[]
+  // Each place has a colour that none of its neighbours has.
+  shapes: { code?: string; path: string; tint?: Tint }[]
   // Small places also get a dot, because they are hard to see and to click.
   markers: { code: string; x: number; y: number }[]
 }
@@ -25,6 +27,8 @@ export const WIDTH = 960
 const projection = geoNaturalEarth1().fitWidth(WIDTH, { type: 'Sphere' })
 // Stops just below South America: Antarctica has nothing to find.
 export const HEIGHT = Math.round(projection([0, -58])![1])
+/** Turns something with coordinates into the path of an SVG drawing. */
+export const toPath = geoPath(projection)
 
 let download: Promise<World> | undefined
 
@@ -40,22 +44,27 @@ export function loadWorld(): Promise<World> {
 
 /** Draws the world, keeping apart only the places whose code is in `codes`. */
 export function drawMap(world: World, codes: Set<string>): DrawnMap {
-  const path = geoPath(projection)
-
   // An unrecognised place that is switched off becomes part of the country around it.
   // Anything else without a code of its own is land that belongs to no answer.
+  const codeOf = (shape: Shape) =>
+    [shape.id, shape.properties?.within].find((c) => c && codes.has(c))
+  const drawable = world.objects.places.geometries.filter(
+    (shape) => shape.arcs, // the others are too small: they only have a marker
+  )
   const groups = new Map<string | undefined, Shape[]>()
-  for (const shape of world.objects.places.geometries) {
-    if (!shape.arcs) continue // too small to have a shape: it only has a marker
-    const code = [shape.id, shape.properties?.within].find((c) => c && codes.has(c))
+  for (const shape of drawable) {
+    const code = codeOf(shape)
     groups.set(code, [...(groups.get(code) ?? []), shape])
   }
+
+  const tints = chooseTints(drawable, codeOf)
 
   return {
     shapes: [...groups].map(([code, shapes]) => ({
       code,
       // merge removes the borders between the shapes it joins.
-      path: path(merge(world, shapes)) ?? '',
+      path: toPath(merge(world, shapes)) ?? '',
+      tint: code ? tints.get(code) : undefined,
     })),
     markers: world.objects.markers.geometries
       .filter((marker) => codes.has(marker.id))
@@ -65,6 +74,33 @@ export function drawMap(world: World, codes: Set<string>): DrawnMap {
         return { code: marker.id, x, y }
       }),
   }
+}
+
+/** Gives each place a colour that its neighbours don't have, as political maps do. */
+function chooseTints(shapes: Shape[], codeOf: (shape: Shape) => string | undefined) {
+  const bordering = new Map<string, Set<string>>()
+  neighbors(shapes).forEach((indexes, i) => {
+    const code = codeOf(shapes[i])
+    if (!code) return
+    const others = bordering.get(code) ?? new Set()
+    for (const index of indexes) {
+      const other = codeOf(shapes[index])
+      if (other && other !== code) others.add(other)
+    }
+    bordering.set(code, others)
+  })
+
+  // The places with most neighbours choose first, because they are the hardest to fit.
+  const hardestFirst = [...bordering].sort(([, a], [, b]) => b.size - a.size)
+  const tints = new Map<string, Tint>()
+  const used = (tint: Tint) => [...tints.values()].filter((t) => t === tint).length
+  for (const [code, others] of hardestFirst) {
+    const taken = new Set([...others].map((other) => tints.get(other)))
+    // The colour used least so far, so that all of them appear about as often.
+    const free = TINTS.filter((tint) => !taken.has(tint)).sort((a, b) => used(a) - used(b))
+    tints.set(code, free[0])
+  }
+  return tints
 }
 
 // How close to a dot a click has to be, in pixels on the screen. In the sea there is

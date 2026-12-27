@@ -1,0 +1,432 @@
+/*
+  The look comes from the political map on a classroom wall: a blue sea, countries in
+  five colours, and a band of stronger colour along every border.
+
+  This file has the colours, the letters and the parts that every page uses. The other
+  files have one area each.
+*/
+
+/* These have the same proportions as our letters, so the text barely moves when the
+   real ones arrive. */
+@font-face {
+  font-family: 'Overpass Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  ascent-override: 88%;
+  descent-override: 38%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark; /* follow the device setting */
+
+  --page: light-dark(#e4f1f5, #0b1b26);
+  --panel: light-dark(#ffffff, #132a38);
+  --text: light-dark(#12303e, #e8f1f4);
+  --muted: light-dark(#4b6472, #a3b8c3);
+  --line: light-dark(#cbdfe6, #29444f);
+  --control: light-dark(#6f8a97, #6c8694); /* borders of buttons and boxes */
+  --link: light-dark(#0b5578, #8fd3ee);
+  --action: light-dark(#0e3f5a, #f4cf5e); /* filled buttons */
+  --on-action: light-dark(#ffffff, #12303e);
+  --right: light-dark(#17692f, #7fd495);
+  --wrong: light-dark(#a4262c, #ff9f9f);
+
+  --on-tint: #12303e;
+
+  /* The map. Water is also the colour behind a flag question. */
+  --sea: light-dark(#a9d7e6, #12394e);
+  --land-off: light-dark(#dbe3e1, #2b414b); /* land that is not an answer */
+  --land-edge: light-dark(#5d7480, #0b1b26);
+
+  /* The text sizes, next to the normal 1rem. */
+  --small: 0.875rem;
+  --large: 1.25rem;
+  --title: clamp(1.5rem, 1.25rem + 1.2vw, 2.125rem);
+  --display: clamp(2.125rem, 1.6rem + 2.4vw, 3.25rem);
+
+  --letters: 'Overpass Variable', 'Overpass Fallback', system-ui, sans-serif;
+  --headings: 'Besley Variable', Rockwell, Georgia, serif;
+
+  --round: 0.75rem; /* corners */
+  --tabs: 0px; /* the height of the bar at the bottom of a phone */
+
+  font-family: var(--letters);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page);
+  /* Keeps a focused control from hiding behind what sticks to the bottom. */
+  scroll-padding: 1rem 0 10rem;
+  /* Short pages keep the room of the scrollbar, so the header doesn't move. */
+  scrollbar-gutter: stable;
+}
+
+/* The five colours of the map. Inside an element with one of these classes, --tint is
+   that colour. tints.ts decides who gets which. In light and in dark they are bright
+   enough for the same dark letters: --on-tint. */
+.yellow {
+  --tint: light-dark(#f7d055, #d2aa3c);
+}
+.green {
+  --tint: light-dark(#9dcc7e, #7db26b);
+}
+.pink {
+  --tint: light-dark(#f2a0b2, #d88ba0);
+}
+.violet {
+  --tint: light-dark(#bfaae6, #a595d8);
+}
+.orange {
+  --tint: light-dark(#f7ad66, #d99253);
+}
+
+/* ---------- Text ---------- */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--headings);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 1.5rem 0;
+  font-size: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere; /* display names can be one long word */
+}
+
+h2,
+h3 {
+  font-size: var(--large);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+.count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .solid {
+  fill: currentcolor;
+  stroke-width: 0.6;
+}
+
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* We move the focus to a heading when the page changes, for screen readers. It isn't a
+   control, so it doesn't need the outline. */
+:is(h1, h2):focus-visible {
+  outline: none;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 1.25rem;
+  border-radius: var(--round);
+  background: var(--panel);
+}
+
+/* Drawn like a country: a thin border, and a band of its colour inside it. */
+.tinted {
+  border: 1px solid color-mix(in srgb, var(--tint) 55%, var(--text));
+  background: light-dark(
+    color-mix(in srgb, var(--tint) 30%, var(--panel)),
+    color-mix(in srgb, var(--tint) 14%, var(--panel))
+  );
+  box-shadow: inset 0 0 0 0.375rem var(--tint);
+}
+
+.panel.tinted {
+  padding: 1.5rem;
+}
+
+/* Two panels next to each other when there is room. */
+.side-by-side {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Panels of one of the two sides, below each other. */
+.column {
+  display: grid;
+  gap: 1rem;
+}
+
+.section {
+  margin-top: 2.5rem;
+}
+
+/* Loading, waking up, failed, and a page that doesn't exist. */
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 5rem 1rem;
+  font-size: var(--large);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.waiting .icon {
+  width: 4rem;
+  height: 4rem;
+  color: var(--link);
+  animation: turn 2.4s ease-in-out infinite;
+}
+
+/* Turning on its axis: it gets narrow and wide again. */
+@keyframes turn {
+  50% {
+    transform: scaleX(0.15);
+  }
+}
+
+/* ---------- Buttons and boxes ---------- */
+
+button {
+  min-height: 2.75rem; /* big enough for a finger */
+  padding: 0.65rem 1.125rem 0.45rem; /* Overpass sits high; this centres it */
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--control);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+button .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: -0.35rem 0 -0.15rem; /* level with the letters, which sit high */
+  vertical-align: middle;
+}
+
+.primary {
+  flex: none;
+  padding-inline: 1.75rem;
+  font-weight: 700;
+  color: var(--on-action);
+  border-color: var(--action);
+  background: var(--action);
+}
+
+.primary.big {
+  min-width: 11rem;
+  min-height: 3.5rem;
+  font-size: var(--large);
+}
+
+.danger {
+  color: var(--wrong);
+  border-color: var(--wrong);
+}
+
+button:disabled {
+  color: var(--muted);
+  border-color: var(--line);
+  background: var(--line);
+  cursor: default;
+}
+
+button:not(:disabled, [aria-disabled]):active {
+  translate: 0 1px;
+}
+
+/* Only with a mouse: on a phone the hover colour would stay after a tap. */
+@media (hover: hover) {
+  button:not(:disabled, [aria-disabled]):hover {
+    border-color: var(--link);
+    background: color-mix(in srgb, var(--link) 12%, var(--panel));
+  }
+
+  .primary:not(:disabled):hover {
+    background: color-mix(in srgb, var(--action) 88%, var(--page));
+  }
+
+  a:hover {
+    color: var(--text);
+  }
+}
+
+/* Text of at least 16px, or phones zoom in when the box gets the focus. */
+input[type='text'],
+input[type='password'],
+input[type='search'] {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem 0.45rem;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--control);
+  border-radius: 0.5rem;
+  background: var(--panel);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ---------- Checkboxes and radio buttons ---------- */
+
+fieldset {
+  display: flow-root;
+  min-width: 0; /* lets it shrink on a narrow phone */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Floating takes the legend off the border, where browsers put it. */
+legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+legend + * {
+  clear: left;
+}
+
+/* The whole row can be clicked. */
+.option {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  vertical-align: top;
+  cursor: pointer;
+}
+
+.option input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: -0.15rem 0 0; /* level with the letters */
+}
+
+.chip {
+  margin: 0 0.375rem 0.5rem 0;
+  padding: 0.1rem 0.875rem 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.chip:has(:checked) {
+  border-color: var(--link);
+  background: color-mix(in srgb, var(--link) 12%, var(--panel));
+}
+
+/* The outline goes around the whole chip or tile, not only its little box. */
+.chip:has(:focus-visible),
+.tile:has(:focus-visible) {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.chip :focus-visible,
+.tile :focus-visible {
+  outline: none;
+}
+
+/* We draw the boxes ourselves: the browser's own are grey in dark mode.
+   With forced colours (Windows high contrast) the browser draws them again. */
+@media (forced-colors: none) {
+  .option input {
+    display: grid;
+    place-content: center;
+    appearance: none;
+    border: 1px solid var(--control);
+    border-radius: 0.25rem;
+    background: var(--panel);
+  }
+
+  .option input[type='radio'] {
+    border-radius: 50%;
+  }
+
+  .option input:checked {
+    border-color: var(--link);
+    background: var(--link);
+  }
+
+  /* The dot, or the tick cut out of a square. */
+  .option input:checked::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--panel);
+  }
+
+  .option input[type='checkbox']:checked::before {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 0;
+    clip-path: polygon(14% 46%, 0 62%, 38% 96%, 100% 20%, 84% 6%, 37% 66%);
+  }
+}
+
+@media (min-width: 48rem) {
+  .panel,
+  .panel.tinted {
+    padding: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

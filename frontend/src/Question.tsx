@@ -1,3 +1,6 @@
+import Icon from './Icon'
+import { kindOf } from './kinds'
+
 /** The question itself. Practice and the daily both use it. */
 export function Ask({
   kind,
@@ -10,7 +13,8 @@ export function Ask({
   flag: string | null
 }) {
   return (
-    <div className="ask">
+    <div className={`ask ask-${kind}`}>
+      <Icon name={kindOf(kind).icon} />
       <p id="prompt">
         {kind === 'flag' && 'Whose flag is this?'}
         {kind === 'capital' && `What is the capital of ${place}?`}

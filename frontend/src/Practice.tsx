@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import Icon from './Icon'
+import Option from './Option'
 import PlacePicker from './PlacePicker'
 import PlacesLoader from './PlacesLoader'
 import {
@@ -84,99 +86,84 @@ function Setup({
 }) {
   const change = (part: Partial<Choice>) => onChoice({ ...choice, ...part })
 
+  // An option that is on or off.
   const toggle = (
     name: 'flags' | 'capitals' | 'map' | 'dependencies' | 'unrecognised',
-    label: string,
+    text: ReactNode,
+    look: string,
   ) => (
-    <label className="option">
-      <input
-        type="checkbox"
-        checked={choice[name]}
-        onChange={(event) => change({ [name]: event.target.checked })}
-      />
-      {label}
-    </label>
+    <Option
+      type="checkbox"
+      look={look}
+      checked={choice[name]}
+      onChange={(checked) => change({ [name]: checked })}
+    >
+      {text}
+    </Option>
   )
 
-  const mode = (value: Choice['mode'], label: string) => (
-    <label className="option">
-      <input
-        type="radio"
-        name="mode"
-        checked={choice.mode === value}
-        onChange={() => change({ mode: value })}
-      />
-      {label}
-    </label>
-  )
-
-  const answerWith = (value: Choice['answerWith'], label: string) => (
-    <label className="option">
-      <input
-        type="radio"
-        name="answer-with"
-        checked={choice.answerWith === value}
-        onChange={() => change({ answerWith: value })}
-      />
-      {label}
-    </label>
-  )
-
-  const howMany = (value: Choice['howMany'], label: string) => (
-    <label className="option">
-      <input
-        type="radio"
-        name="how-many"
-        checked={choice.howMany === value}
-        onChange={() => change({ howMany: value })}
-      />
-      {label}
-    </label>
+  // An option of which only one can be on.
+  const pick = <Name extends 'mode' | 'answerWith' | 'howMany'>(
+    name: Name,
+    value: Choice[Name],
+    text: string,
+  ) => (
+    <Option
+      type="radio"
+      group={name}
+      look="chip"
+      checked={choice[name] === value}
+      onChange={() => change({ [name]: value })}
+    >
+      {text}
+    </Option>
   )
 
   return (
-    <>
-      <fieldset>
-        <legend>What to practise</legend>
-        {toggle('flags', 'Flags')}
-        {toggle('capitals', 'Capitals')}
-        {toggle('map', 'Places on the map')}
-      </fieldset>
+    <div className="setup">
+      <div className="setup-options panel">
+        <fieldset className="tiles">
+          <legend>What to practise</legend>
+          {toggle('flags', <><Icon name="flag" />Flags</>, 'tile tinted yellow')}
+          {toggle('capitals', <><Icon name="capital" />Capitals</>, 'tile tinted pink')}
+          {toggle('map', <><Icon name="pin" />Places on the map</>, 'tile tinted green')}
+        </fieldset>
 
-      <fieldset>
-        <legend>How to answer</legend>
-        {answerWith('options', 'Choose from four options')}
-        {answerWith('text', 'Type the answer (harder)')}
-      </fieldset>
+        <fieldset>
+          <legend>How to answer</legend>
+          {pick('answerWith', 'options', 'Choose from four options')}
+          {pick('answerWith', 'text', 'Type the answer (harder)')}
+        </fieldset>
 
-      <fieldset>
-        <legend>Also include</legend>
-        {toggle('dependencies', 'Dependencies')}
-        {toggle('unrecognised', 'Unrecognised or partly recognised')}
-      </fieldset>
+        <fieldset>
+          <legend>How many questions</legend>
+          {pick('howMany', 10, '10')}
+          {pick('howMany', 20, '20')}
+          {pick('howMany', 'all', 'All')}
+        </fieldset>
 
-      <fieldset>
-        <legend>Which places</legend>
-        {mode('region', 'By region')}
-        {mode('hand', 'Choose by hand')}
-      </fieldset>
+        <fieldset>
+          <legend>Also include</legend>
+          {toggle('dependencies', 'Dependencies', 'chip')}
+          {toggle('unrecognised', 'Unrecognised or partly recognised', 'chip')}
+        </fieldset>
 
-      {choice.mode === 'region' ? (
-        <Regions places={places} choice={choice} onChange={change} />
-      ) : (
-        <PlacePicker
-          places={availablePlaces(places, choice)}
-          picked={choice.picked}
-          onChange={(picked) => change({ picked })}
-        />
-      )}
+        <fieldset>
+          <legend>Which places</legend>
+          {pick('mode', 'region', 'By region')}
+          {pick('mode', 'hand', 'Choose by hand')}
+        </fieldset>
 
-      <fieldset>
-        <legend>How many questions</legend>
-        {howMany(10, '10')}
-        {howMany(20, '20')}
-        {howMany('all', 'All')}
-      </fieldset>
+        {choice.mode === 'region' ? (
+          <Regions places={places} choice={choice} onChange={change} />
+        ) : (
+          <PlacePicker
+            places={availablePlaces(places, choice)}
+            picked={choice.picked}
+            onChange={(picked) => change({ picked })}
+          />
+        )}
+      </div>
 
       <Summary
         places={places}
@@ -184,7 +171,7 @@ function Setup({
         onStart={onStart}
         focusStart={focusStart}
       />
-    </>
+    </div>
   )
 }
 
@@ -209,23 +196,24 @@ function Regions({
     <fieldset>
       <legend>Regions</legend>
       {regions.map((region) => (
-        <label key={region} className="option">
-          <input
-            type="checkbox"
-            checked={!skipped.includes(region)}
-            onChange={(event) =>
-              onChange({
-                skippedRegions: event.target.checked
-                  ? skipped.filter((other) => other !== region)
-                  : [...skipped, region],
-              })
-            }
-          />
+        <Option
+          key={region}
+          type="checkbox"
+          look="chip"
+          checked={!skipped.includes(region)}
+          onChange={(checked) =>
+            onChange({
+              skippedRegions: checked
+                ? skipped.filter((other) => other !== region)
+                : [...skipped, region],
+            })
+          }
+        >
           {region}{' '}
           <span className="count">
             {askable.filter((place) => place.region === region).length}
           </span>
-        </label>
+        </Option>
       ))}
     </fieldset>
   )
@@ -258,7 +246,7 @@ function Summary({
   }
 
   return (
-    <div className="summary">
+    <div className="summary panel">
       <div role="status">
         <p>{text}</p>
         {choice.mode === 'hand' && silent > 0 && questions.length > 0 && (
@@ -268,7 +256,7 @@ function Summary({
       {/* After a round, focus comes back here so Enter starts another. */}
       <button
         type="button"
-        className="primary"
+        className="primary big"
         disabled={questions.length === 0}
         autoFocus={focusStart}
         onClick={onStart}

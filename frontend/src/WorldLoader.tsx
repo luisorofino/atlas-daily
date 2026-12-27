@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Failed, Loading } from './Notice'
 import { useWorld } from './useWorld'
 import type { World } from './worldMap'
 
@@ -10,15 +11,6 @@ export default function WorldLoader({
 }) {
   const { world, failed, tryAgain } = useWorld()
 
-  if (failed) {
-    return (
-      <div role="alert" className="notice">
-        <p>The map could not be loaded.</p>
-        <button className="primary" onClick={tryAgain}>
-          Try again
-        </button>
-      </div>
-    )
-  }
-  return world ? children(world) : <p className="notice">Loading the map…</p>
+  if (failed) return <Failed onRetry={tryAgain}>The map could not be loaded.</Failed>
+  return world ? children(world) : <Loading>Loading the map…</Loading>
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { groupPlaces } from './groupPlaces'
+import Option from './Option'
 import type { Place } from './usePlaces'
 
 // Splits letters from their accents and drops the accents, so "sao" matches "São".
@@ -53,21 +54,20 @@ export default function PlacePicker({
             <ul className="picker-list">
               {group.places.map((place) => (
                 <li key={place.code}>
-                  <label className="option">
-                    <input
-                      type="checkbox"
-                      checked={picked.includes(place.code)}
-                      onChange={(event) =>
-                        onChange(
-                          event.target.checked
-                            ? [...picked, place.code]
-                            : picked.filter((code) => code !== place.code),
-                        )
-                      }
-                    />
+                  <Option
+                    type="checkbox"
+                    checked={picked.includes(place.code)}
+                    onChange={(checked) =>
+                      onChange(
+                        checked
+                          ? [...picked, place.code]
+                          : picked.filter((code) => code !== place.code),
+                      )
+                    }
+                  >
                     <img src={`/flags/${place.flag}.svg`} alt="" loading="lazy" />
                     {place.name}
-                  </label>
+                  </Option>
                 </li>
               ))}
             </ul>

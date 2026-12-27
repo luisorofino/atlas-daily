@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Failed, Loading } from './Notice'
 import { usePlaces, type Place } from './usePlaces'
 
 /** Shows the waiting and failure messages, then hands the places to the page. */
@@ -11,21 +12,16 @@ export default function PlacesLoader({
 
   if (result.status === 'loading') {
     return (
-      <p role="status" className="notice">
+      <Loading>
         {result.slow
           ? 'The server is waking up. This can take about a minute.'
           : 'Loading…'}
-      </p>
+      </Loading>
     )
   }
 
   if (result.status === 'failed') {
-    return (
-      <div role="alert" className="notice">
-        <p>The countries could not be loaded.</p>
-        <button className="primary" onClick={tryAgain}>Try again</button>
-      </div>
-    )
+    return <Failed onRetry={tryAgain}>The countries could not be loaded.</Failed>
   }
 
   return children(result.places)

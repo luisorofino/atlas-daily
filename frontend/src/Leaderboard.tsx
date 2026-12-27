@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Avatar from './Avatar'
 import { addDays, formatDay, formatTime, useGet, type Ranking } from './daily'
 
 /** The ranking of today or yesterday. */
@@ -8,10 +9,10 @@ export default function Leaderboard({ path, today }: { path: string; today: stri
   const yesterday = addDays(today, -1)
 
   return (
-    <section className="band">
-      <h2>Leaderboard</h2>
-      <div>
-        <div className="actions" role="group" aria-label="Day">
+    <section className="panel">
+      <div className="panel-top">
+        <h2>Leaderboard</h2>
+        <div className="segmented" role="group" aria-label="Day">
           <button type="button" aria-pressed={day === today} onClick={() => setDay(today)}>
             Today
           </button>
@@ -23,11 +24,12 @@ export default function Leaderboard({ path, today }: { path: string; today: stri
             Yesterday
           </button>
         </div>
-        <div role="status" className="count">
-          {error ?? (data ? summary(data) : 'Loading…')}
-        </div>
+      </div>
+      <p role="status" className="count">
+        {error ?? (data ? summary(data) : 'Loading…')}
+      </p>
         {data && data.rows.length > 0 && (
-          <table>
+          <table className="ranking">
             <thead>
               <tr>
                 <th scope="col">Place</th>
@@ -40,10 +42,17 @@ export default function Leaderboard({ path, today }: { path: string; today: stri
               {data.rows.map((row) => (
                 // Display names are unique.
                 <tr key={row.name} className={row.you ? 'you' : undefined}>
-                  <td>{row.place}</td>
                   <td>
-                    {row.name}
-                    {row.you && ' (you)'}
+                    <span className={`medal medal-${row.place}`}>{row.place}</span>
+                  </td>
+                  <td>
+                    <div className="player">
+                      <Avatar name={row.name} />
+                      <span>
+                        {row.name}
+                        {row.you && ' (you)'}
+                      </span>
+                    </div>
                   </td>
                   <td>{row.score}</td>
                   <td>{formatTime(row.seconds)}</td>
@@ -52,7 +61,6 @@ export default function Leaderboard({ path, today }: { path: string; today: stri
             </tbody>
           </table>
         )}
-      </div>
     </section>
   )
 }

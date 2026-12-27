@@ -1,0 +1,154 @@
+/* Choosing what to practise. The options that other pages use too are in base.css. */
+
+.setup {
+  display: grid;
+  gap: 1rem;
+}
+
+.setup-options {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.tiles legend {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+/* Grey until it is on. Then it gets its colour, like a country on the map. */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 7.5rem;
+  padding: 1rem 0.5rem 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  border-radius: var(--round);
+}
+
+.tile > .icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.tile input {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.tile:not(:has(:checked)) {
+  color: var(--muted);
+  border-color: var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.setup fieldset fieldset {
+  margin-top: 1rem;
+}
+
+.picker-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+}
+
+.picker-tools label {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+
+.picker-tools input {
+  display: block;
+  width: 100%;
+}
+
+.picker-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  column-gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker-list .option {
+  display: flex;
+}
+
+.picker-list img {
+  flex: none;
+  width: 2rem;
+  aspect-ratio: 4 / 3;
+}
+
+/* Stays in view while scrolling through a long list. */
+.summary {
+  position: sticky;
+  bottom: calc(var(--tabs) + 0.5rem);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  box-shadow: 0 0.25rem 1.25rem rgb(10 42 67 / 25%);
+}
+
+.summary p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.summary .primary.big {
+  min-width: 7rem;
+}
+
+@media (min-width: 48rem) {
+  .tile {
+    min-height: 9rem;
+    font-size: 1.125rem;
+  }
+
+  .tile > .icon {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* The summary goes next to the options, where it stays in view too. */
+@media (min-width: 60rem) {
+  .setup {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+  }
+
+  .summary {
+    top: 1rem;
+    bottom: auto;
+    display: grid;
+    padding: 1.75rem;
+    box-shadow: none;
+  }
+
+  .summary p {
+    font-size: var(--large);
+  }
+
+  .summary .primary.big {
+    width: 100%;
+  }
+}

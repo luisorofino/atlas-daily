@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { LoggedOut, send } from './account'
 import type { DailyState } from './daily'
+import Icon from './Icon'
 
 /** The button to give up, which asks for confirmation first. */
 export default function StopDaily({
@@ -34,15 +35,17 @@ export default function StopDaily({
 
   return (
     <>
-      <button type="button" onClick={() => dialog.current!.showModal()}>
+      <button type="button" className="stop" onClick={() => dialog.current!.showModal()}>
+        <Icon name="close" />
         Stop
       </button>
       <dialog ref={dialog} aria-labelledby="stop-title">
         <h2 id="stop-title">Stop this daily?</h2>
-        <p>
-          You can’t play it again today, because you will see the answers. It won’t count
-          for the leaderboard, and your streak ends.
-        </p>
+        <ul>
+          <li>You will see the answers, so you can’t play it again today.</li>
+          <li>It won’t count for the leaderboard.</li>
+          <li>Your streak ends.</li>
+        </ul>
         <p role="alert" className="form-error">
           {error}
         </p>
@@ -54,7 +57,7 @@ export default function StopDaily({
           >
             Keep playing
           </button>
-          <button type="button" aria-disabled={stopping || undefined} onClick={stop}>
+          <button type="button" className="danger" aria-disabled={stopping || undefined} onClick={stop}>
             Stop for today
           </button>
         </div>

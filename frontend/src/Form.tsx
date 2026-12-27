@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import Option from './Option'
 
 const SLOW_AFTER = 3_000
 
@@ -129,14 +130,9 @@ export function PasswordField({
           isNew ? 'At least 10 characters. Three or four random words work well.' : undefined
         }
       />
-      <label className="option">
-        <input
-          type="checkbox"
-          checked={shown}
-          onChange={(event) => setShown(event.target.checked)}
-        />
+      <Option type="checkbox" checked={shown} onChange={setShown}>
         Show {label.toLowerCase()}
-      </label>
+      </Option>
     </>
   )
 }

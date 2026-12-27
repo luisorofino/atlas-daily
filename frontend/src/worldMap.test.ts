@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { neighbors } from 'topojson-client'
 import { expect, test } from 'vitest'
 import { drawMap, placeAt, type DrawnMap, type World } from './worldMap'
 
@@ -31,6 +32,22 @@ test('Taiwan and Western Sahara belong to nobody when they are off', () => {
 
   expect(pathOf(off, 'CN')).toBe(pathOf(on, 'CN'))
   expect(pathOf(off, 'MA')).toBe(pathOf(on, 'MA'))
+})
+
+test('no two neighbours have the same colour', () => {
+  const shapes = world.objects.places.geometries.filter(({ arcs }) => arcs)
+  const codes = shapes.flatMap(({ id }) => id ?? [])
+  const tints = new Map(
+    drawMap(world, new Set(codes)).shapes.map(({ code, tint }) => [code, tint]),
+  )
+
+  expect(codes.every((code) => tints.get(code))).toBe(true)
+  const clashes = neighbors(shapes).flatMap((others, i) =>
+    others
+      .filter((j) => shapes[i].id && tints.get(shapes[i].id) === tints.get(shapes[j].id))
+      .map((j) => [shapes[i].id, shapes[j].id]),
+  )
+  expect(clashes).toEqual([])
 })
 
 const dots = {

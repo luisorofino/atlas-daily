@@ -1,9 +1,9 @@
 export default function Credits() {
   return (
-    <>
+    <div className="reading">
       <h1>Credits</h1>
 
-      <section className="band">
+      <section className="panel">
         <h2>Country data</h2>
         <p>
           Contains information from{' '}
@@ -18,7 +18,7 @@ export default function Credits() {
         </p>
       </section>
 
-      <section className="band">
+      <section className="panel">
         <h2>Flags</h2>
         <p>
           From <a href="https://github.com/lipis/flag-icons">flag-icons</a> by Panayiotis
@@ -28,7 +28,7 @@ export default function Credits() {
         </p>
       </section>
 
-      <section className="band">
+      <section className="panel">
         <h2>Map</h2>
         <p>
           Made with <a href="https://www.naturalearthdata.com">Natural Earth</a>, which is
@@ -37,13 +37,14 @@ export default function Credits() {
         </p>
       </section>
 
-      <section className="band">
-        <h2>Typeface</h2>
+      <section className="panel">
+        <h2>Typefaces</h2>
         <p>
-          <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a>, under the{' '}
+          <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a> and{' '}
+          <a href="https://github.com/indestructible-type/Besley">Besley</a>, both under the{' '}
           <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.
         </p>
       </section>
-    </>
+    </div>
   )
 }

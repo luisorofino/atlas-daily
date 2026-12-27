@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
+import Pips from './Pips'
 import type { Question } from './practice'
 import type { MultipleChoice } from './questions'
+import { Review, Reviews } from './Reviews'
 import type { Verdict } from './typed'
 
 export default function Result({
@@ -25,45 +27,45 @@ export default function Result({
 
   return (
     <div className="round result">
-      <h2 ref={heading} tabIndex={-1}>
-        You got {questions.length - mistakes.length} of {questions.length}
-      </h2>
+      <div className="score panel tinted violet">
+        <h2 ref={heading} tabIndex={-1}>
+          You got {questions.length - mistakes.length} of {questions.length}
+        </h2>
+        <Pips results={answers.map(({ right }) => right)} />
+        <div className="actions">
+          <button type="button" className="primary" onClick={onPlayAgain}>
+            Play again
+          </button>
+          {mistakes.length > 0 && (
+            <button type="button" onClick={() => onPractise(mistakes)}>
+              Practise the mistakes
+            </button>
+          )}
+          <button type="button" onClick={onLeave}>
+            Change what to practise
+          </button>
+        </div>
+      </div>
 
       {mistakes.length > 0 && (
-        <section className="band">
+        <section className="section">
           <h3>To learn</h3>
-          <ul className="mistakes">
+          <Reviews>
             {mistakes.map(({ kind, place, answer, verdict }) => (
-              <li key={`${kind} ${place.code}`}>
-                <img src={`/flags/${place.flag}.svg`} alt="" />
-                <div>
-                  {kind === 'flag' && 'This flag: '}
-                  {kind === 'capital' && `Capital of ${place.name}: `}
-                  {kind === 'map' && 'On the map: '}
-                  <strong>{answer}</strong>
-                  <div className="count">
-                    {verdict.text ? `You answered ${verdict.text}` : 'You didn’t know'}
-                  </div>
-                </div>
-              </li>
+              <Review
+                key={`${kind} ${place.code}`}
+                kind={kind}
+                place={place.name}
+                flag={place.flag}
+                answer={answer}
+                right={false}
+              >
+                {verdict.text ? `You answered ${verdict.text}` : 'You didn’t know'}
+              </Review>
             ))}
-          </ul>
+          </Reviews>
         </section>
       )}
-
-      <div className="actions">
-        <button type="button" className="primary" onClick={onPlayAgain}>
-          Play again
-        </button>
-        {mistakes.length > 0 && (
-          <button type="button" onClick={() => onPractise(mistakes)}>
-            Practise the mistakes
-          </button>
-        )}
-        <button type="button" onClick={onLeave}>
-          Change what to practise
-        </button>
-      </div>
     </div>
   )
 }

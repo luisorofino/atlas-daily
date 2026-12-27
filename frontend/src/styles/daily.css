@@ -1,0 +1,628 @@
+/* The daily outside a round: the front page, one challenge, the leaderboard, results. */
+
+/* ---------- Front page ---------- */
+
+/* The sea, with the map on it and the countdown in the Pacific. */
+.today {
+  --midnight: light-dark(#ffd84d, #ffe28a);
+
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--sea);
+}
+
+.today > div {
+  position: relative;
+  padding: 2.25rem 1.25rem 1.25rem; /* Antarctica needs some room on top */
+}
+
+.today h1 {
+  margin: 0 0 0.5rem;
+  font-size: var(--title);
+}
+
+.day-night {
+  display: block;
+  width: 100%;
+  overflow: visible; /* the night goes on below the map, until the end of the panel */
+}
+
+.day-night g {
+  animation: appear 0.6s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.day-night .night {
+  fill: light-dark(#0a2a43, #020c14);
+  opacity: 0.45;
+}
+
+.day-night .midnight,
+.day-night .greenwich {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.day-night .greenwich {
+  stroke-dasharray: 3 4;
+}
+
+.day-night .midnight {
+  stroke: var(--midnight);
+  stroke-width: 3px;
+}
+
+.key-midnight {
+  border-bottom: 3px solid var(--midnight);
+}
+
+.key-greenwich {
+  border-bottom: 2px dotted;
+}
+
+/* Digits of the same width, so a clock and the columns don't jump about. */
+.countdown,
+.clock,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown {
+  margin: 0;
+}
+
+.countdown strong {
+  font-weight: 800;
+}
+
+.today .countdown strong {
+  display: block;
+  font-size: clamp(3rem, 2rem + 4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.today-note {
+  max-width: 19rem;
+  margin: 0.25rem 0 0;
+}
+
+.join {
+  margin: 1rem 0 0;
+  font-size: 1.0625rem;
+}
+
+.challenges {
+  display: grid;
+  /* As many as fit, so a new challenge finds its place by itself. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.challenge {
+  position: relative; /* for the link that covers it */
+  display: flex;
+  flex-direction: column;
+}
+
+.challenge > p {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.challenge h2 {
+  font-size: var(--title);
+  font-weight: 800;
+}
+
+.challenge h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.challenge h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+}
+
+.challenge h2 a:focus-visible {
+  outline: none;
+}
+
+.challenge h2 a:focus-visible::after {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* In the corner on a phone, to keep the card low. */
+.kinds {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  gap: 0.375rem;
+}
+
+.kinds .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.4rem;
+  color: var(--on-tint);
+  border-radius: 50%;
+  background: var(--tint);
+}
+
+.challenge-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.progress {
+  margin: 0;
+}
+
+.progress.finished {
+  font-weight: 700;
+}
+
+.progress.playing {
+  font-weight: 700;
+  color: var(--wrong);
+}
+
+/* Looks like a button, but the whole card is the link. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding: 0.6rem 1rem 0.5rem 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--on-action);
+  border-radius: 0.5rem;
+  background: var(--action);
+}
+
+.go .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.2rem;
+  transition: translate 0.15s;
+}
+
+@media (hover: hover) {
+  .challenge:hover .go .icon {
+    translate: 0.25rem 0;
+  }
+}
+
+/* ---------- One challenge ---------- */
+
+.back {
+  margin: 0.25rem 0 0;
+}
+
+.back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+}
+
+.back .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.2rem;
+}
+
+.back + h1 {
+  margin: 0 0 1rem;
+}
+
+.logged-out {
+  margin: 1rem 0 0;
+  font-weight: 700;
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--large);
+  font-weight: 600;
+}
+
+.facts {
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+.intro .countdown {
+  margin-top: 1rem;
+}
+
+.form-error {
+  color: var(--wrong);
+  font-weight: 700;
+}
+
+.form-error:empty {
+  margin: 0;
+}
+
+/* ---------- The score, also of practice ---------- */
+
+.score h2 {
+  width: fit-content; /* the focus outline follows the words */
+  font-size: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.score .countdown strong {
+  display: block;
+  font-size: var(--display);
+  line-height: 1.1;
+}
+
+.pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.score h2 + .actions {
+  margin-top: 1.25rem;
+}
+
+.pips span {
+  /* Ten in a row, however narrow the screen is. */
+  flex: 0 1 calc((100% - 9 * 0.25rem) / 10);
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  max-width: 2.25rem;
+  aspect-ratio: 1;
+  padding-top: 0.125rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
+  border: 2px solid var(--control);
+  border-radius: 0.375rem;
+}
+
+.pips .right {
+  color: var(--panel);
+  border-color: var(--right);
+  background: var(--right);
+}
+
+.pips .wrong {
+  color: var(--wrong);
+  border: 2px dashed;
+  background: var(--panel);
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews li {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--round);
+  background: var(--panel);
+}
+
+.reviews img {
+  flex: none;
+  align-self: flex-start;
+  width: 4.5rem;
+  aspect-ratio: 4 / 3;
+}
+
+.reviews .count {
+  display: block;
+  font-size: var(--small);
+}
+
+.verdict {
+  font-size: var(--small);
+  color: var(--wrong);
+}
+
+.right .verdict {
+  color: var(--right);
+}
+
+/* ---------- Leaderboard and your days ---------- */
+
+.panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.segmented {
+  display: flex;
+  padding: 0.1875rem;
+  border-radius: 0.625rem;
+  background: var(--page);
+}
+
+.segmented button {
+  min-height: 2.5rem;
+  padding-inline: 0.875rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+.segmented [aria-pressed='true'] {
+  color: var(--on-action);
+  background: var(--action);
+}
+
+.panel > .count {
+  margin: 0.75rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem 0.45rem 0;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+
+th {
+  padding-top: 0;
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 400;
+  border: 0;
+}
+
+:is(th, td):last-child {
+  padding-right: 0.5rem;
+  text-align: right;
+}
+
+:is(th, td):first-child {
+  padding-left: 0.5rem;
+}
+
+/* Only a name or a date may take several lines. */
+td:not(:first-child) {
+  white-space: nowrap;
+}
+
+td:has(.player) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The avatar and the name, which may take several lines. */
+.player {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.player .avatar {
+  width: 1.875rem;
+  height: 1.875rem;
+  margin-top: -0.15rem;
+  font-size: var(--small);
+}
+
+/* Fixed widths for the numbers. The names get the rest, however long they are. */
+.ranking {
+  table-layout: fixed;
+}
+
+.ranking th:nth-child(1) {
+  width: 3.25rem;
+}
+
+.ranking th:nth-child(3) {
+  width: 3rem;
+}
+
+.ranking th:nth-child(4) {
+  width: 4.25rem;
+}
+
+/* On the narrowest phones the name needs the room of the avatar. */
+@media (width < 23rem) {
+  .ranking .avatar {
+    display: none;
+  }
+}
+
+.medal {
+  display: inline-grid;
+  place-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-top: 0.1rem;
+  box-sizing: border-box;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+.medal-1,
+.medal-2,
+.medal-3 {
+  font-weight: 800;
+  color: var(--on-tint);
+}
+
+.medal-1 {
+  background: #f5c93b;
+}
+
+.medal-2 {
+  background: #c5d0d6;
+}
+
+.medal-3 {
+  background: #e0a374;
+}
+
+.you td {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--link) 14%, transparent);
+}
+
+.streak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.streak strong {
+  font-family: var(--headings);
+  font-size: var(--title);
+}
+
+.streak .count {
+  margin-left: auto;
+}
+
+.week {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+}
+
+.week span {
+  flex: 1;
+  padding: 0.5rem 0 0.3rem;
+  font-size: var(--small);
+  line-height: 1.3;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 0.5rem;
+}
+
+.week b {
+  display: block;
+  font-size: 1.125rem;
+}
+
+.week .finished {
+  color: var(--on-action);
+  border: 1px solid var(--action);
+  background: var(--action);
+}
+
+table + button {
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  /* The score on the left, and what comes next on the right. */
+  .score {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 2rem;
+  }
+
+  .score > * {
+    grid-column: 1;
+  }
+
+  .score > .countdown,
+  .score > button {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .score .pips {
+    margin-bottom: 0;
+  }
+
+  .score > .actions {
+    grid-column: 1 / -1;
+    margin-top: 1.5rem;
+  }
+
+  .today {
+    min-height: 23rem;
+  }
+
+  /* The same height with and without buttons, for panels that are side by side. */
+  .panel-top {
+    min-height: 3rem;
+  }
+
+  .today h1 {
+    font-size: var(--display);
+  }
+
+  .kinds {
+    position: static;
+    margin-bottom: 1rem;
+  }
+
+  .kinds .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0.5rem;
+  }
+
+  .today > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44%;
+    min-height: 23rem;
+    padding: 2rem;
+  }
+
+  .day-night {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 66%;
+    translate: 0 -50%;
+  }
+}

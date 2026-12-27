@@ -1,5 +1,6 @@
 import { groupPlaces } from './groupPlaces'
 import PlacesLoader from './PlacesLoader'
+import { TINTS, type Tint } from './tints'
 import type { Place } from './usePlaces'
 
 export default function Countries() {
@@ -8,33 +9,61 @@ export default function Countries() {
 
 function CountryList({ places }: { places: Place[] }) {
   const countries = places.filter((place) => place.category === 'sovereign')
+  const groups = groupPlaces(places).map((group, i) => ({
+    ...group,
+    id: group.title.toLowerCase().replaceAll(' ', '-'),
+    tint: TINTS[i % TINTS.length],
+  }))
 
   return (
     <>
       <h1>{countries.length} countries</h1>
-      {groupPlaces(places).map((group) => (
-        <PlaceList key={group.title} title={group.title} places={group.places} />
+      <nav aria-label="Regions" className="jump">
+        {groups.map(({ id, title, tint }) => (
+          <a key={id} href={`#${id}`} className={`tinted ${tint}`}>
+            {title}
+          </a>
+        ))}
+      </nav>
+      {groups.map((group) => (
+        <PlaceList key={group.id} {...group} />
       ))}
     </>
   )
 }
 
-function PlaceList({ title, places }: { title: string; places: Place[] }) {
+function PlaceList({
+  id,
+  title,
+  places,
+  tint,
+}: {
+  id: string
+  title: string
+  places: Place[]
+  tint: Tint
+}) {
   return (
-    <section className="band">
+    <section id={id} className={`region ${tint}`}>
       <h2>
         {title} <span className="count">{places.length}</span>
       </h2>
       <ul className="places">
         {places.map((place) => (
-          <li key={place.code}>
-            {/* The name is right below, so screen readers can skip the image. */}
-            <img src={`/flags/${place.flag}.svg`} alt="" loading="lazy" />
-            {place.name}
-            <span className="capitals">{place.capitals.join(', ')}</span>
-          </li>
+          <PlaceCard key={place.code} place={place} />
         ))}
       </ul>
     </section>
+  )
+}
+
+function PlaceCard({ place }: { place: Place }) {
+  return (
+    <li>
+      {/* The name is right below, so screen readers can skip the image. */}
+      <img src={`/flags/${place.flag}.svg`} alt="" loading="lazy" />
+      {place.name}
+      <span className="capitals">{place.capitals.join(', ')}</span>
+    </li>
   )
 }

@@ -1,0 +1,406 @@
+/* A round, of practice or of the daily. */
+
+/* The question is the title here, so the name of the page is only for screen readers. */
+main:has(.round:not(.result)) > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.round-top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 0;
+}
+
+.round-top p {
+  margin: 0;
+}
+
+.round-top h2 {
+  grid-column: 1 / 3;
+  width: fit-content;
+  font-family: var(--letters);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.round-top h2 + p {
+  text-align: right;
+  font-weight: 700;
+}
+
+.stop {
+  padding-inline: 0.75rem 1rem;
+}
+
+.stop .icon {
+  margin-right: 0.25rem;
+}
+
+.round-top .clock {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.15rem 0 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.clock .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.2rem;
+}
+
+/* Without a Stop button or a clock, the bar takes their room. */
+progress:first-child {
+  grid-column: 1 / 3;
+}
+
+progress:has(+ h2) {
+  grid-column: 2 / 4;
+}
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--link) 22%, var(--page));
+}
+
+/* Each browser has its own name for the filled part, and they can't share a rule. */
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress::-webkit-progress-value {
+  border-radius: 1rem;
+  background: var(--action);
+  transition: inline-size 0.3s;
+}
+
+progress::-moz-progress-bar {
+  border-radius: 1rem;
+  background: var(--action);
+}
+
+/* ---------- The question ---------- */
+
+.ask {
+  padding: 1rem;
+  text-align: center;
+  border-radius: var(--round);
+  background: var(--sea);
+}
+
+/* The flag is enough. The other kinds get their sign. */
+.ask > .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.ask-flag > .icon {
+  display: none;
+}
+
+#prompt {
+  margin: 0;
+  font-family: var(--headings);
+  font-size: var(--title);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* The box has its size before the image arrives, so nothing moves. It takes the height
+   that the rest leaves free, so that the answers fit on the screen of a phone. */
+.quiz-flag {
+  display: block;
+  width: clamp(10rem, (100svh - 28.5rem) * 4 / 3, 100%);
+  aspect-ratio: 4 / 3;
+  margin: 1rem auto 0;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgb(10 42 67 / 35%));
+}
+
+.ask-map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  text-align: left;
+}
+
+.ask-map > .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.ask-map #prompt {
+  font-size: var(--large);
+}
+
+.answers {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answers button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.25rem;
+  font-size: 1.0625rem;
+  text-align: left;
+  border-width: 2px;
+  border-color: var(--line);
+}
+
+.answers button[aria-disabled] {
+  cursor: default;
+}
+
+/* Always takes its width, so a mark appearing never rewraps the answer. */
+.mark {
+  flex: none;
+  width: 1.25rem;
+  font-weight: 800;
+}
+
+/* No bolder here: wider letters could wrap a long name and move the page. */
+.answers .right {
+  color: var(--panel);
+  border-color: var(--right);
+  background: var(--right);
+}
+
+.answers .wrong {
+  color: var(--wrong);
+  border-color: var(--wrong);
+  border-style: dashed;
+}
+
+.typed {
+  margin-top: 1rem;
+}
+
+.typed input {
+  width: 100%;
+  min-height: 3.5rem;
+  font-size: var(--large);
+  border-width: 2px;
+}
+
+.typed input.right {
+  border-color: var(--right);
+}
+
+.typed input.wrong {
+  border-color: var(--wrong);
+  border-style: dashed;
+}
+
+.typed .actions {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Right or wrong, and Next ---------- */
+
+/* On a phone the round is as tall as the screen, and this is at the very bottom: Next is
+   always there, close to the thumb. It has its room before the text arrives. */
+@media (width < 48rem) {
+  .round:not(.result),
+  .reply {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .round:not(.result) {
+    min-height: 100svh;
+  }
+
+  .reply {
+    flex: 1;
+  }
+}
+
+.feedback {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5rem;
+  margin: auto -1rem 0;
+  padding: 0.875rem 1rem;
+}
+
+.feedback.shown {
+  border-top: 3px solid var(--control);
+  background: var(--panel);
+}
+
+.feedback.right {
+  border-color: var(--right);
+  background: color-mix(in srgb, var(--right) 18%, var(--panel));
+}
+
+.feedback.wrong {
+  border-color: var(--wrong);
+  background: color-mix(in srgb, var(--wrong) 14%, var(--panel));
+}
+
+.feedback div {
+  font-weight: 700;
+}
+
+/* ---------- Asking whether to stop ---------- */
+
+dialog {
+  box-sizing: border-box;
+  width: min(28rem, 100vw - 2rem);
+  padding: 1.75rem;
+  color: var(--text);
+  border: 0;
+  border-radius: var(--round);
+  background: var(--panel);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
+}
+
+dialog::backdrop {
+  background: rgb(5 24 38 / 65%);
+}
+
+.round-top dialog h2 {
+  font-family: var(--headings);
+  font-size: var(--title);
+  line-height: 1.2;
+}
+
+dialog ul {
+  margin: 1rem 0 1.5rem;
+  padding-left: 1.25rem;
+}
+
+dialog li {
+  margin-top: 0.375rem;
+}
+
+.round-top dialog .form-error:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Tablets and computers ---------- */
+
+@media (min-width: 48rem) {
+  .round-top {
+    grid-template-columns: auto auto 1fr auto auto;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+  }
+
+  /* All in one line, with the bar in the middle. */
+  .round-top h2 {
+    grid-area: 1 / 2;
+  }
+
+  .round-top progress {
+    grid-area: 1 / 3;
+  }
+
+  .round-top h2 + p {
+    grid-area: 1 / 4;
+  }
+
+  .round-top .clock {
+    grid-area: 1 / 5;
+    min-width: 4.5rem;
+  }
+
+  /* The question on the left, the answers always in the same place on the right. */
+  .playing {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 0 1.5rem;
+  }
+
+  .playing .round-top {
+    grid-column: 1 / -1;
+  }
+
+  .playing .ask {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    min-height: 26rem;
+    padding: 2rem;
+  }
+
+  .playing .ask-capital #prompt {
+    font-size: var(--display);
+  }
+
+  .playing .ask-capital > .icon {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .playing .quiz-flag {
+    width: min(100%, 60svh);
+    margin-top: 0;
+  }
+
+  .answers,
+  .typed {
+    margin-top: 0;
+  }
+
+  .answers {
+    gap: 0.75rem;
+  }
+
+  .answers button {
+    min-height: 4.25rem;
+    padding-inline: 1.5rem;
+    font-size: var(--large);
+  }
+
+  .feedback {
+    position: static;
+    min-height: 6rem;
+    margin: 1rem 0 0;
+    padding: 1rem 1.25rem;
+    border-radius: var(--round);
+  }
+
+  .feedback.shown {
+    border: 2px solid var(--control);
+  }
+
+  .feedback.right {
+    border-color: var(--right);
+  }
+
+  .feedback.wrong {
+    border-color: var(--wrong);
+  }
+}

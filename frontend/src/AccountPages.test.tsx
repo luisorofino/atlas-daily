@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
@@ -54,7 +54,7 @@ test('logging in, after a wrong password, and out again', async () => {
     username: 'ana',
     password: 'plum tractor violin',
   })
-  expect(screen.getByRole('link', { name: 'Account' })).toBeDefined()
+  expect(screen.getByRole('link', { name: 'Profile' })).toBeDefined()
 
   answers['POST /api/auth/logout'] = () => new Response(null, { status: 204 })
   click('Log out')
@@ -106,6 +106,27 @@ test('changing the name and the password', async () => {
   // The passwords don't stay in the page.
   const box = screen.getByLabelText<HTMLInputElement>('Current password')
   expect(box.value).toBe('')
+})
+
+test('the profile shows the streak of every daily', async () => {
+  answers['GET /api/me'] = () => Response.json(ana)
+  answers['GET /api/daily'] = () =>
+    Response.json([
+      { slug: 'classic', name: 'Classic' },
+      { slug: 'map', name: 'On the map' },
+    ])
+  const history = (streak: number, best_streak: number) => () =>
+    Response.json({ streak, best_streak, days: [] })
+  answers['GET /api/daily/classic/history'] = history(3, 12)
+  answers['GET /api/daily/map/history'] = history(0, 5)
+  open('/account')
+
+  const map = await screen.findByRole('heading', { name: 'On the map' })
+  await screen.findByText('12')
+  const numbers = within(map.closest('section')!)
+    .getAllByRole('definition')
+    .map((number) => number.textContent)
+  expect(numbers).toEqual(['0', '5'])
 })
 
 test('answers that are not from our code get a clear message', async () => {

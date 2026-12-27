@@ -267,6 +267,21 @@ test('the list shows every challenge and leads to it', async () => {
   await screen.findByRole('button', { name: 'Start' })
 })
 
+test('older days are one click away', async () => {
+  const days = [1, 2, 3, 4, 5, 6, 7].map((ago) => ({
+    day: addDays('2027-01-03', -ago),
+    score: 1,
+    length: 2,
+    seconds: 60,
+  }))
+  answers[`GET ${DAILY}/history`] = () => Response.json({ streak: 7, best_streak: 7, days })
+  open()
+  await screen.findByText('Saturday 2 January')
+  expect(screen.queryByText('Sunday 27 December')).toBeNull()
+  await click('Show older days')
+  expect(screen.getByText('Sunday 27 December')).toBeDefined()
+})
+
 test('stopping asks first, and then there is no way back', async () => {
   answers[`GET ${DAILY}`] = () => Response.json(second)
   const stopped = { ...finished, status: 'stopped' }

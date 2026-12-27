@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { LoggedOut, send } from './account'
 import { formatTime, type Answered, type DailyQuestion, type DailyState } from './daily'
+import Icon from './Icon'
 import MapQuestion from './MapQuestion'
 import PlacesLoader from './PlacesLoader'
 import { Ask, Choices } from './Question'
+import { Feedback, RoundTop } from './RoundParts'
 import StopDaily from './StopDaily'
 import type { Place } from './usePlaces'
 
@@ -74,21 +76,26 @@ export default function DailyRound({
   return (
     // Side by side on a wide screen, except for the map, which needs all the width.
     <div className={onMap ? 'round' : 'round playing'}>
-      <div className="round-top">
-        <h2 ref={heading} tabIndex={-1} aria-describedby="prompt">
-          Question {question.number} of {daily.length}
-        </h2>
-        <p>Score {answered?.daily.score ?? daily.score}</p>
-        <Clock startedAt={startedAt} stopped={over ? answered.daily.seconds : undefined} />
-        {!over && (
-          <StopDaily
-            day={daily.day}
-            path={path}
-            onStopped={onChange}
-            onLoggedOut={onLoggedOut}
-          />
-        )}
-      </div>
+      <RoundTop
+        heading={heading}
+        number={question.number}
+        length={daily.length}
+        score={answered?.daily.score ?? daily.score}
+        answered={answered !== undefined}
+        clock={
+          <Clock startedAt={startedAt} stopped={over ? answered.daily.seconds : undefined} />
+        }
+        stop={
+          !over && (
+            <StopDaily
+              day={daily.day}
+              path={path}
+              onStopped={onChange}
+              onLoggedOut={onLoggedOut}
+            />
+          )
+        }
+      />
 
       <Ask {...question} />
 
@@ -113,25 +120,13 @@ export default function DailyRound({
             onChoose={choose}
           />
         )}
-        <div className="feedback">
-          {/* Always on the page, so screen readers notice when text arrives. */}
-          <div role="status">
-            {error}
-            {answered && feedback(question, answered, picked)}
-          </div>
-          {(answered || error) && (
-            <p>
-              <button
-                ref={next}
-                type="button"
-                className="primary"
-                onClick={() => (answered ? show(answered.daily) : tryAgain())}
-              >
-                {error ? 'Continue' : over ? 'See result' : 'Next'}
-              </button>
-            </p>
-          )}
-        </div>
+        <Feedback
+          right={answered?.right}
+          text={answered ? feedback(question, answered, picked) : error}
+          button={error ? 'Continue' : over ? 'See result' : 'Next'}
+          next={next}
+          onNext={() => (answered ? show(answered.daily) : tryAgain())}
+        />
       </div>
     </div>
   )
@@ -147,6 +142,7 @@ function Clock({ startedAt, stopped }: { startedAt: number; stopped?: number }) 
   // role="timer" isn't read out loud every second.
   return (
     <p role="timer" className="clock">
+      <Icon name="clock" />
       {formatTime(seconds)}
     </p>
   )

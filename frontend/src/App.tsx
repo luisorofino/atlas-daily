@@ -1,10 +1,11 @@
-import { Link, NavLink, Route, Routes } from 'react-router'
+import { Link, Navigate, Route, Routes } from 'react-router'
 import { useAccount } from './account'
 import { AccountPage, Recover, SignUp } from './AccountPages'
 import Countries from './Countries'
 import Credits from './Credits'
 import DailyChallenge from './DailyChallenge'
 import DailyHome from './DailyHome'
+import Header from './Header'
 import MapPage from './MapPage'
 import Practice from './Practice'
 
@@ -13,22 +14,11 @@ export default function App() {
 
   return (
     <>
-      <header>
-        <Link to="/" className="brand">
-          Atlas Daily
-        </Link>
-        {/* NavLink marks the link of the current page with aria-current. */}
-        <nav>
-          <NavLink to="/daily">Daily</NavLink>
-          <NavLink to="/">Countries</NavLink>
-          <NavLink to="/practice">Practice</NavLink>
-          <NavLink to="/map">Map</NavLink>
-          <NavLink to="/account">{account === null ? 'Log in' : 'Account'}</NavLink>
-        </nav>
-      </header>
+      <Header account={account} />
       <main>
         <Routes>
-          <Route path="/" element={<Countries />} />
+          {/* The daily is the front page. */}
+          <Route path="/" element={<Navigate to="/daily" replace />} />
           <Route path="/daily" element={<DailyHome account={account} />} />
           <Route
             path="/daily/:slug"
@@ -36,6 +26,7 @@ export default function App() {
           />
           <Route path="/practice" element={<Practice />} />
           <Route path="/map" element={<MapPage />} />
+          <Route path="/countries" element={<Countries />} />
           <Route
             path="/account"
             element={<AccountPage account={account} setAccount={setAccount} />}
@@ -46,7 +37,15 @@ export default function App() {
           />
           <Route path="/recover" element={<Recover setAccount={setAccount} />} />
           <Route path="/credits" element={<Credits />} />
-          <Route path="*" element={<p className="notice">This page doesn’t exist.</p>} />
+          <Route
+            path="*"
+            element={
+              <div className="notice">
+                <p>This page doesn’t exist.</p>
+                <Link to="/daily">Go to the daily</Link>
+              </div>
+            }
+          />
         </Routes>
       </main>
       <footer>

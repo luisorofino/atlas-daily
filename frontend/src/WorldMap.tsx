@@ -1,7 +1,6 @@
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import { memo, useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import './map.css'
 import { HEIGHT, placeAt, WIDTH, type DrawnMap } from './worldMap'
 
 // Enough to tell apart the two halves of the island of Saint Martin on a phone.
@@ -103,7 +102,8 @@ export default function WorldMap({
   }
 
   return (
-    <div className="map">
+    // Once a place is marked, the others fade, so that it is found at a glance.
+    <div className={Object.keys(marks).length > 0 ? 'map marked' : 'map'}>
       <svg
         ref={svg}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -149,10 +149,10 @@ const Drawing = memo(function Drawing({
 }) {
   return (
     <>
-      {drawn.shapes.map(({ code, path }) => (
+      {drawn.shapes.map(({ code, path, tint }) => (
         <path
           key={code ?? 'other'}
-          className={`land ${code ? (marks[code] ?? 'place') : ''}`}
+          className={`land ${tint ?? ''} ${code ? (marks[code] ?? 'place') : ''}`}
           data-code={code}
           d={path}
         />
