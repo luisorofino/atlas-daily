@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# JavaScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Editors and local settings
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
