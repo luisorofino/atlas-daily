@@ -56,6 +56,7 @@ const es: Texts = {
       ask: (place) => `¿Cuál es la capital ${of(place)}?`,
       about: (place) => `Capital ${of(place)}: `,
     },
+    shape: { ask: () => '¿De dónde es esta silueta?', about: () => 'Esta silueta: ' },
     map: {
       ask: (place) =>
         `¿Dónde ${isPlural(place) ? 'están' : 'está'} ${the(place)}? Haz clic en el mapa.`,
@@ -68,6 +69,7 @@ const es: Texts = {
     question: (n, length) => `Pregunta ${n} de ${length}`,
     score: (score) => `Aciertos: ${score}`,
     flagToIdentify: 'Bandera que hay que identificar',
+    shapeToIdentify: 'Silueta para identificar',
     rightAnswer: ', respuesta correcta',
     wrongAnswer: ', tu respuesta, incorrecta',
     answer: 'Responder',
@@ -105,6 +107,7 @@ const es: Texts = {
     flags: 'Banderas',
     capitals: 'Capitales',
     map: 'Lugares en el mapa',
+    shapes: 'Siluetas',
     how: 'Cómo responder',
     options: 'Elegir entre cuatro opciones',
     typed: 'Escribir la respuesta (más difícil)',

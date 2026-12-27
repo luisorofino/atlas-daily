@@ -49,7 +49,7 @@ test('choosing a language changes the page and what is asked to the backend', as
   screen.getByRole('link', { name: 'Práctica' })
   expect(screen.queryByText('Germany')).toBeNull()
   expect(document.documentElement.lang).toBe('es')
-  expect(asked).toContain('/api/places?v=4&lang=es')
+  expect(asked).toContain('/api/places?v=5&lang=es')
 
   // It is still there on the next visit.
   cleanup()

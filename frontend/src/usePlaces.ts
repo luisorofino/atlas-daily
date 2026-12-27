@@ -11,6 +11,8 @@ export type Place = {
   ask_capital: boolean
   flag: string
   ask_flag: boolean
+  // The name of the file with its outline. Some tiny places have none.
+  shape: string | null
   // Roughly how many people live there, and when they were counted.
   population: number | null
   population_year: number | null
@@ -32,7 +34,7 @@ const GIVE_UP_AFTER = 120_000
 
 // Browsers keep the answer for an hour. Raise the number whenever the fields change,
 // so a new version of the page never gets a saved answer in the old form.
-const PLACES_URL = '/api/places?v=4'
+const PLACES_URL = '/api/places?v=5'
 
 /** Loads the places, trying again while the backend wakes up. */
 export function usePlaces() {

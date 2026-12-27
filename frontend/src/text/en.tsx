@@ -50,6 +50,7 @@ const en = {
       ask: (place) => `What is the capital of ${place}?`,
       about: (place) => `Capital of ${place}: `,
     },
+    shape: { ask: () => 'Which place has this shape?', about: () => 'This shape: ' },
     map: {
       ask: (place) => `Where is ${place}? Click it on the map.`,
       about: () => 'On the map: ',
@@ -62,6 +63,7 @@ const en = {
     question: (n: number, length: number) => `Question ${n} of ${length}`,
     score: (score: number) => `Score ${score}`,
     flagToIdentify: 'Flag to identify',
+    shapeToIdentify: 'Outline to identify',
     rightAnswer: ', right answer',
     wrongAnswer: ', your wrong answer',
     answer: 'Answer',
@@ -102,6 +104,7 @@ const en = {
     flags: 'Flags',
     capitals: 'Capitals',
     map: 'Places on the map',
+    shapes: 'Shapes',
     how: 'How to answer',
     options: 'Choose from four options',
     typed: 'Type the answer (harder)',

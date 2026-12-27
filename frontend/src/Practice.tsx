@@ -92,7 +92,7 @@ function Setup({
 
   // An option that is on or off.
   const toggle = (
-    name: 'flags' | 'capitals' | 'map' | 'countries' | 'dependencies' | 'unrecognised',
+    name: 'flags' | 'capitals' | 'map' | 'shapes' | 'countries' | 'dependencies' | 'unrecognised',
     text: ReactNode,
     look: string,
   ) => (
@@ -131,6 +131,7 @@ function Setup({
           {toggle('flags', <><Icon name="flag" />{t.flags}</>, 'tile tinted yellow')}
           {toggle('capitals', <><Icon name="capital" />{t.capitals}</>, 'tile tinted pink')}
           {toggle('map', <><Icon name="pin" />{t.map}</>, 'tile tinted green')}
+          {toggle('shapes', <><Icon name="shape" />{t.shapes}</>, 'tile tinted orange')}
         </fieldset>
 
         <fieldset>
@@ -241,7 +242,7 @@ function Summary({
 
   const t = texts().setup
   let text = t.summary(asked, questions.length)
-  if (!choice.flags && !choice.capitals && !choice.map) {
+  if (!choice.flags && !choice.capitals && !choice.map && !choice.shapes) {
     text = t.tickSomething
   } else if (!choice.countries && !choice.dependencies && !choice.unrecognised) {
     text = t.tickCategory

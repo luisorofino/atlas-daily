@@ -348,6 +348,12 @@ table {
   aspect-ratio: 4 / 3;
 }
 
+.reviews .outline {
+  flex: none;
+  align-self: flex-start;
+  width: 4.5rem;
+}
+
 .reviews .count {
   display: block;
   font-size: var(--small);

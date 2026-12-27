@@ -18,6 +18,7 @@ export function place(
     ask_capital: true,
     flag: name.toLowerCase(),
     ask_flag: true,
+    shape: name.toLowerCase(),
     population: 1_000_000,
     population_year: 2024,
     area: 1000,

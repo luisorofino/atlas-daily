@@ -67,7 +67,7 @@ export function judge({ kind, place }: Question, text: string, places: Place[]):
     matches(other.name) || other.name_shortcuts.some(matches)
   if (isNamed(place)) return { text, right: true, accepted: place.name }
 
-  const twin = places.find((other) => looksTheSame(other, place) && isNamed(other))
+  const twin = kind === 'flag' && places.find((other) => looksTheSame(other, place) && isNamed(other))
   return twin
     ? { text, right: true, accepted: place.name, twin: twin.name }
     : { text, right: false }

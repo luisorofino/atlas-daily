@@ -59,6 +59,7 @@ export default function Result({
                 kind={kind}
                 place={place.name}
                 flag={place.flag}
+                shape={place.shape}
                 answer={answer}
                 right={false}
               >

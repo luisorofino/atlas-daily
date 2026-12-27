@@ -84,7 +84,7 @@ export default function Round({
         }
       />
 
-      <Ask kind={kind} place={place.name} flag={place.flag} />
+      <Ask kind={kind} place={place.name} flag={place.flag} shape={place.shape} />
 
       <div className="reply">
         {kind === 'map' && (

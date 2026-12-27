@@ -60,6 +60,8 @@ const icons = {
       <circle className="solid" cx="12" cy="10" r="1.8" />
     </>
   ),
+  // The outline of a country.
+  shape: <path d="m4 8 4-4 4 2 5-2 3 5-2 3 1 5-5 3-3-2-4 2-3-5 2-3z" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof icons

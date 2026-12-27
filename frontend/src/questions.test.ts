@@ -144,3 +144,12 @@ test('a round is shuffled, cut to length and repeats nothing', () => {
   expect(names('all', 1)).toHaveLength(5)
   expect(names('all', 1)).not.toEqual(names('all', 2))
 })
+
+test('a shape has four names to choose from, also of places with the same flag', () => {
+  const [france, reunion] = ['France', 'Réunion'].map((name) =>
+    place(name, 'sovereign', 'Europe', ['Paris'], { flag: 'same' }),
+  )
+  const question = withOptions({ kind: 'shape', place: france }, [france, reunion], seeded(1))
+  expect(question.answer).toBe('France')
+  expect(question.options.toSorted()).toEqual(['France', 'Réunion'])
+})

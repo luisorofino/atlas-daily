@@ -63,3 +63,9 @@ test('either of two flags that look the same counts, and says which it was', () 
   expect(flag(chad, 'France').right).toBe(false)
   expect(capital(chad, 'Bucharest').right).toBe(false)
 })
+
+test('two places with the same flag still have different shapes', () => {
+  const shape = (text: string) => judge({ kind: 'shape', place: chad }, text, places)
+  expect(shape('romania').right).toBe(false)
+  expect(shape('chad')).toMatchObject({ right: true, accepted: 'Chad' })
+})

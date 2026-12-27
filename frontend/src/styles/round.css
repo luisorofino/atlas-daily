@@ -102,13 +102,14 @@ progress::-moz-progress-bar {
   background: var(--sea);
 }
 
-/* The flag is enough. The other kinds get their sign. */
+/* The flag or the outline is enough. The other kinds get their sign. */
 .ask > .icon {
   width: 2.5rem;
   height: 2.5rem;
 }
 
-.ask-flag > .icon {
+.ask-flag > .icon,
+.ask-shape > .icon {
   display: none;
 }
 
@@ -130,6 +131,19 @@ progress::-moz-progress-bar {
   margin: 1rem auto 0;
   object-fit: contain;
   filter: drop-shadow(0 2px 6px rgb(10 42 67 / 35%));
+}
+
+/* Painted through the file, which works as a stencil. */
+.outline {
+  aspect-ratio: 1;
+  background: currentcolor;
+  mask: center / contain no-repeat;
+}
+
+.ask .outline {
+  width: clamp(10rem, 100svh - 33rem, 100%);
+  max-width: 22rem;
+  margin: 1rem auto 0;
 }
 
 .ask-map {
@@ -366,6 +380,11 @@ dialog li {
 
   .round.playing .quiz-flag {
     width: min(100%, 60svh);
+    margin-top: 0;
+  }
+
+  .round.playing .ask .outline {
+    width: min(100%, 50svh);
     margin-top: 0;
   }
 

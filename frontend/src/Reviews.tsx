@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { aboutKind } from './kinds'
+import Outline from './Outline'
 
 /** Questions with their answers. The results of practice and of the daily use it. */
 export function Reviews({ children }: { children: ReactNode }) {
@@ -10,6 +11,7 @@ export function Review({
   kind,
   place,
   flag,
+  shape,
   answer,
   right,
   children,
@@ -17,6 +19,7 @@ export function Review({
   kind: string
   place: string
   flag: string
+  shape?: string | null
   answer: string
   right: boolean
   // What the player answered.
@@ -24,7 +27,11 @@ export function Review({
 }) {
   return (
     <li className={right ? 'right' : 'wrong'}>
-      <img src={`/flags/${flag}.svg`} alt="" />
+      {kind === 'shape' && shape ? (
+        <Outline shape={shape} text="" />
+      ) : (
+        <img src={`/flags/${flag}.svg`} alt="" />
+      )}
       <div>
         <span className="count">{aboutKind(kind, place)}</span>
         <strong>{answer}</strong>

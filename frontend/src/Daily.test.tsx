@@ -97,7 +97,7 @@ beforeEach(() => {
         fresh,
         { ...fresh, slug: 'map', name: 'On the map', status: 'playing' },
       ]),
-    'GET /api/places?v=4': () =>
+    'GET /api/places?v=5': () =>
       Response.json([place('Spain', 'sovereign', 'Europe', [], { code: 'ES' })]),
     'GET /map/world.json': () => Response.json(world),
     'GET /api/me': () => Response.json({ username: 'ana', display_name: 'The Ana' }),

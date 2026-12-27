@@ -5,6 +5,7 @@ export type Choice = {
   flags: boolean
   capitals: boolean
   map: boolean
+  shapes: boolean
   // Which categories of places to include.
   countries: boolean
   dependencies: boolean
@@ -21,12 +22,13 @@ export type Choice = {
 }
 
 // "map" asks to find the place on the map.
-export type Question = { kind: 'flag' | 'capital' | 'map'; place: Place }
+export type Question = { kind: 'flag' | 'capital' | 'map' | 'shape'; place: Place }
 
 export const defaultChoice: Choice = {
   flags: true,
   capitals: true,
   map: false,
+  shapes: false,
   countries: true,
   dependencies: false,
   unrecognised: false,
@@ -56,12 +58,13 @@ export function chosenPlaces(places: Place[], choice: Choice): Place[] {
   )
 }
 
-/** Everything that can be asked. Some places have no flag or no capital to ask about. */
+/** Everything that can be asked. Some places have no flag, capital or outline to ask. */
 export function possibleQuestions(places: Place[], choice: Choice): Question[] {
   return chosenPlaces(places, choice).flatMap((place) => {
     const questions: Question[] = []
     if (choice.flags && place.ask_flag) questions.push({ kind: 'flag', place })
     if (choice.capitals && place.ask_capital) questions.push({ kind: 'capital', place })
+    if (choice.shapes && place.shape) questions.push({ kind: 'shape', place })
     if (choice.map) questions.push({ kind: 'map', place })
     return questions
   })
@@ -84,6 +87,7 @@ export function loadChoice(): Choice {
       flags: flag(saved.flags, defaultChoice.flags),
       capitals: flag(saved.capitals, defaultChoice.capitals),
       map: flag(saved.map, defaultChoice.map),
+      shapes: flag(saved.shapes, defaultChoice.shapes),
       countries: flag(saved.countries, defaultChoice.countries),
       dependencies: flag(saved.dependencies, defaultChoice.dependencies),
       unrecognised: flag(saved.unrecognised, defaultChoice.unrecognised),

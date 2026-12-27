@@ -9,6 +9,7 @@ const KINDS: Record<string, Kind> = {
   flag: { icon: 'flag' },
   capital: { icon: 'capital' },
   map: { icon: 'pin' },
+  shape: { icon: 'shape' },
 }
 
 /** Also works for a kind that the backend has and this page doesn't know yet. */

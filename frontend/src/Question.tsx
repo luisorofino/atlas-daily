@@ -1,17 +1,20 @@
 import Icon from './Icon'
 import { askKind, kindOf } from './kinds'
 import { texts } from './languages'
+import Outline from './Outline'
 
 /** The question itself. Practice and the daily both use it. */
 export function Ask({
   kind,
   place,
   flag,
+  shape,
 }: {
   kind: string
   // The name of the place, for the kinds of question that mention it.
   place: string | null
   flag: string | null
+  shape?: string | null
 }) {
   return (
     <div className={`ask ask-${kind}`}>
@@ -25,6 +28,9 @@ export function Ask({
           src={`/flags/${flag}.svg`}
           alt={texts().round.flagToIdentify}
         />
+      )}
+      {kind === 'shape' && shape && (
+        <Outline shape={shape} text={texts().round.shapeToIdentify} />
       )}
     </div>
   )

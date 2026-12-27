@@ -48,6 +48,7 @@ export function withOptions(
 
   const allowed = pool.filter((other) => {
     if (other.code === place.code) return false
+    if (kind === 'shape') return true
     if (kind === 'flag') {
       return other.flag !== place.flag && !together(similar.alike_flags, place, other)
     }
@@ -61,7 +62,7 @@ export function withOptions(
   // Texts that would read as right, or that are on the list already. Comparing keys
   // makes "George Town" the same as "Georgetown".
   const taken = new Set(
-    (kind === 'flag' ? [answer] : place.capitals).map(answerKey),
+    (kind === 'capital' ? place.capitals : [answer]).map(answerKey),
   )
   const wrong: string[] = []
   for (const other of closestFirst) {
