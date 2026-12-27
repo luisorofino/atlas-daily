@@ -13,11 +13,14 @@ export default function WorldMap({
   drawn,
   marks,
   onPick,
+  show,
 }: {
   drawn: DrawnMap
   // Extra class names by place code, such as { ES: 'chosen' }.
   marks: Record<string, string>
   onPick: (code: string) => void
+  // When set, the map moves to this place.
+  show?: string
 }) {
   const svg = useRef<SVGSVGElement>(null)
   const layer = useRef<SVGGElement>(null)
@@ -37,6 +40,17 @@ export default function WorldMap({
     const selection = select(svg.current!).call(behavior).on('dblclick.zoom', null)
     return () => void selection.on('.zoom', null)
   }, [])
+
+  useEffect(() => {
+    const place = show && layer.current!.querySelector<SVGGElement>(`[data-code="${show}"]`)
+    if (!place) return
+    const { x, y, width, height } = place.getBBox()
+    // Close enough to see the place, far enough to see where in the world it is.
+    const fits = Math.min(WIDTH / width, HEIGHT / height) / 3
+    select(svg.current!)
+      .call(zoomer.current!.scaleTo, Math.max(1, Math.min(fits, 5)))
+      .call(zoomer.current!.translateTo, x + width / 2, y + height / 2)
+  }, [show])
 
   const zoomBy = (factor: number) =>
     select(svg.current!).call(zoomer.current!.scaleBy, factor)
@@ -135,7 +149,7 @@ const Drawing = memo(function Drawing({
       {/* A dot is a line of no length with round ends, because a line can keep its
           width while the map zooms. A circle would grow. */}
       {drawn.markers.map(({ code, x, y }) => (
-        <g key={code} className={`dot ${marks[code] ?? ''}`}>
+        <g key={code} data-code={code} className={`dot ${marks[code] ?? ''}`}>
           <path className="dot-edge" d={`M${x} ${y}h0`} />
           <path className="dot-fill" d={`M${x} ${y}h0`} />
         </g>

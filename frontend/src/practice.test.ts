@@ -55,6 +55,9 @@ test('only asks what a place allows and what was ticked', () => {
   expect(asked(choose({ capitals: false }))).toEqual(['flag Spain', 'flag Kuwait'])
   expect(asked(choose({ flags: false }))).toEqual(['capital Spain'])
   expect(asked(choose({ flags: false, capitals: false }))).toEqual([])
+  // Everything can be found on the map, even without a flag or capital to ask about.
+  const map = choose({ flags: false, capitals: false, map: true, dependencies: true })
+  expect(asked(map)).toEqual(['map Spain', 'map Kuwait', 'map Réunion'])
 })
 
 test('a saved choice comes back', () => {

@@ -4,6 +4,7 @@ import type { Place } from './usePlaces'
 export type Choice = {
   flags: boolean
   capitals: boolean
+  map: boolean
   dependencies: boolean
   unrecognised: boolean
   mode: 'region' | 'hand'
@@ -17,11 +18,13 @@ export type Choice = {
   howMany: 10 | 20 | 'all'
 }
 
-export type Question = { kind: 'flag' | 'capital'; place: Place }
+// "map" asks to find the place on the map.
+export type Question = { kind: 'flag' | 'capital' | 'map'; place: Place }
 
 export const defaultChoice: Choice = {
   flags: true,
   capitals: true,
+  map: false,
   dependencies: false,
   unrecognised: false,
   mode: 'region',
@@ -56,6 +59,7 @@ export function possibleQuestions(places: Place[], choice: Choice): Question[] {
     const questions: Question[] = []
     if (choice.flags && place.ask_flag) questions.push({ kind: 'flag', place })
     if (choice.capitals && place.ask_capital) questions.push({ kind: 'capital', place })
+    if (choice.map) questions.push({ kind: 'map', place })
     return questions
   })
 }
@@ -76,6 +80,7 @@ export function loadChoice(): Choice {
     return {
       flags: flag(saved.flags, defaultChoice.flags),
       capitals: flag(saved.capitals, defaultChoice.capitals),
+      map: flag(saved.map, defaultChoice.map),
       dependencies: flag(saved.dependencies, defaultChoice.dependencies),
       unrecognised: flag(saved.unrecognised, defaultChoice.unrecognised),
       mode: saved.mode === 'hand' ? 'hand' : 'region',

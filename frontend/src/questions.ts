@@ -6,6 +6,7 @@ import type { Place } from './usePlaces'
 export type Random = () => number
 
 export type MultipleChoice = Question & {
+  // Empty for a map question, where the whole map is the choice.
   options: string[]
   // The right one of the options.
   answer: string
@@ -54,8 +55,9 @@ export function withOptions(
   pool: Place[],
   random: Random,
 ): MultipleChoice {
-  const textOf = (other: Place) => (kind === 'flag' ? other.name : other.capitals[0])
+  const textOf = (other: Place) => (kind === 'capital' ? other.capitals[0] : other.name)
   const answer = textOf(place)
+  if (kind === 'map') return { kind, place, answer, options: [] }
 
   const allowed = pool.filter((other) => {
     if (other.code === place.code) return false

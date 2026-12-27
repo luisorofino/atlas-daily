@@ -3,6 +3,19 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import Practice from './Practice'
 import { place } from './testPlaces'
 
+// The real map needs a browser that can measure things. This one has a button for each
+// place that can be clicked.
+vi.mock('./WorldMap', () => ({
+  default: ({ marks, onPick }: { marks: object; onPick: (code: string) => void }) => (
+    <div>
+      {places.map(({ code }) => (
+        <button key={code} onClick={() => onPick(code)}>{`Map ${code}`}</button>
+      ))}
+      <output data-testid="marks">{JSON.stringify(marks)}</output>
+    </div>
+  ),
+}))
+
 const places = [
   place('Spain', 'sovereign', 'Europe', ['Madrid']),
   place('Malta', 'sovereign', 'Europe', ['Valletta']),
@@ -157,4 +170,39 @@ test('typing the answers', async () => {
 
   click('Practise the mistakes')
   expect(screen.getByRole('textbox')).toBeDefined() // still typing
+})
+
+test('finding places on the map', async () => {
+  const layer = { type: 'GeometryCollection', geometries: [] }
+  const world = { type: 'Topology', arcs: [], objects: { places: layer, markers: layer } }
+  vi.stubGlobal('fetch', async (url: string) =>
+    Response.json(url.includes('/map/') ? world : places),
+  )
+  await open()
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Flags' }))
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Places on the map' }))
+  // Typing is for names; on the map you always click.
+  fireEvent.click(screen.getByRole('radio', { name: /Type the answer/ }))
+  click('Start')
+  const wanted = () => screen.getByText(/^Where is/).textContent!.match(/is (\w+)/)![1]
+
+  await screen.findByRole('button', { name: 'Map Malta' })
+  expect(document.activeElement).toBe(heading())
+  const first = wanted()
+  click('Map Malta')
+  click(`Map ${first}`) // too late to change it
+  expect(screen.getByText(/✗ Wrong/).textContent).toBe(
+    `✗ Wrong. You picked Malta. ${first} is marked on the map.`,
+  )
+  expect(JSON.parse(screen.getByTestId('marks').textContent!)).toEqual({
+    Malta: 'wrong',
+    [first]: 'right',
+  })
+
+  click('Next')
+  click(`Map ${wanted()}`)
+  expect(screen.getByText('✓ Right!')).toBeDefined()
+  click('See result')
+  expect(heading().textContent).toBe('You got 1 of 2')
+  expect(screen.getByRole('listitem').textContent).toContain(`On the map: ${first}`)
 })

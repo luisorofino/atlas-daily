@@ -37,7 +37,9 @@ export default function Result({
               <li key={`${kind} ${place.code}`}>
                 <img src={`/flags/${place.flag}.svg`} alt="" />
                 <div>
-                  {kind === 'flag' ? 'This flag: ' : `Capital of ${place.name}: `}
+                  {kind === 'flag' && 'This flag: '}
+                  {kind === 'capital' && `Capital of ${place.name}: `}
+                  {kind === 'map' && 'On the map: '}
                   <strong>{answer}</strong>
                   <div className="count">
                     {verdict.text ? `You answered ${verdict.text}` : 'You didn’t know'}

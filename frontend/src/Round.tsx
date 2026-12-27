@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import MapQuestion from './MapQuestion'
 import type { Question } from './practice'
 import type { MultipleChoice } from './questions'
 import Result from './Result'
@@ -10,6 +11,7 @@ import type { Place } from './usePlaces'
 export default function Round({
   questions,
   places,
+  pool,
   typed,
   onPlayAgain,
   onPractise,
@@ -17,6 +19,8 @@ export default function Round({
 }: {
   questions: MultipleChoice[]
   places: Place[]
+  // The places in the categories that are switched on.
+  pool: Place[]
   // Whether the player types the answers instead of choosing from the options.
   typed: boolean
   onPlayAgain: () => void
@@ -31,12 +35,13 @@ export default function Round({
   const next = useRef<HTMLButtonElement>(null)
   const verdict = answers[index]
   const answered = verdict !== undefined
+  const typing = typed && questions[index]?.kind !== 'map'
 
   // Keyboard and screen reader users start each question from its heading. When
   // typing, TypedAnswer takes the focus instead, so you can start writing at once.
   useEffect(() => {
-    if (!typed) heading.current?.focus()
-  }, [index, typed])
+    if (!typing) heading.current?.focus()
+  }, [index, typing])
   useEffect(() => {
     if (answered) next.current?.focus({ preventScroll: true })
   }, [answered])
@@ -70,9 +75,9 @@ export default function Round({
       </div>
 
       <p id="prompt">
-        {kind === 'flag'
-          ? 'Whose flag is this?'
-          : `What is the capital of ${place.name}?`}
+        {kind === 'flag' && 'Whose flag is this?'}
+        {kind === 'capital' && `What is the capital of ${place.name}?`}
+        {kind === 'map' && `Where is ${place.name}? Click it on the map.`}
       </p>
       {kind === 'flag' && (
         // The key stops the previous flag showing while the new one loads.
@@ -84,13 +89,23 @@ export default function Round({
         />
       )}
 
-      {typed ? (
+      {kind === 'map' && (
+        <MapQuestion
+          place={place}
+          pool={pool}
+          number={index}
+          verdict={verdict}
+          onAnswer={(given) => setAnswers([...answers, given])}
+        />
+      )}
+      {typing && (
         <TypedAnswer
           key={index}
           verdict={verdict}
           onAnswer={(text) => setAnswers([...answers, judge(question, text, places)])}
         />
-      ) : (
+      )}
+      {kind !== 'map' && !typed && (
         <ul className="answers">
           {options.map((option) => {
             const right = answered && option === answer
@@ -146,6 +161,12 @@ export default function Round({
 
 function feedback({ kind, place, answer }: MultipleChoice, verdict: Verdict): string {
   const { right, accepted, twin } = verdict
+  if (kind === 'map') {
+    if (right) return '✓ Right!'
+    const picked = verdict.text ? ` You picked ${verdict.text}.` : ''
+    return `✗ Wrong.${picked} ${place.name} is marked on the map.`
+  }
+
   let text = right ? '✓ Right!' : `✗ Wrong. The answer is ${answer}.`
   if (twin) text += ` This one is ${accepted}, but the flag of ${twin} looks the same.`
   // Shows the proper spelling, or the full name after a shortcut.

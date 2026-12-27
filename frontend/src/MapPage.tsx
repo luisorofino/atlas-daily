@@ -1,28 +1,19 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router'
 import PlacesLoader from './PlacesLoader'
 import type { Place } from './usePlaces'
-import { useWorld } from './useWorld'
+import WorldLoader from './WorldLoader'
 import WorldMap from './WorldMap'
 import { drawMap, type World } from './worldMap'
 
 export default function MapPage() {
-  const { world, failed, tryAgain } = useWorld()
   return (
     <>
       <h1>Map</h1>
       <PlacesLoader>
-        {(places) =>
-          world ? (
-            <Explore places={places} world={world} />
-          ) : failed ? (
-            <div role="alert">
-              <p>The map could not be loaded.</p>
-              <button onClick={tryAgain}>Try again</button>
-            </div>
-          ) : (
-            <p role="status">Loading…</p>
-          )
-        }
+        {(places) => (
+          <WorldLoader>{(world) => <Explore places={places} world={world} />}</WorldLoader>
+        )}
       </PlacesLoader>
     </>
   )
@@ -62,6 +53,10 @@ function Explore({ places, world }: { places: Place[]; world: World }) {
           <p>Choose a place on the map to see what it is.</p>
         )}
       </div>
+      <p>
+        To be asked where places are, tick “Places on the map” in{' '}
+        <Link to="/practice">Practice</Link>.
+      </p>
       <fieldset>
         <legend>Also show</legend>
         <label className="option">

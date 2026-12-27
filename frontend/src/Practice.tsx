@@ -46,6 +46,7 @@ function Game({ places }: { places: Place[] }) {
         key={round.number}
         questions={round.questions}
         places={places}
+        pool={availablePlaces(places, choice)}
         typed={choice.answerWith === 'text'}
         onPlayAgain={startNew}
         onPractise={(mistakes) => start(mistakes, 'all')}
@@ -84,7 +85,7 @@ function Setup({
   const change = (part: Partial<Choice>) => onChoice({ ...choice, ...part })
 
   const toggle = (
-    name: 'flags' | 'capitals' | 'dependencies' | 'unrecognised',
+    name: 'flags' | 'capitals' | 'map' | 'dependencies' | 'unrecognised',
     label: string,
   ) => (
     <label className="option">
@@ -139,6 +140,7 @@ function Setup({
         <legend>What to practise</legend>
         {toggle('flags', 'Flags')}
         {toggle('capitals', 'Capitals')}
+        {toggle('map', 'Places on the map')}
       </fieldset>
 
       <fieldset>
@@ -246,8 +248,8 @@ function Summary({
   const silent = chosen.length - asked
 
   let text = `${count(asked, 'place')}, ${count(questions.length, 'question')}`
-  if (!choice.flags && !choice.capitals) {
-    text = 'Nothing to ask: tick Flags or Capitals.'
+  if (!choice.flags && !choice.capitals && !choice.map) {
+    text = 'Nothing to ask: tick what to practise.'
   } else if (chosen.length === 0) {
     text = `Nothing to ask: choose at least one ${choice.mode === 'region' ? 'region' : 'place'}.`
   } else if (questions.length === 0) {

@@ -37,6 +37,17 @@
   cursor: pointer;
 }
 
+/* Right and wrong also differ in their border, not only in colour. */
+.land.right {
+  fill: var(--right);
+}
+
+.land.wrong {
+  fill: color-mix(in srgb, var(--wrong) 45%, var(--land));
+  stroke: var(--wrong);
+  stroke-dasharray: 4 3;
+}
+
 .dot {
   pointer-events: none; /* placeAt decides which dot a click means */
 }
@@ -61,6 +72,16 @@
   stroke: var(--link);
 }
 
+/* The answer has to be found at a glance, even when it is one dot among many. */
+.dot.right .dot-edge {
+  stroke: var(--right);
+  stroke-width: 16px;
+}
+
+.dot.wrong .dot-edge {
+  stroke: var(--wrong);
+}
+
 @media (width < 40rem) {
   .dot-edge {
     stroke-width: 6px;
@@ -83,6 +104,15 @@
 .map-buttons button {
   min-width: 2.75rem;
   min-height: 2.75rem;
+}
+
+/* A map question uses the whole width of the page. */
+.round:has(.map) {
+  max-width: none;
+}
+
+.map-skip {
+  margin-top: 0.75rem;
 }
 
 .crosshair {

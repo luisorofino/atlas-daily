@@ -71,7 +71,7 @@ export function drawMap(world: World, codes: Set<string>): DrawnMap {
 // room for a thumb. On another country the click has to be on the dot itself, or
 // Vatican City would take most of the clicks meant for Italy.
 const NEAR_IN_SEA = 22
-const NEAR_ON_LAND = 7
+const NEAR_ON_LAND = 5
 
 /**
  * The place meant by a click at (x, y), in the units of the drawing.
