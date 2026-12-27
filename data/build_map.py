@@ -41,8 +41,8 @@ DISPUTED = {
 UNITS = {"CYN": "XNC", "SOL": "XSL"}
 
 
-def download(layer: str) -> list[dict]:
-    url = f"{URL}/geojson/ne_50m_admin_0_{layer}.geojson"
+def download(layer: str, scale: str = "50m") -> list[dict]:
+    url = f"{URL}/geojson/ne_{scale}_admin_0_{layer}.geojson"
     with urllib.request.urlopen(url, timeout=60) as response:
         features = json.load(response)["features"]
     for feature in features:  # some layers write the names in lower case
@@ -81,32 +81,38 @@ def main_shapes(units: list[dict], known: set[str]) -> list[dict]:
     return shapes
 
 
-def run_mapshaper(main: list[dict], disputed: list[dict], points: list[dict]) -> dict:
+def mapshaper(layers: dict[str, list[dict]], steps: str, output: str) -> dict:
+    """Run mapshaper in Docker, with each layer in a file, and read what it writes."""
     with tempfile.TemporaryDirectory() as folder:
-        for name, features in [("main", main), ("cut", disputed), ("extra", points)]:
+        for name, features in layers.items():
             collection = {"type": "FeatureCollection", "features": features}
             Path(folder, f"{name}.json").write_text(json.dumps(collection))
-        steps = f"""
-            -i main.json cut.json extra.json combine-files
-            -erase cut target=main
-            -merge-layers target=main,cut name=places
-            -dissolve code target=places
-            -simplify 50% keep-shapes target=places
-            -clean target=places
-            -each km2=this.area/1e6 target=places
-            -filter code!==''&&km2<{SMALL_KM2} + name=markers target=places
-            -points inner target=markers
-            -merge-layers target=markers,extra name=markers force
-            -each id=code,delete\\ code,delete\\ km2 target=places,markers
-            -o world.json format=topojson target=places,markers id-field=id
-               quantization=100000
-        """
         command = ["docker", "run", "--rm", "--user", "1000", "-e", "HOME=/tmp"]
         command += ["-v", f"{folder}:/work", "-w", "/work", "node:22-slim"]
         command += ["npx", "--yes", MAPSHAPER]
         arguments = [part.replace("\0", " ") for part in split_steps(steps)]
         subprocess.run(command + arguments, check=True)
-        return json.loads(Path(folder, "world.json").read_text())
+        return json.loads(Path(folder, output).read_text())
+
+
+def run_mapshaper(main: list[dict], disputed: list[dict], points: list[dict]) -> dict:
+    steps = f"""
+        -i main.json cut.json extra.json combine-files
+        -erase cut target=main
+        -merge-layers target=main,cut name=places
+        -dissolve code target=places
+        -simplify 50% keep-shapes target=places
+        -clean target=places
+        -each km2=this.area/1e6 target=places
+        -filter code!==''&&km2<{SMALL_KM2} + name=markers target=places
+        -points inner target=markers
+        -merge-layers target=markers,extra name=markers force
+        -each id=code,delete\\ code,delete\\ km2 target=places,markers
+        -o world.json format=topojson target=places,markers id-field=id
+           quantization=100000
+    """
+    layers = {"main": main, "cut": disputed, "extra": points}
+    return mapshaper(layers, steps, "world.json")
 
 
 def split_steps(steps: str) -> list[str]:

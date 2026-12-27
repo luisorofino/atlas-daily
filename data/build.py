@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MANUAL_FILE = ROOT / "data" / "places.toml"
 POPULATION_FILE = ROOT / "data" / "population.json"  # see fetch_population.py
 FIGURES_FILE = ROOT / "data" / "figures.toml"
+SHAPES_FILE = ROOT / "data" / "shapes.json"  # see build_shapes.py
 SIMILAR_FILE = ROOT / "data" / "similar.toml"
 LANGUAGES_DIR = ROOT / "data" / "languages"
 MANUAL_FLAGS_DIR = ROOT / "data" / "flags"
@@ -307,6 +308,11 @@ def main() -> None:
     for place in places:
         shared = uses[place["flag"]] > 1
         place["ask_flag"] = place["category"] == "sovereign" or not shared
+
+    # The file name of the outline. Some tiny places have none.
+    shapes = json.loads(SHAPES_FILE.read_text(encoding="utf-8"))
+    for place in places:
+        place["shape"] = shapes.get(place["code"])
 
     flags = {flag_id(svg): svg for svg in cleaned}
     asked = [place["flag"] for place in places if place["ask_flag"]]

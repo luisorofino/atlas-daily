@@ -8,7 +8,7 @@
 | Population | [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL), saved in `data/population.json` | 2024 figures | CC BY 4.0 |
 | Most flags, in `frontend/public/flags/` | [lipis/flag-icons](https://github.com/lipis/flag-icons) | `800b69b1fdc022f14592d15ee4335d1db3b0f723` | MIT |
 
-The map, `frontend/public/map/world.json`, is made by `data/build_map.py` from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. That script names the pinned commit and the borders we changed.
+The map, `frontend/public/map/world.json`, is made by `data/build_map.py` from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. That script names the pinned commit and the borders we changed. The outlines in `frontend/public/shapes/` are made from the same source by `data/build_shapes.py`.
 
 `data/figures.toml` has the population of the places the World Bank doesn't cover, and the sizes we corrected, each with its source.
 

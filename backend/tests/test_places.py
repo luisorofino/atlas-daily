@@ -144,3 +144,9 @@ def test_every_place_has_plausible_figures():
     assert [place["code"] for place in by_people[:3]] == ["IN", "CN", "US"]
     assert [place["code"] for place in by_size[:2]] == ["RU", "CA"]
     assert [place["code"] for place in by_size[-2:]] == ["MC", "VA"]
+
+
+def test_almost_every_place_has_its_own_outline():
+    shapes = [place["shape"] for place in read_places() if place["shape"]]
+    assert len(shapes) > 220
+    assert len(set(shapes)) == len(shapes)

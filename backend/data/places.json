@@ -9,7 +9,8 @@
     "population": 806,
     "population_year": 2016,
     "area": 88,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "AD",
@@ -21,7 +22,8 @@
     "population": 81938,
     "population_year": 2024,
     "area": 468,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "cfbdcb0df956"
   },
   {
     "code": "AE",
@@ -33,7 +35,8 @@
     "population": 10986400,
     "population_year": 2024,
     "area": 83600,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "17962f5373b1"
   },
   {
     "code": "AF",
@@ -45,7 +48,8 @@
     "population": 42647492,
     "population_year": 2024,
     "area": 652230,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4bc162707599"
   },
   {
     "code": "AG",
@@ -57,7 +61,8 @@
     "population": 93772,
     "population_year": 2024,
     "area": 442,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d16d90033e97"
   },
   {
     "code": "AI",
@@ -69,7 +74,8 @@
     "population": 16293,
     "population_year": 2025,
     "area": 91,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a58a150f4888"
   },
   {
     "code": "AL",
@@ -81,7 +87,8 @@
     "population": 2377128,
     "population_year": 2024,
     "area": 28748,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "5ead23435711"
   },
   {
     "code": "AM",
@@ -93,7 +100,8 @@
     "population": 3033700,
     "population_year": 2024,
     "area": 29743,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "36e53bdf9bfd"
   },
   {
     "code": "AO",
@@ -105,7 +113,8 @@
     "population": 37885849,
     "population_year": 2024,
     "area": 1246700,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "9cff0acc0d1b"
   },
   {
     "code": "AR",
@@ -117,7 +126,8 @@
     "population": 45696159,
     "population_year": 2024,
     "area": 2780400,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "b12e775268be"
   },
   {
     "code": "AS",
@@ -129,7 +139,8 @@
     "population": 46765,
     "population_year": 2024,
     "area": 199,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "AT",
@@ -141,7 +152,8 @@
     "population": 9177982,
     "population_year": 2024,
     "area": 83871,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a084c09f4935"
   },
   {
     "code": "AU",
@@ -153,7 +165,8 @@
     "population": 27194286,
     "population_year": 2024,
     "area": 7692024,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "ddb3af54f725"
   },
   {
     "code": "AW",
@@ -165,7 +178,8 @@
     "population": 108016,
     "population_year": 2024,
     "area": 180,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "65588fe33de3"
   },
   {
     "code": "AX",
@@ -177,7 +191,8 @@
     "population": 30836,
     "population_year": 2025,
     "area": 1580,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "82ca96dab2f4"
   },
   {
     "code": "AZ",
@@ -189,7 +204,8 @@
     "population": 10202830,
     "population_year": 2024,
     "area": 86600,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "00c765035bc3"
   },
   {
     "code": "BA",
@@ -201,7 +217,8 @@
     "population": 3164253,
     "population_year": 2024,
     "area": 51209,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "aef1d459a038"
   },
   {
     "code": "BB",
@@ -213,7 +230,8 @@
     "population": 282467,
     "population_year": 2024,
     "area": 430,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c94439975d2a"
   },
   {
     "code": "BD",
@@ -225,7 +243,8 @@
     "population": 173562364,
     "population_year": 2024,
     "area": 147570,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "ce4953e07afd"
   },
   {
     "code": "BE",
@@ -237,7 +256,8 @@
     "population": 11850296,
     "population_year": 2024,
     "area": 30528,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "2f82059c4a83"
   },
   {
     "code": "BF",
@@ -249,7 +269,8 @@
     "population": 23548781,
     "population_year": 2024,
     "area": 272967,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4d88e4c4d6c9"
   },
   {
     "code": "BG",
@@ -261,7 +282,8 @@
     "population": 6441421,
     "population_year": 2024,
     "area": 110879,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "b25a67d4e0e1"
   },
   {
     "code": "BH",
@@ -273,7 +295,8 @@
     "population": 1588670,
     "population_year": 2024,
     "area": 765,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "3b75c31bda0a"
   },
   {
     "code": "BI",
@@ -285,7 +308,8 @@
     "population": 14047786,
     "population_year": 2024,
     "area": 27834,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e8baa25f6e27"
   },
   {
     "code": "BJ",
@@ -297,7 +321,8 @@
     "population": 14462724,
     "population_year": 2024,
     "area": 112622,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "dcd0e92c758f"
   },
   {
     "code": "BL",
@@ -309,7 +334,8 @@
     "population": 10124,
     "population_year": 2018,
     "area": 21,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": null
   },
   {
     "code": "BM",
@@ -321,7 +347,8 @@
     "population": 64636,
     "population_year": 2024,
     "area": 54,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "ec9a17d9ace9"
   },
   {
     "code": "BN",
@@ -333,7 +360,8 @@
     "population": 462721,
     "population_year": 2024,
     "area": 5765,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "af4274515a24"
   },
   {
     "code": "BO",
@@ -345,7 +373,8 @@
     "population": 12413315,
     "population_year": 2024,
     "area": 1098581,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "b7c44e8f20e3"
   },
   {
     "code": "BQ-BO",
@@ -357,7 +386,8 @@
     "population": 24090,
     "population_year": 2023,
     "area": 288,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "f72d0109c223"
   },
   {
     "code": "BQ-SA",
@@ -369,7 +399,8 @@
     "population": 2270,
     "population_year": 2026,
     "area": 13,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "BQ-SE",
@@ -381,7 +412,8 @@
     "population": 3293,
     "population_year": 2023,
     "area": 21,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "BR",
@@ -393,7 +425,8 @@
     "population": 211998573,
     "population_year": 2024,
     "area": 8515767,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "369efa8e9b57"
   },
   {
     "code": "BS",
@@ -405,7 +438,8 @@
     "population": 401283,
     "population_year": 2024,
     "area": 13943,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "1a5429e8c50e"
   },
   {
     "code": "BT",
@@ -417,7 +451,8 @@
     "population": 791524,
     "population_year": 2024,
     "area": 38394,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "406cd07f49e9"
   },
   {
     "code": "BW",
@@ -429,7 +464,8 @@
     "population": 2521139,
     "population_year": 2024,
     "area": 582000,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "543a0745d60e"
   },
   {
     "code": "BY",
@@ -441,7 +477,8 @@
     "population": 9132629,
     "population_year": 2024,
     "area": 207600,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "de4c2f50ae5c"
   },
   {
     "code": "BZ",
@@ -453,7 +490,8 @@
     "population": 417072,
     "population_year": 2024,
     "area": 22966,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4a54c4383f4d"
   },
   {
     "code": "CA",
@@ -465,7 +503,8 @@
     "population": 41262329,
     "population_year": 2024,
     "area": 9984670,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "6eb6bb2b4500"
   },
   {
     "code": "CC",
@@ -477,7 +516,8 @@
     "population": 602,
     "population_year": 2021,
     "area": 14,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "ac6795553639"
   },
   {
     "code": "CD",
@@ -489,7 +529,8 @@
     "population": 109276265,
     "population_year": 2024,
     "area": 2344858,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "67f8b60fe681"
   },
   {
     "code": "CF",
@@ -501,7 +542,8 @@
     "population": 5330690,
     "population_year": 2024,
     "area": 622984,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "028e97101854"
   },
   {
     "code": "CG",
@@ -513,7 +555,8 @@
     "population": 6332961,
     "population_year": 2024,
     "area": 342000,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0d427aa9e42d"
   },
   {
     "code": "CH",
@@ -525,7 +568,8 @@
     "population": 9006644,
     "population_year": 2024,
     "area": 41284,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "65430508fdb2"
   },
   {
     "code": "CI",
@@ -537,7 +581,8 @@
     "population": 31934230,
     "population_year": 2024,
     "area": 322463,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "59b43ec249a3"
   },
   {
     "code": "CK",
@@ -549,7 +594,8 @@
     "population": 14222,
     "population_year": 2023,
     "area": 236,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "CL",
@@ -561,7 +607,8 @@
     "population": 19764771,
     "population_year": 2024,
     "area": 756102,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a442c5fb310c"
   },
   {
     "code": "CM",
@@ -573,7 +620,8 @@
     "population": 29123744,
     "population_year": 2024,
     "area": 475442,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "13db460ae9c4"
   },
   {
     "code": "CN",
@@ -585,7 +633,8 @@
     "population": 1408975000,
     "population_year": 2024,
     "area": 9706961,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "b6cbbe416bf3"
   },
   {
     "code": "CO",
@@ -597,7 +646,8 @@
     "population": 52886363,
     "population_year": 2024,
     "area": 1141748,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "414fa6a81fcd"
   },
   {
     "code": "CR",
@@ -609,7 +659,8 @@
     "population": 5129910,
     "population_year": 2024,
     "area": 51100,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d0907ab54b55"
   },
   {
     "code": "CU",
@@ -621,7 +672,8 @@
     "population": 10979783,
     "population_year": 2024,
     "area": 109884,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a05528dc67ab"
   },
   {
     "code": "CV",
@@ -633,7 +685,8 @@
     "population": 524877,
     "population_year": 2024,
     "area": 4033,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "21f0e203ad75"
   },
   {
     "code": "CW",
@@ -645,7 +698,8 @@
     "population": 155967,
     "population_year": 2024,
     "area": 444,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "220f583ad4fc"
   },
   {
     "code": "CX",
@@ -657,7 +711,8 @@
     "population": 1692,
     "population_year": 2021,
     "area": 135,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c578a3b31956"
   },
   {
     "code": "CY",
@@ -669,7 +724,8 @@
     "population": 1358282,
     "population_year": 2024,
     "area": 9251,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "97854ede11e5"
   },
   {
     "code": "CZ",
@@ -681,7 +737,8 @@
     "population": 10905028,
     "population_year": 2024,
     "area": 78865,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c9a3f5ac40b5"
   },
   {
     "code": "DE",
@@ -693,7 +750,8 @@
     "population": 83516593,
     "population_year": 2024,
     "area": 357114,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "6b9dbd38e5e7"
   },
   {
     "code": "DJ",
@@ -705,7 +763,8 @@
     "population": 1168722,
     "population_year": 2024,
     "area": 23200,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d877aa7bfb15"
   },
   {
     "code": "DK",
@@ -717,7 +776,8 @@
     "population": 5976992,
     "population_year": 2024,
     "area": 43094,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "48b6e56020df"
   },
   {
     "code": "DM",
@@ -729,7 +789,8 @@
     "population": 66205,
     "population_year": 2024,
     "area": 751,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "1ae61dbe06d5"
   },
   {
     "code": "DO",
@@ -741,7 +802,8 @@
     "population": 11427557,
     "population_year": 2024,
     "area": 48671,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "668fe51beee0"
   },
   {
     "code": "DZ",
@@ -753,7 +815,8 @@
     "population": 46814308,
     "population_year": 2024,
     "area": 2381741,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "9648c2ed8eea"
   },
   {
     "code": "EC",
@@ -765,7 +828,8 @@
     "population": 18135478,
     "population_year": 2024,
     "area": 257204,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "5b633e3e1b26"
   },
   {
     "code": "EE",
@@ -777,7 +841,8 @@
     "population": 1372341,
     "population_year": 2024,
     "area": 45227,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "8480f256f8c0"
   },
   {
     "code": "EG",
@@ -789,7 +854,8 @@
     "population": 116538258,
     "population_year": 2024,
     "area": 1002450,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "bb0e04903c65"
   },
   {
     "code": "EH",
@@ -801,7 +867,8 @@
     "population": 612000,
     "population_year": 2021,
     "area": 266000,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d8dc0a556873"
   },
   {
     "code": "ER",
@@ -813,7 +880,8 @@
     "population": 3535603,
     "population_year": 2024,
     "area": 117600,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "aacb4297639f"
   },
   {
     "code": "ES",
@@ -825,7 +893,8 @@
     "population": 48873996,
     "population_year": 2024,
     "area": 505992,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "f3a3408db075"
   },
   {
     "code": "ET",
@@ -837,7 +906,8 @@
     "population": 132059767,
     "population_year": 2024,
     "area": 1104300,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "bfdc4af888f3"
   },
   {
     "code": "FI",
@@ -849,7 +919,8 @@
     "population": 5619911,
     "population_year": 2024,
     "area": 338424,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "481af5cc5a44"
   },
   {
     "code": "FJ",
@@ -861,7 +932,8 @@
     "population": 928784,
     "population_year": 2024,
     "area": 18272,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "063138725f18"
   },
   {
     "code": "FK",
@@ -873,7 +945,8 @@
     "population": 3662,
     "population_year": 2021,
     "area": 12173,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "be36e1a43881"
   },
   {
     "code": "FM",
@@ -885,7 +958,8 @@
     "population": 113160,
     "population_year": 2024,
     "area": 702,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "FO",
@@ -897,7 +971,8 @@
     "population": 54623,
     "population_year": 2024,
     "area": 1393,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e86fcafc5041"
   },
   {
     "code": "FR",
@@ -909,7 +984,8 @@
     "population": 68775952,
     "population_year": 2024,
     "area": 551695,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a9ff3cacb865"
   },
   {
     "code": "GA",
@@ -921,7 +997,8 @@
     "population": 2538952,
     "population_year": 2024,
     "area": 267668,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e05f39fc404e"
   },
   {
     "code": "GB",
@@ -933,7 +1010,8 @@
     "population": 69281000,
     "population_year": 2024,
     "area": 242900,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "faf71853e40a"
   },
   {
     "code": "GD",
@@ -945,7 +1023,8 @@
     "population": 117207,
     "population_year": 2024,
     "area": 344,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a1d32dca81f0"
   },
   {
     "code": "GE",
@@ -957,7 +1036,8 @@
     "population": 3912672,
     "population_year": 2024,
     "area": 69700,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "5bb30c3951fc"
   },
   {
     "code": "GF",
@@ -969,7 +1049,8 @@
     "population": 300343,
     "population_year": 2025,
     "area": 83534,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": "d26536a2ba16"
   },
   {
     "code": "GG",
@@ -981,7 +1062,8 @@
     "population": 63950,
     "population_year": 2022,
     "area": 78,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "23ab640565f5"
   },
   {
     "code": "GH",
@@ -993,7 +1075,8 @@
     "population": 34427414,
     "population_year": 2024,
     "area": 238533,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "5adf02302317"
   },
   {
     "code": "GI",
@@ -1005,7 +1088,8 @@
     "population": 39329,
     "population_year": 2024,
     "area": 6,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "GL",
@@ -1017,7 +1101,8 @@
     "population": 56836,
     "population_year": 2024,
     "area": 2166086,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0c04a5346a05"
   },
   {
     "code": "GM",
@@ -1029,7 +1114,8 @@
     "population": 2759988,
     "population_year": 2024,
     "area": 10689,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "ec3d3467ecfe"
   },
   {
     "code": "GN",
@@ -1041,7 +1127,8 @@
     "population": 14754785,
     "population_year": 2024,
     "area": 245857,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "78e73e502876"
   },
   {
     "code": "GP",
@@ -1053,7 +1140,8 @@
     "population": 386754,
     "population_year": 2025,
     "area": 1628,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": "4811038710d4"
   },
   {
     "code": "GQ",
@@ -1065,7 +1153,8 @@
     "population": 1892516,
     "population_year": 2024,
     "area": 28051,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "752d754fe49b"
   },
   {
     "code": "GR",
@@ -1077,7 +1166,8 @@
     "population": 10374050,
     "population_year": 2024,
     "area": 131990,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c8b270d090cd"
   },
   {
     "code": "GT",
@@ -1089,7 +1179,8 @@
     "population": 18406359,
     "population_year": 2024,
     "area": 108889,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "47ed783f01c7"
   },
   {
     "code": "GU",
@@ -1101,7 +1192,8 @@
     "population": 167777,
     "population_year": 2024,
     "area": 549,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e79fdb53faa6"
   },
   {
     "code": "GW",
@@ -1113,7 +1205,8 @@
     "population": 2201352,
     "population_year": 2024,
     "area": 36125,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "582b8882b2d0"
   },
   {
     "code": "GY",
@@ -1125,7 +1218,8 @@
     "population": 831087,
     "population_year": 2024,
     "area": 214969,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "630fdbac3361"
   },
   {
     "code": "HK",
@@ -1137,7 +1231,8 @@
     "population": 7524100,
     "population_year": 2024,
     "area": 1104,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c48bb9ddc251"
   },
   {
     "code": "HN",
@@ -1149,7 +1244,8 @@
     "population": 10825703,
     "population_year": 2024,
     "area": 112492,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "390060d9930e"
   },
   {
     "code": "HR",
@@ -1161,7 +1257,8 @@
     "population": 3866233,
     "population_year": 2024,
     "area": 56594,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "78dab68d157b"
   },
   {
     "code": "HT",
@@ -1173,7 +1270,8 @@
     "population": 11772557,
     "population_year": 2024,
     "area": 27750,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a85c266f7f1d"
   },
   {
     "code": "HU",
@@ -1185,7 +1283,8 @@
     "population": 9562065,
     "population_year": 2024,
     "area": 93028,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "79c42d519877"
   },
   {
     "code": "ID",
@@ -1197,7 +1296,8 @@
     "population": 283487931,
     "population_year": 2024,
     "area": 1904569,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "5a903557e681"
   },
   {
     "code": "IE",
@@ -1209,7 +1309,8 @@
     "population": 5395980,
     "population_year": 2024,
     "area": 70273,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "62cf91f047f5"
   },
   {
     "code": "IL",
@@ -1221,7 +1322,8 @@
     "population": 10002200,
     "population_year": 2024,
     "area": 20770,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "11f6e4e61ab6"
   },
   {
     "code": "IM",
@@ -1233,7 +1335,8 @@
     "population": 84160,
     "population_year": 2024,
     "area": 572,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0d8258cba00f"
   },
   {
     "code": "IN",
@@ -1245,7 +1348,8 @@
     "population": 1450935791,
     "population_year": 2024,
     "area": 3287590,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "60aefb1a09fb"
   },
   {
     "code": "IQ",
@@ -1257,7 +1361,8 @@
     "population": 46042015,
     "population_year": 2024,
     "area": 438317,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a897f7fd8375"
   },
   {
     "code": "IR",
@@ -1269,7 +1374,8 @@
     "population": 91567738,
     "population_year": 2024,
     "area": 1648195,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c393250c8c84"
   },
   {
     "code": "IS",
@@ -1281,7 +1387,8 @@
     "population": 386506,
     "population_year": 2024,
     "area": 103000,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "811d3fc6f5e8"
   },
   {
     "code": "IT",
@@ -1293,7 +1400,8 @@
     "population": 58957347,
     "population_year": 2024,
     "area": 301336,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "13cd8fb079e5"
   },
   {
     "code": "JE",
@@ -1305,7 +1413,8 @@
     "population": 103267,
     "population_year": 2021,
     "area": 116,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "458f467f2af5"
   },
   {
     "code": "JM",
@@ -1317,7 +1426,8 @@
     "population": 2839175,
     "population_year": 2024,
     "area": 10991,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "69808ac6e10a"
   },
   {
     "code": "JO",
@@ -1329,7 +1439,8 @@
     "population": 11552876,
     "population_year": 2024,
     "area": 89342,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c152e47ec677"
   },
   {
     "code": "JP",
@@ -1341,7 +1452,8 @@
     "population": 123975371,
     "population_year": 2024,
     "area": 377930,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e3d0b8981dd5"
   },
   {
     "code": "KE",
@@ -1353,7 +1465,8 @@
     "population": 56432944,
     "population_year": 2024,
     "area": 580367,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e3ff762e8a96"
   },
   {
     "code": "KG",
@@ -1365,7 +1478,8 @@
     "population": 7221868,
     "population_year": 2024,
     "area": 199951,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d86e0db263ec"
   },
   {
     "code": "KH",
@@ -1377,7 +1491,8 @@
     "population": 17638801,
     "population_year": 2024,
     "area": 181035,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "12ef329a6a5c"
   },
   {
     "code": "KI",
@@ -1389,7 +1504,8 @@
     "population": 134518,
     "population_year": 2024,
     "area": 811,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "KM",
@@ -1401,7 +1517,8 @@
     "population": 866628,
     "population_year": 2024,
     "area": 1862,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "777923e2767b"
   },
   {
     "code": "KN",
@@ -1413,7 +1530,8 @@
     "population": 46843,
     "population_year": 2024,
     "area": 261,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "02d4a528d745"
   },
   {
     "code": "KP",
@@ -1425,7 +1543,8 @@
     "population": 26498823,
     "population_year": 2024,
     "area": 120538,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "abbafee5e74f"
   },
   {
     "code": "KR",
@@ -1437,7 +1556,8 @@
     "population": 51751065,
     "population_year": 2024,
     "area": 100210,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "820de22f7958"
   },
   {
     "code": "KW",
@@ -1449,7 +1569,8 @@
     "population": 4897263,
     "population_year": 2024,
     "area": 17818,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "75734d46dc78"
   },
   {
     "code": "KY",
@@ -1461,7 +1582,8 @@
     "population": 74457,
     "population_year": 2024,
     "area": 264,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "be8276c8a144"
   },
   {
     "code": "KZ",
@@ -1473,7 +1595,8 @@
     "population": 20592571,
     "population_year": 2024,
     "area": 2724900,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "ae56aa027d02"
   },
   {
     "code": "LA",
@@ -1485,7 +1608,8 @@
     "population": 7769819,
     "population_year": 2024,
     "area": 236800,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "cc430cae4dcc"
   },
   {
     "code": "LB",
@@ -1497,7 +1621,8 @@
     "population": 5805962,
     "population_year": 2024,
     "area": 10452,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4d895bfab76f"
   },
   {
     "code": "LC",
@@ -1509,7 +1634,8 @@
     "population": 179744,
     "population_year": 2024,
     "area": 616,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e90991b82c96"
   },
   {
     "code": "LI",
@@ -1521,7 +1647,8 @@
     "population": 40451,
     "population_year": 2024,
     "area": 160,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c9fd495b61a8"
   },
   {
     "code": "LK",
@@ -1533,7 +1660,8 @@
     "population": 21916000,
     "population_year": 2024,
     "area": 65610,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a4db91de31da"
   },
   {
     "code": "LR",
@@ -1545,7 +1673,8 @@
     "population": 5612817,
     "population_year": 2024,
     "area": 111369,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a95766b04642"
   },
   {
     "code": "LS",
@@ -1557,7 +1686,8 @@
     "population": 2337423,
     "population_year": 2024,
     "area": 30355,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c08e9628154e"
   },
   {
     "code": "LT",
@@ -1569,7 +1699,8 @@
     "population": 2888278,
     "population_year": 2024,
     "area": 65300,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "fd1ab0c8d6fa"
   },
   {
     "code": "LU",
@@ -1581,7 +1712,8 @@
     "population": 677012,
     "population_year": 2024,
     "area": 2586,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "795efaf1548d"
   },
   {
     "code": "LV",
@@ -1593,7 +1725,8 @@
     "population": 1869570,
     "population_year": 2024,
     "area": 64559,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a26abb3b5f80"
   },
   {
     "code": "LY",
@@ -1605,7 +1738,8 @@
     "population": 7381023,
     "population_year": 2024,
     "area": 1759540,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "dd58be133c52"
   },
   {
     "code": "MA",
@@ -1617,7 +1751,8 @@
     "population": 38081173,
     "population_year": 2024,
     "area": 446550,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d725b5db33d8"
   },
   {
     "code": "MC",
@@ -1629,7 +1764,8 @@
     "population": 38631,
     "population_year": 2024,
     "area": 2.02,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "MD",
@@ -1641,7 +1777,8 @@
     "population": 2402060,
     "population_year": 2024,
     "area": 33846,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "883b487ddf46"
   },
   {
     "code": "ME",
@@ -1653,7 +1790,8 @@
     "population": 623525,
     "population_year": 2024,
     "area": 13812,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a612922743ea"
   },
   {
     "code": "MF",
@@ -1665,7 +1803,8 @@
     "population": 26129,
     "population_year": 2024,
     "area": 53,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": null
   },
   {
     "code": "MG",
@@ -1677,7 +1816,8 @@
     "population": 31964956,
     "population_year": 2024,
     "area": 587041,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0c355cc94501"
   },
   {
     "code": "MH",
@@ -1689,7 +1829,8 @@
     "population": 37548,
     "population_year": 2024,
     "area": 181,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "MK",
@@ -1701,7 +1842,8 @@
     "population": 1824359,
     "population_year": 2024,
     "area": 25713,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a67c63ec6a63"
   },
   {
     "code": "ML",
@@ -1713,7 +1855,8 @@
     "population": 24478595,
     "population_year": 2024,
     "area": 1240192,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a604f4204732"
   },
   {
     "code": "MM",
@@ -1725,7 +1868,8 @@
     "population": 54500091,
     "population_year": 2024,
     "area": 676578,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "db7d2944e290"
   },
   {
     "code": "MN",
@@ -1737,7 +1881,8 @@
     "population": 3534503,
     "population_year": 2024,
     "area": 1564110,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "be0b079524f8"
   },
   {
     "code": "MO",
@@ -1749,7 +1894,8 @@
     "population": 687000,
     "population_year": 2024,
     "area": 30,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "f3af395c5654"
   },
   {
     "code": "MP",
@@ -1761,7 +1907,8 @@
     "population": 44278,
     "population_year": 2024,
     "area": 464,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "MQ",
@@ -1773,7 +1920,8 @@
     "population": 359413,
     "population_year": 2025,
     "area": 1128,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "8b6d1248b627"
   },
   {
     "code": "MR",
@@ -1785,7 +1933,8 @@
     "population": 5169395,
     "population_year": 2024,
     "area": 1030700,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d9c71dafa0e1"
   },
   {
     "code": "MS",
@@ -1797,7 +1946,8 @@
     "population": 4649,
     "population_year": 2018,
     "area": 102,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "MT",
@@ -1809,7 +1959,8 @@
     "population": 568847,
     "population_year": 2024,
     "area": 316,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "70d5ddecd68c"
   },
   {
     "code": "MU",
@@ -1821,7 +1972,8 @@
     "population": 1245779,
     "population_year": 2024,
     "area": 2040,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "5bb3054b23b7"
   },
   {
     "code": "MV",
@@ -1833,7 +1985,8 @@
     "population": 527799,
     "population_year": 2024,
     "area": 300,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "MW",
@@ -1845,7 +1998,8 @@
     "population": 21655286,
     "population_year": 2024,
     "area": 118484,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "6ed3e88cbb0c"
   },
   {
     "code": "MX",
@@ -1857,7 +2011,8 @@
     "population": 130861007,
     "population_year": 2024,
     "area": 1964375,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "7fff3a68fd26"
   },
   {
     "code": "MY",
@@ -1869,7 +2024,8 @@
     "population": 35557673,
     "population_year": 2024,
     "area": 330803,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "068c383b92ac"
   },
   {
     "code": "MZ",
@@ -1881,7 +2037,8 @@
     "population": 34631766,
     "population_year": 2024,
     "area": 801590,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0ba6066611e4"
   },
   {
     "code": "NA",
@@ -1893,7 +2050,8 @@
     "population": 3030131,
     "population_year": 2024,
     "area": 825615,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4c3e8d1e2b72"
   },
   {
     "code": "NC",
@@ -1905,7 +2063,8 @@
     "population": 292639,
     "population_year": 2024,
     "area": 18575,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "35cf0cd93ab4"
   },
   {
     "code": "NE",
@@ -1917,7 +2076,8 @@
     "population": 27032412,
     "population_year": 2024,
     "area": 1267000,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "dc90d1f74198"
   },
   {
     "code": "NF",
@@ -1929,7 +2089,8 @@
     "population": 2188,
     "population_year": 2021,
     "area": 36,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "db20e5b7fd04"
   },
   {
     "code": "NG",
@@ -1941,7 +2102,8 @@
     "population": 232679478,
     "population_year": 2024,
     "area": 923768,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "816e13d9756b"
   },
   {
     "code": "NI",
@@ -1953,7 +2115,8 @@
     "population": 6916140,
     "population_year": 2024,
     "area": 130373,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a7ca3db1340f"
   },
   {
     "code": "NL",
@@ -1965,7 +2128,8 @@
     "population": 17993485,
     "population_year": 2024,
     "area": 41850,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "dc839fcdfd12"
   },
   {
     "code": "NO",
@@ -1977,7 +2141,8 @@
     "population": 5572272,
     "population_year": 2024,
     "area": 323802,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "55fef450dbd7"
   },
   {
     "code": "NP",
@@ -1989,7 +2154,8 @@
     "population": 29651054,
     "population_year": 2024,
     "area": 147181,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "37522b1704ec"
   },
   {
     "code": "NR",
@@ -2001,7 +2167,8 @@
     "population": 11947,
     "population_year": 2024,
     "area": 21,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "NU",
@@ -2013,7 +2180,8 @@
     "population": 1821,
     "population_year": 2025,
     "area": 260,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "bbba0293dcbd"
   },
   {
     "code": "NZ",
@@ -2025,7 +2193,8 @@
     "population": 5290000,
     "population_year": 2024,
     "area": 270467,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "f90f328b0347"
   },
   {
     "code": "OM",
@@ -2037,7 +2206,8 @@
     "population": 5281538,
     "population_year": 2024,
     "area": 309500,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4477d3e53e59"
   },
   {
     "code": "PA",
@@ -2049,7 +2219,8 @@
     "population": 4515577,
     "population_year": 2024,
     "area": 75417,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "764ce0c54c1c"
   },
   {
     "code": "PE",
@@ -2061,7 +2232,8 @@
     "population": 34217848,
     "population_year": 2024,
     "area": 1285216,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c1e8008541b6"
   },
   {
     "code": "PF",
@@ -2073,7 +2245,8 @@
     "population": 281807,
     "population_year": 2024,
     "area": 4167,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "PG",
@@ -2085,7 +2258,8 @@
     "population": 10576502,
     "population_year": 2024,
     "area": 462840,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c83c1d25de1b"
   },
   {
     "code": "PH",
@@ -2097,7 +2271,8 @@
     "population": 115843670,
     "population_year": 2024,
     "area": 342353,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d1439f9e3418"
   },
   {
     "code": "PK",
@@ -2109,7 +2284,8 @@
     "population": 251269164,
     "population_year": 2024,
     "area": 881912,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "fa0eb9c71f65"
   },
   {
     "code": "PL",
@@ -2121,7 +2297,8 @@
     "population": 36559233,
     "population_year": 2024,
     "area": 312679,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "28c4629eca5e"
   },
   {
     "code": "PM",
@@ -2133,7 +2310,8 @@
     "population": 5974,
     "population_year": 2019,
     "area": 242,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": "bf04acf15d69"
   },
   {
     "code": "PN",
@@ -2145,7 +2323,8 @@
     "population": 47,
     "population_year": 2021,
     "area": 47,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "PR",
@@ -2157,7 +2336,8 @@
     "population": 3202521,
     "population_year": 2024,
     "area": 8870,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "ef23a98e9f4e"
   },
   {
     "code": "PS",
@@ -2169,7 +2349,8 @@
     "population": 5289152,
     "population_year": 2024,
     "area": 6220,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "673d4422afcd"
   },
   {
     "code": "PT",
@@ -2181,7 +2362,8 @@
     "population": 11295785,
     "population_year": 2024,
     "area": 92090,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "fcf7acc1a14f"
   },
   {
     "code": "PW",
@@ -2193,7 +2375,8 @@
     "population": 17695,
     "population_year": 2024,
     "area": 459,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "63a35208724c"
   },
   {
     "code": "PY",
@@ -2205,7 +2388,8 @@
     "population": 6929153,
     "population_year": 2024,
     "area": 406752,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "6d9402ff7d09"
   },
   {
     "code": "QA",
@@ -2217,7 +2401,8 @@
     "population": 3143491,
     "population_year": 2024,
     "area": 11586,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "b8f8a3d6a47b"
   },
   {
     "code": "RE",
@@ -2229,7 +2414,8 @@
     "population": 901673,
     "population_year": 2025,
     "area": 2511,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": "abbeb145ea54"
   },
   {
     "code": "RO",
@@ -2241,7 +2427,8 @@
     "population": 19055364,
     "population_year": 2024,
     "area": 238391,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "8c56a14d2df4"
   },
   {
     "code": "RS",
@@ -2253,7 +2440,8 @@
     "population": 6586476,
     "population_year": 2024,
     "area": 88361,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d2301438caa2"
   },
   {
     "code": "RU",
@@ -2265,7 +2453,8 @@
     "population": 143669648,
     "population_year": 2024,
     "area": 17098242,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "9cf672c7f310"
   },
   {
     "code": "RW",
@@ -2277,7 +2466,8 @@
     "population": 14256567,
     "population_year": 2024,
     "area": 26338,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0cd28d459e66"
   },
   {
     "code": "SA",
@@ -2289,7 +2479,8 @@
     "population": 35300280,
     "population_year": 2024,
     "area": 2149690,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "2022e149dc1b"
   },
   {
     "code": "SB",
@@ -2301,7 +2492,8 @@
     "population": 819198,
     "population_year": 2024,
     "area": 28896,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "b8436cbc3b36"
   },
   {
     "code": "SC",
@@ -2313,7 +2505,8 @@
     "population": 121354,
     "population_year": 2024,
     "area": 452,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "SD",
@@ -2325,7 +2518,8 @@
     "population": 50448963,
     "population_year": 2024,
     "area": 1886068,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e7bdeed5eca2"
   },
   {
     "code": "SE",
@@ -2337,7 +2531,8 @@
     "population": 10569709,
     "population_year": 2024,
     "area": 450295,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "7c6bea0ee401"
   },
   {
     "code": "SG",
@@ -2349,7 +2544,8 @@
     "population": 6036860,
     "population_year": 2024,
     "area": 710,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "6234ef44e200"
   },
   {
     "code": "SH",
@@ -2361,7 +2557,8 @@
     "population": 3924,
     "population_year": 2022,
     "area": 394,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "5e4db3007bb9"
   },
   {
     "code": "SI",
@@ -2373,7 +2570,8 @@
     "population": 2127400,
     "population_year": 2024,
     "area": 20273,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0437f0a867e4"
   },
   {
     "code": "SJ",
@@ -2385,7 +2583,8 @@
     "population": 2512,
     "population_year": 2026,
     "area": 61022,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": "a425a769c7fa"
   },
   {
     "code": "SK",
@@ -2397,7 +2596,8 @@
     "population": 5422069,
     "population_year": 2024,
     "area": 49037,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4e932521c679"
   },
   {
     "code": "SL",
@@ -2409,7 +2609,8 @@
     "population": 8642022,
     "population_year": 2024,
     "area": 71740,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "f87e4ed82320"
   },
   {
     "code": "SM",
@@ -2421,7 +2622,8 @@
     "population": 33977,
     "population_year": 2024,
     "area": 61,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "SN",
@@ -2433,7 +2635,8 @@
     "population": 18501984,
     "population_year": 2024,
     "area": 196722,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "1b760f1b6a4d"
   },
   {
     "code": "SO",
@@ -2445,7 +2648,8 @@
     "population": 19009151,
     "population_year": 2024,
     "area": 637657,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "800446089e72"
   },
   {
     "code": "SR",
@@ -2457,7 +2661,8 @@
     "population": 634431,
     "population_year": 2024,
     "area": 163820,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "751c3167d121"
   },
   {
     "code": "SS",
@@ -2469,7 +2674,8 @@
     "population": 11943408,
     "population_year": 2024,
     "area": 644329,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0905eac25ae0"
   },
   {
     "code": "ST",
@@ -2481,7 +2687,8 @@
     "population": 235536,
     "population_year": 2024,
     "area": 964,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "c578cd174a93"
   },
   {
     "code": "SV",
@@ -2493,7 +2700,8 @@
     "population": 6338193,
     "population_year": 2024,
     "area": 21041,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "dfb33b100332"
   },
   {
     "code": "SX",
@@ -2505,7 +2713,8 @@
     "population": 43350,
     "population_year": 2024,
     "area": 34,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "SY",
@@ -2517,7 +2726,8 @@
     "population": 24637063,
     "population_year": 2024,
     "area": 185180,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4f7e88ff7565"
   },
   {
     "code": "SZ",
@@ -2529,7 +2739,8 @@
     "population": 1242822,
     "population_year": 2024,
     "area": 17364,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "00c7ea11042d"
   },
   {
     "code": "TA",
@@ -2541,7 +2752,8 @@
     "population": 246,
     "population_year": 2019,
     "area": 207,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "TC",
@@ -2553,7 +2765,8 @@
     "population": 46535,
     "population_year": 2024,
     "area": 417,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "d8623e264e04"
   },
   {
     "code": "TD",
@@ -2565,7 +2778,8 @@
     "population": 20299123,
     "population_year": 2024,
     "area": 1284000,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "fa37d20724ef"
   },
   {
     "code": "TG",
@@ -2577,7 +2791,8 @@
     "population": 8406558,
     "population_year": 2024,
     "area": 56785,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "65946c5ef1a4"
   },
   {
     "code": "TH",
@@ -2589,7 +2804,8 @@
     "population": 71668011,
     "population_year": 2024,
     "area": 513120,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "7cee75c2ba99"
   },
   {
     "code": "TJ",
@@ -2601,7 +2817,8 @@
     "population": 10590927,
     "population_year": 2024,
     "area": 143100,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "83ce5fc4e295"
   },
   {
     "code": "TK",
@@ -2613,7 +2830,8 @@
     "population": 1499,
     "population_year": 2016,
     "area": 12,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "TL",
@@ -2625,7 +2843,8 @@
     "population": 1400638,
     "population_year": 2024,
     "area": 14874,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "0a5b60f76a14"
   },
   {
     "code": "TM",
@@ -2637,7 +2856,8 @@
     "population": 7494498,
     "population_year": 2024,
     "area": 488100,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "e826a80b02ae"
   },
   {
     "code": "TN",
@@ -2649,7 +2869,8 @@
     "population": 12277109,
     "population_year": 2024,
     "area": 163610,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "7aa63f8ca13b"
   },
   {
     "code": "TO",
@@ -2661,7 +2882,8 @@
     "population": 104175,
     "population_year": 2024,
     "area": 747,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "TR",
@@ -2673,7 +2895,8 @@
     "population": 85518661,
     "population_year": 2024,
     "area": 783562,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "ec4d2dbb5009"
   },
   {
     "code": "TT",
@@ -2685,7 +2908,8 @@
     "population": 1368333,
     "population_year": 2024,
     "area": 5130,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "38dc188e5a55"
   },
   {
     "code": "TV",
@@ -2697,7 +2921,8 @@
     "population": 9646,
     "population_year": 2024,
     "area": 26,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "TW",
@@ -2709,7 +2934,8 @@
     "population": 23262544,
     "population_year": 2026,
     "area": 36193,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a1077ad4ebc3"
   },
   {
     "code": "TZ",
@@ -2721,7 +2947,8 @@
     "population": 68560157,
     "population_year": 2024,
     "area": 945087,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "07633d1fbed1"
   },
   {
     "code": "UA",
@@ -2733,7 +2960,8 @@
     "population": 37860221,
     "population_year": 2024,
     "area": 603500,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "bdb454545729"
   },
   {
     "code": "UG",
@@ -2745,7 +2973,8 @@
     "population": 50015092,
     "population_year": 2024,
     "area": 241550,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "dc5b6c94b8d0"
   },
   {
     "code": "US",
@@ -2757,7 +2986,8 @@
     "population": 340003797,
     "population_year": 2024,
     "area": 9833517,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "3786f9e8a9bd"
   },
   {
     "code": "UY",
@@ -2769,7 +2999,8 @@
     "population": 3386588,
     "population_year": 2024,
     "area": 181034,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4a73e7c70fc5"
   },
   {
     "code": "UZ",
@@ -2781,7 +3012,8 @@
     "population": 36361859,
     "population_year": 2024,
     "area": 447400,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "bd9ed729f35e"
   },
   {
     "code": "VA",
@@ -2793,7 +3025,8 @@
     "population": 764,
     "population_year": 2023,
     "area": 0.44,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": null
   },
   {
     "code": "VC",
@@ -2805,7 +3038,8 @@
     "population": 100616,
     "population_year": 2024,
     "area": 389,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "4b9ed2a26045"
   },
   {
     "code": "VE",
@@ -2817,7 +3051,8 @@
     "population": 28405543,
     "population_year": 2024,
     "area": 916445,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "9626655166b8"
   },
   {
     "code": "VG",
@@ -2829,7 +3064,8 @@
     "population": 39471,
     "population_year": 2024,
     "area": 151,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "2cb2697f964f"
   },
   {
     "code": "VI",
@@ -2841,7 +3077,8 @@
     "population": 104377,
     "population_year": 2024,
     "area": 347,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "b90919f15be2"
   },
   {
     "code": "VN",
@@ -2853,7 +3090,8 @@
     "population": 100987686,
     "population_year": 2024,
     "area": 331212,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "798791c7570d"
   },
   {
     "code": "VU",
@@ -2865,7 +3103,8 @@
     "population": 327777,
     "population_year": 2024,
     "area": 12189,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "28086a792a62"
   },
   {
     "code": "WF",
@@ -2877,7 +3116,8 @@
     "population": 11558,
     "population_year": 2018,
     "area": 142,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": null
   },
   {
     "code": "WS",
@@ -2889,7 +3129,8 @@
     "population": 218019,
     "population_year": 2024,
     "area": 2842,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "84c218acaa1e"
   },
   {
     "code": "XAB",
@@ -2901,7 +3142,8 @@
     "population": 244000,
     "population_year": 2025,
     "area": 8665,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "68e55dc9a210"
   },
   {
     "code": "XK",
@@ -2913,7 +3155,8 @@
     "population": 1586659,
     "population_year": 2024,
     "area": 10908,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "a5a5a8698805"
   },
   {
     "code": "XNC",
@@ -2925,7 +3168,8 @@
     "population": 489308,
     "population_year": 2024,
     "area": 3355,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "67458e50fb4a"
   },
   {
     "code": "XSL",
@@ -2937,7 +3181,8 @@
     "population": 6500000,
     "population_year": 2024,
     "area": 177000,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "172b95d6411e"
   },
   {
     "code": "XSO",
@@ -2949,7 +3194,8 @@
     "population": 56520,
     "population_year": 2022,
     "area": 3900,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "337e1fab522f"
   },
   {
     "code": "XTR",
@@ -2961,7 +3207,8 @@
     "population": 367776,
     "population_year": 2024,
     "area": 4163,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "31f1b069296c"
   },
   {
     "code": "YE",
@@ -2973,7 +3220,8 @@
     "population": 40583164,
     "population_year": 2024,
     "area": 527968,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "99a4d5aec86c"
   },
   {
     "code": "YT",
@@ -2985,7 +3233,8 @@
     "population": 320901,
     "population_year": 2024,
     "area": 374,
-    "ask_flag": false
+    "ask_flag": false,
+    "shape": "d31ea49a231b"
   },
   {
     "code": "ZA",
@@ -2997,7 +3246,8 @@
     "population": 64007187,
     "population_year": 2024,
     "area": 1221037,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "5b0f47cf3db2"
   },
   {
     "code": "ZM",
@@ -3009,7 +3259,8 @@
     "population": 21314956,
     "population_year": 2024,
     "area": 752612,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "21843eeca58b"
   },
   {
     "code": "ZW",
@@ -3021,6 +3272,7 @@
     "population": 16634373,
     "population_year": 2024,
     "area": 390757,
-    "ask_flag": true
+    "ask_flag": true,
+    "shape": "7ded10d1adf5"
   }
 ]

@@ -54,7 +54,10 @@ services:
       - path: /*
         name: Permissions-Policy
         value: camera=(), geolocation=(), microphone=(), payment=()
-      # Flag files are named after their content, so they never change.
+      # Flags and outlines are named after their content, so they never change.
       - path: /flags/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /shapes/*
         name: Cache-Control
         value: public, max-age=31536000, immutable

@@ -107,6 +107,7 @@ class PlaceOut(BaseModel):
     ask_capital: bool
     flag: str
     ask_flag: bool
+    shape: str | None
     population: int | None
     population_year: int | None
     area: float | None
@@ -141,6 +142,7 @@ def list_places(
             ask_capital=words.ask_capital,
             flag=place.flag,
             ask_flag=place.ask_flag,
+            shape=place.shape,
             population=place.population,
             population_year=place.population_year,
             area=place.area,
