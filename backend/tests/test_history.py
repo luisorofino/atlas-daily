@@ -71,6 +71,18 @@ def test_the_streak_waits_for_an_attempt_that_can_still_be_finished(
     assert ana.get(URL).json()["streak"] == 2
 
 
+def test_stopping_ends_the_streak(player, clock, right_answers):
+    ana = player()
+    ana.play(right_answers)
+    clock.set(4, 12, 0)
+    state = ana.post(f"{DAILY}/start").json()
+    assert ana.get(URL).json()["streak"] == 1
+
+    ana.stop(state)
+    assert ana.get(URL).json()["streak"] == 0
+    assert ana.get(URL).json()["best_streak"] == 1
+
+
 def test_everyone_sees_only_their_own_days(player, browser, right_answers):
     ana, bea = player("ana"), player("bea")
     ana.play(right_answers)

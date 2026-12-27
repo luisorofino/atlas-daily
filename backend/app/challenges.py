@@ -12,7 +12,7 @@ from dataclasses import dataclass
 class Part:
     """Some of the questions of a challenge."""
 
-    kind: str  # "flag" or "capital"
+    kind: str  # "flag", "capital" or "map"
     count: int
     # Where the places come from, both the ones asked about and the wrong answers.
     categories: tuple[str, ...] = ("sovereign",)
@@ -27,6 +27,10 @@ class Challenge:
     parts: tuple[Part, ...]
 
     @property
+    def kinds(self) -> list[str]:
+        return list(dict.fromkeys(part.kind for part in self.parts))
+
+    @property
     def length(self) -> int:
         return sum(part.count for part in self.parts)
 
@@ -36,9 +40,22 @@ CHALLENGES = {
     for challenge in [
         Challenge(
             slug="classic",
-            name="Daily",
+            name="Classic",
             description="5 flags and 5 capitals, the same for everyone.",
             parts=(Part("flag", 5), Part("capital", 5)),
+        ),
+        Challenge(
+            slug="map",
+            name="On the map",
+            description="Find 10 places on the map: countries, territories and "
+            "unrecognised places.",
+            # Some of each. Only 8 places are unrecognised, so with more than one a day
+            # they would come back very often.
+            parts=(
+                Part("map", 7, ("sovereign",)),
+                Part("map", 2, ("dependency",)),
+                Part("map", 1, ("unrecognised",)),
+            ),
         ),
     ]
 }

@@ -3,9 +3,20 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
 import { addDays, formatDay, formatTime, type DailyState } from './daily'
+import { place } from './testPlaces'
+
+// A map with nothing on it. How it draws is tested in worldMap.test.ts.
+const layer = { type: 'GeometryCollection', geometries: [] }
+const world = {
+  type: 'Topology',
+  arcs: [],
+  objects: { places: layer, markers: layer },
+}
 
 const fresh: DailyState = {
-  name: 'Daily',
+  slug: 'classic',
+  name: 'Classic',
+  kinds: ['flag', 'capital'],
   description: '2 questions.',
   length: 2,
   day: '2027-01-03',
@@ -73,7 +84,22 @@ const DAILY = '/api/daily/classic'
 const POST_ANSWER = `POST ${DAILY}/answers`
 
 beforeEach(() => {
+  // The pretend browser of the tests has no dialogs that open.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false
+  }
   answers = {
+    'GET /api/daily': () =>
+      Response.json([
+        fresh,
+        { ...fresh, slug: 'map', name: 'On the map', status: 'playing' },
+      ]),
+    'GET /api/places?v=3': () =>
+      Response.json([place('Spain', 'sovereign', 'Europe', [], { code: 'ES' })]),
+    'GET /map/world.json': () => Response.json(world),
     'GET /api/me': () => Response.json({ username: 'ana', display_name: 'The Ana' }),
     [`GET ${DAILY}`]: () => Response.json(fresh),
     [`POST ${DAILY}/start`]: () => Response.json(first),
@@ -93,7 +119,8 @@ beforeEach(() => {
       }),
   }
   sent = []
-  vi.stubGlobal('fetch', async (path: string, { method, body }: RequestInit) => {
+  vi.stubGlobal('fetch', async (path: string, init?: RequestInit) => {
+    const { method = 'GET', body } = init ?? {}
     const request = `${method} ${path}`
     sent.push({ request, body: body && JSON.parse(String(body)) })
     return answers[request]()
@@ -106,9 +133,9 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const open = () =>
+const open = (path = '/daily/classic') =>
   render(
-    <MemoryRouter initialEntries={['/daily']}>
+    <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
   )
@@ -215,15 +242,68 @@ test('a page left open offers the new daily', async () => {
   await screen.findByText('Monday 4 January. Nobody has finished it yet.')
 })
 
-test('the link of the page loads it again', async () => {
+test('the result counts down, and the menu leads to the list', async () => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-03T12:00:00Z') })
   answers[`GET ${DAILY}`] = () => Response.json(finished)
   open()
   await screen.findByRole('heading', { name: /^You got/ })
-  expect(screen.getByText(/^The next one starts at/)).toBeDefined()
-  answers[`GET ${DAILY}`] = () => Response.json(fresh)
+  // The time left until midnight UTC goes down.
+  expect(screen.getByRole('timer').textContent).toBe('12:00:00')
+  vi.setSystemTime(new Date('2027-01-03T13:30:00Z'))
+  await vi.waitFor(
+    () => expect(screen.getByRole('timer').textContent).toMatch(/^10:(30:00|29:5)/),
+    { timeout: 2000 },
+  )
+  answers['GET /api/daily'] = () => Response.json([finished])
   fireEvent.click(screen.getByRole('link', { name: 'Daily' }))
+  await screen.findByText('✓ 1 of 2 in 1:10')
+})
+
+test('the list shows every challenge and leads to it', async () => {
+  open('/daily')
+  await screen.findByText('Not played yet')
+  expect(screen.getByText('Started: the clock is running')).toBeDefined()
+  fireEvent.click(screen.getByRole('link', { name: 'Classic' }))
   await screen.findByRole('button', { name: 'Start' })
+})
+
+test('stopping asks first, and then there is no way back', async () => {
+  answers[`GET ${DAILY}`] = () => Response.json(second)
+  const stopped = { ...finished, status: 'stopped' }
+  stopped.review = [finished.review[0], { ...finished.review[1], choice: null }]
+  answers[`POST ${DAILY}/stop`] = () => Response.json(stopped)
+  open()
+  await click('Stop')
+  await click('Keep playing')
+  expect(sent.some(({ request }) => request.endsWith('/stop'))).toBe(false)
+  expect(screen.getByText('What is the capital of Peru?')).toBeDefined()
+
+  await click('Stop')
+  await click('Stop for today')
+  await screen.findByRole('heading', { name: 'You stopped with 1 right' })
+  expect(sent.find(({ request }) => request.endsWith('/stop'))!.body).toEqual({
+    day: '2027-01-03',
+  })
+  expect(screen.getByText('✗ Not answered')).toBeDefined()
+  expect(screen.queryByRole('button', { name: 'Start' })).toBeNull()
+})
+
+test('a place on the map is answered with its code', async () => {
+  const onMap: DailyState = {
+    ...first,
+    slug: 'map',
+    kinds: ['map'],
+    question: { number: 1, kind: 'map', place: 'Spain', flag: null, options: [] },
+  }
+  answers['GET /api/daily/map'] = () => Response.json(onMap)
+  answers['POST /api/daily/map/answers'] = reply(false, 'ES', onMap)
+  open('/daily/map')
+  await screen.findByText('Where is Spain? Click it on the map.')
+  fireEvent.click(await screen.findByRole('button', { name: 'I don’t know' }))
+
+  await screen.findByText('✗ Wrong. Spain is marked on the map.')
+  expect(sent.at(-1)!.body).toEqual({ day: '2027-01-03', number: 1, choice: '' })
+  expect(screen.queryByRole('button', { name: 'I don’t know' })).toBeNull()
 })
 
 test('without an account you see the leaderboard but cannot start', async () => {

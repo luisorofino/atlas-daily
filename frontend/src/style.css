@@ -549,7 +549,7 @@ main:has(.round) h1 {
   color: var(--muted);
 }
 
-.round-top button {
+.round-top > p:not(.clock) + button {
   margin-left: auto;
 }
 
@@ -715,6 +715,42 @@ main:has(.round) h1 {
 
 .daily-intro .primary {
   margin-bottom: 1.25rem;
+}
+
+.back {
+  margin: 0 0 1.5rem;
+}
+
+.countdown {
+  margin: 0 0 1.5rem;
+  font-size: var(--large);
+  font-variant-numeric: tabular-nums;
+}
+
+dialog {
+  max-width: 26rem;
+  padding: 1.5rem;
+  color: var(--text);
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  background: var(--background);
+}
+
+dialog h2#stop-title {
+  font-size: var(--large);
+}
+
+.round-top dialog p {
+  margin: 0.75rem 0 1.25rem;
+  color: inherit;
+}
+
+.round-top dialog p:empty {
+  margin: 0;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
 }
 
 .lead {

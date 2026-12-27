@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import type { Verdict } from './typed'
 import type { Place } from './usePlaces'
 import WorldLoader from './WorldLoader'
 import WorldMap from './WorldMap'
@@ -12,8 +11,11 @@ type Props = {
   pool: Place[]
   // Changes with each question, so that the map starts again from the whole world.
   number: number
-  verdict: Verdict | undefined
-  onAnswer: (verdict: Verdict) => void
+  // The code of the place the player clicked, or "" for "I don't know".
+  picked: string | undefined
+  // Whether the answer may be shown.
+  answered: boolean
+  onPick: (code: string) => void
 }
 
 /** Asks to click a place on the map, then marks it. */
@@ -26,24 +28,22 @@ function Finder({
   place,
   pool,
   number,
-  verdict,
-  onAnswer,
+  picked,
+  answered,
+  onPick,
 }: Props & { world: World }) {
   const drawn = useMemo(
     () => drawMap(world, new Set(pool.map(({ code }) => code))),
     [world, pool],
   )
-  const marks = useMemo(() => {
-    if (!verdict) return {}
-    const picked = pool.find(({ name }) => name === verdict.text)
+  const marks = useMemo((): Record<string, string> => {
+    if (!answered) return {}
     // The right one goes last, so that it wins when both are the same place.
-    return { ...(picked && { [picked.code]: 'wrong' }), [place.code]: 'right' }
-  }, [pool, place, verdict])
+    return { ...(picked && { [picked]: 'wrong' }), [place.code]: 'right' }
+  }, [place, picked, answered])
 
-  function pick(code: string) {
-    if (verdict) return
-    const { name } = pool.find((other) => other.code === code)!
-    onAnswer({ text: name, right: code === place.code })
+  const pick = (code: string) => {
+    if (picked === undefined) onPick(code)
   }
 
   return (
@@ -53,11 +53,11 @@ function Finder({
         drawn={drawn}
         marks={marks}
         onPick={pick}
-        show={verdict && !verdict.right ? place.code : undefined}
+        show={answered && picked !== place.code ? place.code : undefined}
       />
-      {!verdict && (
+      {picked === undefined && (
         <div className="actions map-skip">
-          <button type="button" onClick={() => onAnswer({ text: '', right: false })}>
+          <button type="button" onClick={() => onPick('')}>
             I don’t know
           </button>
         </div>

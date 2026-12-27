@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { formatTime, nextStart, useIsOver, type DailyState } from './daily'
+import Countdown from './Countdown'
+import { formatTime, useSecondsLeft, type DailyState, type Reviewed } from './daily'
 
 /** The score, and every question with its answer. */
 export default function DailyResult({
@@ -10,14 +11,16 @@ export default function DailyResult({
   // To play the next daily, once there is one.
   onNew: () => void
 }) {
-  const over = useIsOver(daily.day)
+  const over = useSecondsLeft(daily.day) === 0
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus(), [])
 
   return (
     <div className="round result">
       <h2 ref={heading} tabIndex={-1}>
-        You got {daily.score} of {daily.length} in {formatTime(daily.seconds)}
+        {daily.status === 'stopped'
+          ? `You stopped with ${daily.score} right`
+          : `You got ${daily.score} of ${daily.length} in ${formatTime(daily.seconds)}`}
       </h2>
       {over ? (
         <p>
@@ -26,20 +29,20 @@ export default function DailyResult({
           </button>
         </p>
       ) : (
-        <p>The next one starts at {nextStart(daily.day)}, your time.</p>
+        <Countdown day={daily.day} />
       )}
 
       <section className="band">
         <h3>Answers</h3>
         <ul className="mistakes">
-          {daily.review.map(({ number, kind, place, flag, choice, answer, right }) => (
-            <li key={number}>
-              <img src={`/flags/${flag}.svg`} alt="" />
+          {daily.review.map((question) => (
+            <li key={question.number}>
+              <img src={`/flags/${question.flag}.svg`} alt="" />
               <div>
-                {kind === 'flag' ? 'This flag: ' : `Capital of ${place}: `}
-                <strong>{answer}</strong>
-                <div className={right ? 'was-right' : 'was-wrong'}>
-                  {right ? '✓ Right' : `✗ You answered ${choice}`}
+                {about(question)}
+                <strong>{question.answer}</strong>
+                <div className={question.right ? 'was-right' : 'was-wrong'}>
+                  {verdict(question)}
                 </div>
               </div>
             </li>
@@ -48,4 +51,15 @@ export default function DailyResult({
       </section>
     </div>
   )
+}
+
+function about({ kind, place }: Reviewed): string {
+  if (kind === 'flag') return 'This flag: '
+  if (kind === 'map') return 'On the map: '
+  return `Capital of ${place}: `
+}
+
+function verdict({ right, choice }: Reviewed): string {
+  if (right) return '✓ Right'
+  return choice === null ? '✗ Not answered' : `✗ You answered ${choice}`
 }

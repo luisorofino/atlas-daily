@@ -15,19 +15,25 @@ export type Reviewed = {
   kind: string
   place: string
   flag: string
-  choice: string
+  choice: string | null // null if it wasn't answered
   answer: string
   right: boolean
 }
 
-export type DailyState = {
+/** A challenge, and how the player is doing in it today. */
+export type Summary = {
+  slug: string
   name: string
   description: string
+  kinds: string[] // of questions
   length: number
   day: string // such as "2027-01-03", in UTC
-  status: 'not started' | 'playing' | 'finished'
+  status: 'not started' | 'playing' | 'finished' | 'stopped'
   score: number
   seconds: number
+}
+
+export type DailyState = Summary & {
   question: DailyQuestion | null
   review: Reviewed[]
 }
@@ -99,15 +105,15 @@ export function formatDay(day: string): string {
     .replace(',', '')
 }
 
-/** Whether the next daily has started. Changes by itself when the time comes. */
-export function useIsOver(day: string): boolean {
+/** How long until the next daily starts, going down. 0 once it has. */
+export function useSecondsLeft(day: string): number {
   const end = midnight(addDays(day, 1)).getTime()
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
-    const timer = window.setTimeout(() => setNow(Date.now()), end - Date.now() + 1000)
-    return () => window.clearTimeout(timer)
-  }, [end])
-  return now >= end
+    const timer = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+  return Math.max(0, Math.ceil((end - now) / 1000))
 }
 
 /** When the next daily starts, on the player's own clock. */

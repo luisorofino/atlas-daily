@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { LoggedOut, send } from './account'
-import { formatTime, type Answered, type DailyState } from './daily'
+import { formatTime, type Answered, type DailyQuestion, type DailyState } from './daily'
+import MapQuestion from './MapQuestion'
+import PlacesLoader from './PlacesLoader'
 import { Ask, Choices } from './Question'
+import StopDaily from './StopDaily'
+import type { Place } from './usePlaces'
 
 /** Asks the questions one at a time. The backend checks every answer. */
 export default function DailyRound({
@@ -16,6 +20,8 @@ export default function DailyRound({
   onLoggedOut: () => void
 }) {
   const [chosen, setChosen] = useState<string>()
+  // The name of the place clicked on the map, where what is sent is its code.
+  const [picked, setPicked] = useState<string>()
   const [answered, setAnswered] = useState<Answered>()
   const [error, setError] = useState('')
   // When the attempt started, on this device's clock. The one that counts is the
@@ -26,6 +32,7 @@ export default function DailyRound({
   const next = useRef<HTMLButtonElement>(null)
   const question = daily.question!
   const over = answered?.daily.status === 'finished'
+  const onMap = question.kind === 'map'
 
   // Keyboard and screen reader users start each question from its heading.
   useEffect(() => heading.current?.focus(), [question.number])
@@ -33,8 +40,9 @@ export default function DailyRound({
     if (answered || error) next.current?.focus({ preventScroll: true })
   }, [answered, error])
 
-  async function choose(choice: string) {
+  async function choose(choice: string, name?: string) {
     setChosen(choice)
+    setPicked(name)
     try {
       const { number } = question
       const data = { day: daily.day, number, choice }
@@ -64,32 +72,52 @@ export default function DailyRound({
   }
 
   return (
-    <div className="round playing">
+    // Side by side on a wide screen, except for the map, which needs all the width.
+    <div className={onMap ? 'round' : 'round playing'}>
       <div className="round-top">
         <h2 ref={heading} tabIndex={-1} aria-describedby="prompt">
           Question {question.number} of {daily.length}
         </h2>
         <p>Score {answered?.daily.score ?? daily.score}</p>
         <Clock startedAt={startedAt} stopped={over ? answered.daily.seconds : undefined} />
+        {!over && (
+          <StopDaily
+            day={daily.day}
+            path={path}
+            onStopped={onChange}
+            onLoggedOut={onLoggedOut}
+          />
+        )}
       </div>
 
       <Ask {...question} />
 
       <div className="reply">
-        <Choices
-          options={question.options}
-          chosen={chosen}
-          answer={answered?.answer}
-          onChoose={choose}
-        />
+        {onMap ? (
+          <PlacesLoader>
+            {(places) => (
+              <OnTheMap
+                places={places}
+                question={question}
+                chosen={chosen}
+                answered={answered}
+                onChoose={choose}
+              />
+            )}
+          </PlacesLoader>
+        ) : (
+          <Choices
+            options={question.options}
+            chosen={chosen}
+            answer={answered?.answer}
+            onChoose={choose}
+          />
+        )}
         <div className="feedback">
           {/* Always on the page, so screen readers notice when text arrives. */}
           <div role="status">
             {error}
-            {answered &&
-              (answered.right
-                ? '✓ Right!'
-                : `✗ Wrong. The answer is ${answered.answer}.`)}
+            {answered && feedback(question, answered, picked)}
           </div>
           {(answered || error) && (
             <p>
@@ -122,4 +150,47 @@ function Clock({ startedAt, stopped }: { startedAt: number; stopped?: number }) 
       {formatTime(seconds)}
     </p>
   )
+}
+
+/** The map, with every category of places on it. */
+function OnTheMap({
+  places,
+  question,
+  chosen,
+  answered,
+  onChoose,
+}: {
+  places: Place[]
+  question: DailyQuestion
+  chosen: string | undefined
+  answered: Answered | undefined
+  onChoose: (code: string, name?: string) => void
+}) {
+  // The name is the question, so knowing which place it is gives nothing away.
+  const place = places.find(({ name }) => name === question.place)
+  if (!place) return <p role="alert">This place is missing. Reload the page.</p>
+  return (
+    <MapQuestion
+      place={place}
+      pool={places}
+      number={question.number}
+      picked={chosen}
+      answered={answered !== undefined}
+      onPick={(picked) =>
+        onChoose(picked, places.find(({ code }) => code === picked)?.name)
+      }
+    />
+  )
+}
+
+function feedback(
+  { kind, place }: DailyQuestion,
+  { right, answer }: Answered,
+  picked?: string,
+): string {
+  if (right) return '✓ Right!'
+  if (kind === 'map') {
+    return `✗ Wrong.${picked ? ` You picked ${picked}.` : ''} ${place} is marked on the map.`
+  }
+  return `✗ Wrong. The answer is ${answer}.`
 }

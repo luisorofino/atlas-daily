@@ -63,7 +63,10 @@ def history(
         .order_by(DailySet.day.desc())
     )
     attempts = session.execute(query).all()
-    playable, _ = daily.current_attempt(session, user, challenge, daily.now())
+    playable, current = daily.current_attempt(session, user, challenge, daily.now())
+    if current and current.stopped_at:
+        # Today can't be finished any more, so it no longer keeps the streak alive.
+        playable += timedelta(1)
     # Worked out each time instead of kept as a number, so it can't become wrong.
     finished = {day for day, attempt, _ in attempts if attempt.finished_at}
     streak, best_streak = streaks(finished, playable)

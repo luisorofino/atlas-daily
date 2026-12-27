@@ -84,8 +84,12 @@ export default function Round({
             place={place}
             pool={pool}
             number={index}
-            verdict={verdict}
-            onAnswer={(given) => setAnswers([...answers, given])}
+            picked={verdict && (pool.find(({ name }) => name === verdict.text)?.code ?? '')}
+            answered={answered}
+            onPick={(code) => {
+              const text = pool.find((other) => other.code === code)?.name ?? ''
+              setAnswers([...answers, { text, right: code === place.code }])
+            }}
           />
         )}
         {typing && (

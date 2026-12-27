@@ -23,6 +23,7 @@ app = FastAPI(
 )
 
 app.include_router(accounts.router)
+app.include_router(daily.overview_router)
 app.include_router(daily.router)
 app.include_router(leaderboard.router)
 app.include_router(history.router)

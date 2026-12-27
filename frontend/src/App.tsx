@@ -3,7 +3,8 @@ import { useAccount } from './account'
 import { AccountPage, Recover, SignUp } from './AccountPages'
 import Countries from './Countries'
 import Credits from './Credits'
-import Daily from './Daily'
+import DailyChallenge from './DailyChallenge'
+import DailyHome from './DailyHome'
 import MapPage from './MapPage'
 import Practice from './Practice'
 
@@ -28,7 +29,11 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Countries />} />
-          <Route path="/daily" element={<Daily account={account} setAccount={setAccount} />} />
+          <Route path="/daily" element={<DailyHome account={account} />} />
+          <Route
+            path="/daily/:slug"
+            element={<DailyChallenge account={account} setAccount={setAccount} />}
+          />
           <Route path="/practice" element={<Practice />} />
           <Route path="/map" element={<MapPage />} />
           <Route

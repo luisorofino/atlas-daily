@@ -28,6 +28,8 @@ def answer_key(text: str) -> str:
 
 
 def can_ask(kind: str, place: Place) -> bool:
+    if kind == "map":
+        return True  # every place has a shape or a dot
     if kind == "flag":
         return place.ask_flag
     # Only countries have the stricter rule for the daily.
@@ -37,6 +39,8 @@ def can_ask(kind: str, place: Place) -> bool:
 
 
 def answer_to(kind: str, place: Place) -> str:
+    if kind == "map":
+        return place.code
     return place.name if kind == "flag" else place.capitals[0]
 
 
@@ -65,6 +69,8 @@ def make_options(
     kind: str, place: Place, pool: list[Place], random: Random
 ) -> list[str]:
     """The right answer and up to three wrong ones, in random order."""
+    if kind == "map":
+        return []  # the whole map is the choice
     answer = answer_to(kind, place)
     allowed = [other for other in pool if fair_wrong_answer(kind, place, other)]
     random.shuffle(allowed)

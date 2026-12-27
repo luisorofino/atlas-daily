@@ -118,6 +118,103 @@ def test_changing_a_challenge_leaves_the_set_of_today_alone(player, monkeypatch)
     assert ana.get(DAILY).json()["length"] == 10
 
 
+def test_stopping_shows_the_answers_and_cannot_be_undone(player, right_answers, clock):
+    ana = player()
+    state = ana.post(f"{DAILY}/start").json()
+    answers = right_answers(state)
+    state = ana.answer(state, answers[0]).json()["daily"]
+    clock.wait(30)
+
+    stopped = ana.stop(state).json()
+    assert stopped["status"] == "stopped"
+    assert stopped["score"] == 1
+    assert stopped["question"] is None
+    assert [r["answer"] for r in stopped["review"]] == answers
+    assert [r["choice"] for r in stopped["review"]] == [answers[0]] + [None] * 9
+
+    clock.wait(60)
+    assert ana.post(f"{DAILY}/start").json() == stopped
+    assert ana.get(DAILY).json() == stopped
+    assert ana.answer(state, answers[1]).status_code == 409
+    assert ana.stop(state).status_code == 409
+    assert ana.get(f"{DAILY}/leaderboard").json()["players"] == 0
+
+
+def test_stopping_what_is_not_open(player, right_answers, clock):
+    ana = player()
+    assert ana.stop({"day": "2027-01-03"}).status_code == 409  # not started
+    final = ana.play(right_answers)
+    assert ana.stop(final).status_code == 409
+    assert ana.get(DAILY).json()["status"] == "finished"
+
+
+def test_stopping_after_midnight_leaves_the_new_daily(player, clock):
+    ana = player()
+    clock.set(3, 23, 55)
+    state = ana.post(f"{DAILY}/start").json()
+    clock.set(4, 0, 5)
+    assert ana.stop(state).json()["day"] == "2027-01-03"
+
+    assert ana.get(DAILY).json()["day"] == "2027-01-04"
+    assert ana.post(f"{DAILY}/start").json()["status"] == "playing"
+
+
+MAP = "/api/daily/map"
+
+
+def wrong_code(place):
+    return "ES" if place.code != "ES" else "FR"
+
+
+def test_finding_places_on_the_map(player, places):
+    ana = player()
+    state = ana.post(f"{MAP}/start").json()
+    by_name = {place.name: place for place in places.values()}
+    asked = []
+    for number in range(10):
+        question = state["question"]
+        assert (question["kind"], question["options"]) == ("map", [])
+        asked.append(by_name[question["place"]])
+        code = asked[-1].code
+        assert code not in json.dumps(question)
+        data = {"day": state["day"], "number": number + 1}
+        for impossible in ("nowhere", question["place"]):
+            response = ana.post(f"{MAP}/answers", json=data | {"choice": impossible})
+            assert response.status_code == 422
+        # One wrong place, one "I don't know", and the rest right.
+        choice = [wrong_code(asked[-1]), ""][number] if number < 2 else code
+        answered = ana.post(f"{MAP}/answers", json=data | {"choice": choice}).json()
+        assert answered["answer"] == code
+        assert answered["right"] == (number >= 2)
+        state = answered["daily"]
+
+    assert sorted(place.category for place in asked) == (
+        ["dependency"] * 2 + ["sovereign"] * 7 + ["unrecognised"]
+    )
+    assert state["score"] == 8
+    review = state["review"]
+    assert [r["answer"] for r in review] == [place.name for place in asked]
+    assert review[0]["choice"] == places[wrong_code(asked[0])].name
+    assert review[1]["choice"] is None
+    assert review[2]["choice"] == asked[2].name
+
+
+def test_the_overview_shows_every_challenge(player, browser, right_answers):
+    ana = player()
+    final = ana.play(right_answers, wrong=4)
+    ana.post(f"{MAP}/start")
+
+    found = ana.get("/api/daily").json()
+    assert [row["slug"] for row in found] == list(CHALLENGES)
+    assert [row["status"] for row in found] == ["finished", "playing"]
+    assert found[0]["score"] == final["score"] == 6
+    assert found[1]["kinds"] == ["map"]
+    # Neither the questions nor the answers are in it.
+    assert not {"question", "review"} & set(found[0])
+    visitor = browser().get("/api/daily").json()
+    assert {row["status"] for row in visitor} == {"not started"}
+
+
 def test_everyone_gets_the_same_questions(player):
     ana, bea = player("ana"), player("bea")
 

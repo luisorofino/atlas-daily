@@ -122,10 +122,10 @@ class DailyQuestion(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     set_id: Mapped[int] = mapped_column(ForeignKey("daily_sets.id", ondelete="CASCADE"))
     position: Mapped[int]  # from 1
-    kind: Mapped[str] = mapped_column(Text)  # "flag" or "capital"
+    kind: Mapped[str] = mapped_column(Text)  # "flag", "capital" or "map"
     place_id: Mapped[int] = mapped_column(ForeignKey("places.id"))
-    options: Mapped[list[str]] = mapped_column(ARRAY(Text))
-    answer: Mapped[str] = mapped_column(Text)
+    options: Mapped[list[str]] = mapped_column(ARRAY(Text))  # none for the map
+    answer: Mapped[str] = mapped_column(Text)  # for the map, the code of the place
 
     place: Mapped[Place] = relationship()
 
@@ -135,7 +135,10 @@ class Attempt(Base):
 
     __tablename__ = "attempts"
     # This is what makes it one attempt per day: the database refuses a second one.
-    __table_args__ = (UniqueConstraint("set_id", "user_id"),)
+    __table_args__ = (
+        UniqueConstraint("set_id", "user_id"),
+        CheckConstraint("finished_at IS NULL OR stopped_at IS NULL", name="one_end"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     set_id: Mapped[int] = mapped_column(ForeignKey("daily_sets.id", ondelete="CASCADE"))
@@ -145,10 +148,16 @@ class Attempt(Base):
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     # Empty until the last question is answered. Some attempts are never finished.
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # When the player chose to stop. Like an unfinished one, it doesn't count.
+    stopped_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     score: Mapped[int]  # right answers so far
 
     daily_set: Mapped[DailySet] = relationship()
     answers: Mapped[list[Answer]] = relationship()
+
+    @property
+    def ended_at(self) -> datetime | None:
+        return self.finished_at or self.stopped_at
 
 
 class Answer(Base):

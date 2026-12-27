@@ -18,7 +18,7 @@ from app.accounts import CurrentUser, MaybeUser, Text, same_site
 from app.challenges import CHALLENGES, Challenge
 from app.daily_sets import get_or_create_set
 from app.db import DbSession
-from app.models import Answer, Attempt, DailyQuestion, DailySet, User
+from app.models import Answer, Attempt, DailyQuestion, DailySet, Place, User
 
 # Someone who started before midnight (UTC) can still finish for this long after it.
 EXTRA_TIME = timedelta(minutes=15)
@@ -34,6 +34,8 @@ def find_challenge(challenge: str) -> Challenge:
 ChosenChallenge = Annotated[Challenge, Depends(find_challenge)]
 
 router = APIRouter(prefix="/api/daily/{challenge}", dependencies=[Depends(same_site)])
+# For all the challenges together.
+overview_router = APIRouter(prefix="/api/daily")
 
 
 class QuestionOut(BaseModel):
@@ -43,33 +45,40 @@ class QuestionOut(BaseModel):
     kind: str
     place: str | None  # not for a flag question, where it is the answer
     flag: str | None  # only for a flag question
-    options: list[str]
+    options: list[str]  # none for the map
 
 
 class ReviewOut(BaseModel):
-    """A question of a finished attempt, with its answer."""
+    """A question of an attempt that has ended, with its answer."""
 
     number: int
     kind: str
     place: str
     flag: str
-    choice: str
+    choice: str | None  # None if it wasn't answered
     answer: str
     right: bool
 
 
-class DailyOut(BaseModel):
-    """Where the player is in the daily: all that the page needs to draw itself."""
+class SummaryOut(BaseModel):
+    """A challenge, and how the player is doing in it today."""
 
+    slug: str
     name: str
     description: str
+    kinds: list[str]  # of questions
     length: int
     day: date
-    status: Literal["not started", "playing", "finished"]
+    status: Literal["not started", "playing", "finished", "stopped"]
     score: int
     seconds: int  # so far, or in total
+
+
+class DailyOut(SummaryOut):
+    """All that the page of a challenge needs to draw itself."""
+
     question: QuestionOut | None  # only while playing
-    review: list[ReviewOut]  # only when finished
+    review: list[ReviewOut]  # only when it has ended
 
 
 class AnswerIn(BaseModel):
@@ -78,6 +87,10 @@ class AnswerIn(BaseModel):
     day: date
     number: int
     choice: Text
+
+
+class StopIn(BaseModel):
+    day: date
 
 
 class AnswerOut(BaseModel):
@@ -128,39 +141,51 @@ def current_attempt(
     yesterday = today - timedelta(1)
     if moment < closing_time(yesterday):
         attempt = find_attempt(session, user, challenge, yesterday)
-        if attempt and attempt.finished_at is None:
+        if attempt and attempt.ended_at is None:
             return yesterday, attempt
     return today, find_attempt(session, user, challenge, today)
 
 
-def describe(
+def summarise(
     challenge: Challenge, day: date, attempt: Attempt | None, moment: datetime
-) -> DailyOut:
-    daily = DailyOut(
+) -> SummaryOut:
+    summary = SummaryOut(
+        slug=challenge.slug,
         name=challenge.name,
         description=challenge.description,
+        kinds=challenge.kinds,
         length=challenge.length,
         day=day,
         status="not started",
         score=0,
         seconds=0,
-        question=None,
-        review=[],
     )
     if attempt is None:
-        return daily
-
-    daily.score = attempt.score
-    daily.seconds = seconds_between(attempt.started_at, attempt.finished_at or moment)
-    questions = attempt.daily_set.questions
-    daily.length = len(questions)  # the challenge may have changed since
-    if attempt.finished_at is None:
-        daily.status = "playing"
-        daily.question = show(questions[len(attempt.answers)])
+        return summary
+    # The challenge may have changed since.
+    summary.length = len(attempt.daily_set.questions)
+    summary.score = attempt.score
+    summary.seconds = seconds_between(attempt.started_at, attempt.ended_at or moment)
+    if attempt.ended_at is None:
+        summary.status = "playing"
     else:
-        daily.status = "finished"
-        given = {answer.question_id: answer for answer in attempt.answers}
-        daily.review = [review(q, given[q.id]) for q in questions]
+        summary.status = "finished" if attempt.finished_at else "stopped"
+    return summary
+
+
+def describe(
+    session: DbSession,
+    challenge: Challenge,
+    day: date,
+    attempt: Attempt | None,
+    moment: datetime,
+) -> DailyOut:
+    summary = summarise(challenge, day, attempt, moment)
+    daily = DailyOut(**summary.model_dump(), question=None, review=[])
+    if attempt and attempt.ended_at is None:
+        daily.question = show(attempt.daily_set.questions[len(attempt.answers)])
+    elif attempt:
+        daily.review = review(session, attempt)
     return daily
 
 
@@ -175,16 +200,67 @@ def show(question: DailyQuestion) -> QuestionOut:
     )
 
 
-def review(question: DailyQuestion, given: Answer) -> ReviewOut:
-    return ReviewOut(
-        number=question.position,
-        kind=question.kind,
-        place=question.place.name,
-        flag=question.place.flag,
-        choice=given.choice,
-        answer=question.answer,
-        right=given.is_right,
-    )
+def review(session: DbSession, attempt: Attempt) -> list[ReviewOut]:
+    """Every question with its answer. Only for an attempt that can't go on."""
+    given = {answer.question_id: answer for answer in attempt.answers}
+    # On the map the player chose a code, which says little to a reader.
+    codes = [answer.choice for answer in attempt.answers]
+    query = select(Place.code, Place.name).where(Place.code.in_(codes))
+    names = {code: name for code, name in session.execute(query)}
+
+    questions = []
+    for question in attempt.daily_set.questions:
+        on_map = question.kind == "map"
+        answer = given.get(question.id)
+        choice = answer.choice if answer else None
+        questions.append(
+            ReviewOut(
+                number=question.position,
+                kind=question.kind,
+                place=question.place.name,
+                flag=question.place.flag,
+                choice=names.get(choice) if on_map else choice,
+                answer=question.place.name if on_map else question.answer,
+                right=bool(answer and answer.is_right),
+            )
+        )
+    return questions
+
+
+def is_possible(session: DbSession, question: DailyQuestion, choice: str) -> bool:
+    """Whether the page could have sent this. An empty one means "I don't know"."""
+    if question.kind != "map":
+        return choice in question.options
+    known = select(Place.id).where(Place.code == choice)
+    return choice == "" or session.scalar(known) is not None
+
+
+def lock_open_attempt(
+    session: DbSession, user: User, challenge: Challenge, day: date
+) -> tuple[Attempt, datetime]:
+    """The attempt, if it can still go on, and the time.
+
+    Locked, so that two clicks at the same moment are handled one after the other.
+    """
+    attempt = find_attempt(session, user, challenge, day, lock=True)
+    moment = now()
+    if attempt is None:
+        raise HTTPException(409, "You haven’t started this daily.")
+    if attempt.ended_at is not None:
+        raise HTTPException(409, "You have already finished this daily.")
+    if moment >= closing_time(day):
+        raise HTTPException(409, "This daily is over. There is a new one.")
+    return attempt, moment
+
+
+@overview_router.get("")
+def overview(user: MaybeUser, session: DbSession) -> list[SummaryOut]:
+    """Every challenge. A new one in challenges.py appears here by itself."""
+    moment = now()
+    return [
+        summarise(challenge, *current_attempt(session, user, challenge, moment), moment)
+        for challenge in CHALLENGES.values()
+    ]
 
 
 @router.get("")
@@ -192,7 +268,7 @@ def daily(challenge: ChosenChallenge, user: MaybeUser, session: DbSession) -> Da
     """Works without an account too, for the page that explains the daily."""
     moment = now()
     day, attempt = current_attempt(session, user, challenge, moment)
-    return describe(challenge, day, attempt, moment)
+    return describe(session, challenge, day, attempt, moment)
 
 
 @router.post("/start")
@@ -211,27 +287,18 @@ def start(
         session.execute(row.on_conflict_do_nothing())
         session.commit()
         attempt = find_attempt(session, user, challenge, day)
-    return describe(challenge, day, attempt, now())
+    return describe(session, challenge, day, attempt, now())
 
 
 @router.post("/answers")
 def answer(
     data: AnswerIn, challenge: ChosenChallenge, user: CurrentUser, session: DbSession
 ) -> AnswerOut:
-    # Locked, so that two clicks at the same moment are handled one after the other.
-    attempt = find_attempt(session, user, challenge, data.day, lock=True)
-    moment = now()
-    if attempt is None:
-        raise HTTPException(409, "You haven’t started this daily.")
-    if attempt.finished_at is not None:
-        raise HTTPException(409, "You have already finished this daily.")
-    if moment >= closing_time(data.day):
-        raise HTTPException(409, "This daily is over. There is a new one.")
-
+    attempt, moment = lock_open_attempt(session, user, challenge, data.day)
     question = attempt.daily_set.questions[len(attempt.answers)]
     if data.number != question.position:
         raise HTTPException(409, "You have already answered this question.")
-    if data.choice not in question.options:
+    if not is_possible(session, question, data.choice):
         raise HTTPException(422, "Choose one of the options.")
 
     right = data.choice == question.answer
@@ -245,5 +312,16 @@ def answer(
     return AnswerOut(
         right=right,
         answer=question.answer,
-        daily=describe(challenge, data.day, attempt, moment),
+        daily=describe(session, challenge, data.day, attempt, moment),
     )
+
+
+@router.post("/stop")
+def stop(
+    data: StopIn, challenge: ChosenChallenge, user: CurrentUser, session: DbSession
+) -> DailyOut:
+    """Give up. The player then sees the answers, so there is no way back."""
+    attempt, moment = lock_open_attempt(session, user, challenge, data.day)
+    attempt.stopped_at = moment
+    session.commit()
+    return describe(session, challenge, data.day, attempt, moment)

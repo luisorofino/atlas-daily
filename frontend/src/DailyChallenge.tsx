@@ -1,16 +1,15 @@
-import { Fragment, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Fragment, useEffect, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router'
 import { LoggedOut, send, type Account } from './account'
-import { nextStart, useGet, useIsOver, type DailyState } from './daily'
+import { nextStart, useGet, useSecondsLeft, type DailyState } from './daily'
 import DailyResult from './DailyResult'
 import DailyRound from './DailyRound'
 import Leaderboard from './Leaderboard'
+import { loadWorld } from './worldMap'
 import YourDays from './YourDays'
 
-// Which of the backend's challenges to play. See backend/app/challenges.py.
-const CHALLENGE = '/daily/classic'
-
-export default function Daily({
+/** The page of one challenge. Which one comes from the address. */
+export default function DailyChallenge({
   account,
   setAccount,
 }: {
@@ -19,6 +18,7 @@ export default function Daily({
 }) {
   // Different on every visit, also when clicking the link of the page you are on.
   const visit = useLocation().key
+  const { slug = '' } = useParams()
   const [loggedOut, setLoggedOut] = useState(false)
 
   if (account === undefined) {
@@ -39,7 +39,7 @@ export default function Daily({
       {/* With another key, the page starts again with what the backend says now. */}
       <Challenge
         key={`${account?.username} ${visit}`}
-        path={CHALLENGE}
+        path={`/daily/${encodeURIComponent(slug)}`}
         loggedIn={!!account}
         onLoggedOut={() => {
           setLoggedOut(true)
@@ -63,6 +63,13 @@ function Challenge({
   // Newer than what was loaded, once the player starts or answers.
   const [played, setPlayed] = useState<DailyState>()
   const daily = played ?? data
+
+  // Before the clock starts, so that nobody loses time waiting for the map.
+  const needsMap = daily?.kinds.includes('map')
+  useEffect(() => {
+    // If it fails, the question itself says so and lets the player try again.
+    if (needsMap) loadWorld().catch(() => {})
+  }, [needsMap])
 
   function startAgain() {
     setPlayed(undefined)
@@ -90,6 +97,11 @@ function Challenge({
   return (
     <>
       <h1>{daily.name}</h1>
+      {daily.status !== 'playing' && (
+        <p className="back">
+          <Link to="/daily">All dailies</Link>
+        </p>
+      )}
       {daily.status === 'not started' && (
         <Intro
           daily={daily}
@@ -107,7 +119,9 @@ function Challenge({
           onLoggedOut={onLoggedOut}
         />
       )}
-      {daily.status === 'finished' && <DailyResult daily={daily} onNew={startAgain} />}
+      {(daily.status === 'finished' || daily.status === 'stopped') && (
+        <DailyResult daily={daily} onNew={startAgain} />
+      )}
       {daily.status !== 'playing' && (
         // The key loads them again when something has changed.
         <Fragment key={`${daily.day} ${daily.status}`}>
@@ -132,7 +146,7 @@ function Intro({
   onStart: (daily: DailyState) => void
   onLoggedOut: () => void
 }) {
-  const over = useIsOver(daily.day)
+  const over = useSecondsLeft(daily.day) === 0
   const [starting, setStarting] = useState(false)
   const [error, setError] = useState('')
 

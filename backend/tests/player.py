@@ -22,6 +22,9 @@ class Player(TestClient):
         data = {"day": state["day"], "number": number, "choice": choice} | changes
         return self.post(f"{DAILY}/answers", json=data)
 
+    def stop(self, state):
+        return self.post(f"{DAILY}/stop", json={"day": state["day"]})
+
     def play(self, right_answers, wrong=0, pause=lambda: None):
         """Play to the end, with the first few answers wrong. Gives the final state."""
         state = self.post(f"{DAILY}/start").json()
