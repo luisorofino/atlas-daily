@@ -3,12 +3,16 @@ from pathlib import Path
 import pytest
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import delete
+from fastapi.testclient import TestClient
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app import accounts, limits
-from app.db import engine
-from app.models import Place
+from app.config import settings
+from app.db import SessionLocal, engine, get_session
+from app.load_places import load_capitals, load_places, read_places
+from app.main import app
+from app.models import DailySet, Place
 
 
 @pytest.fixture(autouse=True)
@@ -34,3 +38,35 @@ def session(migrated_database):
             session.execute(delete(Place))
             yield session
         transaction.rollback()
+
+
+@pytest.fixture
+def browser(session, monkeypatch):
+    """Makes browsers, each with its own cookies, that share one database."""
+    monkeypatch.setattr(settings, "invite_code", "come in")
+    app.dependency_overrides[get_session] = lambda: session
+    # https, because the cookie is only sent over an encrypted connection.
+    yield lambda: TestClient(app, base_url="https://testserver")
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def places(session):
+    """The real places, by code."""
+    data = read_places()
+    load_places(session, data)
+    load_capitals(session, data)
+    return {place.code: place for place in session.scalars(select(Place))}
+
+
+@pytest.fixture
+def real_places(migrated_database):
+    """Saved for real, for tests that need two connections."""
+    data = read_places()
+    with SessionLocal.begin() as session:
+        load_places(session, data)
+        load_capitals(session, data)
+    yield
+    with SessionLocal.begin() as session:
+        session.execute(delete(DailySet))
+        session.execute(delete(Place))

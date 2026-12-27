@@ -7,7 +7,7 @@ from sqlalchemy import delete, func, select, update
 from app import accounts
 from app.accounts import COOKIE
 from app.config import settings
-from app.db import SessionLocal, get_session
+from app.db import SessionLocal
 from app.main import app
 from app.models import LoginSession, User
 
@@ -19,16 +19,6 @@ ANA = {
     "display_name": "Ana  Banana",
     "password": PASSWORD,
 }
-
-
-@pytest.fixture
-def browser(session, monkeypatch):
-    """Makes browsers, each with its own cookies, that share one database."""
-    monkeypatch.setattr(settings, "invite_code", "come in")
-    app.dependency_overrides[get_session] = lambda: session
-    # https, because the cookie is only sent over an encrypted connection.
-    yield lambda: TestClient(app, base_url="https://testserver")
-    app.dependency_overrides.clear()
 
 
 @pytest.fixture

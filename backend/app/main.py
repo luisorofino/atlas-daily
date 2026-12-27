@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from app import accounts, limits
+from app import accounts, daily, limits
 from app.config import settings
 from app.db import DbSession
 from app.models import Place
@@ -23,6 +23,7 @@ app = FastAPI(
 )
 
 app.include_router(accounts.router)
+app.include_router(daily.router)
 app.add_middleware(limits.SmallRequests, most=10_000)
 
 

@@ -4,26 +4,16 @@ from random import Random
 from threading import Thread
 
 import pytest
-from sqlalchemy import delete, func, select
+from sqlalchemy import func, select
 
 from app.challenges import CHALLENGES, Challenge, Part
 from app.daily_sets import get_or_create_set
 from app.db import SessionLocal
-from app.load_places import load_capitals, load_places, read_places
-from app.models import DailyQuestion, DailySet, Place
+from app.models import DailyQuestion, DailySet
 from app.questions import SIMILAR, answer_key, make_options
 
 DAY = date(2027, 1, 3)
 CLASSIC = CHALLENGES["classic"]
-
-
-@pytest.fixture
-def places(session):
-    """The real places, by code."""
-    data = read_places()
-    load_places(session, data)
-    load_capitals(session, data)
-    return {place.code: place for place in session.scalars(select(Place))}
 
 
 def test_a_set_has_the_questions_of_the_challenge(session, places):
@@ -132,19 +122,6 @@ def test_disputed_capitals_are_not_offered(places):
 )
 def test_answer_key(text, key):
     assert answer_key(text) == key
-
-
-@pytest.fixture
-def real_places(migrated_database):
-    """Saved for real, because the next test needs two connections."""
-    data = read_places()
-    with SessionLocal.begin() as session:
-        load_places(session, data)
-        load_capitals(session, data)
-    yield
-    with SessionLocal.begin() as session:
-        session.execute(delete(DailySet))
-        session.execute(delete(Place))
 
 
 def test_two_players_at_the_same_moment_get_one_set(real_places):

@@ -25,6 +25,8 @@ ALLOWED = {
     "sessions": "SELECT, INSERT, DELETE",
     "daily_sets": "SELECT, INSERT",
     "daily_questions": "SELECT, INSERT",
+    "attempts": "SELECT, INSERT, UPDATE",
+    "answers": "SELECT, INSERT",
 }
 
 

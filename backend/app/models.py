@@ -128,3 +128,38 @@ class DailyQuestion(Base):
     answer: Mapped[str] = mapped_column(Text)
 
     place: Mapped[Place] = relationship()
+
+
+class Attempt(Base):
+    """One player playing one daily set."""
+
+    __tablename__ = "attempts"
+    # This is what makes it one attempt per day: the database refuses a second one.
+    __table_args__ = (UniqueConstraint("set_id", "user_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    set_id: Mapped[int] = mapped_column(ForeignKey("daily_sets.id", ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # Empty until the last question is answered. Some attempts are never finished.
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    score: Mapped[int]  # right answers so far
+
+    daily_set: Mapped[DailySet] = relationship()
+    answers: Mapped[list[Answer]] = relationship()
+
+
+class Answer(Base):
+    __tablename__ = "answers"
+
+    # Both together are the key, so a question can only be answered once per attempt.
+    attempt_id: Mapped[int] = mapped_column(
+        ForeignKey("attempts.id", ondelete="CASCADE"), primary_key=True
+    )
+    question_id: Mapped[int] = mapped_column(
+        ForeignKey("daily_questions.id", ondelete="CASCADE"), primary_key=True
+    )
+    choice: Mapped[str] = mapped_column(Text)
+    is_right: Mapped[bool]

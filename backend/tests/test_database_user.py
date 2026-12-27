@@ -38,6 +38,8 @@ def test_the_app_can_read_places(app_engine):
         "DELETE FROM users",
         "TRUNCATE sessions",
         "UPDATE daily_questions SET answer = 'x'",
+        "UPDATE answers SET is_right = true",
+        "DELETE FROM attempts",
         "CREATE ROLE another",
         "SET ROLE atlas",
     ],
