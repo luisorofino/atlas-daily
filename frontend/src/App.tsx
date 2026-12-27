@@ -6,6 +6,8 @@ import Countries from './Countries'
 import Credits from './Credits'
 import DailyChallenge from './DailyChallenge'
 import DailyHome from './DailyHome'
+import GamePage from './GamePage'
+import GamesHome from './GamesHome'
 import Header from './Header'
 import { firstLanguage, LANGUAGES, saveLanguage, setCurrentLanguage, texts } from './languages'
 import MapPage from './MapPage'
@@ -65,6 +67,8 @@ export default function App() {
             path="/quizzes/:slug"
             element={<QuizPage account={account} setAccount={setAccount} />}
           />
+          <Route path="/games" element={<GamesHome />} />
+          <Route path="/games/:slug" element={<GamePage />} />
           <Route path="/map" element={<MapPage />} />
           <Route path="/countries" element={<Countries />} />
           <Route

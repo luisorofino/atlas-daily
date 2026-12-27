@@ -140,7 +140,7 @@ footer a {
   color: var(--muted);
 }
 
-/* On a phone the two main sections are a bar at the bottom. */
+/* On a phone the main sections are a bar at the bottom. */
 @media (width < 48rem) {
   :root {
     --tabs: calc(4rem + env(safe-area-inset-bottom));
@@ -173,6 +173,16 @@ footer a {
   /* Next to its text, an icon in the small links would be too much. */
   .explore-nav .icon {
     display: none;
+  }
+}
+
+/* Most phones: four sections only fit with the icon above the name. */
+@media (width < 30rem) {
+  .main-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.125rem;
+    font-size: var(--small);
   }
 }
 

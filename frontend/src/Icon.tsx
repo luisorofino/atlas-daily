@@ -5,6 +5,7 @@ const icons = {
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
   back: <path d="M19 12H5m6-6-6 6 6 6" />,
   // The sign for a capital on a map: a star in a circle.
+  bars: <path d="M4 20h16M6 20V11h4v9M14 20V4h4v16" />,
   capital: (
     <>
       <circle cx="12" cy="12" r="9" />
@@ -32,6 +33,16 @@ const icons = {
     <>
       <path d="M7 17a5 5 0 0 1 10 0M3 17h18M7 21h10" />
       <path d="M12 5V8M4.9 9.9 6.7 11.7M19.1 9.9 17.3 11.7" />
+    </>
+  ),
+  dice: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <circle cx="8.5" cy="8.5" r="0.75" />
+      <circle cx="15.5" cy="8.5" r="0.75" />
+      <circle cx="12" cy="12" r="0.75" />
+      <circle cx="8.5" cy="15.5" r="0.75" />
+      <circle cx="15.5" cy="15.5" r="0.75" />
     </>
   ),
   flag: <path d="M5 21V4c4-2.5 8 2.5 14 0v10c-6 2.5-10-2.5-14 0" />,
@@ -69,6 +80,13 @@ const icons = {
     </>
   ),
   // The outline of a country.
+  route: (
+    <>
+      <circle cx="6" cy="18" r="2.5" />
+      <circle cx="18" cy="6" r="2.5" />
+      <path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" />
+    </>
+  ),
   search: (
     <>
       <circle cx="10.5" cy="10.5" r="6.5" />

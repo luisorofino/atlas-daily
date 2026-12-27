@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import bordersFile from '../borders.json?url&no-inline'
 
 // Every word of the pages in English. The other languages have the same shape, so the
 // site doesn't build if one of them misses a text. The names of the places and the
@@ -11,6 +12,7 @@ const en = {
   daily: 'Daily',
   practice: 'Practice',
   quizzesTitle: 'Quizzes',
+  gamesTitle: 'Games',
   map: 'Map',
   countries: 'Countries',
   main: 'Main',
@@ -421,6 +423,65 @@ const en = {
     currentPassword: 'Current password',
   },
 
+  // The games. Each one has its texts under its own name.
+  games: {
+    lead: 'One question after another, until you miss.',
+    all: 'All games',
+    start: 'Start',
+    compare: 'What to compare',
+    options: { both: 'Both', population: 'People', area: 'Land' } as Record<string, string>,
+    streak: (n: number) => `Streak ${n}`,
+    best: (n: number) => `Best streak ${n}`,
+    over: (streak: number) =>
+      streak > 0 ? `✗ Your streak ends at ${streak}.` : '✗ Not this time.',
+    unknown: 'We don’t know any place with that name.',
+    onlyCountries: 'That isn’t one of the 195 countries, and only those count here.',
+
+    bigger: {
+      title: 'Bigger or smaller?',
+      about: 'Two countries: which one has more people, or more land?',
+      rules: [
+        'You see two countries. Pick the one with more people, or with more land.',
+        'The longer your streak, the more alike they are.',
+      ],
+    },
+    which: { population: 'Which has more people?', area: 'Which has more land?' },
+
+    neighbours: {
+      title: 'Neighbours',
+      about: 'Name every country that borders the one on the map.',
+      rules: [
+        'You see a country. Name every country that it has a land border with.',
+        'With three wrong countries you lose. Spelling mistakes don’t count as wrong.',
+        'Only the 195 countries count, and not their faraway territories.',
+      ],
+      ask: 'Name every country that borders it.',
+    },
+    itself: 'That is the country itself.',
+    notNeighbour: (place: string, left: number) =>
+      `${place} doesn’t border it. ${left === 1 ? 'One more mistake and you lose.' : `${left} mistakes left.`}`,
+    neighboursAre: (names: string) => `Its neighbours: ${names}.`,
+    youMissed: (names: string) => `You missed: ${names}.`,
+
+    route: {
+      title: 'Route',
+      about: 'Get from one country to another by naming the ones in between.',
+      rules: [
+        'You see two countries. Name others until they are joined by land, in any order.',
+        'You can name three more than the shortest way needs.',
+        'Only the 195 countries count, and not their faraway territories.',
+      ],
+      ask: (between: number) => `Join them by land. The shortest way has ${between} in between.`,
+    },
+    left: (n: number) => (n === 1 ? '1 try left' : `${n} tries left`),
+    onTheWay: (place: string) => `${place} is on a shortest way.`,
+    detour: (place: string) => `${place} isn’t on a shortest way.`,
+    perfect: 'You found a shortest way.',
+    joined: (used: number, between: number, shortest: string) =>
+      `You named ${used}, and ${between} were enough. ${shortest}`,
+    shortest: (way: string) => `A shortest way: ${way}.`,
+  },
+
   creditsPage: {
     data: 'Country data',
     dataText: (
@@ -438,7 +499,8 @@ const en = {
         population is mostly from the{' '}
         <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a> (
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), rounded, and
-        the rest from Wikidata and Statistics Norway.
+        the rest from Wikidata and Statistics Norway. The{' '}
+        <a href={bordersFile}>list of borders</a> is from mledoze/countries too.
       </>
     ),
     flags: 'Flags',

@@ -42,6 +42,8 @@ SIMILAR_COPIES = [
     ROOT / "backend" / "data" / "similar.json",
     ROOT / "frontend" / "src" / "similar.json",
 ]
+# Only the games use it, and they run in the browser.
+BORDERS_FILE = ROOT / "frontend" / "src" / "borders.json"
 FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
 
 # What describes a place, in the order it is written to the file.
@@ -221,6 +223,20 @@ def check_similar(similar: dict[str, list[list[str]]], codes: list[str]) -> None
             sys.exit(f"{name} in similar.toml has unknown codes: {sorted(unknown)}")
 
 
+def find_borders(countries: list[dict], codes: list[str]) -> dict[str, list[str]]:
+    """The places of our list that share a land border, by code."""
+    two_letters = {c["cca3"]: c["cca2"] for c in countries}
+    borders = {}
+    for country in countries:
+        others = {two_letters[code] for code in country["borders"]} & set(codes)
+        if country["cca2"] in codes and others:
+            borders[country["cca2"]] = sorted(others)
+    for code, others in borders.items():
+        if one_way := [other for other in others if code not in borders.get(other, [])]:
+            sys.exit(f"{code} borders {one_way}, but not the other way round")
+    return dict(sorted(borders.items()))
+
+
 def write_json(file: Path, data: object) -> None:
     file.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
@@ -296,6 +312,8 @@ def main() -> None:
     similar = tomllib.loads(SIMILAR_FILE.read_text(encoding="utf-8"))
     check_similar(similar, codes)
 
+    borders = find_borders(countries, codes)
+
     with ThreadPoolExecutor(max_workers=8) as pool:
         svgs = pool.map(read_flag, places)
         cleaned = [clean_svg(svg, code) for code, svg in zip(codes, svgs, strict=True)]
@@ -341,6 +359,7 @@ def main() -> None:
     write_json(PLACES_FILE, facts)
     for copy in SIMILAR_COPIES:
         write_json(copy, similar)
+    write_json(BORDERS_FILE, borders)
     print(f"Wrote {len(places)} places, {len(flags)} flags and names in {list(names)}")
 
 

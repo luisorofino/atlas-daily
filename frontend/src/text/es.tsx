@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import bordersFile from '../borders.json?url&no-inline'
 import type { Texts } from './en'
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -20,6 +21,7 @@ const es: Texts = {
   daily: 'Reto diario',
   practice: 'Práctica',
   quizzesTitle: 'Pruebas',
+  gamesTitle: 'Juegos',
   map: 'Mapa',
   countries: 'Países',
   main: 'Principal',
@@ -420,6 +422,64 @@ const es: Texts = {
     currentPassword: 'Contraseña actual',
   },
 
+  games: {
+    lead: 'Una pregunta tras otra, hasta que falles.',
+    all: 'Todos los juegos',
+    start: 'Empezar',
+    compare: 'Qué comparar',
+    options: { both: 'Las dos cosas', population: 'Población', area: 'Superficie' },
+    streak: (n) => `Racha ${n}`,
+    best: (n) => `Mejor racha ${n}`,
+    over: (streak) =>
+      streak > 0 ? `✗ Tu racha termina en ${streak}.` : '✗ Esta vez no.',
+    unknown: 'No conocemos ningún lugar con ese nombre.',
+    onlyCountries: 'No es uno de los 195 países, y aquí solo cuentan esos.',
+
+    bigger: {
+      title: '¿Mayor o menor?',
+      about: 'Dos países: ¿cuál tiene más población, o más superficie?',
+      rules: [
+        'Ves dos países. Elige el que tiene más población, o más superficie.',
+        'Cuanto más larga es tu racha, más se parecen.',
+      ],
+    },
+    which: { population: '¿Cuál tiene más población?', area: '¿Cuál tiene más superficie?' },
+
+    neighbours: {
+      title: 'Vecinos',
+      about: 'Nombra todos los países que tienen frontera con el del mapa.',
+      rules: [
+        'Ves un país. Nombra todos los países con los que tiene frontera terrestre.',
+        'Con tres países equivocados, pierdes. Las faltas de ortografía no cuentan como error.',
+        'Solo cuentan los 195 países, sin sus territorios lejanos.',
+      ],
+      ask: 'Nombra todos los países con los que tiene frontera.',
+    },
+    itself: 'Ese es el propio país.',
+    notNeighbour: (place, left) =>
+      `${place}: no tiene frontera con él. ${left === 1 ? 'Un error más y pierdes.' : `Te quedan ${left} errores.`}`,
+    neighboursAre: (names) => `Sus vecinos: ${names}.`,
+    youMissed: (names) => `Te faltaba: ${names}.`,
+
+    route: {
+      title: 'Ruta',
+      about: 'Llega de un país a otro nombrando los que hay en medio.',
+      rules: [
+        'Ves dos países. Nombra otros hasta que queden unidos por tierra, en cualquier orden.',
+        'Puedes nombrar tres más de los que necesita el camino más corto.',
+        'Solo cuentan los 195 países, sin sus territorios lejanos.',
+      ],
+      ask: (between) => `Únelos por tierra. El camino más corto tiene ${between} en medio.`,
+    },
+    left: (n) => (n === 1 ? 'Queda 1 intento' : `Quedan ${n} intentos`),
+    onTheWay: (place) => `${place} está en un camino de los más cortos.`,
+    detour: (place) => `${place} no está en ningún camino de los más cortos.`,
+    perfect: 'Has encontrado uno de los caminos más cortos.',
+    joined: (used, between, shortest) =>
+      `Has nombrado ${used}, y bastaban ${between}. ${shortest}`,
+    shortest: (way) => `Un camino de los más cortos: ${way}.`,
+  },
+
   creditsPage: {
     data: 'Datos de los países',
     dataText: (
@@ -437,7 +497,8 @@ const es: Texts = {
         es de dominio público. La población es sobre todo del{' '}
         <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">Banco Mundial</a> (
         <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>),
-        redondeada, y el resto de Wikidata y del instituto de estadística de Noruega.
+        redondeada, y el resto de Wikidata y del instituto de estadística de Noruega. La{' '}
+        <a href={bordersFile}>lista de fronteras</a> también es de mledoze/countries.
       </>
     ),
     flags: 'Banderas',

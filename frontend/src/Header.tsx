@@ -7,7 +7,7 @@ import { texts } from './languages'
 // The name is that of its text in text/en.tsx.
 type Section = {
   to: string
-  name: 'daily' | 'practice' | 'quizzesTitle' | 'map' | 'countries'
+  name: 'daily' | 'practice' | 'quizzesTitle' | 'gamesTitle' | 'map' | 'countries'
   icon: IconName
 }
 
@@ -16,6 +16,7 @@ const MAIN: Section[] = [
   { to: '/daily', name: 'daily', icon: 'day' },
   { to: '/practice', name: 'practice', icon: 'compass' },
   { to: '/quizzes', name: 'quizzesTitle', icon: 'list' },
+  { to: '/games', name: 'gamesTitle', icon: 'dice' },
 ]
 const EXPLORE: Section[] = [
   { to: '/map', name: 'map', icon: 'map' },
