@@ -1,0 +1,13 @@
+# Everything written by hand. After editing, run: python3 data/build.py
+#
+# Each section is one place, named by its code.
+# - If the source already has the place, write only what should change.
+# - If it doesn't, write every field: name, category, region and subregion.
+# Every section needs a "source": where a reader can check it.
+#
+# The 195 sovereign states are included automatically. Any other place is
+# included only if it has a section here.
+
+[CG]
+name = "Republic of the Congo" # the source says "Congo", too close to "DR Congo"
+source = "https://www.wikidata.org/wiki/Q971"

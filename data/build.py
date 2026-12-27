@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import time
+import tomllib
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -24,8 +25,12 @@ COUNTRIES_URL = f"{RAW}/mledoze/countries/{COUNTRIES_COMMIT}/countries.json"
 FLAG_URL = f"{RAW}/lipis/flag-icons/{FLAGS_COMMIT}/flags/4x3/{{}}.svg"
 
 ROOT = Path(__file__).resolve().parent.parent
+MANUAL_FILE = ROOT / "data" / "places.toml"
 PLACES_FILE = ROOT / "backend" / "data" / "places.json"
 FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
+
+# What describes a place, in the order it is written to the file.
+FIELDS = ["name", "category", "region", "subregion"]
 
 
 def download(url: str, attempts: int = 3) -> str:
@@ -47,6 +52,36 @@ def sovereign_states(countries: list[dict]) -> list[dict]:
     if len(states) != 195:
         sys.exit(f"Expected 195 sovereign states, found {len(states)}")
     return states
+
+
+def from_source(country: dict) -> dict[str, str]:
+    return {
+        "name": country["name"]["common"],
+        "region": country["region"],
+        "subregion": country["subregion"],
+    }
+
+
+def build_places(countries: list[dict], manual: dict[str, dict]) -> list[dict]:
+    """The source's sovereign states, then the hand-written changes and additions."""
+    known = {c["cca2"]: from_source(c) for c in countries}
+    places = {
+        c["cca2"]: known[c["cca2"]] | {"category": "sovereign"}
+        for c in sovereign_states(countries)
+    }
+    for code, entry in manual.items():
+        if not entry.get("source"):
+            sys.exit(f"{code} in places.toml needs a source")
+        changes = {key: value for key, value in entry.items() if key != "source"}
+        if unknown := changes.keys() - set(FIELDS):
+            sys.exit(f"{code} in places.toml has unknown fields: {sorted(unknown)}")
+        places[code] = places.get(code, known.get(code, {})) | changes
+        if missing := set(FIELDS) - places[code].keys():
+            sys.exit(f"{code} in places.toml is missing: {sorted(missing)}")
+    return [
+        {"code": code} | {field: places[code][field] for field in FIELDS}
+        for code in sorted(places)
+    ]
 
 
 def check_safe(svg: str, code: str) -> None:
@@ -92,25 +127,16 @@ def flag_id(svg: str) -> str:
 
 
 def main() -> None:
-    states = sovereign_states(json.loads(download(COUNTRIES_URL)))
-    states.sort(key=lambda c: c["cca2"])
-    codes = [c["cca2"] for c in states]
+    manual = tomllib.loads(MANUAL_FILE.read_text(encoding="utf-8"))
+    places = build_places(json.loads(download(COUNTRIES_URL)), manual)
+    codes = [place["code"] for place in places]
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         svgs = pool.map(lambda code: download(FLAG_URL.format(code.lower())), codes)
         cleaned = [clean_svg(svg, code) for code, svg in zip(codes, svgs, strict=True)]
+    for place, svg in zip(places, cleaned, strict=True):
+        place["flag"] = flag_id(svg)
 
-    places = [
-        {
-            "code": country["cca2"],
-            "name": country["name"]["common"],
-            "category": "sovereign",
-            "region": country["region"],
-            "subregion": country["subregion"],
-            "flag": flag_id(svg),
-        }
-        for country, svg in zip(states, cleaned, strict=True)
-    ]
     flags = {flag_id(svg): svg for svg in cleaned}
     if len(flags) != len(places):
         sys.exit("Two sovereign states have the same flag file")
