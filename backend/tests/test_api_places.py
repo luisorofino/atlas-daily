@@ -1,0 +1,34 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from app.db import get_session
+from app.load_places import load_places, read_places
+from app.main import app
+
+
+@pytest.fixture
+def client(session):
+    """The app, using the test's own session, so its data is undone afterwards."""
+    app.dependency_overrides[get_session] = lambda: session
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+def test_lists_every_place_by_name(client, session):
+    load_places(session, read_places())
+
+    response = client.get("/api/places")
+
+    assert response.status_code == 200
+    places = response.json()
+    assert len(places) == 195
+    assert places[0]["name"] == "Afghanistan"
+    spain = next(place for place in places if place["code"] == "ES")
+    assert spain == next(place for place in read_places() if place["code"] == "ES")
+
+
+def test_browsers_may_cache_the_list(client):
+    response = client.get("/api/places")
+
+    assert response.json() == []
+    assert response.headers["cache-control"] == "public, max-age=3600"
