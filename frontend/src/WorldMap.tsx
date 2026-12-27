@@ -52,6 +52,17 @@ export default function WorldMap({
       .call(zoomer.current!.translateTo, x + width / 2, y + height / 2)
   }, [show])
 
+  // Firefox, while a view changes quickly, stretches an old picture of the map and
+  // leaves it blurry afterwards. A change of style that looks the same makes it draw
+  // again. It has to wait until Firefox sees the map as still (about 0.4 s).
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const { style } = layer.current!
+      style.shapeRendering = style.shapeRendering ? '' : 'geometricPrecision'
+    }, 600)
+    return () => clearTimeout(timer)
+  }, [view])
+
   const zoomBy = (factor: number) =>
     select(svg.current!).call(zoomer.current!.scaleBy, factor)
   const panBy = (x: number, y: number) =>
