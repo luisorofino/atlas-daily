@@ -2,10 +2,6 @@
 
 A geography quiz about countries, capitals and flags. Work in progress.
 
-- [Plan and architecture](docs/PLAN.md)
-- [Tasks](docs/TASKS.md)
-- [Decisions](docs/DECISIONS.md)
-
 ## Run it locally
 
 You only need Docker with Compose.

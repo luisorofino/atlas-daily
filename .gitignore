@@ -20,3 +20,6 @@ dist/
 .idea/
 .vscode/
 .claude/settings.local.json
+
+# Planning notes, kept only on the laptop
+/docs/
