@@ -34,7 +34,9 @@ FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
 
 # What describes a place, in the order it is written to the file.
 FIELDS = ["name", "category", "region", "subregion", "capitals"]
-OPTIONAL_FIELDS = {"ask_capital_daily", "flag", "within", "marker"}
+# Other answers to accept when the player types.
+SHORTCUTS = ["name_shortcuts", "capital_shortcuts"]
+OPTIONAL_FIELDS = {"ask_capital_daily", "flag", "within", "marker", *SHORTCUTS}
 
 
 def download(url: str, attempts: int = 3) -> str:
@@ -93,6 +95,7 @@ def finish_place(code: str, place: dict) -> dict:
     return (
         {"code": code}
         | {field: place[field] for field in FIELDS}
+        | {field: place.get(field, []) for field in SHORTCUTS}
         | {
             "ask_capital": ask_capital,
             "ask_capital_daily": ask_capital and allowed_daily,
@@ -112,6 +115,26 @@ def gives_answer_away(place: dict) -> bool:
     name = plain(place["name"])
     capitals = [plain(capital) for capital in place["capitals"]]
     return any(name in capital or capital in name for capital in capitals)
+
+
+def answer_key(text: str) -> str:
+    """What is left of a typed answer when spaces, accents and so on don't matter."""
+    text = unicodedata.normalize("NFD", text.replace("&", " and ").lower())
+    letters = "".join(c for c in text if c.isalnum())  # drops the accents too
+    return re.sub("^saint", "st", re.sub("^the", "", letters))
+
+
+def check_shortcuts(places: list[dict]) -> None:
+    """Stop if a shortcut could mean two places, or belongs to no capital."""
+    owners = {answer_key(place["name"]): place["code"] for place in places}
+    for place in places:
+        code = place["code"]
+        for shortcut in place["name_shortcuts"]:
+            owner = owners.setdefault(answer_key(shortcut), code)
+            if owner != code:
+                sys.exit(f'"{shortcut}" could mean both {owner} and {code}')
+        if place["capital_shortcuts"] and not place["capitals"]:
+            sys.exit(f"{code} has capital_shortcuts but no capital")
 
 
 def check_safe(svg: str, code: str) -> None:
@@ -166,6 +189,7 @@ def flag_id(svg: str) -> str:
 def main() -> None:
     manual = tomllib.loads(MANUAL_FILE.read_text(encoding="utf-8"))
     places = build_places(json.loads(download(COUNTRIES_URL)), manual)
+    check_shortcuts(places)
     codes = [place["code"] for place in places]
 
     with ThreadPoolExecutor(max_workers=8) as pool:

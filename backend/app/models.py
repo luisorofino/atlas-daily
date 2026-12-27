@@ -1,6 +1,7 @@
 """The database tables."""
 
 from sqlalchemy import CheckConstraint, ForeignKey, Text, UniqueConstraint
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -27,6 +28,11 @@ class Place(Base):
     # False when there is no capital, or when the name gives it away.
     ask_capital: Mapped[bool]
     ask_capital_daily: Mapped[bool]  # sovereign and undisputed only
+
+    # Other answers to accept when the player types, such as "USA". Plain lists rather
+    # than a table, because they are only ever read together with their place.
+    name_shortcuts: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    capital_shortcuts: Mapped[list[str]] = mapped_column(ARRAY(Text))
 
     capital_rows: Mapped[list[Capital]] = relationship(order_by="Capital.position")
 

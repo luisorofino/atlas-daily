@@ -3,7 +3,7 @@
 # Each section is one place, named by its code.
 # - If the source already has the place, write only what should change.
 # - If it doesn't, write every field: name, category, region, subregion, capitals.
-# Every section needs a "source": where a reader can check it.
+# Every section needs a "source": where a reader can check it. Several go in a list.
 #
 # The 195 sovereign states are included automatically. Any other place is
 # included only if it has a section here.
@@ -11,6 +11,10 @@
 # "capitals" is a list. The first one is the answer a question expects. The others
 # are never offered as wrong answers. A place gets several when Wikidata lists
 # several current capitals. For no capital, write [].
+# "name_shortcuts" and "capital_shortcuts" are other answers to accept when the player
+# types, such as "USA" or "Kotte". Capital letters, accents, spaces and punctuation
+# never matter, nor does "The" at the start or "St" for "Saint", so those need no
+# shortcut. Leave out anything that could mean another place, such as "Congo".
 # "ask_capital_daily = false" keeps a place out of the daily capital questions.
 # "flag" is the file name in flag-icons, when it isn't simply the code. Places that
 # use the flag of another country name that country's file. A flag that
@@ -27,6 +31,7 @@
 
 [CG]
 name = "Republic of the Congo" # the source says "Congo", too close to "DR Congo"
+name_shortcuts = ["Congo-Brazzaville", "Congo Republic"]
 source = "https://www.wikidata.org/wiki/Q971"
 
 # Countries with several capitals
@@ -41,14 +46,17 @@ source = "https://www.wikidata.org/wiki/Q750"
 
 [LK]
 capitals = ["Sri Jayawardenepura Kotte", "Colombo"]
-source = "https://www.wikidata.org/wiki/Q854"
+capital_shortcuts = ["Kotte", "Sri Jayawardenapura Kotte"]
+source = ["https://www.wikidata.org/wiki/Q854", "https://www.wikidata.org/wiki/Q35381"]
 
 [MY]
 capitals = ["Kuala Lumpur", "Putrajaya"]
-source = "https://www.wikidata.org/wiki/Q833"
+capital_shortcuts = ["KL"]
+source = ["https://www.wikidata.org/wiki/Q833", "https://www.wikidata.org/wiki/Q1865"]
 
 [SZ]
 capitals = ["Mbabane", "Lobamba"]
+name_shortcuts = ["Swaziland"]
 source = "https://www.wikidata.org/wiki/Q1050"
 
 [YE]
@@ -57,6 +65,7 @@ source = "https://www.wikidata.org/wiki/Q805"
 
 [ZA]
 capitals = ["Pretoria", "Cape Town", "Bloemfontein"]
+name_shortcuts = ["RSA"]
 source = "https://www.wikidata.org/wiki/Q258"
 
 # Disputed capitals: not in the daily
@@ -68,12 +77,14 @@ source = "https://www.wikidata.org/wiki/Q801"
 [PS]
 capitals = ["Ramallah", "East Jerusalem"]
 ask_capital_daily = false
+name_shortcuts = ["State of Palestine"]
 source = "https://www.wikidata.org/wiki/Q219060"
 
 # Spelling
 
 [AG]
 capitals = ["St. John's"]
+name_shortcuts = ["Antigua"]
 source = "https://www.wikidata.org/wiki/Q781"
 
 [IS]
@@ -82,26 +93,32 @@ source = "https://www.wikidata.org/wiki/Q189"
 
 [MN]
 capitals = ["Ulaanbaatar"]
-source = "https://www.wikidata.org/wiki/Q711"
+capital_shortcuts = ["Ulan Bator"]
+source = ["https://www.wikidata.org/wiki/Q711", "https://www.wikidata.org/wiki/Q23430"]
 
 [US]
 capitals = ["Washington, D.C."]
-source = "https://www.wikidata.org/wiki/Q30"
+name_shortcuts = ["USA", "US", "United States of America"]
+capital_shortcuts = ["Washington", "DC"]
+source = ["https://www.wikidata.org/wiki/Q30", "https://www.wikidata.org/wiki/Q61"]
 
 # Unrecognised or partly recognised
 
 [EH]
 category = "unrecognised"
-source = "https://www.wikidata.org/wiki/Q6250"
+capital_shortcuts = ["Laayoune"]
+source = ["https://www.wikidata.org/wiki/Q6250", "https://www.wikidata.org/wiki/Q47837"]
 
 [TW]
 category = "unrecognised"
+name_shortcuts = ["Republic of China", "Chinese Taipei"]
 source = "https://www.wikidata.org/wiki/Q865"
 
 [XK]
 category = "unrecognised"
 within = "RS"
-source = "https://www.wikidata.org/wiki/Q1246"
+capital_shortcuts = ["Prishtina"]
+source = ["https://www.wikidata.org/wiki/Q1246", "https://www.wikidata.org/wiki/Q25270"]
 
 [XAB]
 name = "Abkhazia"
@@ -174,6 +191,7 @@ subregion = "Western Africa"
 capitals = ["Edinburgh of the Seven Seas"] # its only settlement
 flag = "sh-ta"
 marker = [-12.28, -37.11]
+capital_shortcuts = ["Edinburgh"]
 source = "https://www.wikidata.org/wiki/Q220982"
 
 [BQ-BO]
@@ -221,6 +239,7 @@ source = "https://www.wikidata.org/wiki/Q8646"
 name = "Saint Martin (French side)"
 category = "dependency"
 flag = "fr"
+name_shortcuts = ["Saint Martin"]
 source = "https://www.wikidata.org/wiki/Q126125"
 
 [MS]
@@ -236,6 +255,7 @@ source = "https://www.wikidata.org/wiki/Q30971"
 [SX]
 name = "Sint Maarten (Dutch side)"
 category = "dependency"
+name_shortcuts = ["Sint Maarten"]
 source = "https://www.wikidata.org/wiki/Q26273"
 
 [TK]
@@ -264,6 +284,7 @@ source = "https://www.wikidata.org/wiki/Q5689"
 [BL]
 category = "dependency"
 flag = "fr"
+name_shortcuts = ["St Barts", "St Barths"]
 source = "https://www.wikidata.org/wiki/Q25362"
 
 [BM]
@@ -272,6 +293,7 @@ source = "https://www.wikidata.org/wiki/Q23635"
 
 [CC]
 category = "dependency"
+name_shortcuts = ["Cocos Islands", "Keeling Islands"]
 source = "https://www.wikidata.org/wiki/Q36004"
 
 [CK]
@@ -288,10 +310,12 @@ source = "https://www.wikidata.org/wiki/Q31063"
 
 [FK]
 category = "dependency"
+name_shortcuts = ["Falklands", "Malvinas"]
 source = "https://www.wikidata.org/wiki/Q9648"
 
 [FO]
 category = "dependency"
+name_shortcuts = ["Faroes", "Faeroe Islands"]
 source = "https://www.wikidata.org/wiki/Q4628"
 
 [GF]
@@ -315,7 +339,8 @@ source = "https://www.wikidata.org/wiki/Q17012"
 
 [GU]
 category = "dependency"
-source = "https://www.wikidata.org/wiki/Q16635"
+capital_shortcuts = ["Agana"]
+source = ["https://www.wikidata.org/wiki/Q16635", "https://www.wikidata.org/wiki/Q30988"]
 
 [IM]
 category = "dependency"
@@ -327,14 +352,17 @@ source = "https://www.wikidata.org/wiki/Q785"
 
 [KY]
 category = "dependency"
+name_shortcuts = ["Caymans"]
 source = "https://www.wikidata.org/wiki/Q5785"
 
 [MO]
 category = "dependency"
+name_shortcuts = ["Macao"]
 source = "https://www.wikidata.org/wiki/Q14773"
 
 [MP]
 category = "dependency"
+name_shortcuts = ["Northern Marianas"]
 source = "https://www.wikidata.org/wiki/Q16644"
 
 [MQ]
@@ -356,10 +384,12 @@ source = "https://www.wikidata.org/wiki/Q34020"
 [PM]
 category = "dependency"
 flag = "fr"
+name_shortcuts = ["Saint Pierre"]
 source = "https://www.wikidata.org/wiki/Q34617"
 
 [PN]
 category = "dependency"
+name_shortcuts = ["Pitcairn"]
 source = "https://www.wikidata.org/wiki/Q35672"
 
 [PR]
@@ -373,14 +403,17 @@ source = "https://www.wikidata.org/wiki/Q17070"
 
 [TC]
 category = "dependency"
+name_shortcuts = ["Turks and Caicos"]
 source = "https://www.wikidata.org/wiki/Q18221"
 
 [VG]
 category = "dependency"
+name_shortcuts = ["BVI"]
 source = "https://www.wikidata.org/wiki/Q25305"
 
 [VI]
 category = "dependency"
+name_shortcuts = ["US Virgin Islands", "USVI"]
 source = "https://www.wikidata.org/wiki/Q11703"
 
 [WF]
@@ -392,3 +425,144 @@ source = "https://www.wikidata.org/wiki/Q35555"
 category = "dependency"
 flag = "fr"
 source = "https://www.wikidata.org/wiki/Q17063"
+
+# Shortcuts for places with nothing else to change
+
+[AE]
+name_shortcuts = ["UAE", "Emirates"]
+source = "https://www.wikidata.org/wiki/Q878"
+
+[BA]
+name_shortcuts = ["Bosnia"]
+source = "https://www.wikidata.org/wiki/Q225"
+
+[BF]
+capital_shortcuts = ["Ouaga"]
+source = ["https://www.wikidata.org/wiki/Q965", "https://www.wikidata.org/wiki/Q3777"]
+
+[BN]
+name_shortcuts = ["Brunei Darussalam"]
+capital_shortcuts = ["BSB"]
+source = ["https://www.wikidata.org/wiki/Q921", "https://www.wikidata.org/wiki/Q9279"]
+
+[CD]
+name_shortcuts = ["DRC", "Democratic Republic of the Congo", "Democratic Republic of Congo", "Congo-Kinshasa"]
+source = "https://www.wikidata.org/wiki/Q974"
+
+[CF]
+name_shortcuts = ["CAR"]
+source = "https://www.wikidata.org/wiki/Q929"
+
+[CH]
+capital_shortcuts = ["Berne"]
+source = ["https://www.wikidata.org/wiki/Q39", "https://www.wikidata.org/wiki/Q70"]
+
+[CI]
+name_shortcuts = ["Côte d'Ivoire"]
+source = "https://www.wikidata.org/wiki/Q1008"
+
+[CL]
+capital_shortcuts = ["Santiago de Chile"]
+source = ["https://www.wikidata.org/wiki/Q298", "https://www.wikidata.org/wiki/Q2887"]
+
+[CN]
+name_shortcuts = ["PRC", "People's Republic of China"]
+capital_shortcuts = ["Peking"]
+source = ["https://www.wikidata.org/wiki/Q148", "https://www.wikidata.org/wiki/Q956"]
+
+[CV]
+name_shortcuts = ["Cabo Verde"]
+source = "https://www.wikidata.org/wiki/Q1011"
+
+[CZ]
+name_shortcuts = ["Czech Republic"]
+source = "https://www.wikidata.org/wiki/Q213"
+
+[ET]
+capital_shortcuts = ["Addis"]
+source = ["https://www.wikidata.org/wiki/Q115", "https://www.wikidata.org/wiki/Q3624"]
+
+[FM]
+name_shortcuts = ["Federated States of Micronesia"]
+source = "https://www.wikidata.org/wiki/Q702"
+
+[GB]
+name_shortcuts = ["UK", "Great Britain", "Britain"]
+source = "https://www.wikidata.org/wiki/Q145"
+
+[GQ]
+capital_shortcuts = ["Oyala"]
+source = ["https://www.wikidata.org/wiki/Q983", "https://www.wikidata.org/wiki/Q1140136"]
+
+[IE]
+name_shortcuts = ["Republic of Ireland"]
+source = "https://www.wikidata.org/wiki/Q27"
+
+[KI]
+capital_shortcuts = ["Tarawa"]
+source = ["https://www.wikidata.org/wiki/Q710", "https://www.wikidata.org/wiki/Q131233"]
+
+[KN]
+name_shortcuts = ["St Kitts"]
+source = "https://www.wikidata.org/wiki/Q763"
+
+[KP]
+name_shortcuts = ["DPRK", "N Korea"]
+source = "https://www.wikidata.org/wiki/Q423"
+
+[KR]
+name_shortcuts = ["ROK", "Republic of Korea", "S Korea"]
+source = "https://www.wikidata.org/wiki/Q884"
+
+[KZ]
+capital_shortcuts = ["Nur-Sultan"]
+source = ["https://www.wikidata.org/wiki/Q232", "https://www.wikidata.org/wiki/Q1520"]
+
+[MK]
+name_shortcuts = ["Macedonia"]
+source = "https://www.wikidata.org/wiki/Q221"
+
+[MM]
+name_shortcuts = ["Burma"]
+capital_shortcuts = ["Naypyitaw", "Nay Pyi Taw"]
+source = ["https://www.wikidata.org/wiki/Q836", "https://www.wikidata.org/wiki/Q37400"]
+
+[PG]
+name_shortcuts = ["PNG"]
+source = "https://www.wikidata.org/wiki/Q691"
+
+[RU]
+name_shortcuts = ["Russian Federation"]
+source = "https://www.wikidata.org/wiki/Q159"
+
+[SA]
+name_shortcuts = ["KSA"]
+source = "https://www.wikidata.org/wiki/Q851"
+
+[ST]
+name_shortcuts = ["São Tomé"]
+source = "https://www.wikidata.org/wiki/Q1039"
+
+[TL]
+name_shortcuts = ["East Timor"]
+source = "https://www.wikidata.org/wiki/Q574"
+
+[TR]
+name_shortcuts = ["Turkey"]
+source = "https://www.wikidata.org/wiki/Q43"
+
+[TT]
+name_shortcuts = ["Trinidad"]
+source = "https://www.wikidata.org/wiki/Q754"
+
+[UA]
+capital_shortcuts = ["Kiev"]
+source = ["https://www.wikidata.org/wiki/Q212", "https://www.wikidata.org/wiki/Q1899"]
+
+[VA]
+name_shortcuts = ["Vatican", "Holy See"]
+source = "https://www.wikidata.org/wiki/Q237"
+
+[VC]
+name_shortcuts = ["Saint Vincent"]
+source = "https://www.wikidata.org/wiki/Q757"

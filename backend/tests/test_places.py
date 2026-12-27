@@ -102,3 +102,14 @@ def test_a_shared_flag_is_only_asked_for_the_country():
     assert not places["RE"]["ask_flag"]
     asked = [place["flag"] for place in places.values() if place["ask_flag"]]
     assert len(asked) == len(set(asked))
+
+
+def test_shortcuts_are_loaded(session):
+    load_places(session, read_places())
+    query = select(Place.name_shortcuts, Place.capital_shortcuts)
+
+    usa = session.execute(query.where(Place.code == "US")).one()
+    assert "USA" in usa.name_shortcuts
+    assert "Washington" in usa.capital_shortcuts
+    spain = session.execute(query.where(Place.code == "ES")).one()
+    assert spain == ([], [])
