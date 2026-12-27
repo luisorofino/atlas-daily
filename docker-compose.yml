@@ -1,0 +1,63 @@
+# For the laptop only. The database credentials are throwaway local values.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas
+      POSTGRES_DB: atlas
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      # Over TCP, so it isn't "healthy" while the first-time setup is still running.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "atlas", "-d", "atlas"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    environment:
+      DATABASE_URL: postgresql://atlas:atlas@db:5432/atlas
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      # Not /app: the installed packages are in /app/node_modules.
+      - ./frontend:/app/web
+    depends_on:
+      - backend
+
+  # Backend tests, against their own database: docker compose run --rm test
+  test:
+    profiles: [test]
+    build:
+      context: ./backend
+      target: dev
+    command: pytest
+    environment:
+      DATABASE_URL: postgresql://atlas:atlas@db:5432/atlas_test
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
