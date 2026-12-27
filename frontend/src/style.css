@@ -5,6 +5,10 @@
   --line: light-dark(#d5dde1, #37454e);
   --link: light-dark(#0b6073, #7cc8d8);
   --background: light-dark(#fbfcfc, #142027);
+  --sea: light-dark(#dfeaee, #0d161b);
+  --land: light-dark(#f7f8f5, #31424c);
+  --land-off: light-dark(#d3dbdc, #202d35); /* land that is not an answer */
+  --land-edge: light-dark(#7d8f98, #8296a1);
   --right: light-dark(#17692f, #7fd495);
   --wrong: light-dark(#a4262c, #ff9f9f);
   font-family: system-ui, sans-serif;

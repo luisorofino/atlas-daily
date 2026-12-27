@@ -1,0 +1,122 @@
+/* The colours of the map come from style.css: --sea, --land and --land-edge. */
+.map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  /* On a phone the world is wide and low: extra height leaves room to zoom in. */
+  min-height: min(26rem, 60svh);
+  background: var(--sea);
+  touch-action: none; /* fingers move the map, not the page */
+  cursor: grab;
+}
+
+.map svg:active {
+  cursor: grabbing;
+}
+
+.land {
+  fill: var(--land-off);
+  stroke: var(--land-edge);
+  stroke-width: 0.6px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; /* borders stay thin when zooming in */
+}
+
+.land.place {
+  fill: var(--land);
+  cursor: pointer;
+}
+
+.land.chosen {
+  fill: var(--link);
+  cursor: pointer;
+}
+
+.dot {
+  pointer-events: none; /* placeAt decides which dot a click means */
+}
+
+.dot path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.dot-edge {
+  stroke: var(--text);
+  stroke-width: 9px;
+}
+
+.dot-fill {
+  stroke: var(--background);
+  stroke-width: 6px;
+}
+
+.dot.chosen .dot-fill {
+  stroke: var(--link);
+}
+
+@media (width < 40rem) {
+  .dot-edge {
+    stroke-width: 6px;
+  }
+
+  .dot-fill {
+    stroke-width: 4px;
+  }
+}
+
+/* Over the South Pacific, where they hide the least. */
+.map-buttons {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.map-buttons button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  translate: -50% -50%;
+  background:
+    linear-gradient(var(--text), var(--text)) center / 2px 100% no-repeat,
+    linear-gradient(var(--text), var(--text)) center / 100% 2px no-repeat;
+  pointer-events: none;
+}
+
+.map svg:focus-visible {
+  outline-offset: -2px; /* inside, where the frame doesn't hide it */
+}
+
+.map svg:focus-visible + .crosshair {
+  display: block;
+}
+
+/* Keeps its height, so nothing moves when a place is chosen. */
+.map-place {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.5rem;
+}
+
+.map-place img {
+  width: 4rem;
+  aspect-ratio: 4 / 3;
+  outline: 1px solid var(--line);
+}
