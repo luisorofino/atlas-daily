@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import type { Account } from './account'
 import { formatTime, useGet } from './daily'
@@ -5,6 +6,7 @@ import Icon from './Icon'
 import { texts } from './languages'
 import { Failed, Loading } from './Notice'
 import { mostPlayed, recentlyPlayed, type Quiz } from './quizzes'
+import { has } from './search'
 import { tintOf } from './tints'
 
 /** Every quiz in the language of the page: ours, yours and those of other players. */
@@ -20,12 +22,15 @@ const SHORT = 3
 function Quizzes() {
   const t = texts().quizzes
   const { data, error, reload } = useGet<Quiz[]>('/quizzes')
+  const [wanted, setWanted] = useState('')
   if (!data) return error ? <Failed onRetry={reload}>{error}</Failed> : <Loading />
 
+  const searching = wanted.trim() !== ''
+  const found = data.filter((quiz) => has(quiz.title, wanted))
   const groups = [
-    { title: t.yours, quizzes: data.filter((quiz) => quiz.mine) },
-    { title: t.ours, quizzes: data.filter((quiz) => quiz.author === null) },
-    { title: t.players, quizzes: data.filter((quiz) => quiz.author !== null && !quiz.mine) },
+    { title: t.yours, quizzes: found.filter((quiz) => quiz.mine) },
+    { title: t.ours, quizzes: found.filter((quiz) => quiz.author === null) },
+    { title: t.players, quizzes: found.filter((quiz) => quiz.author !== null && !quiz.mine) },
   ]
   // The short lists. Another one is a line here.
   const lists = [
@@ -43,14 +48,28 @@ function Quizzes() {
   return (
     <>
       <h1>{texts().quizzesTitle}</h1>
-      <div className="actions quiz-lead">
-        <p className="lead">{t.lead}</p>
+      <p className="lead">{t.lead}</p>
+      <div className="quiz-lead">
+        <label>
+          <span className="hidden-text">{t.find}</span>
+          <Icon name="search" />
+          <input
+            type="search"
+            placeholder={t.find}
+            value={wanted}
+            onChange={(event) => setWanted(event.target.value)}
+          />
+        </label>
         <Link to="/quizzes/new">
           <Icon name="plus" />
           {texts().maker.make}
         </Link>
       </div>
-      <div className={lists.length > 0 ? 'with-lists' : undefined}>
+      {/* Always there, so that screen readers read out what changes in it. */}
+      <p role="status" className="count">
+        {searching && t.found(found.length)}
+      </p>
+      <div className={lists.length > 0 ? `with-lists ${searching ? 'searching' : ''}` : undefined}>
         {lists.length > 0 && (
           <aside>
             {lists.map(({ title, quizzes, note }) => (

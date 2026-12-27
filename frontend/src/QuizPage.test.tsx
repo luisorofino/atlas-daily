@@ -239,3 +239,33 @@ test('the short lists show what you played last, and what everybody plays most',
     'aPlayed 3 times',
   ])
 })
+
+test('quizzes can be found by any part of their name', async () => {
+  const titled = (title: string, changes = {}) => ({ ...QUIZ, slug: title, title, ...changes })
+  list = [
+    titled('This is a test'),
+    titled('Países de África', { author: 'Ana', mine: true }),
+    titled('Islands'),
+  ]
+  render(
+    <MemoryRouter initialEntries={['/quizzes']}>
+      <App />
+    </MemoryRouter>,
+  )
+  const box = await screen.findByRole('searchbox', { name: 'Find a quiz by its name' })
+  const titles = () => screen.queryAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+  const status = () => screen.getByRole('status').textContent
+  expect(titles()).toHaveLength(3)
+  expect(status()).toBe('')
+
+  type(box, 'IS  A')
+  expect(titles()).toEqual(['This is a test'])
+  expect(status()).toBe('1 quiz found.')
+  type(box, 'paises de afr')
+  expect(titles()).toEqual(['Países de África'])
+  type(box, 'nothing like it')
+  expect(titles()).toEqual([])
+  expect(status()).toBe('No quiz has that in its name.')
+  type(box, '  ')
+  expect(titles()).toHaveLength(3)
+})

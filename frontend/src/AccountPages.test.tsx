@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
@@ -98,12 +98,12 @@ test('the language of the account is used anywhere, and changing it is saved', a
   answers['PUT /api/me/language?lang=es'] = () => Response.json({ ...ana, language: 'en' })
   open('/account')
   const spanish = await screen.findByRole('group', { name: 'Idioma' })
-  expect(localStorage.getItem('atlas-daily.language')).toBe('es')
+  await waitFor(() => expect(localStorage.getItem('atlas-daily.language')).toBe('es'))
 
   fireEvent.click(within(spanish).getByRole('radio', { name: 'English' }))
   await screen.findByRole('group', { name: 'Language' })
   expect(sent['PUT /api/me/language?lang=es']).toEqual({ language: 'en' })
-  expect(localStorage.getItem('atlas-daily.language')).toBe('en')
+  await waitFor(() => expect(localStorage.getItem('atlas-daily.language')).toBe('en'))
 })
 
 test('if the language cannot be saved, it says so', async () => {

@@ -2,11 +2,8 @@ import { useState } from 'react'
 import { groupPlaces } from './groupPlaces'
 import { texts } from './languages'
 import Option from './Option'
+import { has } from './search'
 import type { Place } from './usePlaces'
-
-// Splits letters from their accents and drops the accents, so "sao" matches "São".
-const plain = (text: string) =>
-  text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
 export default function PlacePicker({
   places,
@@ -22,8 +19,7 @@ export default function PlacePicker({
 }) {
   const t = texts().setup
   const [filter, setFilter] = useState('')
-  const wanted = plain(filter.trim())
-  const shown = places.filter((place) => plain(`${place.name} ${detail(place)}`).includes(wanted))
+  const shown = places.filter((place) => has(`${place.name} ${detail(place)}`, filter))
 
   return (
     <fieldset>

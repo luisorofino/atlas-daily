@@ -10,6 +10,12 @@
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 48rem) {
+  .quizzes h3 {
+    padding-right: 0; /* the sign is above it */
+  }
+}
+
 /* The same trick as the cards of the daily: the link covers all of it. */
 .quizzes h3 a {
   color: inherit;
@@ -84,6 +90,13 @@
 .with-lists aside small {
   display: block;
   color: var(--muted);
+}
+
+/* On a phone they would be between the search and what it finds. */
+@media (width < 60rem) {
+  .searching aside {
+    display: none;
+  }
 }
 
 @media (min-width: 60rem) {
@@ -305,11 +318,35 @@
 /* ---------- Making one ---------- */
 
 .quiz-lead {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 0.75rem;
 }
 
-.quiz-lead .lead {
-  margin: 0;
+/* The search, with its sign inside the box. */
+.quiz-lead label {
+  position: relative;
+  flex: 1 1 16rem;
+  max-width: 32rem;
+}
+
+.quiz-lead label .icon {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.quiz-lead input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-left: 2.5rem;
 }
 
 /* A link that looks like a button, because it goes to another page. */

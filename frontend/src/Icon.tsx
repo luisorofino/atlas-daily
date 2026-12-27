@@ -69,6 +69,12 @@ const icons = {
     </>
   ),
   // The outline of a country.
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5.5 5.5" />
+    </>
+  ),
   shape: <path d="m4 8 4-4 4 2 5-2 3 5-2 3 1 5-5 3-3-2-4 2-3-5 2-3z" />,
 } satisfies Record<string, ReactNode>
 

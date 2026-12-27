@@ -247,6 +247,11 @@ const es: Texts = {
     ours: 'De Atlas Daily',
     yours: 'Tuyas',
     players: 'De otros jugadores',
+    find: 'Buscar una prueba por su nombre',
+    found: (n) =>
+      n === 0
+        ? 'Ninguna prueba tiene eso en el nombre.'
+        : `${count(n, 'prueba encontrada', 'pruebas encontradas')}.`,
     recent: 'Jugadas hace poco',
     mostPlayed: 'Las más jugadas',
     plays: (n) => (n === 1 ? 'Jugada una vez' : `Jugada ${n} veces`),

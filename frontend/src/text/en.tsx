@@ -249,6 +249,9 @@ const en = {
     ours: 'From Atlas Daily',
     yours: 'Yours',
     players: 'From other players',
+    find: 'Find a quiz by its name',
+    found: (n: number) =>
+      n === 0 ? 'No quiz has that in its name.' : `${n} ${n === 1 ? 'quiz' : 'quizzes'} found.`,
     recent: 'Recently played',
     mostPlayed: 'Most played',
     plays: (n: number) => (n === 1 ? 'Played once' : `Played ${n} times`),
