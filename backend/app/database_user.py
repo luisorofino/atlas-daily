@@ -20,7 +20,6 @@ APP_USER = "atlas_app"
 # app can't even read it.
 ALLOWED = {
     "places": "SELECT",
-    "capitals": "SELECT",
     "place_names": "SELECT",
     "users": "SELECT, INSERT, UPDATE",
     "sessions": "SELECT, INSERT, DELETE",

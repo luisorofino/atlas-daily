@@ -207,10 +207,9 @@ def read_names(session: DbSession, language: str) -> Names:
     return {code: words for code, words in session.execute(query)}
 
 
-def in_words(kind: str, saved: str, names: Names) -> str:
+def in_words(kind: str, code: str, names: Names) -> str:
     """What the player reads for an option or an answer in the database."""
-    # A set from before there were languages has words already.
-    return answer_texts(kind, names[saved])[0] if saved in names else saved
+    return answer_texts(kind, names[code])[0]
 
 
 def show(question: DailyQuestion, names: Names) -> QuestionOut:

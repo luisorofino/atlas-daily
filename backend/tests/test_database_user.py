@@ -33,9 +33,9 @@ def test_the_app_can_read_places(app_engine):
     [
         "CREATE TABLE extra (id int)",
         "ALTER TABLE places ADD COLUMN extra int",
-        "DROP TABLE capitals",
+        "DROP TABLE place_names",
         "DELETE FROM places",
-        "UPDATE places SET name = 'x'",
+        "UPDATE place_names SET name = 'x'",
         "SELECT * FROM alembic_version",
         "DELETE FROM users",
         "TRUNCATE sessions",

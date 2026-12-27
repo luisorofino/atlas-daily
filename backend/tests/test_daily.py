@@ -9,8 +9,7 @@ from app import daily
 from app.challenges import CHALLENGES, Part
 from app.config import settings
 from app.db import SessionLocal
-from app.models import Answer, Attempt, DailyQuestion, DailySet, Place, User
-from app.questions import answer_texts
+from app.models import Answer, Attempt, DailySet, User
 from tests.player import DAILY, Player
 
 
@@ -349,23 +348,3 @@ def test_the_same_daily_in_two_languages(player, right_answers):
     assert [r["choice"] for r in state["review"]] == right_answers(state, "es")
     assert [r["choice"] for r in blas.get(DAILY).json()["review"]] == english
     assert ana.get(f"{DAILY}/leaderboard").json()["players"] == 2
-
-
-def test_a_set_from_before_there_were_languages(player, right_answers, session):
-    """It has the English words instead of codes, and can still be played."""
-    ana = player()
-    state = ana.post(f"{DAILY}/start").json()
-    places = {place.code: place for place in session.scalars(select(Place))}
-    for question in session.scalars(select(DailyQuestion)):
-
-        def word(code, kind=question.kind):
-            return answer_texts(kind, places[code].names["en"])[0]
-
-        question.options = [word(code) for code in question.options]
-        question.answer = word(question.answer)
-    session.commit()
-
-    assert ana.get(DAILY).json() == state
-    final = ana.play(right_answers, wrong=2)
-    assert final["score"] == 8
-    assert [r["answer"] for r in final["review"]] == right_answers(final)

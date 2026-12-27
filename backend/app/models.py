@@ -3,7 +3,6 @@
 from datetime import date, datetime
 
 from sqlalchemy import (
-    Boolean,
     CheckConstraint,
     Date,
     DateTime,
@@ -17,7 +16,6 @@ from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import (
     Mapped,
     attribute_keyed_dict,
-    deferred,
     mapped_column,
     relationship,
 )
@@ -50,13 +48,6 @@ class Place(Base):
         collection_class=attribute_keyed_dict("language")
     )
 
-    # Not used any more, now that the words are in place_names. The next migration
-    # removes them. Until every server runs the new version, an old one may read them.
-    name: Mapped[str | None] = deferred(mapped_column(Text))
-    ask_capital: Mapped[bool | None] = deferred(mapped_column(Boolean))
-    name_shortcuts: Mapped[list[str] | None] = deferred(mapped_column(ARRAY(Text)))
-    capital_shortcuts: Mapped[list[str] | None] = deferred(mapped_column(ARRAY(Text)))
-
 
 class PlaceName(Base):
     """All the words about a place in one language. Every place has a row in each."""
@@ -76,18 +67,6 @@ class PlaceName(Base):
     capital_shortcuts: Mapped[list[str]] = mapped_column(ARRAY(Text))
     # False when there is no capital, or when the name gives it away.
     ask_capital: Mapped[bool]
-
-
-class Capital(Base):
-    """Not used any more either: the capitals are in place_names."""
-
-    __tablename__ = "capitals"
-    __table_args__ = (UniqueConstraint("place_id", "position"),)
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    place_id: Mapped[int] = mapped_column(ForeignKey("places.id", ondelete="CASCADE"))
-    name: Mapped[str] = mapped_column(Text)
-    position: Mapped[int]
 
 
 class User(Base):
@@ -149,8 +128,7 @@ class DailyQuestion(Base):
     position: Mapped[int]  # from 1
     kind: Mapped[str] = mapped_column(Text)  # "flag", "capital" or "map"
     place_id: Mapped[int] = mapped_column(ForeignKey("places.id"))
-    # Codes of places, so that each player can see them in their language. Sets from
-    # before there were languages have the English words instead.
+    # Codes of places, so that each player can see them in their language.
     options: Mapped[list[str]] = mapped_column(ARRAY(Text))  # none for the map
     answer: Mapped[str] = mapped_column(Text)
 
