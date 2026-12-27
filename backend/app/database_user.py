@@ -27,6 +27,8 @@ ALLOWED = {
     "daily_questions": "SELECT, INSERT",
     "attempts": "SELECT, INSERT, UPDATE",
     "answers": "SELECT, INSERT",
+    "quizzes": "SELECT, INSERT, UPDATE, DELETE",
+    "quiz_scores": "SELECT, INSERT, UPDATE, DELETE",
 }
 
 

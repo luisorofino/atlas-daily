@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     api_docs: bool = False
     # Needed to create an account. Without one, nobody can.
     invite_code: str = ""
+    # The account that may delete anybody's quiz. Without one, nobody can.
+    admin_username: str = ""
 
     @field_validator("database_url")
     @classmethod

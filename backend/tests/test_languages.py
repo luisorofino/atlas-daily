@@ -7,6 +7,7 @@ import pytest
 
 from app.challenges import CHALLENGES
 from app.languages import LANGUAGES, MESSAGES, message, translate
+from app.our_quizzes import OUR_QUIZZES
 
 APP = Path(__file__).resolve().parent.parent / "app"
 OTHERS = [language for language in LANGUAGES if language != "en"]
@@ -54,6 +55,14 @@ def test_every_challenge_is_translated():
     for challenge in CHALLENGES.values():
         assert challenge.name.keys() == set(LANGUAGES)
         assert challenge.description.keys() == set(LANGUAGES)
+
+
+def test_our_quizzes_are_translated():
+    assert len(OUR_QUIZZES) >= 10
+    for quiz in OUR_QUIZZES:
+        assert quiz.title.keys() == set(LANGUAGES)
+        # The answers would be different in each language.
+        assert quiz.recipe.words is None
 
 
 def test_values_are_filled_in_after_translating():

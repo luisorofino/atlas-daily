@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app import accounts, daily, limits
+from app import accounts, daily, limits, quizzes
 from app.config import settings
 from app.db import SessionLocal, engine, get_session
 from app.load_places import load_names, load_places, read_names, read_places
@@ -21,7 +21,12 @@ from tests.player import Player
 @pytest.fixture(autouse=True)
 def no_requests_yet():
     """The tests share one visitor, who would otherwise reach the limit."""
-    for limiter in (limits.requests, accounts.guesses, accounts.heavy_work):
+    for limiter in (
+        limits.requests,
+        accounts.guesses,
+        accounts.heavy_work,
+        quizzes.changes,
+    ):
         limiter.clear()
 
 

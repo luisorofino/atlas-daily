@@ -4,6 +4,7 @@
 set -e
 alembic upgrade head
 python -m app.load_places
+python -m app.load_quizzes
 # From here on, use a database user that can't change tables. The server never sees the
 # address of the one that can.
 DATABASE_URL=$(python -m app.database_user)

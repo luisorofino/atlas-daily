@@ -1,6 +1,7 @@
 """The database tables."""
 
 from datetime import date, datetime
+from typing import Any
 
 from sqlalchemy import (
     BigInteger,
@@ -13,7 +14,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import (
     Mapped,
     attribute_keyed_dict,
@@ -184,3 +185,47 @@ class Answer(Base):
     )
     choice: Mapped[str] = mapped_column(Text)
     is_right: Mapped[bool]
+
+
+class Quiz(Base):
+    """A quiz of ours, or one that a player made. What it asks is in its recipe."""
+
+    __tablename__ = "quizzes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(Text, unique=True)  # used in its address
+    # Nobody for ours.
+    owner_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    # By language. It is only listed in the languages that have a title here: all of
+    # them for ours, and one for the players'.
+    titles: Mapped[dict[str, str]] = mapped_column(JSONB)
+    recipe: Mapped[dict[str, Any]] = mapped_column(JSONB)  # see recipes.py
+    seconds: Mapped[int]  # to answer
+    is_public: Mapped[bool]
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    owner: Mapped[User | None] = relationship()
+
+
+class QuizScore(Base):
+    """The best result of one player in one quiz, and the game they are playing."""
+
+    __tablename__ = "quiz_scores"
+
+    quiz_id: Mapped[int] = mapped_column(
+        ForeignKey("quizzes.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    # Only the last game started counts. Without this, starting again in another tab
+    # would shorten the time of the first one.
+    game: Mapped[str | None] = mapped_column(Text)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Empty until a game is finished.
+    found: Mapped[int | None]
+    seconds: Mapped[int | None]
