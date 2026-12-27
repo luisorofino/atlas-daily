@@ -34,6 +34,23 @@ services:
         source: /*
         destination: /index.html
     headers:
+      # Rules for the browser. They limit the damage if someone ever manages to put
+      # their own code in a page: only our files may run or load, forms can only be sent
+      # to us, and no other site can show ours inside a frame.
+      - path: /*
+        name: Content-Security-Policy
+        value: >-
+          default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
+          font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self';
+          frame-ancestors 'none'
+      # Links to other sites don't tell them which page the visitor was on.
+      - path: /*
+        name: Referrer-Policy
+        value: same-origin
+      # We never use these, so nothing in the page may ask for them.
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), geolocation=(), microphone=(), payment=()
       # Flag files are named after their content, so they never change.
       - path: /flags/*
         name: Cache-Control

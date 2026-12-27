@@ -1,25 +1,43 @@
 """The web application."""
 
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Response
+from fastapi import Depends, FastAPI, Request, Response
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from app.config import settings
 from app.db import get_session
 from app.models import Place
 
 # Everything lives under /api, because the frontend passes only /api/* on to us.
 app = FastAPI(
     title="Atlas Daily",
-    docs_url="/api/docs",
-    openapi_url="/api/openapi.json",
+    docs_url="/api/docs" if settings.api_docs else None,
+    openapi_url="/api/openapi.json" if settings.api_docs else None,
     redoc_url=None,
 )
 
 DbSession = Annotated[Session, Depends(get_session)]
+
+
+@app.middleware("http")
+async def protect(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Add safe defaults to every answer. The pages have their own in render.yaml."""
+    response = await call_next(request)
+    # Take the answer for what it says it is, never for a page or a script.
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    if not settings.api_docs:  # that page needs to load scripts
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'none'; frame-ancestors 'none'"
+        )
+    # Nothing is kept by the browser or on the way, unless the endpoint allows it.
+    response.headers.setdefault("Cache-Control", "no-store")
+    return response
 
 
 class PlaceOut(BaseModel):
