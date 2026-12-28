@@ -44,6 +44,7 @@ SIMILAR_COPIES = [
 ]
 # Only the games use it, and they run in the browser.
 BORDERS_FILE = ROOT / "frontend" / "src" / "borders.json"
+MAP_FILE = ROOT / "frontend" / "public" / "map" / "world.json"  # see build_map.py
 FLAGS_DIR = ROOT / "frontend" / "public" / "flags"
 
 # What describes a place, in the order it is written to the file.
@@ -223,18 +224,56 @@ def check_similar(similar: dict[str, list[list[str]]], codes: list[str]) -> None
             sys.exit(f"{name} in similar.toml has unknown codes: {sorted(unknown)}")
 
 
-def find_borders(countries: list[dict], codes: list[str]) -> dict[str, list[str]]:
-    """The places of our list that share a land border, by code."""
+# Real borders that can't be seen on our map: they are too short (150 metres on the
+# Zambezi, and Ceuta and Melilla).
+NOT_ON_MAP = {("BW", "ZM"), ("ES", "MA")}
+
+
+def find_borders(
+    countries: list[dict], codes: list[str], within: dict[str, str]
+) -> dict[str, list[str]]:
+    """The places of our list that share a land border, by code.
+
+    The games only have the 195 countries, and there the map draws an unrecognised place
+    as part of the country in `within`. So that country also gets its borders: Serbia
+    borders Albania, through Kosovo.
+    """
     two_letters = {c["cca3"]: c["cca2"] for c in countries}
     borders = {}
     for country in countries:
         others = {two_letters[code] for code in country["borders"]} & set(codes)
         if country["cca2"] in codes and others:
             borders[country["cca2"]] = sorted(others)
+    for part, whole in within.items():
+        for other in borders.get(part, []):
+            if other != whole:
+                borders[whole] = sorted({*borders[whole], other})
+                borders[other] = sorted({*borders[other], whole})
     for code, others in borders.items():
         if one_way := [other for other in others if code not in borders.get(other, [])]:
             sys.exit(f"{code} borders {one_way}, but not the other way round")
     return dict(sorted(borders.items()))
+
+
+def check_borders(borders: dict, sovereign: set[str], within: dict[str, str]) -> None:
+    """Stop if the games would say something else than what their map shows."""
+
+    def arcs(shape: object) -> set[int]:  # a border is a line that two shapes share
+        if isinstance(shape, int):
+            return {shape if shape >= 0 else ~shape}
+        return {arc for part in shape for arc in arcs(part)}
+
+    owners: dict[int, set[str]] = {}
+    world = json.loads(MAP_FILE.read_text(encoding="utf-8"))
+    for shape in world["objects"]["places"]["geometries"]:
+        code = shape.get("id")
+        code = code if code in sovereign else within.get(code)
+        for arc in arcs(shape.get("arcs", [])) if code else ():
+            owners.setdefault(arc, set()).add(code)
+    drawn = {(a, b) for codes in owners.values() for a in codes for b in codes if a < b}
+    listed = {(a, b) for a in borders for b in borders[a] if a < b and {a, b} <= sovereign}
+    if wrong := drawn ^ (listed - NOT_ON_MAP):
+        sys.exit(f"The map and the borders don't agree about {sorted(wrong)}")
 
 
 def write_json(file: Path, data: object) -> None:
@@ -312,7 +351,10 @@ def main() -> None:
     similar = tomllib.loads(SIMILAR_FILE.read_text(encoding="utf-8"))
     check_similar(similar, codes)
 
-    borders = find_borders(countries, codes)
+    within = {code: e["within"] for code, e in manual.items() if "within" in e}
+    borders = find_borders(countries, codes, within)
+    sovereign = {place["code"] for place in places if place["category"] == "sovereign"}
+    check_borders(borders, sovereign, within)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         svgs = pool.map(read_flag, places)
