@@ -23,7 +23,7 @@ from app.db import DbSession
 from app.languages import DEFAULT, ChosenLanguage
 from app.leaderboard import SHOWN, RowOut
 from app.limits import Limiter
-from app.models import Place, PlaceName, Quiz, QuizScore, User
+from app.models import Difficulty, Place, PlaceName, Quiz, QuizScore, User
 from app.recipes import Named, Recipe, solve
 
 MOST_QUIZZES = 50  # for one person
@@ -53,6 +53,7 @@ class QuizOut(BaseModel):
     answers: int  # how many there are
     answer: str
     clue: str
+    difficulty: Difficulty
     # Who made it. Nobody for ours.
     author: str | None
     # The address of their profile. Only for players with an account, who can open it.
@@ -75,6 +76,7 @@ class QuizIn(BaseModel):
     title: Annotated[str, Field(max_length=500)]
     seconds: Annotated[int, Field(ge=30, le=3600)]
     is_public: bool
+    difficulty: Difficulty = "medium"
     recipe: Recipe
 
 
@@ -150,6 +152,7 @@ def describe(
         "answers": len(codes),
         "answer": quiz.recipe["answer"],
         "clue": quiz.recipe["clue"],
+        "difficulty": quiz.difficulty,
         "author": quiz.owner.display_name if quiz.owner else None,
         "author_id": quiz.owner_id if user else None,
         "is_public": quiz.is_public,
@@ -388,6 +391,7 @@ def create(
         recipe=data.recipe.model_dump(),
         seconds=data.seconds,
         is_public=data.is_public,
+        difficulty=data.difficulty,
     )
     session.add(quiz)
     session.commit()
@@ -413,6 +417,8 @@ def change(
         clear_results(session, quiz)
     quiz.titles, quiz.recipe = {language: title}, recipe
     quiz.seconds, quiz.is_public = data.seconds, data.is_public
+    # Only an opinion about the same quiz, so it doesn't clear the results.
+    quiz.difficulty = data.difficulty
     session.commit()
     return detail(session, quiz, language, user)
 

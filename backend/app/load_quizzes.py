@@ -25,6 +25,7 @@ def load_quizzes(session: Session, quizzes: list[OurQuiz]) -> None:
             clear_results(session, quiz)
         quiz.titles, quiz.recipe = ours.title, recipe
         quiz.seconds, quiz.is_public = ours.seconds, True
+        quiz.difficulty = ours.difficulty
     # Those we took off the list are hidden, not deleted, in case they come back.
     gone = [quiz.id for quiz in known.values()]
     session.execute(update(Quiz).where(Quiz.id.in_(gone)).values(is_public=False))

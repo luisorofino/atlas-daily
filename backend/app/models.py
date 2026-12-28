@@ -1,7 +1,7 @@
 """The database tables."""
 
 from datetime import date, datetime
-from typing import Any
+from typing import Any, Literal
 
 from sqlalchemy import (
     BigInteger,
@@ -191,6 +191,10 @@ class Answer(Base):
     is_right: Mapped[bool]
 
 
+# From easy to difficult. A new level is a word here, and its texts in the pages.
+Difficulty = Literal["easy", "medium", "hard", "extreme"]
+
+
 class Quiz(Base):
     """A quiz of ours, or one that a player made. What it asks is in its recipe."""
 
@@ -207,6 +211,8 @@ class Quiz(Base):
     titles: Mapped[dict[str, str]] = mapped_column(JSONB)
     recipe: Mapped[dict[str, Any]] = mapped_column(JSONB)  # see recipes.py
     seconds: Mapped[int]  # to answer
+    # One of Difficulty. Whoever makes the quiz decides it.
+    difficulty: Mapped[str] = mapped_column(Text, server_default="medium")
     is_public: Mapped[bool]
     # Every game started, by anybody, with or without the clock.
     plays: Mapped[int] = mapped_column(server_default="0")

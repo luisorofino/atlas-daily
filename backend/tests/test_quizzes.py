@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 from sqlalchemy import select
 
@@ -67,10 +69,24 @@ def test_loading_ours_again_keeps_the_scores_unless_the_quiz_changed(
     assert ana.get(f"{QUIZZES}/biggest").json()["best"] == {"found": 1, "seconds": 10}
 
     quiz = next(quiz for quiz in OUR_QUIZZES if quiz.slug == "biggest")
-    load_quizzes(session, [type(quiz)(quiz.slug, quiz.title, 99, quiz.recipe)])
+    load_quizzes(session, [replace(quiz, seconds=99)])
     session.expire_all()
     assert ana.get(f"{QUIZZES}/biggest").json()["best"] is None
     assert slugs(ana) == ["biggest"]  # the others were taken off the list
+
+
+def test_the_difficulty_of_ours_can_change_and_keeps_the_scores(
+    session, ours, player, clock
+):
+    ana = player("ana")
+    play(ana, clock, "biggest", ["RU"], 10)
+    quiz = next(quiz for quiz in OUR_QUIZZES if quiz.slug == "biggest")
+    assert ana.get(f"{QUIZZES}/biggest").json()["difficulty"] == quiz.difficulty
+
+    load_quizzes(session, [replace(quiz, difficulty="extreme")])
+    session.expire_all()
+    seen = ana.get(f"{QUIZZES}/biggest").json()
+    assert (seen["difficulty"], seen["best"]["found"]) == ("extreme", 1)
 
 
 # ---------- Making your own ----------
@@ -348,3 +364,22 @@ def test_scores_need_an_account(browser, ours):
 def test_a_blind_quiz(player):
     blind = make(player(), recipe=RECIPE | {"clue": "none"})
     assert (blind["clue"], len(blind["codes"])) == ("none", blind["answers"])
+
+
+# ---------- Difficulty ----------
+
+
+def test_a_player_chooses_the_difficulty_and_can_change_it(player, places, clock):
+    ana = player("ana")
+    assert make(ana)["difficulty"] == "medium"
+
+    slug = make(ana, difficulty="easy")["slug"]
+    play(ana, clock, slug, ["ES"], 10)
+    changed = ana.put(f"{QUIZZES}/{slug}", json=quiz_of(difficulty="hard")).json()
+    assert changed["difficulty"] == "hard"
+    assert changed["best"] == {"found": 1, "seconds": 10}  # the scores stay
+    listed = {quiz["slug"]: quiz["difficulty"] for quiz in ana.get(QUIZZES).json()}
+    assert listed[slug] == "hard"
+
+    wrong = ana.post(QUIZZES, json=quiz_of(difficulty="impossible"))
+    assert wrong.status_code == 422
