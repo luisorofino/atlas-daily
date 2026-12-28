@@ -26,6 +26,7 @@ const es: Texts = {
   countries: 'Países',
   main: 'Principal',
   explore: 'Explorar',
+  skipToContent: 'Saltar al contenido',
   logIn: 'Entrar',
   profile: 'Perfil',
   credits: 'Créditos',

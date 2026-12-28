@@ -145,9 +145,9 @@ a {
   outline-offset: 2px;
 }
 
-/* We move the focus to a heading when the page changes, for screen readers. It isn't a
-   control, so it doesn't need the outline. */
-:is(h1, h2):focus-visible {
+/* We move the focus here when the page changes, for the keyboard and screen readers.
+   They aren't controls, so they don't need the outline. */
+:is(main, h1, h2):focus-visible {
   outline: none;
 }
 
@@ -207,8 +207,12 @@ a {
   text-wrap: balance;
 }
 
-.notice p {
+.notice :is(p, h1) {
   margin: 0;
+}
+
+.notice h1 {
+  font-size: var(--title);
 }
 
 .waiting .icon {

@@ -20,6 +20,7 @@ const withPlaces = async (url: string) =>
 beforeEach(() => {
   vi.useFakeTimers()
   vi.stubGlobal('fetch', fetchMock)
+  vi.stubGlobal('scrollTo', vi.fn())
 })
 
 afterEach(() => {
@@ -161,4 +162,23 @@ test('the navigation marks the current page', () => {
     screen.getByRole('link', { name }).getAttribute('aria-current')
   expect(current('Practice')).toBe('page')
   expect(current('Countries')).toBeNull()
+})
+
+test('a link opens the new page at its top, with its own title', async () => {
+  fetchMock.mockImplementation(withPlaces)
+  render(
+    <MemoryRouter initialEntries={['/countries']}>
+      <App />
+    </MemoryRouter>,
+  )
+  await act(() => vi.advanceTimersByTimeAsync(0))
+  expect(document.title).toBe('3 countries · Atlas Daily')
+  // Nothing moves on the first page: the browser has just loaded it.
+  expect(window.scrollTo).not.toHaveBeenCalled()
+
+  fireEvent.click(screen.getByRole('link', { name: 'Credits' }))
+  await act(() => vi.advanceTimersByTimeAsync(0))
+  expect(document.title).toBe('Credits · Atlas Daily')
+  expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
+  expect(document.activeElement).toBe(screen.getByRole('main'))
 })

@@ -34,9 +34,18 @@ function Ready({ game, places }: { game: GameInfo; places: Place[] }) {
   const { slug, options, icon, tint } = game
   const [option, setOption] = useState(options[0])
   const [playing, setPlaying] = useState(false)
+  const [returned, setReturned] = useState(false)
   if (playing) {
     return (
-      <Playing game={game} places={places} option={option} onStop={() => setPlaying(false)} />
+      <Playing
+        game={game}
+        places={places}
+        option={option}
+        onStop={() => {
+          setPlaying(false)
+          setReturned(true)
+        }}
+      />
     )
   }
 
@@ -73,7 +82,13 @@ function Ready({ game, places }: { game: GameInfo; places: Place[] }) {
           ))}
         </fieldset>
         <div className="actions">
-          <button type="button" className="primary big" onClick={() => setPlaying(true)}>
+          <button
+            type="button"
+            className="primary big"
+            onClick={() => setPlaying(true)}
+            // After a game, so that Enter starts another.
+            autoFocus={returned}
+          >
             {t.start}
           </button>
           {best > 0 && <strong>{t.best(best)}</strong>}

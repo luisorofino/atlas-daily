@@ -30,6 +30,17 @@ const EXPLORE: Section[] = [
 export default function Header({ account }: { account: Account | null | undefined }) {
   return (
     <header>
+      {/* The first stop of the Tab key. Only shown while it has the focus. */}
+      <a
+        href="#main"
+        className="skip"
+        onClick={(event) => {
+          event.preventDefault() // the address stays the same
+          document.getElementById('main')!.focus()
+        }}
+      >
+        {texts().skipToContent}
+      </a>
       <Link to="/" className="brand">
         <Icon name="globe" />
         <span>Atlas Daily</span>

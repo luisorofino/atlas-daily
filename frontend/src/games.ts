@@ -6,7 +6,10 @@ import RouteGame from './RouteGame'
 import type { Tint } from './tints'
 import type { Place } from './usePlaces'
 
-/** What every game gets. It asks one question; GamePage does everything around it. */
+/**
+ * What every game gets. It asks one question; GamePage does everything around it.
+ * It has to take the focus when it appears, for players without a mouse.
+ */
 export type GameProps = {
   countries: Place[]
   // Every place there is, to recognise what is typed.

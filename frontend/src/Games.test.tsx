@@ -79,6 +79,8 @@ test('bigger or smaller goes on until you miss, and keeps the best streak', asyn
     country('PT', 'Portugal', { population: 10_000_000 }),
   ]
   await start('bigger')
+  const focused = () => document.activeElement!.textContent
+  expect(focused()).toMatch(/^Which/)
   expect(screen.queryByText('48 million')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: /Spain/ }))
   says('Right!')
@@ -94,6 +96,10 @@ test('bigger or smaller goes on until you miss, and keeps the best streak', asyn
   expect(screen.getByText('Streak 0')).toBeTruthy()
   expect(screen.getByText('Best streak 1')).toBeTruthy()
   expect(localStorage.getItem('atlas-daily.streaks')).toBe('{"biggerboth":1}')
+
+  expect(focused()).toMatch(/^Which/)
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }))
+  expect(focused()).toBe('Start')
 })
 
 const EUROPE = () => [

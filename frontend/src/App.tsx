@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router'
 import { LoggedOut, send, useAccount, type Account } from './account'
 import { AccountPage, Recover, SignUp } from './AccountPages'
+import Content from './Content'
 import Countries from './Countries'
 import Credits from './Credits'
 import DailyChallenge from './DailyChallenge'
@@ -50,7 +51,7 @@ export default function App() {
     // With another key, everything is drawn and loaded again in the new language.
     <Fragment key={language}>
       <Header account={account} />
-      <main>
+      <Content>
         <Routes>
           {/* The daily is the front page. */}
           <Route path="/" element={<Navigate to="/daily" replace />} />
@@ -91,13 +92,13 @@ export default function App() {
             path="*"
             element={
               <div className="notice">
-                <p>{texts().noPage}</p>
+                <h1>{texts().noPage}</h1>
                 <Link to="/daily">{texts().goToDaily}</Link>
               </div>
             }
           />
         </Routes>
-      </main>
+      </Content>
       <footer>
         <Link to="/credits">{texts().credits}</Link>
       </footer>

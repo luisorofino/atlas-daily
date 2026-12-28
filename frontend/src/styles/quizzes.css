@@ -66,6 +66,7 @@
 }
 
 .with-lists aside li {
+  position: relative; /* for the link that covers it */
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -85,6 +86,13 @@
 
 .with-lists aside a {
   font-weight: 700;
+}
+
+/* The whole row can be clicked: the name alone is small for a thumb. */
+.with-lists aside a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
 }
 
 .with-lists aside small {

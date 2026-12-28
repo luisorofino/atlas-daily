@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { pickPair, type Measure } from './gameRules'
 import type { GameProps } from './games'
 import { language, texts } from './languages'
@@ -18,11 +18,16 @@ export default function BiggerGame({ countries, option, streak, onEnd, outcome }
   const [picked, setPicked] = useState('')
   const biggest = pair[0][measure]! > pair[1][measure]! ? pair[0] : pair[1]
   const { locale } = language()
+  // Keyboard and screen reader users start each question from here.
+  const question = useRef<HTMLHeadingElement>(null)
+  useEffect(() => question.current!.focus(), [])
   const format = measure === 'population' ? formatPopulation : formatArea
 
   return (
     <>
-      <h2 className="game-ask">{t.which[measure]}</h2>
+      <h2 ref={question} tabIndex={-1} className="game-ask">
+        {t.which[measure]}
+      </h2>
       <div className="versus">
         {pair.map((place) => {
           const look = place === biggest ? 'right' : place.code === picked ? 'wrong' : ''

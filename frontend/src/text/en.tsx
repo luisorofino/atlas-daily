@@ -17,6 +17,7 @@ const en = {
   countries: 'Countries',
   main: 'Main',
   explore: 'Explore',
+  skipToContent: 'Skip to the content',
   logIn: 'Log in',
   profile: 'Profile',
   credits: 'Credits',
