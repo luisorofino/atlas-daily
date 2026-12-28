@@ -1,0 +1,17 @@
+{
+  "en": {
+    "articles": [
+      "the"
+    ],
+    "and": "and"
+  },
+  "es": {
+    "articles": [
+      "el",
+      "la",
+      "los",
+      "las"
+    ],
+    "and": "y"
+  }
+}

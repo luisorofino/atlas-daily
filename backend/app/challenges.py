@@ -12,10 +12,13 @@ from dataclasses import dataclass
 class Part:
     """Some of the questions of a challenge."""
 
-    kind: str  # "flag", "capital" or "map"
+    kind: str  # "flag", "capital", "shape" or "map"
     count: int
     # Where the places come from, both the ones asked about and the wrong answers.
     categories: tuple[str, ...] = ("sovereign",)
+    # Whether the player types the answer instead of choosing from four options. Not for
+    # flags: some look the same, and is_right in spelling.py doesn't know which.
+    typed: bool = False
 
 
 @dataclass(frozen=True)
@@ -64,6 +67,15 @@ CHALLENGES = {
                 Part("map", 2, ("dependency",)),
                 Part("map", 1, ("unrecognised",)),
             ),
+        ),
+        Challenge(
+            slug="shape",
+            name={"en": "By shape", "es": "Por su silueta"},
+            description={
+                "en": "Only the shape of one country. Type which one it is.",
+                "es": "Solo la silueta de un país. Escribe cuál es.",
+            },
+            parts=(Part("shape", 1, typed=True),),
         ),
     ]
 }

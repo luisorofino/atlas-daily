@@ -9,7 +9,7 @@ from app import daily
 from app.challenges import CHALLENGES, Part
 from app.config import settings
 from app.db import SessionLocal
-from app.models import Answer, Attempt, DailySet, User
+from app.models import Answer, Attempt, DailyQuestion, DailySet, User
 from tests.player import DAILY, Player
 
 
@@ -49,7 +49,10 @@ def test_the_answer_is_never_sent_early(player, right_answers):
         for seen in (state, ana.get(DAILY).json()):
             assert seen["review"] == []
             question = seen["question"]
-            assert question.keys() == {"number", "kind", "place", "flag", "options"}
+            assert question.keys() == {
+                *("number", "kind", "place", "flag", "shape", "options", "typed")
+            }
+            assert question["shape"] is None
             if question["kind"] == "flag":
                 assert question["place"] is None
             else:
@@ -160,6 +163,7 @@ def test_stopping_after_midnight_leaves_the_new_daily(player, clock):
 
 
 MAP = "/api/daily/map"
+SHAPE = "/api/daily/shape"
 
 
 def wrong_code(place):
@@ -199,6 +203,40 @@ def test_finding_places_on_the_map(player, places):
     assert review[2]["choice"] == asked[2].names["en"].name
 
 
+def test_typing_the_country_of_a_shape(player, places, session):
+    ana, blas, eva = player("ana"), player("blas"), player("eva")
+    state = ana.post(f"{SHAPE}/start").json()
+    question = state["question"]
+    assert (question["kind"], question["typed"]) == ("shape", True)
+    assert question["place"] is question["flag"] is None
+    assert question["options"] == []
+    code = session.scalar(select(DailyQuestion.answer).join(DailySet))
+    place = places[code]
+    assert place.category == "sovereign"
+    assert question["shape"] == place.shape
+
+    def reply(who, text, lang="en"):
+        who.post(f"{SHAPE}/start")
+        data = {"day": state["day"], "number": 1, "choice": text}
+        return who.post(f"{SHAPE}/answers?lang={lang}", json=data).json()
+
+    # Without spaces, in capitals and with a sign that can't be seen.
+    english = place.names["en"].name
+    answered = reply(ana, english.upper().replace(" ", "") + "\x00")
+    assert (answered["right"], answered["answer"]) == (True, english)
+    assert answered["daily"]["status"] == "finished"
+    # Wrong, and shown as it was typed.
+    wrong = reply(blas, "Atlantis", "es")
+    assert (wrong["right"], wrong["answer"]) == (False, place.names["es"].name)
+    assert wrong["daily"]["review"][0]["choice"] == "Atlantis"
+    assert wrong["daily"]["review"][0]["shape"] == place.shape
+    unknown = reply(eva, "")
+    assert unknown["right"] is False
+    assert unknown["daily"]["review"][0]["choice"] is None
+    rows = ana.get(f"{SHAPE}/leaderboard").json()["rows"]
+    assert [row["score"] for row in rows] == [1, 0, 0]
+
+
 def test_the_overview_shows_every_challenge(player, browser, right_answers):
     ana = player()
     final = ana.play(right_answers, wrong=4)
@@ -206,7 +244,11 @@ def test_the_overview_shows_every_challenge(player, browser, right_answers):
 
     found = ana.get("/api/daily").json()
     assert [row["slug"] for row in found] == list(CHALLENGES)
-    assert [row["status"] for row in found] == ["finished", "playing"]
+    assert [row["status"] for row in found] == [
+        "finished",
+        "playing",
+        "not started",
+    ]
     assert found[0]["score"] == final["score"] == 6
     assert found[1]["kinds"] == ["map"]
     # Neither the questions nor the answers are in it.

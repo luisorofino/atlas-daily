@@ -4,12 +4,11 @@ withOptions in frontend/src/questions.ts follows the same rules for the practice
 """
 
 import json
-import re
-import unicodedata
 from pathlib import Path
 from random import Random
 
 from app.models import Place, PlaceName
+from app.spelling import answer_key
 
 SIMILAR_FILE = Path(__file__).resolve().parent.parent / "data" / "similar.json"
 SIMILAR = json.loads(SIMILAR_FILE.read_text(encoding="utf-8"))
@@ -17,21 +16,13 @@ SIMILAR = json.loads(SIMILAR_FILE.read_text(encoding="utf-8"))
 WRONG_OPTIONS = 3
 
 
-def answer_key(text: str) -> str:
-    """What is left when capital letters, accents, spaces and punctuation don't matter.
-
-    Makes "George Town" the same as "Georgetown". answerKey in typed.ts does the same.
-    """
-    text = unicodedata.normalize("NFD", text.replace("&", " and ").lower())
-    letters = "".join(c for c in text if c.isalnum())  # drops the accents too
-    return re.sub("^saint", "st", re.sub("^the", "", letters))
-
-
 def can_ask(kind: str, place: Place) -> bool:
     if kind == "map":
         return True  # every place has a shape or a dot
     if kind == "flag":
         return place.ask_flag
+    if kind == "shape":
+        return place.shape is not None
     # Only countries have the stricter rule for the daily.
     if place.category == "sovereign" and not place.ask_capital_daily:
         return False
@@ -48,7 +39,7 @@ def has_fair_capital(place: Place) -> bool:
 
 def answer_texts(kind: str, words: PlaceName) -> list[str]:
     """The right answers about a place in one language. The first one is expected."""
-    return [words.name] if kind == "flag" else words.capitals
+    return words.capitals if kind == "capital" else [words.name]
 
 
 def together(groups: list[list[str]], a: Place, b: Place) -> bool:
@@ -59,6 +50,8 @@ def fair_wrong_answer(kind: str, place: Place, other: Place) -> bool:
     """Whether the other place is certainly wrong, and can be told apart."""
     if other.code == place.code:
         return False
+    if kind == "shape":
+        return True
     if kind == "flag":
         same = other.flag == place.flag
         return not (same or together(SIMILAR["alike_flags"], place, other))

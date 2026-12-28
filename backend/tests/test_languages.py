@@ -83,4 +83,8 @@ def test_the_server_answers_in_the_language_of_the_page(browser):
     answer = page.post("/api/auth/login?lang=es", json={})
     assert answer.json()["detail"] == "Faltan datos o alguno no es válido."
     overview = page.get("/api/daily?lang=es").json()
-    assert [row["name"] for row in overview] == ["Clásico", "En el mapa"]
+    assert [row["name"] for row in overview] == [
+        "Clásico",
+        "En el mapa",
+        "Por su silueta",
+    ]

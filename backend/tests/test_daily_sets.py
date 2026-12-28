@@ -10,7 +10,8 @@ from app.challenges import CHALLENGES, Challenge, Part
 from app.daily_sets import get_or_create_set
 from app.db import SessionLocal
 from app.models import DailyQuestion, DailySet
-from app.questions import SIMILAR, answer_key, can_ask, make_options
+from app.questions import SIMILAR, can_ask, make_options
+from app.spelling import answer_key
 
 DAY = date(2027, 1, 3)
 CLASSIC = CHALLENGES["classic"]
@@ -114,19 +115,6 @@ def test_disputed_capitals_are_not_offered(places):
     for number in range(50):
         options = make_options("capital", places["CY"], pool, Random(number))
         assert "XNC" not in options
-
-
-@pytest.mark.parametrize(
-    ("text", "key"),
-    [
-        ("George Town", "georgetown"),
-        ("São Tomé & Príncipe", "saotomeandprincipe"),
-        ("The Bahamas", "bahamas"),
-        ("Saint Lucia", "stlucia"),
-    ],
-)
-def test_answer_key(text, key):
-    assert answer_key(text) == key
 
 
 def test_two_players_at_the_same_moment_get_one_set(real_places):

@@ -58,7 +58,9 @@ def make_questions(
                 DailyQuestion(
                     kind=part.kind,
                     place_id=place.id,
-                    options=make_options(part.kind, place, pool, random),
+                    options=[]
+                    if part.typed
+                    else make_options(part.kind, place, pool, random),
                     answer=place.code,
                 )
             )

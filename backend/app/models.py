@@ -136,10 +136,12 @@ class DailyQuestion(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     set_id: Mapped[int] = mapped_column(ForeignKey("daily_sets.id", ondelete="CASCADE"))
     position: Mapped[int]  # from 1
-    kind: Mapped[str] = mapped_column(Text)  # "flag", "capital" or "map"
+    kind: Mapped[str] = mapped_column(Text)  # such as "flag": see challenges.py
     place_id: Mapped[int] = mapped_column(ForeignKey("places.id"))
     # Codes of places, so that each player can see them in their language.
-    options: Mapped[list[str]] = mapped_column(ARRAY(Text))  # none for the map
+    options: Mapped[list[str]] = mapped_column(
+        ARRAY(Text)
+    )  # none for the map, or to type
     answer: Mapped[str] = mapped_column(Text)
 
     place: Mapped[Place] = relationship()

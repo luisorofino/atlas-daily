@@ -21,6 +21,7 @@ from app.db import DbSession
 from app.languages import ChosenLanguage
 from app.models import Answer, Attempt, DailyQuestion, DailySet, Place, PlaceName, User
 from app.questions import answer_texts
+from app.spelling import is_right
 
 # Someone who started before midnight (UTC) can still finish for this long after it.
 EXTRA_TIME = timedelta(minutes=15)
@@ -45,9 +46,11 @@ class QuestionOut(BaseModel):
 
     number: int
     kind: str
-    place: str | None  # not for a flag question, where it is the answer
+    place: str | None  # not when it is the answer
     flag: str | None  # only for a flag question
-    options: list[str]  # none for the map
+    shape: str | None  # only for a shape question
+    options: list[str]  # none for the map, or to type
+    typed: bool  # whether the player has to type the answer
 
 
 class ReviewOut(BaseModel):
@@ -57,6 +60,7 @@ class ReviewOut(BaseModel):
     kind: str
     place: str
     flag: str
+    shape: str | None
     choice: str | None  # None if it wasn't answered
     answer: str
     right: bool
@@ -212,14 +216,20 @@ def in_words(kind: str, code: str, names: Names) -> str:
     return answer_texts(kind, names[code])[0]
 
 
+def is_typed(question: DailyQuestion) -> bool:
+    return not question.options and question.kind != "map"
+
+
 def show(question: DailyQuestion, names: Names) -> QuestionOut:
-    is_flag = question.kind == "flag"
+    kind, place = question.kind, question.place
     return QuestionOut(
         number=question.position,
-        kind=question.kind,
-        place=None if is_flag else names[question.place.code].name,
-        flag=question.place.flag if is_flag else None,
-        options=[in_words(question.kind, code, names) for code in question.options],
+        kind=kind,
+        place=None if kind in ("flag", "shape") else names[place.code].name,
+        flag=place.flag if kind == "flag" else None,
+        shape=place.shape if kind == "shape" else None,
+        options=[in_words(kind, code, names) for code in question.options],
+        typed=is_typed(question),
     )
 
 
@@ -228,18 +238,20 @@ def review(attempt: Attempt, names: Names) -> list[ReviewOut]:
     given = {answer.question_id: answer for answer in attempt.answers}
     questions = []
     for question in attempt.daily_set.questions:
-        # On the map, what the player reads afterwards is the name of the place.
-        kind = "flag" if question.kind == "map" else question.kind
+        kind = question.kind
         answer = given.get(question.id)
         # An empty choice is "I don't know".
         choice = answer.choice if answer else ""
+        if choice and not is_typed(question):
+            choice = in_words(kind, choice, names)
         questions.append(
             ReviewOut(
                 number=question.position,
-                kind=question.kind,
+                kind=kind,
                 place=names[question.place.code].name,
                 flag=question.place.flag,
-                choice=in_words(kind, choice, names) if choice else None,
+                shape=question.place.shape,
+                choice=choice or None,
                 answer=in_words(kind, question.answer, names),
                 right=bool(answer and answer.is_right),
             )
@@ -252,6 +264,9 @@ def find_choice(question: DailyQuestion, choice: str, names: Names) -> str | Non
     if question.kind == "map":
         # The page sends the code of the place, or nothing for "I don't know".
         return choice if choice == "" or choice in names else None
+    if is_typed(question):
+        # Whatever it says, without invisible signs, some of which Postgres refuses.
+        return "".join(c for c in choice if c.isprintable()).strip()
     # Otherwise it sends the words, in the language of the player. No two options read
     # the same in any language.
     options = question.options
@@ -347,7 +362,11 @@ def answer(
     if choice is None:
         raise HTTPException(422, "Choose one of the options.")
 
-    right = choice == question.answer
+    right = (
+        is_right(question.kind, names[question.answer], choice)
+        if is_typed(question)
+        else choice == question.answer
+    )
     attempt.answers.append(
         Answer(question_id=question.id, choice=choice, is_right=right)
     )
