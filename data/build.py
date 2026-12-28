@@ -226,6 +226,11 @@ def check_similar(similar: dict[str, list[list[str]]], codes: list[str]) -> None
 # Zambezi, and Ceuta and Melilla).
 NOT_ON_MAP = {("BW", "ZM"), ("ES", "MA")}
 
+# Real borders that don't count in the games, although the map shows them. Russia only
+# touches Poland and Lithuania at Kaliningrad, far from the rest of it. The owner of the
+# project decided this.
+NOT_COUNTED = {("LT", "RU"), ("PL", "RU")}
+
 
 def find_borders(
     countries: list[dict], codes: list[str], within: dict[str, str]
@@ -250,6 +255,9 @@ def find_borders(
     for code, others in borders.items():
         if one_way := [other for other in others if code not in borders.get(other, [])]:
             sys.exit(f"{code} borders {one_way}, but not the other way round")
+    for one, other in NOT_COUNTED:
+        borders[one].remove(other)
+        borders[other].remove(one)
     return dict(sorted(borders.items()))
 
 
@@ -270,7 +278,7 @@ def check_borders(borders: dict, sovereign: set[str], within: dict[str, str]) ->
             owners.setdefault(arc, set()).add(code)
     drawn = {(a, b) for codes in owners.values() for a in codes for b in codes if a < b}
     listed = {(a, b) for a in borders for b in borders[a] if a < b and {a, b} <= sovereign}
-    if wrong := drawn ^ (listed - NOT_ON_MAP):
+    if wrong := (drawn - NOT_COUNTED) ^ (listed - NOT_ON_MAP):
         sys.exit(f"The map and the borders don't agree about {sorted(wrong)}")
 
 

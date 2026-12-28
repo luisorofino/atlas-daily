@@ -22,6 +22,10 @@ test('neighbours only count when they are in the game', () => {
   expect(neighbours('IS', ALL)).toEqual([])
   // The map of the games draws Kosovo as part of Serbia.
   expect(neighbours('AL', new Set(['AL', 'GR', 'ME', 'MK', 'RS']))).toEqual(['GR', 'ME', 'MK', 'RS'])
+  // Kaliningrad doesn't count, but the rest of Russia does.
+  expect(neighbours('PL', ALL)).toEqual(['BY', 'CZ', 'DE', 'LT', 'SK', 'UA'])
+  expect(neighbours('LT', ALL)).toEqual(['BY', 'LV', 'PL'])
+  expect(neighbours('RU', ALL)).toEqual(expect.arrayContaining(['LV', 'EE', 'FI', 'BY']))
 })
 
 test('the shortest way between two countries, or none over the sea', () => {
