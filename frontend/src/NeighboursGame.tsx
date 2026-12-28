@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { neighbours } from './borders'
 import GameMap from './GameMap'
 import { codesOf, pickCountry } from './gameRules'
@@ -6,13 +6,11 @@ import type { GameProps } from './games'
 import { texts } from './languages'
 import NameBox from './NameBox'
 import NamedSoFar from './NamedSoFar'
-import { mayGoOn, named } from './quizzes'
+import { isRestOf, namedNow, NOTHING_TAKEN } from './quizzes'
 import { answerKey } from './typed'
 import type { Place } from './usePlaces'
 
 const MISTAKES = 3
-// How long to wait for the rest, when a name is also the start of another one.
-const PAUSE = 900
 
 /** Name every country that borders this one. */
 export default function NeighboursGame({ countries, places, option, onEnd, outcome }: GameProps) {
@@ -26,13 +24,13 @@ export default function NeighboursGame({ countries, places, option, onEnd, outco
   const [wrong, setWrong] = useState<Place[]>([])
   const [text, setText] = useState('')
   const [message, setMessage] = useState('')
-  const pause = useRef<number>(undefined)
-  useEffect(() => () => window.clearTimeout(pause.current), [])
+  const last = useRef(NOTHING_TAKEN)
 
   const missing = asked.filter((place) => !found.includes(place))
   const list = (some: Place[]) => some.map(({ name }) => name).join(', ')
 
-  function take(hit: Place) {
+  function take(hit: Place, typed: string) {
+    last.current = { text: typed, places: [hit] }
     setFound([...found, hit])
     setText('')
     setMessage(`✓ ${hit.name}`)
@@ -40,24 +38,16 @@ export default function NeighboursGame({ countries, places, option, onEnd, outco
   }
 
   function type(typed: string) {
-    window.clearTimeout(pause.current)
     setText(typed)
     setMessage('')
-    const [hit] = named(typed, missing, 'name')
-    if (!hit) return
-    // Any other country, not only the neighbours, or the wait would be a clue.
-    const others = countries.filter((place) => place !== hit)
-    if (mayGoOn(typed, others, 'name')) {
-      pause.current = window.setTimeout(() => take(hit), PAUSE)
-    } else take(hit)
+    const [hit] = namedNow(typed, last.current, missing, 'name')
+    if (hit) take(hit, typed)
+    else if (isRestOf(last.current, typed, 'name')) setText('')
   }
 
   function enter() {
-    window.clearTimeout(pause.current)
     if (!answerKey(text)) return
-    const [hit] = named(text, missing, 'name')
-    if (hit) return take(hit)
-    const [place] = named(text, places, 'name')
+    const [place] = namedNow(text, last.current, places, 'name')
     if (!place) return setMessage(t.unknown)
     if (found.includes(place) || wrong.includes(place)) {
       return setMessage(texts().quizzes.already)
@@ -71,7 +61,6 @@ export default function NeighboursGame({ countries, places, option, onEnd, outco
   }
 
   function lose() {
-    window.clearTimeout(pause.current)
     onEnd(false, t.youMissed(list(missing)))
   }
 

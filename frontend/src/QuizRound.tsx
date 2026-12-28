@@ -7,9 +7,11 @@ import QuizAnswers from './QuizAnswers'
 import { shuffle } from './questions'
 import {
   isOneByOne,
+  isRestOf,
   isRightFor,
-  mayGoOn,
   named,
+  namedNow,
+  NOTHING_TAKEN,
   properAnswer,
   type QuizDetail,
 } from './quizzes'
@@ -18,9 +20,6 @@ import type { Place } from './usePlaces'
 import WorldLoader from './WorldLoader'
 import WorldMap from './WorldMap'
 import { drawMap, type World } from './worldMap'
-
-// How long to wait for the rest, when an answer is also the start of another one.
-const PAUSE = 900
 
 /** Playing: a box to type in, the clock, and what the quiz shows. */
 export default function QuizRound({
@@ -50,9 +49,8 @@ export default function QuizRound({
   const [queue, setQueue] = useState(() => (oneByOne ? shuffle(asked, Math.random) : []))
   const [startedAt] = useState(() => Date.now())
   const ended = useRef(false)
-  const pause = useRef<number>(undefined)
+  const last = useRef(NOTHING_TAKEN)
   const input = useRef<HTMLInputElement>(null)
-  useEffect(() => () => window.clearTimeout(pause.current), [])
 
   function end(now: string[]) {
     if (ended.current) return
@@ -61,7 +59,8 @@ export default function QuizRound({
     onEnd(now, timed ? Math.min(seconds, quiz.seconds) : seconds, timed)
   }
 
-  function take(hits: Place[]) {
+  function take(hits: Place[], typed: string) {
+    last.current = { text: typed, places: hits }
     const now = [...found, ...hits.map(({ code }) => code)]
     setFound(now)
     setText('')
@@ -71,23 +70,17 @@ export default function QuizRound({
     if (now.length === asked.length) end(now)
   }
 
-  /** Looks at what is typed. `final` is after Enter or a pause: it won't get longer. */
-  function check(typed: string, final: boolean) {
-    window.clearTimeout(pause.current)
-    if (oneByOne) {
-      if (isRightFor(queue[0], typed, quiz, places)) take([queue[0]])
-      else if (final && answerKey(typed)) setMessage(t.notThisOne)
-      return
-    }
+  /** Looks at what is typed. `entered` is after Enter, to also say why it is wrong. */
+  function check(typed: string, entered: boolean) {
     const missing = asked.filter(({ code }) => !found.includes(code))
-    const hits = named(typed, missing, quiz.answer)
-    if (hits.length > 0) {
-      const others = missing.filter((place) => !hits.includes(place))
-      if (final || !mayGoOn(typed, others, quiz.answer)) return take(hits)
-      pause.current = window.setTimeout(() => take(hits), PAUSE)
-    } else if (final && answerKey(typed)) {
-      setMessage(named(typed, asked, quiz.answer).length > 0 ? t.already : t.notAnAnswer)
-    }
+    const hits = oneByOne
+      ? queue.slice(0, 1).filter((place) => isRightFor(place, typed, quiz, places))
+      : namedNow(typed, last.current, missing, quiz.answer)
+    if (hits.length > 0) return take(hits, typed)
+    if (isRestOf(last.current, typed, quiz.answer)) return setText('')
+    if (!entered || !answerKey(typed)) return
+    if (oneByOne) return setMessage(t.notThisOne)
+    setMessage(named(typed, asked, quiz.answer).length > 0 ? t.already : t.notAnAnswer)
   }
 
   function skip() {

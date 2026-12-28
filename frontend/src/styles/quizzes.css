@@ -323,6 +323,44 @@
   min-width: 1.5rem;
 }
 
+/* Once it is over: the missed ones in a box of their own, and the others quieter. */
+.quiz-missed {
+  padding: 1.25rem;
+  border: 2px solid var(--wrong);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+:is(.quiz-missed, .quiz-got) h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.quiz-missed h2 .icon {
+  color: var(--wrong);
+}
+
+.quiz-got h2 .icon {
+  color: var(--right);
+}
+
+.quiz-missed .slots .wrong {
+  color: inherit;
+  font-weight: 700;
+  border: 1px solid var(--wrong);
+}
+
+.quiz-missed .slots small {
+  font-weight: 400;
+}
+
+.quiz-got .slots li {
+  border-color: transparent;
+  box-shadow: none;
+}
+
 /* ---------- Making one ---------- */
 
 .quiz-lead {

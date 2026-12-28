@@ -437,7 +437,8 @@
       "Brazzaville"
     ],
     "name_shortcuts": [
-      "Congo-Brazzaville"
+      "Congo-Brazzaville",
+      "RC"
     ],
     "capital_shortcuts": [],
     "ask_capital": true
@@ -1177,7 +1178,8 @@
       "Pionyang"
     ],
     "name_shortcuts": [
-      "Norcorea"
+      "Norcorea",
+      "Corea Norte"
     ],
     "capital_shortcuts": [
       "Pyongyang"
@@ -1190,7 +1192,8 @@
       "Seúl"
     ],
     "name_shortcuts": [
-      "Surcorea"
+      "Surcorea",
+      "Corea Sur"
     ],
     "capital_shortcuts": [],
     "ask_capital": true
@@ -1721,7 +1724,9 @@
     "capitals": [
       "Puerto Moresby"
     ],
-    "name_shortcuts": [],
+    "name_shortcuts": [
+      "PNG"
+    ],
     "capital_shortcuts": [],
     "ask_capital": true
   },
@@ -2047,7 +2052,9 @@
     "capitals": [
       "Santo Tomé"
     ],
-    "name_shortcuts": [],
+    "name_shortcuts": [
+      "Santo Tomé"
+    ],
     "capital_shortcuts": [],
     "ask_capital": false
   },
@@ -2219,7 +2226,9 @@
     "capitals": [
       "Puerto España"
     ],
-    "name_shortcuts": [],
+    "name_shortcuts": [
+      "Trinidad"
+    ],
     "capital_shortcuts": [],
     "ask_capital": true
   },
@@ -2329,7 +2338,8 @@
       "Kingstown"
     ],
     "name_shortcuts": [
-      "San Vicente y Granadinas"
+      "San Vicente y Granadinas",
+      "San Vicente"
     ],
     "capital_shortcuts": [],
     "ask_capital": true

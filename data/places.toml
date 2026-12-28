@@ -31,7 +31,7 @@
 
 [CG]
 name = "Republic of the Congo" # the source says "Congo", too close to "DR Congo"
-name_shortcuts = ["Congo-Brazzaville", "Congo Republic"]
+name_shortcuts = ["Congo-Brazzaville", "Congo Republic", "RC"]
 source = "https://www.wikidata.org/wiki/Q971"
 
 # Countries with several capitals

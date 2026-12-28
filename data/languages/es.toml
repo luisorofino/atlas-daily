@@ -224,7 +224,7 @@ source = "https://www.wikidata.org/wiki/Q974"
 
 [places.CG]
 name = "República del Congo"
-name_shortcuts = ["Congo-Brazzaville"]
+name_shortcuts = ["Congo-Brazzaville", "RC"]
 source = "https://www.wikidata.org/wiki/Q971"
 
 [places.CI]
@@ -326,12 +326,12 @@ capital_shortcuts = ["Phnom Penh"]
 source = "https://www.wikidata.org/wiki/Q424"
 
 [places.KP]
-name_shortcuts = ["Norcorea"]
+name_shortcuts = ["Norcorea", "Corea Norte"]
 capital_shortcuts = ["Pyongyang"]
 source = "https://www.wikidata.org/wiki/Q423"
 
 [places.KR]
-name_shortcuts = ["Surcorea"]
+name_shortcuts = ["Surcorea", "Corea Sur"]
 source = "https://www.wikidata.org/wiki/Q884"
 
 [places.KY]
@@ -410,6 +410,10 @@ source = "https://www.wikidata.org/wiki/Q1033"
 name_shortcuts = ["Nueva Zelandia"]
 source = "https://www.wikidata.org/wiki/Q664"
 
+[places.PG]
+name_shortcuts = ["PNG"]
+source = "https://www.wikidata.org/wiki/Q691"
+
 [places.PM]
 name_shortcuts = ["San Pedro"]
 source = "https://www.wikidata.org/wiki/Q34617"
@@ -473,6 +477,10 @@ source = "https://www.wikidata.org/wiki/Q730"
 capital_shortcuts = ["Juba"]
 source = "https://www.wikidata.org/wiki/Q958"
 
+[places.ST]
+name_shortcuts = ["Santo Tomé"]
+source = "https://www.wikidata.org/wiki/Q1039"
+
 [places.SX]
 name = "San Martín (parte neerlandesa)"
 name_shortcuts = ["Sint Maarten", "San Martín neerlandés"]
@@ -513,6 +521,10 @@ source = "https://www.wikidata.org/wiki/Q574"
 capital_shortcuts = ["Ashgabat"]
 source = "https://www.wikidata.org/wiki/Q874"
 
+[places.TT]
+name_shortcuts = ["Trinidad"]
+source = "https://www.wikidata.org/wiki/Q754"
+
 [places.TW]
 name_shortcuts = ["República de China", "China Taipéi"]
 capital_shortcuts = ["Taipei"]
@@ -537,7 +549,7 @@ source = "https://www.wikidata.org/wiki/Q237"
 
 [places.VC]
 name = "San Vicente y las Granadinas"
-name_shortcuts = ["San Vicente y Granadinas"]
+name_shortcuts = ["San Vicente y Granadinas", "San Vicente"]
 source = "https://www.wikidata.org/wiki/Q757"
 
 [places.VG]

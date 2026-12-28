@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest'
 import { setCurrentLanguage } from './languages'
-import { isRightFor, mayGoOn, named } from './quizzes'
+import { isRestOf, isRightFor, named, namedNow, NOTHING_TAKEN } from './quizzes'
 import { place } from './testPlaces'
 
 afterEach(() => setCurrentLanguage('en'))
@@ -18,10 +18,21 @@ test('a text names a place, and sometimes several', () => {
   expect(named('george town', all, 'capital')).toEqual([guyana, cayman])
 })
 
-test('an answer can be the start of another one', () => {
-  expect(mayGoOn('niger', [nigeria], 'name')).toBe(true)
-  expect(mayGoOn('niger', [guyana], 'name')).toBe(false)
-  expect(mayGoOn('nigeria', [niger], 'name')).toBe(false)
+test('after an answer that is the start of another one, you can go on typing', () => {
+  const last = { text: 'Niger', places: [niger] }
+  expect(namedNow('ia', last, [nigeria, guyana], 'name')).toEqual([nigeria])
+  expect(namedNow('guyana', last, [nigeria, guyana], 'name')).toEqual([guyana])
+  expect(namedNow('ia', NOTHING_TAKEN, [nigeria], 'name')).toEqual([])
+  expect(namedNow(' ', last, all, 'name')).toEqual([])
+})
+
+test('the rest of a name that was already taken is recognised', () => {
+  const trinidad = place('Trinidad and Tobago', 'sovereign', 'Americas', ['Port of Spain'])
+  const last = { text: 'trinidad', places: [trinidad] }
+  expect(isRestOf(last, ' and Toba', 'name')).toBe(false)
+  expect(isRestOf(last, ' and Tobago', 'name')).toBe(true)
+  expect(isRestOf(last, ' ', 'name')).toBe(false)
+  expect(isRestOf(NOTHING_TAKEN, 'trinidad', 'name')).toBe(false)
 })
 
 test('one at a time, only the place on the screen counts, or one with the same flag', () => {

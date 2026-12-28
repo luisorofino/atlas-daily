@@ -6,7 +6,7 @@ import Icon from './Icon'
 import { currentLanguage, LANGUAGES, texts } from './languages'
 import { Failed, Loading } from './Notice'
 import PlacesLoader from './PlacesLoader'
-import QuizAnswers from './QuizAnswers'
+import { QuizReview } from './QuizAnswers'
 import QuizRound from './QuizRound'
 import type { Finished, QuizDetail, QuizRanking } from './quizzes'
 import QuizTools from './QuizTools'
@@ -213,12 +213,7 @@ function QuizGame({
         <Highscores key={saved?.record ? run : 0} path={path} length={asked.length} />
       </div>
       <QuizTools quiz={quiz} />
-      {over && (
-        <section className="section">
-          <h2>{t.answers}</h2>
-          <QuizAnswers quiz={quiz} asked={asked} found={over.found} over />
-        </section>
-      )}
+      {over && <QuizReview quiz={quiz} asked={asked} found={over.found} />}
     </>
   )
 }

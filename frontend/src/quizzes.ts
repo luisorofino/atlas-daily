@@ -97,16 +97,24 @@ export function named(text: string, places: Place[], answer: Quiz['answer']): Pl
   return answerKey(text) ? places.filter((place) => isRight(place, text, answer)) : []
 }
 
-/** Whether the text could be the start of a longer answer: "Niger" of "Nigeria". */
-export function mayGoOn(text: string, places: Place[], answer: Quiz['answer']): boolean {
-  const key = answerKey(text)
-  return places.some((place) =>
-    answersOf(place, answer).some((proper) => {
-      const whole = answerKey(proper)
-      return whole.length > key.length && whole.startsWith(key)
-    }),
-  )
+/** The answer that was accepted last: what was typed, and the places that it named. */
+export type Taken = { text: string; places: Place[] }
+export const NOTHING_TAKEN: Taken = { text: '', places: [] }
+
+/**
+ * An answer counts as soon as it is complete, even if it is the start of another one, such
+ * as "Guinea" of "Guinea-Bissau". So what comes next may only be the rest of a name, and
+ * then it is read together with what was taken: "Guinea" + "-Bissau".
+ */
+export function namedNow(typed: string, last: Taken, places: Place[], answer: Quiz['answer']) {
+  if (!answerKey(typed)) return []
+  const hits = named(typed, places, answer)
+  return hits.length > 0 ? hits : named(last.text + typed, places, answer)
 }
+
+/** Whether it only finishes the name just taken: "y Tobago", when "Trinidad" was enough. */
+export const isRestOf = (last: Taken, typed: string, answer: Quiz['answer']) =>
+  answerKey(typed) !== '' && named(last.text + typed, last.places, answer).length > 0
 
 /** The figure that puts them in order, such as "1.45 billion", when that is the quiz. */
 export function figure(place: Place, cut: Recipe['cut']): string {

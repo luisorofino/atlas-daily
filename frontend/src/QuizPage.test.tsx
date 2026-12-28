@@ -97,14 +97,13 @@ test('answers count as soon as they are complete, and finding all of them ends i
   expect(screen.getByText('1/3')).toBeTruthy()
   expect((box as HTMLInputElement).value).toBe('')
 
-  type(box, 'niger') // may still become Nigeria
-  expect(screen.getByText('1/3')).toBeTruthy()
-  type(box, 'nigeria')
+  type(box, 'niger') // at once, although it is also the start of Nigeria
   expect(screen.getByText('2/3')).toBeTruthy()
-  type(box, 'niger') // now it can't
+  expect((box as HTMLInputElement).value).toBe('')
+  type(box, 'ia') // still typing "Nigeria"
 
   expect(await screen.findByText('Your best result so far!')).toBeTruthy()
-  expect(finished).toEqual([{ game: 'run-1', found: ['Peru', 'Nigeria', 'Niger'] }])
+  expect(finished).toEqual([{ game: 'run-1', found: ['Peru', 'Niger', 'Nigeria'] }])
 })
 
 test('Enter takes a short answer at once, and explains the wrong ones', async () => {
@@ -142,6 +141,13 @@ test('without a clock it never counts, and giving up asks first', async () => {
   fireEvent.click(screen.getAllByRole('button', { name: 'Give up' }).at(-1)!)
   expect(await screen.findByRole('heading', { name: '1 of 3' })).toBeTruthy()
   expect(finished).toEqual([])
+
+  // What was missed is apart, and first.
+  const lists = screen.getAllByRole('heading', { name: /^You (missed|got)/ })
+  expect(lists.map((one) => one.textContent)).toEqual(['You missed 2', 'You got 1'])
+  const missed = lists[0].closest('section')!.textContent
+  expect(missed).toMatch(/Niger.*Nigeria/)
+  expect(missed).not.toMatch(/Peru/)
 })
 
 test('one at a time: only the one on the screen counts, and you can skip it', async () => {

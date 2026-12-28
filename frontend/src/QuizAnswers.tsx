@@ -1,4 +1,5 @@
 import { groupPlaces } from './groupPlaces'
+import Icon from './Icon'
 import { texts } from './languages'
 import Outline from './Outline'
 import { figure, properAnswer, type QuizDetail } from './quizzes'
@@ -8,11 +9,38 @@ type Props = {
   quiz: QuizDetail
   asked: Place[]
   found: string[]
-  // Once it is over, the missing ones are shown too.
-  over?: boolean
 }
 
-/** Every answer: a gap until it is found. In order if the quiz has one, or by region. */
+/** Once it is over: what you missed first, and apart from what you got. */
+export function QuizReview({ quiz, asked, found }: Props) {
+  const t = texts().quizzes
+  const missed = asked.filter(({ code }) => !found.includes(code))
+  const got = asked.filter(({ code }) => found.includes(code))
+  return (
+    <>
+      {missed.length > 0 && (
+        <section className="section quiz-missed">
+          <h2>
+            <Icon name="close" />
+            {t.youMissed} <span className="count">{missed.length}</span>
+          </h2>
+          <Slots quiz={quiz} asked={asked} places={missed} found={found} over />
+        </section>
+      )}
+      {got.length > 0 && (
+        <section className="section quiz-got">
+          <h2>
+            <Icon name="check" />
+            {t.youGot} <span className="count">{got.length}</span>
+          </h2>
+          <Slots quiz={quiz} asked={asked} places={got} found={found} over />
+        </section>
+      )}
+    </>
+  )
+}
+
+/** While playing: a gap for each answer. In order if the quiz has one, or by region. */
 export default function QuizAnswers(props: Props) {
   const { quiz, asked, found } = props
   if (quiz.recipe.cut) return <Slots {...props} places={asked} />
@@ -31,16 +59,16 @@ export default function QuizAnswers(props: Props) {
   ))
 }
 
-function Slots({ quiz, places, found, over }: Props & { places: Place[] }) {
+function Slots({ quiz, asked, places, found, over }: Props & { places: Place[]; over?: boolean }) {
   const { cut } = quiz.recipe
   const List = cut ? 'ol' : 'ul'
   return (
     <List className={cut ? 'slots numbered' : 'slots'}>
-      {places.map((place, index) => {
+      {places.map((place) => {
         const right = found.includes(place.code)
         return (
           <li key={place.code} className={right ? 'right' : over ? 'wrong' : 'empty'}>
-            {cut && <b>{index + 1}</b>}
+            {cut && <b>{asked.indexOf(place) + 1}</b>}
             {(right || over) && <Picture quiz={quiz} place={place} />}
             <div>
               {right || over ? (
