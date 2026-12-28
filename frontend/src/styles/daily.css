@@ -2,70 +2,62 @@
 
 /* ---------- Front page ---------- */
 
-/* The sea, with the map on it and the countdown in the Pacific. */
+/* How many challenges are left, and when the next ones start. */
 .today {
-  --midnight: light-dark(#ffd84d, #ffe28a);
-
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--round);
-  background: var(--sea);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.25rem;
 }
 
-.today > div {
-  position: relative;
-  padding: 2.25rem 1.25rem 1.25rem; /* Antarctica needs some room on top */
+.today p {
+  margin: 0;
 }
 
-.today h1 {
-  margin: 0 0 0.5rem;
-  font-size: var(--title);
+.today-count {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
-.day-night {
+.today-count > strong {
+  display: grid;
+  flex: none;
+  place-content: center;
+  box-sizing: border-box;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding-top: 0.1em;
+  font-family: var(--headings);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--on-action);
+  border-radius: 50%;
+  background: var(--action);
+}
+
+.today-count > .none {
+  padding: 0;
+  color: var(--panel);
+  background: var(--right);
+}
+
+.today-count .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.today-count b {
   display: block;
-  width: 100%;
-  overflow: visible; /* the night goes on below the map, until the end of the panel */
+  font-size: var(--large);
+  line-height: 1.3;
 }
 
-.day-night g {
-  animation: appear 0.6s;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
-.day-night .night {
-  fill: light-dark(#0a2a43, #020c14);
-  opacity: 0.45;
-}
-
-.day-night .midnight,
-.day-night .greenwich {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.5px;
-  vector-effect: non-scaling-stroke;
-}
-
-.day-night .greenwich {
-  stroke-dasharray: 3 4;
-}
-
-.day-night .midnight {
-  stroke: var(--midnight);
-  stroke-width: 3px;
-}
-
-.key-midnight {
-  border-bottom: 3px solid var(--midnight);
-}
-
-.key-greenwich {
-  border-bottom: 2px dotted;
+.today .countdown strong {
+  font-size: var(--large);
 }
 
 /* Digits of the same width, so a clock and the columns don't jump about. */
@@ -81,18 +73,6 @@ table {
 
 .countdown strong {
   font-weight: 800;
-}
-
-.today .countdown strong {
-  display: block;
-  font-size: clamp(3rem, 2rem + 4vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.today-note {
-  max-width: 19rem;
-  margin: 0.25rem 0 0;
 }
 
 .join {
@@ -118,30 +98,42 @@ table {
   margin: 0.5rem 0 1.25rem;
 }
 
-.challenge h2 {
+.challenge :is(h2, h3) {
   font-size: var(--title);
   font-weight: 800;
 }
 
-.challenge h2 a {
+.challenge :is(h2, h3) a {
   color: inherit;
   text-decoration: none;
 }
 
-.challenge h2 a::after {
+.challenge :is(h2, h3) a::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: var(--round);
 }
 
-.challenge h2 a:focus-visible {
+.challenge :is(h2, h3) a:focus-visible {
   outline: none;
 }
 
-.challenge h2 a:focus-visible::after {
+.challenge :is(h2, h3) a:focus-visible::after {
   outline: 3px solid var(--link);
   outline-offset: 2px;
+}
+
+/* What is already done stands back, so that the rest is found at a glance. */
+.challenge.done {
+  background: var(--panel);
+  box-shadow: none;
+}
+
+.challenge.done .go {
+  color: var(--text);
+  border: 1px solid var(--control);
+  background: none;
 }
 
 /* In the corner on a phone, to keep the card low. */
@@ -590,17 +582,9 @@ table + button {
     margin-top: 1.5rem;
   }
 
-  .today {
-    min-height: 23rem;
-  }
-
   /* The same height with and without buttons, for panels that are side by side. */
   .panel-top {
     min-height: 3rem;
-  }
-
-  .today h1 {
-    font-size: var(--display);
   }
 
   .kinds {
@@ -612,23 +596,5 @@ table + button {
     width: 1.75rem;
     height: 1.75rem;
     padding: 0.5rem;
-  }
-
-  .today > div {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    box-sizing: border-box;
-    width: 44%;
-    min-height: 23rem;
-    padding: 2rem;
-  }
-
-  .day-night {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    width: 66%;
-    translate: 0 -50%;
   }
 }

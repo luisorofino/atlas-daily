@@ -267,6 +267,34 @@ test('the list shows every challenge and leads to it', async () => {
   await screen.findByRole('button', { name: 'Start' })
 })
 
+test('the list says how many are left, and keeps the done ones apart', async () => {
+  const having = (...statuses: string[]) => {
+    answers['GET /api/daily'] = () =>
+      Response.json(statuses.map((status, i) => ({ ...fresh, slug: `n${i}`, name: `N${i}`, status })))
+    cleanup()
+    open('/daily')
+  }
+  const names = (section: string) =>
+    within(screen.getByRole('heading', { name: section }).parentElement!)
+      .getAllByRole('link')
+      .map((link) => link.textContent)
+
+  having('finished', 'not started', 'playing', 'stopped')
+  const left = await screen.findByText('challenges left today')
+  expect(left.closest('p')!.textContent).toBe('2challenges left todaySunday 3 January')
+  expect(names('To do')).toEqual(['N1', 'N2'])
+  expect(names('Done today')).toEqual(['N0', 'N3'])
+
+  having('finished', 'stopped')
+  await screen.findByText('All done for today')
+  expect(screen.queryByRole('heading', { name: 'To do' })).toBeNull()
+
+  answers['GET /api/me'] = () => Response.json(null)
+  having('not started')
+  await screen.findByText('challenge today')
+  expect(names('Today’s challenges')).toEqual(['N0'])
+})
+
 test('older days are one click away', async () => {
   const days = [1, 2, 3, 4, 5, 6, 7].map((ago) => ({
     day: addDays('2027-01-03', -ago),

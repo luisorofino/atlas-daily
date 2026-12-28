@@ -146,12 +146,16 @@ const es: Texts = {
 
   challenge: {
     nextIn: 'Próximo reto en',
-    starts: (time) => (
-      <>
-        Empieza cuando la <span className="key-midnight">medianoche</span> llega a{' '}
-        <span className="key-greenwich">Greenwich</span>: {time} en tu hora local.
-      </>
-    ),
+    title: 'Retos diarios',
+    about: 'Cada día hay retos nuevos, iguales para todos. Tienes un solo intento en cada uno.',
+    left: (n) =>
+      n === 0 ? 'Has terminado los de hoy' : n === 1 ? 'reto pendiente hoy' : 'retos pendientes hoy',
+    inTotal: (n) => (n === 1 ? 'reto hoy' : 'retos hoy'),
+    toDo: 'Pendientes',
+    done: 'Hechos hoy',
+    today: 'Retos de hoy',
+    newIn: 'Retos nuevos en',
+    starts: (time) => `A las ${time}, en tu hora local`,
     join: (
       <>
         <Link to="/account">Inicia sesión</Link> o <Link to="/signup">crea una cuenta</Link>{' '}

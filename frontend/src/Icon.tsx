@@ -15,6 +15,7 @@ const icons = {
       />
     </>
   ),
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="9" />

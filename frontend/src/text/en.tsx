@@ -143,12 +143,17 @@ const en = {
   // The daily challenges.
   challenge: {
     nextIn: 'Next daily in',
-    starts: (time: string) => (
-      <>
-        It starts when <span className="key-midnight">midnight</span> reaches{' '}
-        <span className="key-greenwich">Greenwich</span>: {time}, your time.
-      </>
-    ),
+    // The list: what it is, and what you have left.
+    title: 'Daily challenges',
+    about: 'New ones every day, the same for everyone. You have one attempt at each.',
+    left: (n: number) =>
+      n === 0 ? 'All done for today' : `${n === 1 ? 'challenge' : 'challenges'} left today`,
+    inTotal: (n: number) => `${n === 1 ? 'challenge' : 'challenges'} today`,
+    toDo: 'To do',
+    done: 'Done today',
+    today: 'Today’s challenges',
+    newIn: 'New ones in',
+    starts: (time: string) => `At ${time}, your time`,
     join: (
       <>
         <Link to="/account">Log in</Link> or <Link to="/signup">sign up</Link> to play the

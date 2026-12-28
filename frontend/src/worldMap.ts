@@ -28,7 +28,7 @@ const projection = geoNaturalEarth1().fitWidth(WIDTH, { type: 'Sphere' })
 // Stops just below South America: Antarctica has nothing to find.
 export const HEIGHT = Math.round(projection([0, -58])![1])
 /** Turns something with coordinates into the path of an SVG drawing. */
-export const toPath = geoPath(projection)
+const toPath = geoPath(projection)
 
 let download: Promise<World> | undefined
 

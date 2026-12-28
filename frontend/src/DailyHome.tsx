@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 import type { Account } from './account'
 import Countdown from './Countdown'
 import { formatDay, formatTime, nextStart, useGet, useSecondsLeft, type Summary } from './daily'
-import DayNight from './DayNight'
 import Icon from './Icon'
 import { kindOf } from './kinds'
 import { texts } from './languages'
@@ -24,25 +23,52 @@ function Challenges({ loggedIn }: { loggedIn: boolean }) {
 
   if (!data) return error ? <Failed onRetry={reload}>{error}</Failed> : <Loading />
 
+  const t = texts().challenge
   // Just after midnight, one that you started before can still be of the day before.
   const today = data.map(({ day }) => day).sort().at(-1)!
+  const isPending = ({ status }: Summary) => status === 'not started' || status === 'playing'
+  const pending = data.filter(isPending)
+  const groups = loggedIn
+    ? [
+        { title: t.toDo, challenges: pending },
+        { title: t.done, challenges: data.filter((one) => !isPending(one)) },
+      ]
+    : [{ title: t.today, challenges: data }]
   return (
     <>
-      <Today day={today} onNew={reload} />
-      {!loggedIn && (
-        <p className="join">{texts().challenge.join}</p>
-      )}
-      <div className="challenges">
-        {data.map((challenge) => (
-          <ChallengeCard key={challenge.slug} challenge={challenge} loggedIn={loggedIn} />
+      <h1>{t.title}</h1>
+      <p className="lead">{t.about}</p>
+      <section className="today panel">
+        <p className="today-count">
+          <strong className={pending.length === 0 ? 'none' : undefined}>
+            {pending.length || <Icon name="check" />}
+          </strong>
+          <span>
+            <b>{loggedIn ? t.left(pending.length) : t.inTotal(data.length)}</b>
+            {formatDay(today)}
+          </span>
+        </p>
+        <NextOnes day={today} onNew={reload} />
+      </section>
+      {!loggedIn && <p className="join">{t.join}</p>}
+      {groups
+        .filter(({ challenges }) => challenges.length > 0)
+        .map(({ title, challenges }) => (
+          <section key={title} className="section">
+            <h2>{title}</h2>
+            <div className="challenges">
+              {challenges.map((challenge) => (
+                <ChallengeCard key={challenge.slug} challenge={challenge} loggedIn={loggedIn} />
+              ))}
+            </div>
+          </section>
         ))}
-      </div>
     </>
   )
 }
 
-/** The date and the countdown, over a map of where it is night. */
-function Today({ day, onNew }: { day: string; onNew: () => void }) {
+/** When the challenges of the next day start. Then it asks for them. */
+function NextOnes({ day, onNew }: { day: string; onNew: () => void }) {
   const over = useSecondsLeft(day) === 0
   useEffect(() => {
     if (over) onNew()
@@ -50,18 +76,12 @@ function Today({ day, onNew }: { day: string; onNew: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [over])
 
+  const t = texts().challenge
   return (
-    <section className="today">
-      <DayNight />
-      <div>
-        <h1>{formatDay(day)}</h1>
-        <Countdown day={day} />
-        <p className="today-note">
-          {/* Underlined like the two lines on the map, so it is also its key. */}
-          {texts().challenge.starts(nextStart(day))}
-        </p>
-      </div>
-    </section>
+    <div>
+      <Countdown day={day} label={t.newIn} />
+      <p className="count">{t.starts(nextStart(day))}</p>
+    </div>
   )
 }
 
@@ -70,17 +90,18 @@ function ChallengeCard({ challenge, loggedIn }: { challenge: Summary; loggedIn: 
   const { slug, name, description, kinds, status } = challenge
   const { score, length, seconds } = challenge
   const t = texts().challenge
+  const isDone = loggedIn && (status === 'finished' || status === 'stopped')
   const progress = t.progress[status](score, length, formatTime(seconds))
   return (
-    <section className={`challenge panel tinted ${challengeTint(slug)}`}>
+    <section className={`challenge panel tinted ${challengeTint(slug)} ${isDone ? 'done' : ''}`}>
       <div className="kinds">
         {kinds.map((kind) => (
           <Icon key={kind} name={kindOf(kind).icon} />
         ))}
       </div>
-      <h2>
+      <h3>
         <Link to={`/daily/${slug}`}>{name}</Link>
-      </h2>
+      </h3>
       <p>{description}</p>
       <div className="challenge-foot">
         {loggedIn && <p className={`progress ${status}`}>{progress}</p>}
