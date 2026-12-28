@@ -140,8 +140,8 @@ footer a {
   color: var(--muted);
 }
 
-/* On a phone the main sections are a bar at the bottom. */
-@media (width < 48rem) {
+/* On a phone or a small tablet the main sections are a bar at the bottom. */
+@media (width < 60rem) {
   :root {
     --tabs: calc(4rem + env(safe-area-inset-bottom));
   }
@@ -210,7 +210,7 @@ body:has(.round:not(.result)) {
   }
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
   body {
     padding: 0 1.5rem;
   }
@@ -263,6 +263,21 @@ body:has(.round:not(.result)) {
       border-radius: 0.5rem;
       background: color-mix(in srgb, var(--link) 12%, transparent);
     }
+  }
+}
+
+/* Not wide enough for everything in one row, in the language with the longest words. */
+@media (60rem <= width < 76rem) {
+  header .icon {
+    display: none;
+  }
+
+  .main-nav {
+    gap: 0;
+  }
+
+  .main-nav a {
+    padding-inline: 0.75rem;
   }
 }
 
