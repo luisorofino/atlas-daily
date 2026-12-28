@@ -8,7 +8,9 @@ export type DailyQuestion = {
   kind: string
   place: string | null
   flag: string | null
+  shape: string | null
   options: string[]
+  typed: boolean // whether the player types the answer
 }
 
 export type Reviewed = {
@@ -16,6 +18,7 @@ export type Reviewed = {
   kind: string
   place: string
   flag: string
+  shape: string | null
   choice: string | null // null if it wasn't answered
   answer: string
   right: boolean

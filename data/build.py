@@ -32,16 +32,14 @@ POPULATION_FILE = ROOT / "data" / "population.json"  # see fetch_population.py
 FIGURES_FILE = ROOT / "data" / "figures.toml"
 SHAPES_FILE = ROOT / "data" / "shapes.json"  # see build_shapes.py
 SIMILAR_FILE = ROOT / "data" / "similar.toml"
+SPELLING_FILE = ROOT / "data" / "spelling.toml"
 LANGUAGES_DIR = ROOT / "data" / "languages"
 MANUAL_FLAGS_DIR = ROOT / "data" / "flags"
 PLACES_FILE = ROOT / "backend" / "data" / "places.json"
 NAMES_DIR = ROOT / "backend" / "data" / "names"  # one file per language
-# The same file twice: the backend and the frontend are built separately, and neither
-# sees the folder of the other.
-SIMILAR_COPIES = [
-    ROOT / "backend" / "data" / "similar.json",
-    ROOT / "frontend" / "src" / "similar.json",
-]
+# Where files that both need go. The backend and the frontend are built separately, and
+# neither sees the folder of the other.
+SHARED_DIRS = [ROOT / "backend" / "data", ROOT / "frontend" / "src"]
 # Only the games use it, and they run in the browser.
 BORDERS_FILE = ROOT / "frontend" / "src" / "borders.json"
 MAP_FILE = ROOT / "frontend" / "public" / "map" / "world.json"  # see build_map.py
@@ -350,6 +348,9 @@ def main() -> None:
     codes = [place["code"] for place in places]
     similar = tomllib.loads(SIMILAR_FILE.read_text(encoding="utf-8"))
     check_similar(similar, codes)
+    spelling = tomllib.loads(SPELLING_FILE.read_text(encoding="utf-8"))
+    if spelling.keys() != names.keys():
+        sys.exit(f"spelling.toml needs exactly these languages: {sorted(names)}")
 
     within = {code: e["within"] for code, e in manual.items() if "within" in e}
     borders = find_borders(countries, codes, within)
@@ -399,8 +400,9 @@ def main() -> None:
         write_json(NAMES_DIR / f"{language}.json", words)
     facts = [{k: v for k, v in p.items() if k not in WORDS} for p in places]
     write_json(PLACES_FILE, facts)
-    for copy in SIMILAR_COPIES:
-        write_json(copy, similar)
+    for folder in SHARED_DIRS:
+        write_json(folder / "similar.json", similar)
+        write_json(folder / "spelling.json", spelling)
     write_json(BORDERS_FILE, borders)
     print(f"Wrote {len(places)} places, {len(flags)} flags and names in {list(names)}")
 

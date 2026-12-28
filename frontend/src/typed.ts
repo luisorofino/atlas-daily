@@ -1,6 +1,7 @@
-import { language } from './languages'
+import { currentLanguage } from './languages'
 import type { Question } from './practice'
 import similar from './similar.json'
+import spelling from './spelling.json'
 import type { Place } from './usePlaces'
 
 export type Verdict = {
@@ -13,6 +14,10 @@ export type Verdict = {
   twin?: string
 }
 
+// From data/spelling.toml. The backend follows the same rules in spelling.py.
+const rules = () =>
+  (spelling as Record<string, { articles: string[]; and: string }>)[currentLanguage()]
+
 /**
  * What is left of an answer when capital letters, accents, spaces and punctuation
  * don't matter: "Kuala Lumpur" gives "kualalumpur". Two answers with the same key are
@@ -20,7 +25,7 @@ export type Verdict = {
  */
 export function answerKey(text: string): string {
   return text
-    .replaceAll('&', ` ${language().and} `)
+    .replaceAll('&', ` ${rules().and} `)
     .normalize('NFD') // splits letters from their accents
     .toLowerCase()
     .replace(/[^\p{Letter}\p{Number}]/gu, '')
@@ -31,7 +36,7 @@ export function answerKey(text: string): string {
 /** The text itself, and what is left without each article it may start with. */
 const withoutArticle = (text: string, gap: string) => [
   text,
-  ...language()
+  ...rules()
     .articles.map((article) => article + gap)
     .filter((start) => text.toLowerCase().startsWith(start))
     .map((start) => text.slice(start.length)),

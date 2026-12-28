@@ -34,6 +34,8 @@ const first: DailyState = {
     kind: 'flag',
     place: null,
     flag: 'abc',
+    shape: null,
+    typed: false,
     options: ['Spain', 'France', 'Italy', 'Malta'],
   },
 }
@@ -46,6 +48,8 @@ const second: DailyState = {
     kind: 'capital',
     place: 'Peru',
     flag: null,
+    shape: null,
+    typed: false,
     options: ['Quito', 'Lima', 'La Paz', 'Bogotá'],
   },
 }
@@ -60,6 +64,7 @@ const finished: DailyState = {
       kind: 'flag',
       place: 'Spain',
       flag: 'abc',
+      shape: 'abc',
       choice: 'Spain',
       answer: 'Spain',
       right: true,
@@ -69,6 +74,7 @@ const finished: DailyState = {
       kind: 'capital',
       place: 'Peru',
       flag: 'def',
+      shape: 'def',
       choice: 'Quito',
       answer: 'Lima',
       right: false,
@@ -336,7 +342,15 @@ test('a place on the map is answered with its code', async () => {
     ...first,
     slug: 'map',
     kinds: ['map'],
-    question: { number: 1, kind: 'map', place: 'Spain', flag: null, options: [] },
+    question: {
+      number: 1,
+      kind: 'map',
+      place: 'Spain',
+      flag: null,
+      shape: null,
+      options: [],
+      typed: false,
+    },
   }
   answers['GET /api/daily/map'] = () => Response.json(onMap)
   answers['POST /api/daily/map/answers'] = reply(false, 'ES', onMap)
@@ -347,6 +361,49 @@ test('a place on the map is answered with its code', async () => {
   await screen.findByText('✗ Wrong. Spain is marked on the map.')
   expect(sent.at(-1)!.body).toEqual({ day: '2027-01-03', number: 1, choice: '' })
   expect(screen.queryByRole('button', { name: 'I don’t know' })).toBeNull()
+})
+
+test('a shape is answered by typing, and only once', async () => {
+  const shape: DailyState = {
+    ...first,
+    slug: 'shape',
+    kinds: ['shape'],
+    length: 1,
+    question: {
+      number: 1,
+      kind: 'shape',
+      place: null,
+      flag: null,
+      shape: 'abc',
+      options: [],
+      typed: true,
+    },
+  }
+  const done: DailyState = {
+    ...shape,
+    status: 'finished',
+    score: 1,
+    question: null,
+    review: [
+      { ...finished.review[0], kind: 'shape', choice: 'usa', answer: 'United States' },
+    ],
+  }
+  answers['GET /api/daily/shape'] = () => Response.json(shape)
+  answers['POST /api/daily/shape/answers'] = reply(true, 'United States', done)
+  open('/daily/shape')
+  const box = await screen.findByRole('textbox', { name: 'Which place has this shape?' })
+  expect(document.activeElement).toBe(box)
+  screen.getByRole('img', { name: 'Outline to identify' })
+
+  await click('Answer') // an empty box is a slip
+  fireEvent.change(box, { target: { value: ' usa ' } })
+  await click('Answer')
+  await click('Answer')
+  await screen.findByText('✓ Right! United States.')
+  const posted = sent.filter(({ request }) => request.endsWith('/answers'))
+  expect(posted.map(({ body }) => body)).toEqual([
+    { day: '2027-01-03', number: 1, choice: 'usa' },
+  ])
 })
 
 test('without an account you see the leaderboard but cannot start', async () => {

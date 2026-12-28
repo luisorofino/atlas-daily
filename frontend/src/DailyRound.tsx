@@ -8,6 +8,7 @@ import PlacesLoader from './PlacesLoader'
 import { Ask, Choices } from './Question'
 import { Feedback, RoundTop } from './RoundParts'
 import StopDaily from './StopDaily'
+import TypedAnswer from './TypedAnswer'
 import type { Place } from './usePlaces'
 
 /** Asks the questions one at a time. The backend checks every answer. */
@@ -38,8 +39,11 @@ export default function DailyRound({
   const over = answered?.daily.status === 'finished'
   const onMap = question.kind === 'map'
 
-  // Keyboard and screen reader users start each question from its heading.
-  useEffect(() => heading.current?.focus(), [question.number])
+  // Keyboard and screen reader users start each question from its heading. When typing,
+  // TypedAnswer takes the focus instead, so you can start writing at once.
+  useEffect(() => {
+    if (!question.typed) heading.current?.focus()
+  }, [question.number, question.typed])
   useEffect(() => {
     if (answered || error) next.current?.focus({ preventScroll: true })
   }, [answered, error])
@@ -114,6 +118,15 @@ export default function DailyRound({
               />
             )}
           </PlacesLoader>
+        ) : question.typed ? (
+          <TypedAnswer
+            key={question.number}
+            verdict={answered && { text: chosen!, right: answered.right }}
+            onAnswer={(text) => {
+              // A second click, while the first answer is on its way.
+              if (chosen === undefined) choose(text)
+            }}
+          />
         ) : (
           <Choices
             options={question.options}
@@ -124,7 +137,7 @@ export default function DailyRound({
         )}
         <Feedback
           right={answered?.right}
-          text={answered ? feedback(question, answered, picked) : error}
+          text={answered ? feedback(question, answered, chosen, picked) : error}
           button={error ? t.continue : over ? t.seeResult : t.next}
           next={next}
           onNext={() => (answered ? show(answered.daily) : tryAgain())}
@@ -182,11 +195,13 @@ function OnTheMap({
 }
 
 function feedback(
-  { kind, place }: DailyQuestion,
+  { kind, place, typed }: DailyQuestion,
   { right, answer }: Answered,
+  chosen?: string,
   picked?: string,
 ): string {
   const t = texts().round
-  if (right) return t.right
+  // The proper spelling, or the full name after a shortcut such as "USA".
+  if (right) return typed && chosen !== answer ? `${t.right} ${answer}.` : t.right
   return kind === 'map' ? t.wrongOnMap(place!, picked) : t.wrong(answer)
 }

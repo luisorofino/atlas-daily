@@ -15,6 +15,7 @@ export function tintOf(text: string): Tint {
 const CHALLENGE_TINTS: Record<string, Tint> = {
   classic: 'yellow',
   map: 'green',
+  shape: 'violet',
 }
 
 export const challengeTint = (slug: string): Tint => CHALLENGE_TINTS[slug] ?? tintOf(slug)

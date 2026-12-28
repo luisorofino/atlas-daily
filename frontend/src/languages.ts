@@ -7,21 +7,12 @@ type Language = {
   texts: Texts
   // How dates are written.
   locale: string
-  // Words that a typed answer may have or not at the start: "La Habana" or "Habana".
-  articles: string[]
-  and: string
 }
 
 // A new language is a line here and its file. data/languages/README.md has all the steps.
 export const LANGUAGES: Record<string, Language> = {
-  en: { name: 'English', texts: en, locale: 'en-GB', articles: ['the'], and: 'and' },
-  es: {
-    name: 'Español',
-    texts: es,
-    locale: 'es-ES',
-    articles: ['el', 'la', 'los', 'las'],
-    and: 'y',
-  },
+  en: { name: 'English', texts: en, locale: 'en-GB' },
+  es: { name: 'Español', texts: es, locale: 'es-ES' },
 }
 
 const DEFAULT = 'en'

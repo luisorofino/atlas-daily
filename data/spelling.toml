@@ -1,0 +1,13 @@
+# What a typed answer may have or leave out, by language. The page and the server both
+# read it. After editing, run: python3 data/build.py
+#
+# articles: words that don't matter at the start: "La Habana" or "Habana".
+# and: what "&" stands for.
+
+[en]
+articles = ["the"]
+and = "and"
+
+[es]
+articles = ["el", "la", "los", "las"]
+and = "y"
