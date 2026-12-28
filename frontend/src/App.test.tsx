@@ -69,11 +69,13 @@ test('a click on a country opens a tile with everything about it', async () => {
   const spain = place('Spain', 'sovereign', 'Europe', ['Madrid'], {
     population: 48_807_137,
     area: 505_992,
+    shape: 'abc123',
   })
   const kosovo = place('Kosovo', 'unrecognised', 'Europe', [], {
     population: null,
     population_year: null,
     area: 0.44,
+    shape: null,
   })
   fetchMock.mockImplementation(async (url: string) =>
     Response.json(url === '/api/me' ? null : [spain, kosovo]),
@@ -85,8 +87,11 @@ test('a click on a country opens a tile with everything about it', async () => {
       [...row.children].map((part) => part.textContent).join(': '),
     )
 
+  const shape = () => screen.getByRole('dialog').querySelector<HTMLElement>('.outline')
+
   expect(screen.queryByRole('dialog')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: /Spain/ }))
+  expect(shape()!.style.maskImage).toContain('/shapes/abc123.svg')
   expect(facts()).toEqual([
     'Capital: Madrid',
     'Region: Europe',
@@ -103,6 +108,7 @@ test('a click on a country opens a tile with everything about it', async () => {
 
   // What we don't know is left out.
   fireEvent.click(screen.getByRole('button', { name: /Kosovo/ }))
+  expect(shape()).toBeNull()
   expect(facts()).toEqual([
     'Capital: None',
     'Region: Europe',

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import Icon from './Icon'
 import { language, texts } from './languages'
+import Outline from './Outline'
 import { formatArea, formatPopulation } from './quizzes'
 import type { Place } from './usePlaces'
 
@@ -58,7 +59,11 @@ export default function PlaceDetails({
       onClick={(event) => event.target === dialog.current && dialog.current.close()}
     >
       <div>
-        <img src={`/flags/${place.flag}.svg`} alt="" />
+        <div className="details-top">
+          <img src={`/flags/${place.flag}.svg`} alt="" />
+          {/* The tiniest places have none: they would only be a dot. */}
+          {place.shape && <Outline shape={place.shape} text="" />}
+        </div>
         <h2 id="details-name">{place.name}</h2>
         <PlaceFacts place={place} />
         <div className="actions">

@@ -92,9 +92,25 @@
   padding: 1.5rem;
 }
 
+/* The flag and the shape, side by side and equally high. */
+.details-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.details-top .outline {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  margin: 0;
+}
+
 .details img {
   display: block;
   height: 6rem;
+  min-width: 0;
   max-width: 100%;
   outline: 1px solid var(--line);
   outline-offset: -1px;
