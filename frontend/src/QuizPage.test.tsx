@@ -366,7 +366,8 @@ test('quizzes can be filtered by difficulty, also while searching', async () => 
     </MemoryRouter>,
   )
   const box = await screen.findByRole('searchbox', { name: 'Find a quiz by its name' })
-  const pick = (name: string) => fireEvent.click(screen.getByRole('radio', { name }))
+  const levelBox = (name: string) => screen.getByRole<HTMLInputElement>('checkbox', { name })
+  const pick = (name: string) => fireEvent.click(levelBox(name))
   const titles = () => screen.queryAllByRole('heading', { level: 3 }).map((h) => h.textContent)
   expect(titles()).toHaveLength(3)
   expect(screen.getByText('Asia').closest('section')!.textContent).toContain('Difficulty: Easy')
@@ -376,9 +377,21 @@ test('quizzes can be filtered by difficulty, also while searching', async () => 
   expect(screen.getByRole('status').textContent).toBe('2 quizzes found.')
   type(box, 'afr')
   expect(titles()).toEqual(['Africa'])
-  pick('Hard')
-  expect(screen.getByRole('status').textContent).toBe('No quiz fits.')
   type(box, '')
+
+  // Several at once, until "Any" unticks them.
+  pick('Easy')
+  expect(titles()).toHaveLength(3)
+  pick('Extreme')
+  expect(titles()).toEqual(['Asia'])
+  expect(levelBox('Any').checked).toBe(false)
   pick('Any')
   expect(titles()).toHaveLength(3)
+  expect([levelBox('Any').checked, levelBox('Easy').checked]).toEqual([true, false])
+
+  pick('Hard')
+  expect(screen.getByRole('status').textContent).toBe('No quiz fits.')
+  // Unticking the last one is the same as "Any".
+  pick('Hard')
+  expect(levelBox('Any').checked).toBe(true)
 })

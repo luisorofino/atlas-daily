@@ -6,8 +6,14 @@ import Icon from './Icon'
 import { texts } from './languages'
 import Level from './Level'
 import { Failed, Loading } from './Notice'
-import Pick from './Pick'
-import { mostPlayed, recentlyPlayed, type Difficulty, type Quiz } from './quizzes'
+import Option from './Option'
+import {
+  DIFFICULTIES,
+  mostPlayed,
+  recentlyPlayed,
+  type Difficulty,
+  type Quiz,
+} from './quizzes'
 import { has } from './search'
 import SearchBox from './SearchBox'
 import { tintOf } from './tints'
@@ -26,12 +32,14 @@ function Quizzes() {
   const t = texts().quizzes
   const { data, error, reload } = useGet<Quiz[]>('/quizzes')
   const [wanted, setWanted] = useState('')
-  const [level, setLevel] = useState<Difficulty | 'all'>('all')
+  // None ticked means any of them.
+  const [levels, setLevels] = useState<Difficulty[]>([])
   if (!data) return error ? <Failed onRetry={reload}>{error}</Failed> : <Loading />
 
-  const searching = wanted.trim() !== '' || level !== 'all'
+  const searching = wanted.trim() !== '' || levels.length > 0
   const found = data.filter(
-    (quiz) => has(quiz.title, wanted) && (level === 'all' || quiz.difficulty === level),
+    ({ title, difficulty }) =>
+      has(title, wanted) && (levels.length === 0 || levels.includes(difficulty)),
   )
   const groups = [
     { title: t.yours, quizzes: found.filter((quiz) => quiz.mine) },
@@ -64,12 +72,27 @@ function Quizzes() {
       </div>
       <fieldset className="quiz-levels">
         <legend>{t.difficulty}</legend>
-        <Pick
-          group="level"
-          value={level}
-          options={{ all: t.anyLevel, ...t.levels }}
-          onPick={setLevel}
-        />
+        <Option
+          type="checkbox"
+          look="chip"
+          checked={levels.length === 0}
+          onChange={() => setLevels([])}
+        >
+          {t.anyLevel}
+        </Option>
+        {DIFFICULTIES.map((level) => (
+          <Option
+            key={level}
+            type="checkbox"
+            look="chip"
+            checked={levels.includes(level)}
+            onChange={(on) =>
+              setLevels(on ? [...levels, level] : levels.filter((other) => other !== level))
+            }
+          >
+            {t.levels[level]}
+          </Option>
+        ))}
       </fieldset>
       {/* Always there, so that screen readers read out what changes in it. */}
       <p role="status" className="count">
