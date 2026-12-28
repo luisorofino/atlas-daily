@@ -1,4 +1,4 @@
-import type { Quiz, QuizDetail, Recipe } from './quizzes'
+import type { Difficulty, Quiz, QuizDetail, Recipe } from './quizzes'
 
 export const CATEGORIES = ['sovereign', 'dependency', 'unrecognised']
 export const REGIONS = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania']
@@ -16,6 +16,7 @@ export const TIME_STEP = 30
 export type Draft = {
   title: string
   isPublic: boolean
+  difficulty: Difficulty
   answer: Quiz['answer']
   clue: string
   byHand: boolean
@@ -32,6 +33,7 @@ export type Draft = {
 export const newDraft = (): Draft => ({
   title: '',
   isPublic: true,
+  difficulty: 'medium',
   answer: 'name',
   clue: 'list',
   byHand: false,
@@ -45,7 +47,7 @@ export const newDraft = (): Draft => ({
 })
 
 /** To change a quiz that was saved before. */
-export function draftOf({ title, is_public, seconds, recipe }: QuizDetail): Draft {
+export function draftOf({ title, is_public, seconds, difficulty, recipe }: QuizDetail): Draft {
   const empty = newDraft()
   const { words, cut, picked, categories, regions } = recipe
   return {
@@ -53,6 +55,7 @@ export function draftOf({ title, is_public, seconds, recipe }: QuizDetail): Draf
     title,
     seconds,
     isPublic: is_public,
+    difficulty,
     answer: recipe.answer,
     clue: recipe.clue,
     byHand: picked !== null,

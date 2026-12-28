@@ -15,6 +15,10 @@ export type Recipe = {
   clue: string
 }
 
+// From easy to difficult, as in backend/app/models.py.
+export const DIFFICULTIES = ['easy', 'medium', 'hard', 'extreme'] as const
+export type Difficulty = (typeof DIFFICULTIES)[number]
+
 export type Best = { found: number; seconds: number }
 
 export type Quiz = {
@@ -25,6 +29,7 @@ export type Quiz = {
   answers: number
   answer: Recipe['answer']
   clue: string
+  difficulty: Difficulty
   author: string | null
   // The address of their profile. Nothing for visitors, who can't open it.
   author_id?: number | null

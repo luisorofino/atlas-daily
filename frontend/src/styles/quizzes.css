@@ -16,6 +16,45 @@
   }
 }
 
+.quizzes .challenge > p {
+  margin-bottom: 0.5rem;
+}
+
+.quizzes .challenge > .quiz-level {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-size: var(--small);
+  font-weight: 700;
+}
+
+.quiz-level .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.level {
+  stroke-width: 3.5;
+}
+
+.level .off {
+  opacity: 0.25;
+}
+
+/* The filter: its name and the levels in a row, or two on a phone. */
+.quiz-levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.quiz-levels legend {
+  width: auto;
+  margin: 0 0.75rem 0.5rem 0;
+}
+
 /* The same trick as the cards of the daily: the link covers all of it. */
 .quizzes h3 a {
   color: inherit;

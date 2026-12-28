@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import bordersFile from '../borders.json?url&no-inline'
+import type { Difficulty } from '../quizzes'
 
 // Every word of the pages in English. The other languages have the same shape, so the
 // site doesn't build if one of them misses a text. The names of the places and the
@@ -274,7 +275,13 @@ const en = {
     players: 'From other players',
     find: 'Find a quiz by its name',
     found: (n: number) =>
-      n === 0 ? 'No quiz has that in its name.' : `${n} ${n === 1 ? 'quiz' : 'quizzes'} found.`,
+      n === 0 ? 'No quiz fits.' : `${n} ${n === 1 ? 'quiz' : 'quizzes'} found.`,
+    difficulty: 'Difficulty',
+    levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard', extreme: 'Extreme' } as Record<
+      Difficulty,
+      string
+    >,
+    anyLevel: 'Any',
     recent: 'Recently played',
     mostPlayed: 'Most played',
     plays: (n: number) => (n === 1 ? 'Played once' : `Played ${n} times`),

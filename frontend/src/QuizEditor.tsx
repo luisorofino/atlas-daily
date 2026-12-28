@@ -6,6 +6,7 @@ import Icon from './Icon'
 import { currentLanguage, LANGUAGES, texts } from './languages'
 import { Failed, Loading } from './Notice'
 import Option from './Option'
+import Pick from './Pick'
 import PlacePicker from './PlacePicker'
 import PlacesLoader from './PlacesLoader'
 import {
@@ -109,7 +110,7 @@ function Editor({ places, before }: { places: Place[]; before?: QuizDetail }) {
       const saved = await send<QuizDetail>(
         before ? 'PUT' : 'POST',
         before ? `/quizzes/${before.slug}` : '/quizzes',
-        { title: draft.title, seconds, is_public: draft.isPublic, recipe },
+        { title: draft.title, seconds, is_public: draft.isPublic, difficulty: draft.difficulty, recipe },
       )
       navigate(`/quizzes/${saved.slug}`)
     } catch (problem) {
@@ -126,6 +127,7 @@ function Editor({ places, before }: { places: Place[]; before?: QuizDetail }) {
       answers: answers.length,
       answer: draft.answer,
       clue: draft.clue,
+      difficulty: draft.difficulty,
       author: null,
       is_public: false,
       mine: true,
@@ -218,6 +220,15 @@ function Editor({ places, before }: { places: Place[]; before?: QuizDetail }) {
               />
               <span>{formatTime(seconds)}</span>
             </div>
+          </fieldset>
+          <fieldset>
+            <legend>{texts().quizzes.difficulty}</legend>
+            <Pick
+              group="difficulty"
+              value={draft.difficulty}
+              options={texts().quizzes.levels}
+              onPick={(difficulty) => change({ difficulty })}
+            />
           </fieldset>
           <fieldset>
             <legend>{t.who}</legend>
@@ -384,32 +395,6 @@ function Rules({ draft, change }: PartProps) {
       </fieldset>
     </>
   )
-}
-
-/** Radio buttons: the values with their texts. */
-function Pick<Value extends string>({
-  group,
-  value,
-  options,
-  onPick,
-}: {
-  group: string
-  value: Value
-  options: Partial<Record<Value, string>>
-  onPick: (value: Value) => void
-}) {
-  return Object.entries<string | undefined>(options).map(([key, text]) => (
-    <Option
-      key={key}
-      type="radio"
-      group={group}
-      look="chip"
-      checked={value === key}
-      onChange={() => onPick(key as Value)}
-    >
-      {text}
-    </Option>
-  ))
 }
 
 function Ticks({

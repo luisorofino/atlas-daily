@@ -25,6 +25,7 @@ const SAVED = {
   answers: 2,
   answer: 'name',
   clue: 'list',
+  difficulty: 'hard',
   author: 'Ana',
   is_public: true,
   mine: true,
@@ -82,6 +83,8 @@ test('making a quiz sends its recipe and opens it', async () => {
   fireEvent.click(screen.getByRole('radio', { name: 'Starts with…' }))
   fireEvent.change(screen.getByRole('textbox', { name: 'Letters' }), { target: { value: 'l' } })
   fireEvent.click(screen.getByRole('radio', { name: 'Only me' }))
+  expect((screen.getByRole('radio', { name: 'Medium' }) as HTMLInputElement).checked).toBe(true)
+  fireEvent.click(screen.getByRole('radio', { name: 'Extreme' }))
   await screen.findByText('2 answers.')
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
 
@@ -94,6 +97,7 @@ test('making a quiz sends its recipe and opens it', async () => {
         title: 'With L',
         seconds: 60,
         is_public: false,
+        difficulty: 'extreme',
         recipe: { ...RECIPE, words: { field: 'name', how: 'starts', text: 'l' } },
       },
     },
@@ -104,6 +108,8 @@ test('it warns before a change that clears the high scores', async () => {
   open('/quizzes/mine/edit')
   const warning = () => screen.queryByText(/clears the high scores/)
   fireEvent.change(await screen.findByLabelText('Title'), { target: { value: 'Another' } })
+  expect((screen.getByRole('radio', { name: 'Hard' }) as HTMLInputElement).checked).toBe(true)
+  fireEvent.click(screen.getByRole('radio', { name: 'Easy' }))
   expect(warning()).toBeNull()
   fireEvent.click(screen.getByRole('radio', { name: 'The map' }))
   expect(warning()).toBeTruthy()

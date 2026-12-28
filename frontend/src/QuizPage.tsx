@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router'
 import { LoggedOut, NoAnswer, send, type Account } from './account'
 import { formatTime, useGet } from './daily'
 import Icon from './Icon'
+import Level from './Level'
 import { currentLanguage, LANGUAGES, texts } from './languages'
 import { Failed, Loading } from './Notice'
 import PlacesLoader from './PlacesLoader'
@@ -256,15 +257,20 @@ function QuizGame({
                 <Icon name="clock" />
                 {t.size(asked.length, formatTime(quiz.seconds))}
               </li>
+              <li>
+                <Level difficulty={quiz.difficulty} />
+              </li>
               {quiz.author && (
                 <li>
                   <Icon name="person" />
-                  {quiz.author_id ? (
-                    <Link to={`/players/${quiz.author_id}`}>{t.by(quiz.author)}</Link>
-                  ) : (
-                    t.by(quiz.author)
-                  )}
-                  {quiz.mine && `, ${quiz.is_public ? t.public : t.private}`.toLowerCase()}
+                  <span>
+                    {quiz.author_id ? (
+                      <Link to={`/players/${quiz.author_id}`}>{t.by(quiz.author)}</Link>
+                    ) : (
+                      t.by(quiz.author)
+                    )}
+                    {quiz.mine && `, ${quiz.is_public ? t.public : t.private}`.toLowerCase()}
+                  </span>
                 </li>
               )}
             </ul>

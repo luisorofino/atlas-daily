@@ -272,8 +272,11 @@ const es: Texts = {
     find: 'Buscar una prueba por su nombre',
     found: (n) =>
       n === 0
-        ? 'Ninguna prueba tiene eso en el nombre.'
+        ? 'Ninguna prueba encaja.'
         : `${count(n, 'prueba encontrada', 'pruebas encontradas')}.`,
+    difficulty: 'Dificultad',
+    levels: { easy: 'Fácil', medium: 'Media', hard: 'Difícil', extreme: 'Extrema' },
+    anyLevel: 'Cualquiera',
     recent: 'Jugadas hace poco',
     mostPlayed: 'Las más jugadas',
     plays: (n) => (n === 1 ? 'Jugada una vez' : `Jugada ${n} veces`),

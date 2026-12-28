@@ -18,6 +18,7 @@ const QUIZ = {
   answers: 3,
   answer: 'name',
   clue: 'list',
+  difficulty: 'medium',
   author: null,
   is_public: true,
   mine: false,
@@ -351,7 +352,33 @@ test('quizzes can be found by any part of their name', async () => {
   expect(titles()).toEqual(['Países de África'])
   type(box, 'nothing like it')
   expect(titles()).toEqual([])
-  expect(status()).toBe('No quiz has that in its name.')
+  expect(status()).toBe('No quiz fits.')
   type(box, '  ')
+  expect(titles()).toHaveLength(3)
+})
+
+test('quizzes can be filtered by difficulty, also while searching', async () => {
+  const titled = (title: string, difficulty: string) => ({ ...QUIZ, slug: title, title, difficulty })
+  list = [titled('Asia', 'easy'), titled('Africa', 'extreme'), titled('America', 'extreme')]
+  render(
+    <MemoryRouter initialEntries={['/quizzes']}>
+      <App />
+    </MemoryRouter>,
+  )
+  const box = await screen.findByRole('searchbox', { name: 'Find a quiz by its name' })
+  const pick = (name: string) => fireEvent.click(screen.getByRole('radio', { name }))
+  const titles = () => screen.queryAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+  expect(titles()).toHaveLength(3)
+  expect(screen.getByText('Asia').closest('section')!.textContent).toContain('Difficulty: Easy')
+
+  pick('Extreme')
+  expect(titles()).toEqual(['Africa', 'America'])
+  expect(screen.getByRole('status').textContent).toBe('2 quizzes found.')
+  type(box, 'afr')
+  expect(titles()).toEqual(['Africa'])
+  pick('Hard')
+  expect(screen.getByRole('status').textContent).toBe('No quiz fits.')
+  type(box, '')
+  pick('Any')
   expect(titles()).toHaveLength(3)
 })

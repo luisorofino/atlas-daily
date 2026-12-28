@@ -9,6 +9,7 @@ const saved = (recipe: Partial<QuizDetail['recipe']>): QuizDetail => ({
   answers: 1,
   answer: 'name',
   clue: 'list',
+  difficulty: 'hard',
   author: 'Ana',
   is_public: true,
   mine: true,

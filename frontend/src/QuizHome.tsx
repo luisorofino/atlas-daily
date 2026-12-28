@@ -4,8 +4,10 @@ import type { Account } from './account'
 import { formatTime, useGet } from './daily'
 import Icon from './Icon'
 import { texts } from './languages'
+import Level from './Level'
 import { Failed, Loading } from './Notice'
-import { mostPlayed, recentlyPlayed, type Quiz } from './quizzes'
+import Pick from './Pick'
+import { mostPlayed, recentlyPlayed, type Difficulty, type Quiz } from './quizzes'
 import { has } from './search'
 import SearchBox from './SearchBox'
 import { tintOf } from './tints'
@@ -24,10 +26,13 @@ function Quizzes() {
   const t = texts().quizzes
   const { data, error, reload } = useGet<Quiz[]>('/quizzes')
   const [wanted, setWanted] = useState('')
+  const [level, setLevel] = useState<Difficulty | 'all'>('all')
   if (!data) return error ? <Failed onRetry={reload}>{error}</Failed> : <Loading />
 
-  const searching = wanted.trim() !== ''
-  const found = data.filter((quiz) => has(quiz.title, wanted))
+  const searching = wanted.trim() !== '' || level !== 'all'
+  const found = data.filter(
+    (quiz) => has(quiz.title, wanted) && (level === 'all' || quiz.difficulty === level),
+  )
   const groups = [
     { title: t.yours, quizzes: found.filter((quiz) => quiz.mine) },
     { title: t.ours, quizzes: found.filter((quiz) => quiz.author === null) },
@@ -57,6 +62,15 @@ function Quizzes() {
           {texts().maker.make}
         </Link>
       </div>
+      <fieldset className="quiz-levels">
+        <legend>{t.difficulty}</legend>
+        <Pick
+          group="level"
+          value={level}
+          options={{ all: t.anyLevel, ...t.levels }}
+          onPick={setLevel}
+        />
+      </fieldset>
       {/* Always there, so that screen readers read out what changes in it. */}
       <p role="status" className="count">
         {searching && t.found(found.length)}
@@ -126,6 +140,9 @@ function QuizCard({ quiz }: { quiz: Quiz }) {
       </h3>
       <p>
         {t.what[quiz.answer][quiz.clue]}. {t.size(answers, formatTime(seconds))}.
+      </p>
+      <p className="quiz-level">
+        <Level difficulty={quiz.difficulty} />
       </p>
       <div className="challenge-foot">
         <span className="count">
