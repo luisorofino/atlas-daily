@@ -56,6 +56,7 @@ Text = Annotated[str, Field(max_length=500)]
 
 
 class AccountOut(BaseModel):
+    id: int  # the address of their profile
     username: str
     display_name: str
     language: str | None  # empty until they choose one
@@ -65,6 +66,11 @@ class NewAccountOut(AccountOut):
     """The only moment the recovery code is ever shown."""
 
     recovery_code: str
+
+    @classmethod
+    def of(cls, user: User, code: str) -> NewAccountOut:
+        account = {name: getattr(user, name) for name in AccountOut.model_fields}
+        return cls(**account, recovery_code=code)
 
 
 class SignUp(BaseModel):
@@ -265,9 +271,7 @@ def sign_up(data: SignUp, session: DbSession, response: Response) -> NewAccountO
     session.add(user)
     save_new_name(session)
     start_session(session, response, user)
-    return NewAccountOut(
-        username=username, display_name=display_name, language=None, recovery_code=code
-    )
+    return NewAccountOut.of(user, code)
 
 
 @router.post("/auth/login", response_model=AccountOut)
@@ -313,12 +317,7 @@ def recover(data: Recover, session: DbSession, response: Response) -> NewAccount
     # Whoever was logged in, perhaps with a stolen password, is out.
     session.execute(delete(LoginSession).where(LoginSession.user_id == user.id))
     start_session(session, response, user)
-    return NewAccountOut(
-        username=user.username,
-        display_name=user.display_name,
-        language=user.language,
-        recovery_code=code,
-    )
+    return NewAccountOut.of(user, code)
 
 
 @router.post("/auth/logout", status_code=204)

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import Avatar from './Avatar'
 import { formatTime, type Ranking } from './daily'
 import { texts } from './languages'
@@ -27,7 +28,7 @@ export default function RankingTable({ rows }: { rows: Ranking['rows'] }) {
               <div className="player">
                 <Avatar name={row.name} />
                 <span>
-                  {row.name}
+                  {row.player ? <Link to={`/players/${row.player}`}>{row.name}</Link> : row.name}
                   {row.you && ` ${t.you}`}
                 </span>
               </div>

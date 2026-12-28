@@ -21,6 +21,8 @@ class RowOut(BaseModel):
     """Only what other players may know: never the username."""
 
     place: int
+    # The address of their profile. Only for players with an account, who can open it.
+    player: int | None
     name: str
     score: int
     seconds: int
@@ -71,6 +73,7 @@ def leaderboard(
     rows = [
         RowOut(
             place=row.place,
+            player=row.user_id if user else None,
             name=row.name,
             score=row.score,
             seconds=row.seconds,

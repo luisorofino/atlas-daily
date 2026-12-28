@@ -55,6 +55,8 @@ class QuizOut(BaseModel):
     clue: str
     # Who made it. Nobody for ours.
     author: str | None
+    # The address of their profile. Only for players with an account, who can open it.
+    author_id: int | None
     is_public: bool
     mine: bool
     can_delete: bool
@@ -149,6 +151,7 @@ def describe(
         "answer": quiz.recipe["answer"],
         "clue": quiz.recipe["clue"],
         "author": quiz.owner.display_name if quiz.owner else None,
+        "author_id": quiz.owner_id if user else None,
         "is_public": quiz.is_public,
         "mine": mine,
         "can_delete": mine or (is_admin(user) and quiz.owner_id is not None),
@@ -314,6 +317,7 @@ def quiz_leaderboard(
         rows=[
             RowOut(
                 place=row.place,
+                player=row.user_id if user else None,
                 name=row.name,
                 score=row.found,
                 seconds=row.seconds,

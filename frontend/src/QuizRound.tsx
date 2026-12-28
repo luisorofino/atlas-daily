@@ -191,7 +191,7 @@ function Clock({
   limit: number | undefined
   onOver: () => void
 }) {
-  const [now, setNow] = useState(startedAt)
+  const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 250)
     return () => window.clearInterval(timer)

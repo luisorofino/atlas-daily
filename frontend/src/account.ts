@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { inLanguage, texts } from './languages'
 
 export type Account = {
+  id?: number // the address of their profile
   username: string
   display_name: string
   // Empty until they choose one.

@@ -192,6 +192,21 @@ const es: Texts = {
     stopForToday: 'Parar por hoy',
   },
 
+  player: {
+    logIn: 'Necesitas una cuenta para ver los perfiles de los jugadores.',
+    you: 'Así te ven los demás jugadores.',
+    yourAccount: 'Tu cuenta',
+    seeProfile: 'Ver tu perfil como lo ven los demás',
+    dailies: 'Retos diarios',
+    days: 'Días completados',
+    average: 'Media de aciertos',
+    best: 'Mejor resultado',
+    quizzes: 'Pruebas con resultado',
+    quiz: 'Prueba',
+    noResults: 'Todavía no ha jugado ninguna prueba con tiempo.',
+    made: 'Pruebas que ha creado',
+  },
+
   days: {
     day: 'Día',
     today: 'Hoy',

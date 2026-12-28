@@ -79,6 +79,7 @@ def test_it_shows_no_usernames(browser, add_attempt):
     assert "ana-login" not in answer.text
     assert answer.json()["rows"][0].keys() == {
         "place",
+        "player",
         "name",
         "score",
         "seconds",

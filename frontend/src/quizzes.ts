@@ -26,6 +26,8 @@ export type Quiz = {
   answer: Recipe['answer']
   clue: string
   author: string | null
+  // The address of their profile. Nothing for visitors, who can't open it.
+  author_id?: number | null
   is_public: boolean
   mine: boolean
   can_delete: boolean

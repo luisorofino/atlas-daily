@@ -192,6 +192,21 @@ const en = {
   },
 
   // The leaderboard and the past days.
+  player: {
+    logIn: 'You need an account to see the profiles of the players.',
+    you: 'This is how the other players see you.',
+    yourAccount: 'Your account',
+    seeProfile: 'See your profile as others do',
+    dailies: 'Daily challenges',
+    days: 'Days finished',
+    average: 'Average right',
+    best: 'Best result',
+    quizzes: 'Quizzes with a result',
+    quiz: 'Quiz',
+    noResults: 'No quiz played with a clock yet.',
+    made: 'Quizzes they made',
+  },
+
   days: {
     day: 'Day',
     today: 'Today',

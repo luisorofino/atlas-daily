@@ -259,7 +259,11 @@ function QuizGame({
               {quiz.author && (
                 <li>
                   <Icon name="person" />
-                  {t.by(quiz.author)}
+                  {quiz.author_id ? (
+                    <Link to={`/players/${quiz.author_id}`}>{t.by(quiz.author)}</Link>
+                  ) : (
+                    t.by(quiz.author)
+                  )}
                   {quiz.mine && `, ${quiz.is_public ? t.public : t.private}`.toLowerCase()}
                 </li>
               )}

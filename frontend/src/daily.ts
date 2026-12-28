@@ -47,7 +47,15 @@ export type Answered = { right: boolean; answer: string; daily: DailyState }
 export type Ranking = {
   day: string
   players: number
-  rows: { place: number; name: string; score: number; seconds: number; you: boolean }[]
+  rows: {
+    place: number
+    // The address of their profile. Nothing for visitors, who can't open it.
+    player?: number | null
+    name: string
+    score: number
+    seconds: number
+    you: boolean
+  }[]
 }
 
 export type PastDays = {

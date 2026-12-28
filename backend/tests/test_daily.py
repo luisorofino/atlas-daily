@@ -316,10 +316,12 @@ def real_ana(real_places, monkeypatch):
     """Ana in the real test database, because this test needs several connections."""
     monkeypatch.setattr(settings, "invite_code", "come in")
     ana = Player()
-    ana.sign_up("ana")
-    yield ana
-    with SessionLocal.begin() as session:
-        session.execute(delete(User))
+    try:
+        ana.sign_up("ana")
+        yield ana
+    finally:  # also when signing up fails, or the next run finds her there
+        with SessionLocal.begin() as session:
+            session.execute(delete(User))
 
 
 def at_once(action, times=6):

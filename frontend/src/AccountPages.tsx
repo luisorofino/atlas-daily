@@ -205,6 +205,11 @@ function YourAccount({
         <div>
           <h1>{account.display_name}</h1>
           <p className="count">{t.username}: {account.username}</p>
+          {account.id && (
+            <p>
+              <Link to={`/players/${account.id}`}>{texts().player.seeProfile}</Link>
+            </p>
+          )}
         </div>
       </div>
       <LanguagePicker onChoose={chooseLanguage} />

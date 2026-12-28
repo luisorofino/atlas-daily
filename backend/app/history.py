@@ -1,15 +1,17 @@
-"""A player's own past days, and their streak."""
+"""A player's past days, and their streak."""
 
 from datetime import date, timedelta
 
 from fastapi import APIRouter
 from pydantic import BaseModel
 from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 from app import daily
 from app.accounts import CurrentUser
+from app.challenges import Challenge
 from app.db import DbSession
-from app.models import Attempt, DailyQuestion, DailySet
+from app.models import Attempt, DailyQuestion, DailySet, User
 
 DAYS_SHOWN = 30
 
@@ -46,6 +48,17 @@ def streaks(finished: set[date], playable: date) -> tuple[int, int]:
     return (run if alive else 0), longest
 
 
+def streaks_of(
+    session: Session, user: User, challenge: Challenge, finished: set[date]
+) -> tuple[int, int]:
+    """Worked out each time instead of kept as a number, so it can't become wrong."""
+    playable, current = daily.current_attempt(session, user, challenge, daily.now())
+    if current and current.stopped_at:
+        # Today can't be finished any more, so it no longer keeps the streak alive.
+        playable += timedelta(1)
+    return streaks(finished, playable)
+
+
 @router.get("/history")
 def history(
     challenge: daily.ChosenChallenge, user: CurrentUser, session: DbSession
@@ -63,13 +76,8 @@ def history(
         .order_by(DailySet.day.desc())
     )
     attempts = session.execute(query).all()
-    playable, current = daily.current_attempt(session, user, challenge, daily.now())
-    if current and current.stopped_at:
-        # Today can't be finished any more, so it no longer keeps the streak alive.
-        playable += timedelta(1)
-    # Worked out each time instead of kept as a number, so it can't become wrong.
     finished = {day for day, attempt, _ in attempts if attempt.finished_at}
-    streak, best_streak = streaks(finished, playable)
+    streak, best_streak = streaks_of(session, user, challenge, finished)
     days = [
         DayOut(
             day=day,

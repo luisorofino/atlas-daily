@@ -39,7 +39,9 @@ def log_in(client, password=PASSWORD, username="ana.g"):
 def test_signing_up_logs_in(ana):
     account = {"username": "ana.g", "display_name": "Ana Banana", "language": None}
 
-    assert ana.get("/api/me").json() == account
+    seen = ana.get("/api/me").json()
+    assert seen.pop("id") > 0
+    assert seen == account
     assert len(ana.code) == 29
 
 

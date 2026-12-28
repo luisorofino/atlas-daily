@@ -12,6 +12,7 @@ import GamesHome from './GamesHome'
 import Header from './Header'
 import { firstLanguage, LANGUAGES, saveLanguage, setCurrentLanguage, texts } from './languages'
 import MapPage from './MapPage'
+import PlayerPage from './PlayerPage'
 import Practice from './Practice'
 import QuizEditor from './QuizEditor'
 import QuizHome from './QuizHome'
@@ -71,6 +72,7 @@ export default function App() {
           <Route path="/games" element={<GamesHome />} />
           <Route path="/games/:slug" element={<GamePage />} />
           <Route path="/map" element={<MapPage />} />
+          <Route path="/players/:id" element={<PlayerPage account={account} />} />
           <Route path="/countries" element={<Countries />} />
           <Route
             path="/account"
