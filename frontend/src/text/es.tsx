@@ -306,6 +306,7 @@ const es: Texts = {
     notAnAnswer: 'Esa no es una de las respuestas.',
     notThisOne: 'No es esta.',
     took: (time) => `En ${time}.`,
+    saving: 'Guardando tu resultado…',
     record: '¡Tu mejor resultado hasta ahora!',
     best: (found, time) => `Tu mejor resultado es ${found} en ${time}.`,
     notCounted: 'Este tiempo no cuenta para la clasificación.',

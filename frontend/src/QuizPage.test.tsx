@@ -1,3 +1,4 @@
+import { StrictMode } from 'react'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -34,8 +35,13 @@ let quiz: object
 let finished: unknown[]
 let started: string[]
 let list: object[]
+let asleep: boolean
+let rows: object[]
 
 beforeEach(() => {
+  localStorage.clear()
+  asleep = false
+  rows = []
   account = null
   quiz = QUIZ
   finished = []
@@ -49,12 +55,14 @@ beforeEach(() => {
   }
   vi.stubGlobal('fetch', async (url: string, options?: RequestInit) => {
     const path = url.split('?')[0]
+    // Like the host does while it wakes the backend.
+    if (asleep && path.endsWith('/finish')) return new Response('', { status: 503 })
     const answers: Record<string, () => unknown> = {
       '/api/me': () => account,
       '/api/places': () => PLACES,
       '/api/quizzes': () => list,
       '/api/quizzes/three': () => quiz,
-      '/api/quizzes/three/leaderboard': () => ({ players: 0, rows: [] }),
+      '/api/quizzes/three/leaderboard': () => ({ players: rows.length, rows }),
       '/api/quizzes/three/start': () => {
         started.push(url.split('?')[1])
         return { game: account ? 'run-1' : null }
@@ -62,6 +70,7 @@ beforeEach(() => {
       '/api/quizzes/three/finish': () => {
         const sent = JSON.parse(String(options!.body))
         finished.push(sent)
+        rows = [{ place: 1, name: 'Ana', score: 1, seconds: 5, you: true }]
         const best = { found: sent.found.length, seconds: 5 }
         return { counted: true, ...best, record: true, best }
       },
@@ -76,12 +85,17 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function open(button: string) {
-  render(
+// As in main.tsx: strict mode runs what a page does when it opens twice, to find mistakes.
+const Reloaded = () => (
+  <StrictMode>
     <MemoryRouter initialEntries={['/quizzes/three']}>
       <App />
-    </MemoryRouter>,
-  )
+    </MemoryRouter>
+  </StrictMode>
+)
+
+async function open(button: string) {
+  render(<Reloaded />)
   fireEvent.click(await screen.findByRole('button', { name: button }))
   return screen.findByRole('textbox')
 }
@@ -103,7 +117,73 @@ test('answers count as soon as they are complete, and finding all of them ends i
   type(box, 'ia') // still typing "Nigeria"
 
   expect(await screen.findByText('Your best result so far!')).toBeTruthy()
-  expect(finished).toEqual([{ game: 'run-1', found: ['Peru', 'Niger', 'Nigeria'] }])
+  expect(finished).toEqual([
+    { game: 'run-1', found: ['Peru', 'Niger', 'Nigeria'], seconds: 0 },
+  ])
+})
+
+test('a quiz goes on after reloading the page, with its clock', async () => {
+  account = ANA
+  type(await open('Start'), 'peru')
+  cleanup()
+  const start = Date.now()
+  vi.spyOn(Date, 'now').mockReturnValue(start + 20_000)
+  render(<Reloaded />)
+  expect(await screen.findByText('1/3')).toBeTruthy()
+  expect(await screen.findByText('0:40')).toBeTruthy()
+  type(screen.getByRole('textbox'), 'niger')
+  type(screen.getByRole('textbox'), 'nigeria')
+  await screen.findByText('Your best result so far!')
+  expect(finished).toEqual([
+    { game: 'run-1', found: ['Peru', 'Niger', 'Nigeria'], seconds: 20 },
+  ])
+  expect(started).toHaveLength(1)
+
+  // It is over now, so there is nothing to go on with.
+  cleanup()
+  render(<Reloaded />)
+  expect(await screen.findByRole('button', { name: 'Start' })).toBeTruthy()
+  vi.restoreAllMocks()
+})
+
+test('a quiz whose time ran out with the page closed is still saved', async () => {
+  account = ANA
+  type(await open('Start'), 'peru')
+  cleanup()
+  const start = Date.now()
+  vi.spyOn(Date, 'now').mockReturnValue(start + 3600_000)
+  render(<Reloaded />)
+  expect(await screen.findByRole('heading', { name: '1 of 3' })).toBeTruthy()
+  await screen.findByText('Your best result so far!')
+  expect(finished).toEqual([{ game: 'run-1', found: ['Peru'], seconds: 60 }])
+  expect(await screen.findByText('Ana (you)')).toBeTruthy() // in the high scores
+  vi.restoreAllMocks()
+})
+
+test('the game of one player is not shown to another one', async () => {
+  account = ANA
+  type(await open('Start'), 'peru')
+  cleanup()
+  account = null
+  render(<Reloaded />)
+  expect(await screen.findByRole('button', { name: 'Start' })).toBeTruthy()
+})
+
+test('the result waits for a server that was asleep, even after reloading', async () => {
+  account = ANA
+  asleep = true
+  const box = await open('Start')
+  for (const name of ['peru', 'niger', 'nigeria']) type(box, name)
+  expect(await screen.findByText('Saving your result…')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Play again' })) // not yet
+  expect(started).toHaveLength(1)
+  cleanup()
+
+  asleep = false
+  render(<Reloaded />)
+  expect(await screen.findByRole('heading', { name: '3 of 3' })).toBeTruthy()
+  expect(await screen.findByText('Your best result so far!')).toBeTruthy()
+  expect(finished).toHaveLength(1)
 })
 
 test('Enter takes a short answer at once, and explains the wrong ones', async () => {

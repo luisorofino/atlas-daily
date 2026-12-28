@@ -16,6 +16,7 @@ import {
   type QuizDetail,
 } from './quizzes'
 import { answerKey } from './typed'
+import type { SavedGame } from './savedGame'
 import type { Place } from './usePlaces'
 import WorldLoader from './WorldLoader'
 import WorldMap from './WorldMap'
@@ -26,14 +27,18 @@ export default function QuizRound({
   quiz,
   asked,
   places,
-  timed: startsTimed,
+  game,
+  onProgress,
   onEnd,
 }: {
   quiz: QuizDetail
   asked: Place[]
   // Every place there is.
   places: Place[]
-  timed: boolean
+  // Just started, or to go on with after closing the page.
+  game: SavedGame
+  // To keep it, unless it is only to try a quiz that isn't saved.
+  onProgress?: (now: Pick<SavedGame, 'found' | 'timed'>) => void
   // `timed` is whether it still had the clock at the end.
   onEnd: (found: string[], seconds: number, timed: boolean) => void
 }) {
@@ -41,13 +46,16 @@ export default function QuizRound({
   const oneByOne = isOneByOne(quiz.clue)
   // Only the number of answers can be seen, not which ones.
   const blind = quiz.clue === 'none'
-  const [timed, setTimed] = useState(startsTimed)
-  const [found, setFound] = useState<string[]>([])
+  const [timed, setTimed] = useState(game.timed)
+  const [found, setFound] = useState(game.found)
   const [text, setText] = useState('')
   const [message, setMessage] = useState('')
   // One at a time: those still to answer, the first one being the one on the screen.
-  const [queue, setQueue] = useState(() => (oneByOne ? shuffle(asked, Math.random) : []))
-  const [startedAt] = useState(() => Date.now())
+  const [queue, setQueue] = useState(() => {
+    const left = asked.filter(({ code }) => !game.found.includes(code))
+    return oneByOne ? shuffle(left, Math.random) : []
+  })
+  const { startedAt } = game
   const ended = useRef(false)
   const last = useRef(NOTHING_TAKEN)
   const input = useRef<HTMLInputElement>(null)
@@ -67,6 +75,7 @@ export default function QuizRound({
     const names = hits.map((place) => properAnswer(place, quiz.answer)).join(', ')
     setMessage(`✓ ${blind ? t.right : names}`)
     setQueue(queue.filter((place) => !hits.includes(place)))
+    onProgress?.({ found: now, timed })
     if (now.length === asked.length) end(now)
   }
 
@@ -148,6 +157,7 @@ export default function QuizRound({
               note={t.dropClockNote}
               onYes={() => {
                 setTimed(false)
+                onProgress?.({ found, timed: false })
                 input.current!.focus()
               }}
             />

@@ -244,6 +244,38 @@ def test_times_that_do_not_add_up(player, clock, found, seconds, counted, saved)
     assert (result["best"] or {}).get("seconds") == saved
 
 
+@pytest.mark.parametrize(
+    ("said", "arrives", "found", "counted", "seconds"),
+    [
+        (60, 3600, ["ES", "PE"], True, 60),  # the server was asleep when it ended
+        (20, 90, ["ES"], True, 20),
+        (50, 10, ["ES"], True, 10),  # it can't have taken longer than we measured
+        (0, 90, ["ES", "PE", "ES"], True, 0),
+        (90, 3600, ["ES"], False, 60),  # it went on after the time was up
+    ],
+)
+def test_a_result_can_arrive_late(
+    player, clock, said, arrives, found, counted, seconds
+):
+    ana = player()
+    address = f"{QUIZZES}/{make(ana)['slug']}"
+    game = ana.post(f"{address}/start").json()["game"]
+    clock.wait(arrives)
+    data = {"game": game, "found": found, "seconds": said}
+    result = ana.post(f"{address}/finish", json=data).json()
+    assert (result["counted"], result["seconds"]) == (counted, seconds)
+
+
+def test_a_late_result_still_has_to_be_possible(player, clock):
+    ana = player()
+    address = f"{QUIZZES}/{make(ana, recipe=RECIPE)['slug']}"
+    codes = ana.get(address).json()["codes"]
+    game = ana.post(f"{address}/start").json()["game"]
+    clock.wait(3600)
+    data = {"game": game, "found": codes, "seconds": 5}
+    assert ana.post(f"{address}/finish", json=data).json()["counted"] is False
+
+
 def test_only_the_last_game_started_counts_and_only_once(player, clock):
     ana = player()
     address = f"{QUIZZES}/{make(ana)['slug']}"

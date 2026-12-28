@@ -24,6 +24,7 @@ import {
 } from './quizDraft'
 import QuizRound from './QuizRound'
 import { properAnswer, type QuizDetail, type Recipe } from './quizzes'
+import { newGame, type SavedGame } from './savedGame'
 import type { Place } from './usePlaces'
 
 /** Making a quiz, or changing one of yours. */
@@ -88,7 +89,7 @@ function Editor({ places, before }: { places: Place[]; before?: QuizDetail }) {
   const change = (part: Partial<Draft>) => setDraft((now) => ({ ...now, ...part }))
   const recipe = recipeOf(draft)
   const { codes, error: noAnswers } = useAnswers(recipe)
-  const [trying, setTrying] = useState(false)
+  const [trying, setTrying] = useState<SavedGame>()
   const [tried, setTried] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -140,9 +141,9 @@ function Editor({ places, before }: { places: Place[]; before?: QuizDetail }) {
         quiz={quiz}
         asked={answers}
         places={places}
-        timed
+        game={trying}
         onEnd={(found, taken) => {
-          setTrying(false)
+          setTrying(undefined)
           setTried(t.tried(found.length, answers.length, formatTime(taken)))
         }}
       />
@@ -245,7 +246,7 @@ function Editor({ places, before }: { places: Place[]; before?: QuizDetail }) {
             </p>
           )}
           <div className="actions">
-            <button type="button" disabled={!answers?.length} onClick={() => setTrying(true)}>
+            <button type="button" disabled={!answers?.length} onClick={() => setTrying(newGame(true))}>
               {t.try}
             </button>
             <button

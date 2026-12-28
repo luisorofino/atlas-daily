@@ -15,6 +15,9 @@ const GIVE_UP_AFTER = 120_000
 /** The session ended, for example because the password was changed elsewhere. */
 export class LoggedOut extends Error {}
 
+/** The backend didn't answer. It may be waking up, so trying again can work. */
+export class NoAnswer extends Error {}
+
 /** Sends something to the backend. Its explanation of what went wrong is thrown. */
 export async function send<T>(method: string, path: string, body?: object): Promise<T> {
   let response
@@ -25,7 +28,7 @@ export async function send<T>(method: string, path: string, body?: object): Prom
       body: body && JSON.stringify(body),
     })
   } catch {
-    throw new Error(texts().noConnection)
+    throw new NoAnswer(texts().noConnection)
   }
   if (response.status === 204) return undefined as T
   const answer = await response.json().catch(() => null)
@@ -33,12 +36,9 @@ export async function send<T>(method: string, path: string, body?: object): Prom
   if (response.status === 401 && !path.startsWith('/auth/')) {
     throw new LoggedOut(answer?.detail)
   }
+  if (typeof answer?.detail === 'string') throw new Error(answer.detail)
   // Without an explanation, the answer didn't come from our code but from the host.
-  throw new Error(
-    typeof answer?.detail === 'string'
-      ? answer.detail
-      : texts().notReady,
-  )
+  throw new NoAnswer(texts().notReady)
 }
 
 /** Who is logged in: undefined while we don't know yet, and null for nobody. */

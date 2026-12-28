@@ -307,6 +307,7 @@ const en = {
     notAnAnswer: 'That isn’t one of the answers.',
     notThisOne: 'Not this one.',
     took: (time: string) => `In ${time}.`,
+    saving: 'Saving your result…',
     record: 'Your best result so far!',
     best: (found: number, time: string) => `Your best is ${found} in ${time}.`,
     notCounted: 'This time doesn’t count for the high scores.',

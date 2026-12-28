@@ -29,7 +29,7 @@ from app.recipes import Named, Recipe, solve
 MOST_QUIZZES = 50  # for one person
 MOST_LISTED = 300
 
-# How long after the time is up a result may still arrive, on a slow connection.
+# How far over the time a game may go, because the page looks at its clock now and then.
 GRACE = timedelta(seconds=15)
 # Nobody types faster than this.
 FASTEST = timedelta(seconds=0.4)
@@ -85,10 +85,13 @@ class GameOut(BaseModel):
 class FinishIn(BaseModel):
     game: Annotated[str, Field(max_length=100)]
     found: Annotated[list[Annotated[str, Field(max_length=10)]], Field(max_length=300)]
+    # How long it took, as the page saw it. The result can arrive much later: the server
+    # may have been asleep, or the page closed. It can't be longer than what we measured.
+    seconds: Annotated[int, Field(ge=0)] | None = None
 
 
 class FinishOut(BaseModel):
-    # False when the time doesn't add up: too late, or faster than anyone can type.
+    # False when the time doesn't add up: too long, or faster than anyone can type.
     counted: bool
     found: int
     seconds: int
@@ -256,6 +259,9 @@ def finish(
     codes = solve(recipe, places_in(session, language_of(quiz, language)))
     found = len(set(codes) & set(data.found))
     taken: timedelta = daily.now() - score.started_at
+    if data.seconds is not None:
+        # The page rounds down, so it may have been almost a second more.
+        taken = min(taken, timedelta(seconds=data.seconds + 0.999))
     limit = timedelta(seconds=quiz.seconds)
     seconds = int(min(taken, limit).total_seconds())
     counted = found > 0 and FASTEST * found <= taken <= limit + GRACE

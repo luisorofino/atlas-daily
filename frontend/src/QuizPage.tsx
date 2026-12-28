@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
-import { LoggedOut, send, type Account } from './account'
+import { LoggedOut, NoAnswer, send, type Account } from './account'
 import { formatTime, useGet } from './daily'
 import Icon from './Icon'
 import { currentLanguage, LANGUAGES, texts } from './languages'
@@ -11,6 +11,7 @@ import QuizRound from './QuizRound'
 import type { Finished, QuizDetail, QuizRanking } from './quizzes'
 import QuizTools from './QuizTools'
 import RankingTable from './RankingTable'
+import { forgetGame, gameKey, newGame, savedGame, saveGame, type SavedGame } from './savedGame'
 import type { Place } from './usePlaces'
 
 /** The page of one quiz. Which one comes from the address. */
@@ -29,13 +30,14 @@ export default function QuizPage({
     <Loader
       key={`${account?.username} ${visit}`}
       path={`/quizzes/${encodeURIComponent(slug)}`}
-      loggedIn={!!account}
+      player={account?.username}
       onLoggedOut={() => setAccount(null)}
     />
   )
 }
 
-type Props = { path: string; loggedIn: boolean; onLoggedOut: () => void }
+// `player` is nobody without an account.
+type Props = { path: string; player: string | undefined; onLoggedOut: () => void }
 
 function Loader(props: Props) {
   const { data, error, reload } = useGet<QuizDetail>(props.path)
@@ -49,24 +51,49 @@ function Loader(props: Props) {
 
 type Stage =
   | { name: 'intro' }
-  // `game` is what the server calls this run. Without one, it isn't for the leaderboard.
-  | { name: 'playing'; timed: boolean; game?: string }
-  | { name: 'over'; timed: boolean; game?: string; found: string[]; seconds: number }
+  | { name: 'playing'; game: SavedGame }
+  | { name: 'over'; game: SavedGame; seconds: number }
+
+// The free backend sleeps when nobody uses it, also during a long quiz, and takes about a
+// minute to wake.
+const RETRY_EVERY = 3_000
+const GIVE_UP_AFTER = 120_000
 
 /** Before, during and after playing. */
 function QuizGame({
   quiz,
   places,
   path,
-  loggedIn,
+  player,
   onLoggedOut,
 }: Props & { quiz: QuizDetail; places: Place[] }) {
   const t = texts().quizzes
-  const [stage, setStage] = useState<Stage>({ name: 'intro' })
+  const key = gameKey(player, quiz.slug)
+  // Goes on with the game that was left halfway, if there is one.
+  const [stage, setStage] = useState<Stage>(() => {
+    const game = savedGame(key, quiz.seconds)
+    if (!game) return { name: 'intro' }
+    const { seconds } = game
+    return seconds === undefined ? { name: 'playing', game } : { name: 'over', game, seconds }
+  })
   const [run, setRun] = useState(0) // how many times it was started
   const [saved, setSaved] = useState<Finished>()
   const [error, setError] = useState('')
   const [waiting, setWaiting] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const closed = useRef(false)
+  const sending = useRef(false)
+
+  useEffect(() => {
+    closed.current = false
+    // It ended while the page was closed, or the server didn't get it.
+    if (stage.name === 'over') finish(stage.game, stage.seconds)
+    return () => {
+      closed.current = true
+    }
+    // Only when the page opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // The answers, in the order of the server.
   const asked = useMemo(() => {
@@ -75,17 +102,18 @@ function QuizGame({
   }, [quiz, places])
 
   async function start(timed: boolean) {
-    if (waiting) return
-    let game
+    // The result of the last game goes first: starting again would replace it.
+    if (waiting || saving) return
+    let run: string | undefined
     const address = `${path}/start?timed=${timed}`
-    if (!timed || !loggedIn) {
+    if (!timed || !player) {
       // Only to count it as played, so the game doesn't wait for it or mind an error.
       send('POST', address).catch(() => {})
     } else {
       setWaiting(true)
       setError('')
       try {
-        game = (await send<{ game: string }>('POST', address)).game
+        run = (await send<{ game: string }>('POST', address)).game
       } catch (problem) {
         if (problem instanceof LoggedOut) return onLoggedOut()
         setError((problem as Error).message)
@@ -97,18 +125,48 @@ function QuizGame({
     setError('')
     setSaved(undefined)
     setRun((n) => n + 1)
-    setStage({ name: 'playing', timed, game })
+    const game = newGame(timed, run)
+    saveGame(key, game)
+    setStage({ name: 'playing', game })
   }
 
-  async function save(game: string, found: string[]) {
-    setWaiting(true)
+  /** Ends the game, and sends it if it is for the leaderboard. */
+  function finish(game: SavedGame, seconds: number) {
+    setStage({ name: 'over', game, seconds })
+    // Without the clock at the end, it isn't for the leaderboard.
+    if (!game.timed || !game.game || game.found.length === 0) return forgetGame(key)
+    // Kept until the server has it, so that closing the page now doesn't lose it.
+    saveGame(key, { ...game, seconds })
+    save(game, seconds)
+  }
+
+  async function save({ game, found }: SavedGame, seconds: number) {
+    // The server only takes a game once.
+    if (sending.current) return
+    sending.current = true
+    const startedAt = Date.now()
+    setSaving(true)
     setError('')
-    try {
-      setSaved(await send<Finished>('POST', `${path}/finish`, { game, found }))
-    } catch (problem) {
-      setError((problem as Error).message)
+    while (!closed.current) {
+      try {
+        setSaved(await send<Finished>('POST', `${path}/finish`, { game, found, seconds }))
+        forgetGame(key)
+        break
+      } catch (problem) {
+        if (problem instanceof NoAnswer && Date.now() - startedAt < GIVE_UP_AFTER) {
+          await new Promise((resolve) => window.setTimeout(resolve, RETRY_EVERY))
+          continue
+        }
+        // Logged out or without connection, it can still be sent later. If the server
+        // refused it, it never will.
+        const later = problem instanceof NoAnswer || problem instanceof LoggedOut
+        if (!later) forgetGame(key)
+        setError((problem as Error).message)
+        break
+      }
     }
-    setWaiting(false)
+    sending.current = false
+    setSaving(false)
   }
 
   if (stage.name === 'playing') {
@@ -118,13 +176,9 @@ function QuizGame({
         quiz={quiz}
         asked={asked}
         places={places}
-        timed={stage.timed}
-        onEnd={(found, seconds, timed) => {
-          // Without the clock at the end, it isn't for the leaderboard.
-          const game = timed ? stage.game : undefined
-          setStage({ name: 'over', timed, game, found, seconds })
-          if (game && found.length > 0) save(game, found)
-        }}
+        game={stage.game}
+        onProgress={(now) => saveGame(key, { ...stage.game, ...now })}
+        onEnd={(found, seconds, timed) => finish({ ...stage.game, found, timed }, seconds)}
       />
     )
   }
@@ -141,16 +195,20 @@ function QuizGame({
         <button
           type="button"
           className="primary big"
-          aria-disabled={waiting || undefined}
+          aria-disabled={waiting || saving || undefined}
           onClick={() => start(true)}
         >
           {over ? texts().quizzes.again : t.start}
         </button>
-        <button type="button" onClick={() => start(false)}>
+        <button
+          type="button"
+          aria-disabled={waiting || saving || undefined}
+          onClick={() => start(false)}
+        >
           {t.untimed}
         </button>
       </div>
-      <p className="count">{loggedIn ? t.untimedNote : t.joinNote}</p>
+      <p className="count">{player ? t.untimedNote : t.joinNote}</p>
     </>
   )
 
@@ -171,16 +229,16 @@ function QuizGame({
           <section className="panel tinted yellow score">
             {/* autoFocus isn't for headings, so the ref does it once it appears. */}
             <h2 tabIndex={-1} ref={focusOnce}>
-              {texts().days.score(over.found.length, asked.length)}
+              {texts().days.score(over.game.found.length, asked.length)}
             </h2>
             <p>
               {t.took(formatTime(over.seconds))}{' '}
-              <span role="status">{outcome(saved)}</span>
+              <span role="status">{saving ? t.saving : outcome(saved)}</span>
             </p>
-            {error && over.game && (
+            {error && over.game.game && (
               <p role="alert" className="form-error">
                 {error}{' '}
-                <button type="button" onClick={() => save(over.game!, over.found)}>
+                <button type="button" onClick={() => save(over.game, over.seconds)}>
                   {texts().tryAgain}
                 </button>
               </p>
@@ -210,10 +268,10 @@ function QuizGame({
           </section>
         )}
         {/* Another key loads it again with the result that was just saved. */}
-        <Highscores key={saved?.record ? run : 0} path={path} length={asked.length} />
+        <Highscores key={saved?.record ? `after ${run}` : 'before'} path={path} length={asked.length} />
       </div>
       <QuizTools quiz={quiz} />
-      {over && <QuizReview quiz={quiz} asked={asked} found={over.found} />}
+      {over && <QuizReview quiz={quiz} asked={asked} found={over.game.found} />}
     </>
   )
 }
