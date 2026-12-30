@@ -75,9 +75,11 @@ docker compose run --rm --no-deps frontend npm test
 docker compose run --rm --no-deps frontend npm run build
 ```
 
-## Questions and mistakes
+## Questions, mistakes and contributions
 
 Open an [issue](https://github.com/luisorofino/atlas-daily/issues). For a security problem, see [SECURITY.md](SECURITY.md).
+
+To change something yourself, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Borders and categories follow the position of the United Nations where it has one. [`data/places.toml`](data/places.toml) has every correction made by hand, with its source.
 
