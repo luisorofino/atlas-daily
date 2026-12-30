@@ -14,6 +14,7 @@ import { firstLanguage, LANGUAGES, saveLanguage, setCurrentLanguage, texts } fro
 import MapPage from './MapPage'
 import PlayerPage from './PlayerPage'
 import Practice from './Practice'
+import Privacy from './Privacy'
 import QuizEditor from './QuizEditor'
 import QuizHome from './QuizHome'
 import QuizPage from './QuizPage'
@@ -90,6 +91,7 @@ export default function App() {
           />
           <Route path="/recover" element={<Recover setAccount={setAccount} />} />
           <Route path="/credits" element={<Credits />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route
             path="*"
             element={
@@ -103,6 +105,7 @@ export default function App() {
       </Content>
       <footer>
         <Link to="/credits">{texts().credits}</Link>
+        <Link to="/privacy">{texts().privacy}</Link>
       </footer>
     </Fragment>
   )

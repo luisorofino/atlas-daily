@@ -49,15 +49,19 @@
   font-size: var(--small);
 }
 
-.form .primary {
+.form .actions {
   margin: 0.5rem 0;
+}
+
+.narrow .form .actions {
+  width: 100%;
 }
 
 .narrow .form .primary {
   width: 100%;
 }
 
-.form .primary[aria-disabled='true'] {
+.form button[aria-disabled='true'] {
   opacity: 0.6;
 }
 
@@ -198,4 +202,19 @@
 /* The code is shown only once. Changing the language would draw the page again. */
 body:has(.recovery-code) footer {
   display: none;
+}
+
+/* Apart from the rest, because there is no way back. */
+.delete-account,
+.manage {
+  margin-top: 1.5rem;
+}
+
+.delete-account > button,
+.manage > button {
+  margin-top: 1rem;
+}
+
+dialog .form {
+  margin-top: 1rem;
 }

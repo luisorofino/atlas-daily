@@ -30,6 +30,8 @@ const es: Texts = {
   logIn: 'Entrar',
   profile: 'Perfil',
   credits: 'Créditos',
+  privacy: 'Privacidad',
+  cancel: 'Cancelar',
   language: 'Idioma',
 
   loading: 'Cargando…',
@@ -402,6 +404,8 @@ const es: Texts = {
     password: 'Contraseña',
     displayName: 'Nombre visible',
     inviteCode: 'Código de invitación',
+    inviteHint: 'Por ahora necesitas uno de alguien que ya juegue.',
+    closed: 'Por ahora no se pueden crear cuentas. Puedes practicar sin ninguna.',
     recoveryCode: 'Código de recuperación',
     newPassword: 'Contraseña nueva',
     show: (field) => `Mostrar ${field.toLowerCase()}`,
@@ -410,8 +414,8 @@ const es: Texts = {
     forgot: 'He olvidado mi contraseña',
     noAccount: (
       <>
-        ¿Aún no tienes cuenta? <Link to="/signup">Crea una</Link> con un código de
-        invitación. Para practicar no hace falta.
+        ¿Aún no tienes cuenta? <Link to="/signup">Crea una</Link>. Para practicar no
+        hace falta.
       </>
     ),
     signUp: 'Crear una cuenta',
@@ -422,6 +426,11 @@ const es: Texts = {
     haveAccount: (
       <>
         ¿Ya tienes cuenta? <Link to="/account">Inicia sesión</Link>
+      </>
+    ),
+    privacy: (
+      <>
+        No hace falta correo. Mira <Link to="/privacy">qué guardamos sobre ti</Link>.
       </>
     ),
     forgotTitle: '¿Has olvidado tu contraseña?',
@@ -445,6 +454,13 @@ const es: Texts = {
     passwordChanged:
       'Tu contraseña ha cambiado. Se ha cerrado la sesión en los demás dispositivos.',
     currentPassword: 'Contraseña actual',
+    deleteAccount: 'Borrar mi cuenta',
+    deleteNote:
+      'Se borran tus resultados, tus rachas y las pruebas que has creado, con sus clasificaciones.',
+    deleteTitle: '¿Borrar tu cuenta?',
+    deleteConfirm:
+      'No se puede deshacer, ni siquiera nosotros podemos. Escribe tu contraseña para continuar.',
+    deleted: 'Se ha borrado tu cuenta con todo lo que tenía.',
   },
 
   games: {
@@ -520,6 +536,42 @@ const es: Texts = {
     joined: (used, between, shortest) =>
       `Has nombrado ${used}, y bastaban ${between}. ${shortest}`,
     shortest: (way) => `Un camino de los más cortos: ${way}.`,
+  },
+
+  manage: {
+    title: 'Administrar a este jugador',
+    onlyYou: 'Esto solo lo ves tú, porque administras la web.',
+    rename: 'Cambiarle el nombre',
+    delete: 'Borrar esta cuenta',
+    deleteTitle: (name) => `¿Borrar la cuenta de ${name}?`,
+    deleteNote:
+      'También se borran sus resultados y las pruebas que ha creado, con sus clasificaciones. No se puede deshacer.',
+  },
+
+  privacyPage: {
+    stored: 'Qué guardamos',
+    storedText:
+      'Si creas una cuenta: tu usuario, tu nombre visible, tu idioma y la fecha. De tu contraseña y tu código de recuperación solo guardamos un «hash», que nadie puede leer, ni siquiera nosotros. También guardamos cómo juegas: tus respuestas y tiempos en los retos diarios, tu mejor resultado en cada prueba y cuándo la jugaste por última vez, y las pruebas que creas. Si no tienes cuenta, no guardamos nada sobre ti.',
+    notStored: 'Qué no guardamos',
+    notStoredText:
+      'No te pedimos el correo, el nombre real ni la edad. No hay anuncios, y ninguna otra empresa mide lo que haces aquí.',
+    seen: 'Quién lo ve',
+    seenText:
+      'Cualquiera puede ver tu nombre visible y tus resultados en las clasificaciones, y las pruebas que hagas públicas. Los jugadores con cuenta también pueden abrir tu perfil, con tus estadísticas. Los demás jugadores nunca ven tu usuario.',
+    browser: 'En tu navegador',
+    browserText:
+      'Una cookie mantiene tu sesión abierta durante 30 días o hasta que la cierres. El navegador también recuerda tu idioma, lo que practicas, tus mejores rachas en los juegos y la prueba que estás jugando.',
+    where: 'Dónde está',
+    whereText:
+      'El servidor está en Render y la base de datos en Neon, ambos en Fráncfort (Alemania). Como en cualquier web, ven la dirección de internet de cada visitante. Nosotros solo la usamos para frenar avalanchas de peticiones, y no la guardamos. Cada noche se envía una copia cifrada de la base de datos a GitHub, donde se conserva 30 días.',
+    leaving: 'Cómo borrarlo',
+    leavingText: (
+      <>
+        Puedes borrar tu cuenta cuando quieras en <Link to="/account">la página de tu cuenta</Link>
+        . Tus resultados y pruebas se borran con ella al momento, y de las copias cifradas en un
+        plazo de 30 días.
+      </>
+    ),
   },
 
   creditsPage: {

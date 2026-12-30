@@ -22,6 +22,8 @@ const en = {
   logIn: 'Log in',
   profile: 'Profile',
   credits: 'Credits',
+  privacy: 'Privacy',
+  cancel: 'Cancel',
   language: 'Language',
 
   // Waiting, and what can go wrong.
@@ -409,6 +411,8 @@ const en = {
     password: 'Password',
     displayName: 'Display name',
     inviteCode: 'Invite code',
+    inviteHint: 'For now, you need one from somebody who already plays.',
+    closed: 'For now, no new accounts can be created. You can still practise without one.',
     recoveryCode: 'Recovery code',
     newPassword: 'New password',
     show: (field: string) => `Show ${field.toLowerCase()}`,
@@ -417,8 +421,8 @@ const en = {
     forgot: 'I forgot my password',
     noAccount: (
       <>
-        No account yet? <Link to="/signup">Sign up</Link> with an invite code. You don’t need
-        an account to practise.
+        No account yet? <Link to="/signup">Sign up</Link>. You don’t need an account to
+        practise.
       </>
     ),
     signUp: 'Sign up',
@@ -429,6 +433,11 @@ const en = {
     haveAccount: (
       <>
         Already have an account? <Link to="/account">Log in</Link>
+      </>
+    ),
+    privacy: (
+      <>
+        No email needed. See <Link to="/privacy">what we store about you</Link>.
       </>
     ),
     forgotTitle: 'Forgot your password?',
@@ -451,6 +460,12 @@ const en = {
     changePassword: 'Change password',
     passwordChanged: 'Your password has changed. Other devices have been logged out.',
     currentPassword: 'Current password',
+    deleteAccount: 'Delete my account',
+    deleteNote:
+      'This deletes your results, your streaks and the quizzes you made, with their high scores.',
+    deleteTitle: 'Delete your account?',
+    deleteConfirm: 'This can’t be undone, not even by us. Type your password to go on.',
+    deleted: 'Your account and everything in it have been deleted.',
   },
 
   // The games. Each one has its texts under its own name.
@@ -526,6 +541,43 @@ const en = {
     joined: (used: number, between: number, shortest: string) =>
       `You named ${used}, and ${between} were enough. ${shortest}`,
     shortest: (way: string) => `A shortest way: ${way}.`,
+  },
+
+  // What the admin sees in the profile of another player.
+  manage: {
+    title: 'Manage this player',
+    onlyYou: 'Only you see this, because you are the admin.',
+    rename: 'Change their name',
+    delete: 'Delete this account',
+    deleteTitle: (name: string) => `Delete the account of ${name}?`,
+    deleteNote:
+      'Their results and the quizzes they made go too, with the high scores. This can’t be undone.',
+  },
+
+  privacyPage: {
+    stored: 'What we store',
+    storedText:
+      'If you create an account: your username, your display name, your language and the date. Of your password and your recovery code we only keep a hash, which nobody can read, not even us. We also store how you play: your answers and times in the daily challenges, your best result in each quiz and when you last played it, and the quizzes you make. Without an account, we store nothing about you.',
+    notStored: 'What we don’t store',
+    notStoredText:
+      'We don’t ask for your email, your real name or your age. There are no ads, and no other company measures what you do here.',
+    seen: 'Who sees it',
+    seenText:
+      'Anyone can see your display name and your results in the leaderboards, and the quizzes you make public. Players with an account can also open your profile, with your statistics. Other players never see your username.',
+    browser: 'In your browser',
+    browserText:
+      'A cookie keeps you logged in, for 30 days or until you log out. The browser also remembers your language, what you practise, your best streaks in the games and the quiz you are playing.',
+    where: 'Where it is',
+    whereText:
+      'The server is at Render and the database at Neon, both in Frankfurt, Germany. As with any website, they see the internet address of each visitor. We only use it to stop floods of requests, and don’t save it. Every night an encrypted copy of the database goes to GitHub, where it is kept for 30 days.',
+    leaving: 'Deleting it',
+    leavingText: (
+      <>
+        You can delete your account at any time on <Link to="/account">your account page</Link>.
+        Your results and quizzes go with it at once, and from the encrypted copies within 30
+        days.
+      </>
+    ),
   },
 
   creditsPage: {

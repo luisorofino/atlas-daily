@@ -2,15 +2,20 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { send, type Account, type NewAccount } from './account'
 import Avatar from './Avatar'
+import { useGet } from './daily'
+import DeleteDialog from './DeleteDialog'
 import { Field, Form, PasswordField } from './Form'
 import LanguagePicker from './LanguagePicker'
 import { texts } from './languages'
-import { Loading } from './Notice'
+import { Failed, Loading } from './Notice'
 import Option from './Option'
 import YourDailies from './YourDailies'
 
 type SetAccount = (account: Account | null) => void
 type ChooseLanguage = (code: string) => Promise<void>
+
+// Also scrolls to it, and screen readers read it. Outside the component, so that it only runs once.
+const focusOnce = (message: HTMLElement | null) => message?.focus()
 
 /** The login form, or your account when you are logged in. */
 export function AccountPage({
@@ -22,15 +27,37 @@ export function AccountPage({
   setAccount: SetAccount
   chooseLanguage: ChooseLanguage
 }) {
+  const [deleted, setDeleted] = useState(false)
   if (account === undefined) {
     return (
       <Loading>{texts().loadingSlow}</Loading>
     )
   }
   return account ? (
-    <YourAccount account={account} setAccount={setAccount} chooseLanguage={chooseLanguage} />
+    <YourAccount
+      account={account}
+      setAccount={setAccount}
+      chooseLanguage={chooseLanguage}
+      onDeleted={() => {
+        setDeleted(true)
+        setAccount(null)
+      }}
+    />
   ) : (
-    <LogIn setAccount={setAccount} chooseLanguage={chooseLanguage} />
+    <>
+      {deleted && (
+        <p tabIndex={-1} ref={focusOnce} className="narrow panel tinted yellow">
+          {texts().account.deleted}
+        </p>
+      )}
+      <LogIn
+        setAccount={(account) => {
+          setDeleted(false)
+          setAccount(account)
+        }}
+        chooseLanguage={chooseLanguage}
+      />
+    </>
   )
 }
 
@@ -70,10 +97,35 @@ export function SignUp({
   account: Account | null | undefined
   setAccount: SetAccount
 }) {
-  const t = texts().account
   const [code, setCode] = useState('')
   if (code) return <RecoveryCode code={code} />
   if (account) return <Navigate to="/account" replace />
+  // Once we know that nobody is logged in, the backend is awake.
+  if (account === undefined) return <Loading>{texts().loadingSlow}</Loading>
+  return (
+    <SignUpForm
+      onCreated={({ recovery_code, ...created }) => {
+        setCode(recovery_code)
+        setAccount(created)
+      }}
+    />
+  )
+}
+
+function SignUpForm({ onCreated }: { onCreated: (account: NewAccount) => void }) {
+  const t = texts().account
+  // Who can sign up is a setting of the backend: SIGN_UP.
+  const { data, error, reload } = useGet<{ mode: 'open' | 'invite' | 'closed' }>('/auth/signup')
+  if (!data) return error ? <Failed onRetry={reload}>{error}</Failed> : <Loading />
+  if (data.mode === 'closed') {
+    return (
+      <div className="narrow panel">
+        <h1>{t.signUp}</h1>
+        <p>{t.closed}</p>
+        <p>{t.haveAccount}</p>
+      </div>
+    )
+  }
 
   return (
     <div className="narrow panel">
@@ -81,16 +133,17 @@ export function SignUp({
       <Form
         button={t.create}
         onSend={async (fields) => {
-          const { recovery_code, ...created } = await send<NewAccount>(
-            'POST',
-            '/auth/signup',
-            fields,
-          )
-          setCode(recovery_code)
-          setAccount(created)
+          onCreated(await send<NewAccount>('POST', '/auth/signup', fields))
         }}
       >
-        <Field label={t.inviteCode} name="invite" autoComplete="off" />
+        {data.mode === 'invite' && (
+          <Field
+            label={t.inviteCode}
+            name="invite"
+            autoComplete="off"
+            hint={t.inviteHint}
+          />
+        )}
         <Field
           label={t.username}
           name="username"
@@ -105,6 +158,7 @@ export function SignUp({
         />
         <PasswordField isNew />
       </Form>
+      <p>{t.privacy}</p>
       <p>{t.haveAccount}</p>
     </div>
   )
@@ -192,10 +246,12 @@ function YourAccount({
   account,
   setAccount,
   chooseLanguage,
+  onDeleted,
 }: {
   account: Account
   setAccount: SetAccount
   chooseLanguage: ChooseLanguage
+  onDeleted: () => void
 }) {
   const t = texts().account
   return (
@@ -260,6 +316,22 @@ function YourAccount({
           </Form>
         </section>
       </div>
+      <section className="panel delete-account">
+        <h2>{t.deleteAccount}</h2>
+        <p>{t.deleteNote}</p>
+        <DeleteDialog
+          button={t.deleteAccount}
+          title={t.deleteTitle}
+          note={t.deleteConfirm}
+          onDelete={async (fields) => {
+            await send('POST', '/me/delete', { password: fields.password_to_delete })
+            onDeleted()
+          }}
+        >
+          {/* Another name than the box above, which is on the same page. */}
+          <PasswordField name="password_to_delete" />
+        </DeleteDialog>
+      </section>
     </>
   )
 }

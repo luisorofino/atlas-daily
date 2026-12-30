@@ -4,6 +4,7 @@ import Avatar from './Avatar'
 import { formatTime, useGet } from './daily'
 import Icon from './Icon'
 import { language, texts } from './languages'
+import ManagePlayer from './ManagePlayer'
 import { Failed, Loading } from './Notice'
 import { challengeTint } from './tints'
 
@@ -22,6 +23,8 @@ type DailyStats = {
 type Player = {
   name: string
   you: boolean
+  // Only for the admin.
+  can_manage?: boolean
   dailies: DailyStats[]
   quizzes: number
   results: {
@@ -47,12 +50,12 @@ export default function PlayerPage({ account }: { account: Account | null | unde
       </div>
     )
   }
-  return <Profile path={`/players/${encodeURIComponent(id)}`} />
+  return <Profile id={id} />
 }
 
-function Profile({ path }: { path: string }) {
+function Profile({ id }: { id: string }) {
   const t = texts().player
-  const { data: player, error, reload } = useGet<Player>(path)
+  const { data: player, error, reload } = useGet<Player>(`/players/${encodeURIComponent(id)}`)
   if (!player) return error ? <Failed onRetry={reload}>{error}</Failed> : <Loading />
   const { name, you, dailies, quizzes, results, made } = player
 
@@ -99,6 +102,8 @@ function Profile({ path }: { path: string }) {
           </ul>
         </section>
       )}
+
+      {player.can_manage && <ManagePlayer id={id} name={name} onChanged={reload} />}
     </div>
   )
 }

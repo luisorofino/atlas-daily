@@ -82,6 +82,38 @@ test('a name in a leaderboard opens the stats of that player', async () => {
   expect(screen.getByRole('link', { name: 'Three' }).getAttribute('href')).toBe('/quizzes/three')
   expect(screen.getByRole('link', { name: 'Beaches' })).toBeTruthy()
   expect(screen.queryByText(/how the other players see you/)).toBeNull()
+  expect(screen.queryByText('Manage this player')).toBeNull()
+})
+
+test('the admin can rename and delete a player', async () => {
+  const sent: string[] = []
+  const pages = globalThis.fetch as unknown as (url: string) => Promise<Response>
+  vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+    if (!init?.method || init.method === 'GET') return pages(url)
+    sent.push(`${init.method} ${url} ${init.body ?? ''}`.trim())
+    return new Response(null, { status: 204 })
+  })
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+  answers['/api/players/2'] = () => Response.json({ ...BEN, can_manage: true })
+  answers['/api/daily'] = () => Response.json([])
+  open('/players/2')
+
+  const box = await screen.findByLabelText('New display name')
+  answers['/api/players/2'] = () => Response.json({ ...BEN, name: 'Player 2', can_manage: true })
+  fireEvent.change(box, { target: { value: 'Player 2' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Change their name' }))
+  await screen.findByRole('heading', { name: 'Player 2', level: 1 })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Delete this account' }))
+  const dialog = within(screen.getByRole('dialog', { name: 'Delete the account of Player 2?' }))
+  fireEvent.click(dialog.getByRole('button', { name: 'Delete this account' }))
+  await screen.findByRole('heading', { name: 'Daily challenges' })
+  expect(sent).toEqual([
+    'PATCH /api/admin/players/2 {"display_name":"Player 2"}',
+    'DELETE /api/admin/players/2',
+  ])
 })
 
 test('visitors see the names, but not the profiles', async () => {

@@ -10,12 +10,18 @@ const SLOW_AFTER = 3_000
  */
 export function Form({
   button,
+  danger = false,
+  beside,
   onSend,
   children,
 }: {
   button: string
+  // For what can't be undone.
+  danger?: boolean
+  // Next to the button, such as another one to cancel.
+  beside?: ReactNode
   onSend: (fields: Record<string, string>) => Promise<string | void>
-  children: ReactNode
+  children?: ReactNode
 }) {
   const [sending, setSending] = useState(false)
   const [slow, setSlow] = useState(false)
@@ -63,9 +69,12 @@ export function Form({
       }}
     >
       {children}
-      <button type="submit" className="primary" aria-disabled={sending}>
-        {button}
-      </button>
+      <div className="actions">
+        {beside}
+        <button type="submit" className={danger ? 'danger' : 'primary'} aria-disabled={sending}>
+          {button}
+        </button>
+      </div>
       {error && (
         <p ref={message} tabIndex={-1} role="alert" className="form-error">
           {error}

@@ -10,7 +10,13 @@ let answers: Record<string, () => Response>
 let sent: Record<string, unknown>
 
 beforeEach(() => {
-  answers = { 'GET /api/me': () => Response.json(null) }
+  answers = {
+    'GET /api/me': () => Response.json(null),
+    'GET /api/auth/signup': () => Response.json({ mode: 'invite' }),
+  }
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
   sent = {}
   vi.stubGlobal('fetch', async (path: string, { method, body }: RequestInit) => {
     const request = `${method} ${path}`
@@ -78,6 +84,42 @@ test('the recovery code has to be saved before going on', async () => {
   fireEvent.click(screen.getByRole('checkbox', { name: 'I have saved it' }))
   fireEvent.click(next)
   await screen.findByRole('heading', { name: 'Ana Banana' })
+})
+
+test('signing up needs no invite code when it is open to anyone', async () => {
+  answers['GET /api/auth/signup'] = () => Response.json({ mode: 'open' })
+  open('/signup')
+  await screen.findByRole('button', { name: 'Create account' })
+  expect(screen.queryByLabelText('Invite code')).toBeNull()
+  fireEvent.click(screen.getByRole('link', { name: 'what we store about you' }))
+  await screen.findByRole('heading', { name: 'Privacy' })
+})
+
+test('when sign-up is closed, there is no form', async () => {
+  answers['GET /api/auth/signup'] = () => Response.json({ mode: 'closed' })
+  open('/signup')
+  await screen.findByText(/no new accounts can be created/)
+  expect(screen.queryByRole('button', { name: 'Create account' })).toBeNull()
+})
+
+test('deleting your account asks for the password', async () => {
+  answers['GET /api/me'] = () => Response.json(ana)
+  answers['POST /api/me/delete'] = refuse('The password is wrong.', 403)
+  open('/account')
+  fireEvent.click(await screen.findByRole('button', { name: 'Delete my account' }))
+  const dialog = within(screen.getByRole('dialog', { name: 'Delete your account?' }))
+  const type = (value: string) =>
+    fireEvent.change(dialog.getByLabelText('Password'), { target: { value } })
+  type('not this one')
+  fireEvent.click(dialog.getByRole('button', { name: 'Delete my account' }))
+  expect((await dialog.findByRole('alert')).textContent).toBe('The password is wrong.')
+
+  answers['POST /api/me/delete'] = () => new Response(null, { status: 204 })
+  type('plum tractor violin')
+  fireEvent.click(dialog.getByRole('button', { name: 'Delete my account' }))
+  await screen.findByText(/have been deleted/)
+  expect(sent['POST /api/me/delete']).toEqual({ password: 'plum tractor violin' })
+  expect(screen.getByRole('heading', { name: 'Log in' })).toBeDefined()
 })
 
 test('recovering an account shows a new code', async () => {
