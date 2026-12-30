@@ -93,6 +93,7 @@ test('signing up needs no invite code when it is open to anyone', async () => {
   expect(screen.queryByLabelText('Invite code')).toBeNull()
   fireEvent.click(screen.getByRole('link', { name: 'what we store about you' }))
   await screen.findByRole('heading', { name: 'Privacy' })
+  screen.getByRole('heading', { name: 'Contact' })
 })
 
 test('when sign-up is closed, there is no form', async () => {

@@ -7,6 +7,7 @@ export default function Credits() {
     <Sections
       title={texts().credits}
       texts={[
+        [t.code, t.codeText],
         [t.data, t.dataText],
         [t.flags, t.flagsText],
         [t.map, t.mapText],

@@ -21,5 +21,6 @@ dist/
 .vscode/
 .claude/settings.local.json
 
-# Planning notes, kept only on the laptop
+# The maintainer's own notes, kept only on their computer
 /docs/
+/CLAUDE.md

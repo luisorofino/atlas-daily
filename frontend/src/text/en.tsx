@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import bordersFile from '../borders.json?url&no-inline'
 import type { Difficulty } from '../quizzes'
+import { ISSUES, REPOSITORY } from '../repository'
 
 // Every word of the pages in English. The other languages have the same shape, so the
 // site doesn't build if one of them misses a text. The names of the places and the
@@ -578,9 +579,23 @@ const en = {
         days.
       </>
     ),
+    contact: 'Contact',
+    contactText: (
+      <>
+        Write to us on <a href={ISSUES}>this project’s page on GitHub</a>. You need a GitHub
+        account, and anyone can read what you write there, so leave out personal details.
+      </>
+    ),
   },
 
   creditsPage: {
+    code: 'Code',
+    codeText: (
+      <>
+        Atlas Daily is open source: <a href={REPOSITORY}>its code is on GitHub</a>, under the
+        MIT licence.
+      </>
+    ),
     data: 'Country data',
     dataText: (
       <>

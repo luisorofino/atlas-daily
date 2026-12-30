@@ -14,6 +14,7 @@ export default function Privacy() {
         [t.browser, t.browserText],
         [t.where, t.whereText],
         [t.leaving, t.leavingText],
+        [t.contact, t.contactText],
       ]}
     />
   )

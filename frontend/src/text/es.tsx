@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import bordersFile from '../borders.json?url&no-inline'
+import { ISSUES, REPOSITORY } from '../repository'
 import type { Texts } from './en'
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -572,9 +573,24 @@ const es: Texts = {
         plazo de 30 días.
       </>
     ),
+    contact: 'Contacto',
+    contactText: (
+      <>
+        Escríbenos en <a href={ISSUES}>la página del proyecto en GitHub</a>. Necesitas una
+        cuenta de GitHub, y cualquiera puede leer lo que escribas allí, así que no incluyas
+        datos personales.
+      </>
+    ),
   },
 
   creditsPage: {
+    code: 'Código',
+    codeText: (
+      <>
+        Atlas Daily es de código abierto: <a href={REPOSITORY}>su código está en GitHub</a>,
+        con la licencia MIT.
+      </>
+    ),
     data: 'Datos de los países',
     dataText: (
       <>
