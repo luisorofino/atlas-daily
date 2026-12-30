@@ -4,7 +4,7 @@ import time
 from collections import deque
 from threading import Lock
 
-from fastapi import HTTPException
+from fastapi import HTTPException, Request
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 # More keys than this means that someone is making them up. Old ones are then removed.
@@ -54,6 +54,16 @@ class Limiter:
         if len(self.events) >= MANY_KEYS:
             # All of them are recent. Forgetting them is better than running out of memory.
             self.events.clear()
+
+
+def visitor(request: Request) -> str:
+    """The visitor's address, as the host passes it on.
+
+    Someone who tries can fake it, so this only stops simple floods. Limits that matter
+    for security must not depend on it.
+    """
+    forwarded = request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+    return forwarded[:45] or (request.client.host if request.client else "")
 
 
 # For one visitor, over all endpoints. Playing normally stays far below it.

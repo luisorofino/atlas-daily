@@ -151,6 +151,38 @@ def test_nobody_can_become_the_admin_by_signing_up(browser, monkeypatch):
 
 
 @pytest.mark.parametrize(
+    "mistake", [{"password": "short"}, {"display_name": ""}, {"display_name": "ana.g"}]
+)
+def test_signing_up_does_not_reveal_the_admin(browser, ana, monkeypatch, mistake):
+    """A mistake gets the same answer for the admin's name as for any other that is taken."""
+    before = browser().post("/api/auth/signup", json=ANA | mistake)
+    monkeypatch.setattr(settings, "admin_username", "ana.g")
+    after = browser().post("/api/auth/signup", json=ANA | mistake)
+
+    assert before.status_code == after.status_code == 422
+    assert before.json() == after.json()
+
+
+def test_one_visitor_cannot_use_up_the_tries_of_everyone(browser, ana, monkeypatch):
+    most = accounts.one_visitor.most
+    monkeypatch.setattr(accounts.heavy_work, "most", most + 1)
+    flood = {"X-Forwarded-For": "203.0.113.7"}
+    answers = [
+        browser()
+        .post(
+            "/api/auth/login",
+            json={"username": f"user{n}", "password": "x"},
+            headers=flood,
+        )
+        .status_code
+        for n in range(most + 5)
+    ]
+
+    assert answers == [401] * most + [429] * 5
+    assert log_in(browser()).status_code == 200
+
+
+@pytest.mark.parametrize(
     ("change", "taken"),
     [
         ({"username": "ANA.G", "display_name": "Bea"}, "username"),

@@ -19,7 +19,7 @@ from sqlalchemy.exc import IntegrityError
 from app.config import settings
 from app.db import DbSession
 from app.languages import LANGUAGES, message
-from app.limits import Limiter
+from app.limits import Limiter, visitor
 from app.models import LoginSession, User
 from app.passwords import (
     clean_code,
@@ -39,6 +39,9 @@ guesses = Limiter(most=10, seconds=15 * 60)
 heavy_work = Limiter(most=60, seconds=60)
 # Apart from the one above, so that a flood of sign-ups doesn't stop people from logging in.
 sign_ups = Limiter(most=30, seconds=60)
+# For one visitor, in each of the two above. Much lower than those, so that one computer
+# can't use up what is for everyone. Enough for several people who share a connection.
+one_visitor = Limiter(most=10, seconds=60)
 # Accounts that are really created, by everyone together. Counted in the database, because
 # the limits above start again whenever the free server has slept.
 MOST_NEW = 20
@@ -181,6 +184,18 @@ def limit(limiter: Limiter, key: str) -> None:
         )
 
 
+Visitor = Annotated[str, Depends(visitor)]
+
+
+def limit_for_all(limiter: Limiter, name: str, address: str) -> None:
+    """Count a try of this visitor, and then of everyone together.
+
+    In that order: a visitor who has to wait must not use up the tries of the others.
+    """
+    limit(one_visitor, f"{name} {address}")
+    limit(limiter, "everyone")
+
+
 def key_hash(key: str) -> str:
     """What the database keeps of a session key, so that a copy of it opens nothing.
 
@@ -297,11 +312,13 @@ def limit_new_accounts(session: DbSession) -> None:
 
 
 @router.post("/auth/signup", status_code=201)
-def sign_up(data: SignUp, session: DbSession, response: Response) -> NewAccountOut:
+def sign_up(
+    data: SignUp, session: DbSession, response: Response, address: Visitor
+) -> NewAccountOut:
     mode = sign_up_mode()
     if mode == "closed":
         raise HTTPException(403, "Sign-up is closed for now.")
-    limit(sign_ups, "everyone")
+    limit_for_all(sign_ups, "sign-up", address)
     if mode == "invite":
         # compare_digest takes the same time however much of the code is right.
         given, right = data.invite.strip().encode(), settings.invite_code.encode()
@@ -309,9 +326,6 @@ def sign_up(data: SignUp, session: DbSession, response: Response) -> NewAccountO
             raise HTTPException(403, "That invite code isn’t right.")
 
     username = valid_username(data.username)
-    if username == settings.admin_username:
-        # If that account doesn't exist, whoever creates it would become the admin.
-        raise HTTPException(409, "That username is taken.")
     display_name = valid_display_name(data.display_name, username)
     check_password(data.password, username, display_name)
     limit_new_accounts(session)
@@ -322,6 +336,11 @@ def sign_up(data: SignUp, session: DbSession, response: Response) -> NewAccountO
         password_hash=hash_password(data.password),
         recovery_hash=hash_password(clean_code(code)),
     )
+    if username == settings.admin_username:
+        # If that account doesn't exist, whoever creates it would become the admin. Only
+        # checked here, where the database refuses any other name that is taken: sooner,
+        # the answer or its speed would give away which name is the admin's.
+        raise HTTPException(409, "That username is taken.")
     session.add(user)
     save_new_name(session)
     start_session(session, response, user)
@@ -329,9 +348,11 @@ def sign_up(data: SignUp, session: DbSession, response: Response) -> NewAccountO
 
 
 @router.post("/auth/login", response_model=AccountOut)
-def log_in(data: LogIn, session: DbSession, response: Response) -> User:
+def log_in(
+    data: LogIn, session: DbSession, response: Response, address: Visitor
+) -> User:
     username = clean_username(data.username)
-    limit(heavy_work, "everyone")
+    limit_for_all(heavy_work, "password", address)
     limit(guesses, username)
     user = session.scalar(select(User).where(User.username == username))
     stored = user.password_hash if user else None
@@ -345,10 +366,12 @@ def log_in(data: LogIn, session: DbSession, response: Response) -> User:
 
 
 @router.post("/auth/recover")
-def recover(data: Recover, session: DbSession, response: Response) -> NewAccountOut:
+def recover(
+    data: Recover, session: DbSession, response: Response, address: Visitor
+) -> NewAccountOut:
     """Set a new password with the recovery code, which is then replaced."""
     username = clean_username(data.username)
-    limit(heavy_work, "everyone")
+    limit_for_all(heavy_work, "password", address)
     # Counted apart from passwords: someone who forgot theirs has often tried a few.
     limit(guesses, f"code of {username}")
     wrong = HTTPException(401, "The username or the recovery code is wrong.")
@@ -415,9 +438,13 @@ def change_language(
 
 @router.post("/me/password", status_code=204)
 def change_password(
-    data: ChangePassword, user: CurrentUser, session: DbSession, response: Response
+    data: ChangePassword,
+    user: CurrentUser,
+    session: DbSession,
+    response: Response,
+    address: Visitor,
 ) -> None:
-    limit(heavy_work, "everyone")
+    limit_for_all(heavy_work, "password", address)
     limit(guesses, user.username)
     wrong = HTTPException(403, "The current password is wrong.")
     stored = user.password_hash
@@ -436,10 +463,14 @@ def change_password(
 
 @router.post("/me/delete", status_code=204)
 def delete_account(
-    data: DeleteAccount, user: CurrentUser, session: DbSession, response: Response
+    data: DeleteAccount,
+    user: CurrentUser,
+    session: DbSession,
+    response: Response,
+    address: Visitor,
 ) -> None:
     """Asks for the password again: someone else may be at a computer left open."""
-    limit(heavy_work, "everyone")
+    limit_for_all(heavy_work, "password", address)
     limit(guesses, user.username)
     wrong = HTTPException(403, "The password is wrong.")
     stored = user.password_hash

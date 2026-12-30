@@ -58,23 +58,13 @@ async def explain_invalid(request: Request, error: RequestValidationError) -> Re
     return explain(request, 422, "Some fields are missing or not valid.")
 
 
-def visitor(request: Request) -> str:
-    """The visitor's address, as the host passes it on.
-
-    Someone who tries can fake it, so this only stops simple floods. Limits that matter
-    for security must not depend on it.
-    """
-    forwarded = request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
-    return forwarded[:45] or (request.client.host if request.client else "")
-
-
 @app.middleware("http")
 async def limit_requests(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
     # The host checks our health all the time and must always get an answer.
     checked = request.url.path != "/api/health"
-    if checked and (wait := limits.requests.use(visitor(request))):
+    if checked and (wait := limits.requests.use(limits.visitor(request))):
         text = "Too many requests. Try again in a moment."
         return explain(request, 429, text, {"Retry-After": str(wait)})
     return await call_next(request)
