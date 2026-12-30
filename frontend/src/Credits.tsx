@@ -12,6 +12,7 @@ export default function Credits() {
         [t.flags, t.flagsText],
         [t.map, t.mapText],
         [t.typefaces, t.typefacesText],
+        [t.packages, t.packagesText],
       ]}
     />
   )

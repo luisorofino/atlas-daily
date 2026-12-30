@@ -558,10 +558,13 @@ const en = {
   privacyPage: {
     stored: 'What we store',
     storedText:
-      'If you create an account: your username, your display name, your language and the date. Of your password and your recovery code we only keep a hash, which nobody can read, not even us. We also store how you play: your answers and times in the daily challenges, your best result in each quiz and when you last played it, and the quizzes you make. Without an account, we store nothing about you.',
+      'If you create an account: your username, your display name, your language and the date. Of your password and your recovery code we only keep a hash, which nobody can read, not even us. We also store how you play: your answers and times in the daily challenges, your best result in each quiz when you last played it, the quizzes you make, and on how many devices you are logged in. Without an account, we store nothing about you.',
     notStored: 'What we don’t store',
     notStoredText:
       'We don’t ask for your email, your real name or your age. There are no ads, and no other company measures what you do here.',
+    why: 'Why we use it',
+    whyText:
+      'Your account and your results, to give you the game you sign up for: without a username and a password we can’t make an account. Internet addresses and encrypted copies, to keep the site safe and not lose your results. In European law, the first is a contract with you and the second a legitimate interest (GDPR, article 6.1, b and f). We don’t use your data for anything else.',
     seen: 'Who sees it',
     seenText:
       'Anyone can see your display name and your results in the leaderboards, and the quizzes you make public. Players with an account can also open your profile, with your statistics. Other players never see your username.',
@@ -570,13 +573,22 @@ const en = {
       'A cookie keeps you logged in, for 30 days or until you log out. The browser also remembers your language, what you practise, your best streaks in the games and the quiz you are playing.',
     where: 'Where it is',
     whereText:
-      'The server is at Render and the database at Neon, both in Frankfurt, Germany. As with any website, they see the internet address of each visitor. We only use it to stop floods of requests, and don’t save it. Every night an encrypted copy of the database goes to GitHub, where it is kept for 30 days.',
+      'The server is at Render and the database at Neon, both in Frankfurt, Germany. The pages reach you through a network with computers all over the world. As with any website, these companies see the internet address of each visitor. We only use it to stop floods of requests, and don’t save it. Every night an encrypted copy of the database goes to GitHub, where it is kept for 30 days. Render, Neon and GitHub are companies from the United States. For what they handle outside the European Union, they rely on the EU–US Data Privacy Framework or on the standard contracts of the European Commission.',
     leaving: 'Deleting it',
     leavingText: (
       <>
         You can delete your account at any time on <Link to="/account">your account page</Link>.
         Your results and quizzes go with it at once, and from the encrypted copies within 30
         days.
+      </>
+    ),
+    rights: 'Your rights',
+    rightsText: (
+      <>
+        You can ask us for a copy of your data, to correct it, to delete it, to limit how we use
+        it, or to take it elsewhere, and you can object to what we do with it. If you think that
+        we handle it badly, you can complain to the data protection authority of your country.
+        In Spain it is the <a href="https://www.aepd.es">AEPD</a>.
       </>
     ),
     contact: 'Contact',
@@ -612,7 +624,8 @@ const en = {
         population is mostly from the{' '}
         <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a> (
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), rounded, and
-        the rest from Wikidata and Statistics Norway. The{' '}
+        the rest from Wikidata and <a href="https://www.ssb.no/en">Statistics Norway</a> (
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The{' '}
         <a href={bordersFile}>list of borders</a> is from mledoze/countries too.
       </>
     ),
@@ -639,6 +652,13 @@ const en = {
         <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a> and{' '}
         <a href="https://github.com/indestructible-type/Besley">Besley</a>, both under the{' '}
         <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.
+      </>
+    ),
+    packages: 'Software',
+    packagesText: (
+      <>
+        This site includes open source software and typefaces.{' '}
+        <a href="/licences.txt">Their copyright notices and licences are here</a>.
       </>
     ),
   },

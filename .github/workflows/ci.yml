@@ -8,6 +8,8 @@ on:
 permissions:
   contents: read
 
+# The actions are named by commit: a version tag can be moved to other code, a commit can't.
+
 # A newer push to the same branch or pull request cancels the older run.
 concurrency:
   group: ci-${{ github.ref }}
@@ -36,9 +38,8 @@ jobs:
     env:
       DATABASE_URL: postgresql://atlas:atlas@localhost:5432/atlas_test
     steps:
-      - uses: actions/checkout@v7
-      # This action publishes no "v10" tag, so the full version is named.
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.14.0"
           enable-cache: true
@@ -55,8 +56,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm

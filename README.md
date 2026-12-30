@@ -26,7 +26,7 @@ Browser --> static site (React, TypeScript)
    +--/api/*--> server (Python, FastAPI) --> database (PostgreSQL)
 ```
 
-- **The daily runs on the server.** It keeps the answers and the clock, so the browser never gets an answer early.
+- **The daily runs on the server.** It keeps the clock and checks the answers, and doesn't send the right one before you reply.
 - **Practice and games run in the browser.** They only need the list of places.
 - **Quizzes are in between.** The browser has the answers, to accept them as you type, and the server counts the result again.
 - **No outside services while it runs.** The country data, flags and maps are files in this repository, made by the scripts in `data/`.
@@ -90,9 +90,9 @@ The code is under the [MIT licence](LICENSE). The data and the pictures have the
 | What | Licence |
 |---|---|
 | Country data in `backend/data/` and the borders in `frontend/src/borders.json`, from [mledoze/countries](https://github.com/mledoze/countries) | [ODbL 1.0](backend/data/LICENSE) |
-| Population, mostly from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL) | CC BY 4.0 |
+| Population: World Bank, [Population, total](https://data.worldbank.org/indicator/SP.POP.TOTL), 2024. We selected places, rounded the figures on the site, and added others from the sources in [`data/figures.toml`](data/figures.toml), such as [Statistics Norway](https://www.ssb.no/en) (also CC BY 4.0) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Flags, mostly from [flag-icons](https://github.com/lipis/flag-icons) | [MIT](frontend/public/flags/LICENSE.txt), and some in the [public domain](data/flags/README.md) |
 | Maps and shapes, from [Natural Earth](https://www.naturalearthdata.com) | Public domain |
 | Typefaces, [Overpass](https://github.com/RedHatOfficial/Overpass) and [Besley](https://github.com/indestructible-type/Besley) | SIL Open Font License 1.1 |
 
-[`backend/data/README.md`](backend/data/README.md) has the exact versions. Built with [Claude Code](https://claude.com/claude-code).
+[`backend/data/README.md`](backend/data/README.md) has the exact versions. The site also publishes the notices of the packages it includes, in [`licences.txt`](https://atlas-daily.onrender.com/licences.txt). Built with [Claude Code](https://claude.com/claude-code).

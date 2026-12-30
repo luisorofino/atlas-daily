@@ -552,10 +552,13 @@ const es: Texts = {
   privacyPage: {
     stored: 'Qué guardamos',
     storedText:
-      'Si creas una cuenta: tu usuario, tu nombre visible, tu idioma y la fecha. De tu contraseña y tu código de recuperación solo guardamos un «hash», que nadie puede leer, ni siquiera nosotros. También guardamos cómo juegas: tus respuestas y tiempos en los retos diarios, tu mejor resultado en cada prueba y cuándo la jugaste por última vez, y las pruebas que creas. Si no tienes cuenta, no guardamos nada sobre ti.',
+      'Si creas una cuenta: tu usuario, tu nombre visible, tu idioma y la fecha. De tu contraseña y tu código de recuperación solo guardamos un «hash», que nadie puede leer, ni siquiera nosotros. También guardamos cómo juegas: tus respuestas y tiempos en los retos diarios, tu mejor resultado en cada prueba cuándo la jugaste por última vez, las pruebas que creas y en cuántos dispositivos tienes la sesión abierta. Si no tienes cuenta, no guardamos nada sobre ti.',
     notStored: 'Qué no guardamos',
     notStoredText:
       'No te pedimos el correo, el nombre real ni la edad. No hay anuncios, y ninguna otra empresa mide lo que haces aquí.',
+    why: 'Para qué lo usamos',
+    whyText:
+      'Tu cuenta y tus resultados, para darte el juego al que te apuntas: sin usuario y contraseña no podemos crear una cuenta. Las direcciones de internet y las copias cifradas, para que la web sea segura y no se pierdan tus resultados. En la ley europea, lo primero es un contrato contigo y lo segundo un interés legítimo (RGPD, artículo 6.1, b y f). No usamos tus datos para nada más.',
     seen: 'Quién lo ve',
     seenText:
       'Cualquiera puede ver tu nombre visible y tus resultados en las clasificaciones, y las pruebas que hagas públicas. Los jugadores con cuenta también pueden abrir tu perfil, con tus estadísticas. Los demás jugadores nunca ven tu usuario.',
@@ -564,13 +567,22 @@ const es: Texts = {
       'Una cookie mantiene tu sesión abierta durante 30 días o hasta que la cierres. El navegador también recuerda tu idioma, lo que practicas, tus mejores rachas en los juegos y la prueba que estás jugando.',
     where: 'Dónde está',
     whereText:
-      'El servidor está en Render y la base de datos en Neon, ambos en Fráncfort (Alemania). Como en cualquier web, ven la dirección de internet de cada visitante. Nosotros solo la usamos para frenar avalanchas de peticiones, y no la guardamos. Cada noche se envía una copia cifrada de la base de datos a GitHub, donde se conserva 30 días.',
+      'El servidor está en Render y la base de datos en Neon, ambos en Fráncfort (Alemania). Las páginas te llegan a través de una red con ordenadores en todo el mundo. Como en cualquier web, estas empresas ven la dirección de internet de cada visitante. Nosotros solo la usamos para frenar avalanchas de peticiones, y no la guardamos. Cada noche se envía una copia cifrada de la base de datos a GitHub, donde se conserva 30 días. Render, Neon y GitHub son empresas de Estados Unidos. Para lo que tratan fuera de la Unión Europea, se apoyan en el Marco de Privacidad de Datos UE-EE. UU. o en los contratos tipo de la Comisión Europea.',
     leaving: 'Cómo borrarlo',
     leavingText: (
       <>
         Puedes borrar tu cuenta cuando quieras en <Link to="/account">la página de tu cuenta</Link>
         . Tus resultados y pruebas se borran con ella al momento, y de las copias cifradas en un
         plazo de 30 días.
+      </>
+    ),
+    rights: 'Tus derechos',
+    rightsText: (
+      <>
+        Puedes pedirnos una copia de tus datos, corregirlos, borrarlos, limitar su uso o
+        llevártelos a otro sitio, y oponerte a lo que hacemos con ellos. Si crees que los
+        tratamos mal, puedes reclamar ante la autoridad de protección de datos de tu país. En
+        España es la <a href="https://www.aepd.es">AEPD</a>.
       </>
     ),
     contact: 'Contacto',
@@ -607,7 +619,9 @@ const es: Texts = {
         es de dominio público. La población es sobre todo del{' '}
         <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">Banco Mundial</a> (
         <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>),
-        redondeada, y el resto de Wikidata y del instituto de estadística de Noruega. La{' '}
+        redondeada, y el resto de Wikidata y del{' '}
+        <a href="https://www.ssb.no/en">instituto de estadística de Noruega</a> (
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>). La{' '}
         <a href={bordersFile}>lista de fronteras</a> también es de mledoze/countries.
       </>
     ),
@@ -635,6 +649,13 @@ const es: Texts = {
         <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a> y{' '}
         <a href="https://github.com/indestructible-type/Besley">Besley</a>, ambas con la
         licencia <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.
+      </>
+    ),
+    packages: 'Programas',
+    packagesText: (
+      <>
+        Esta web incluye programas y tipografías de código abierto.{' '}
+        <a href="/licences.txt">Aquí están sus avisos de copyright y sus licencias</a>.
       </>
     ),
   },
