@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from starlette.exceptions import HTTPException
 
-from app import accounts, daily, history, leaderboard, limits, players, quizzes
+from app import accounts, admin, daily, history, leaderboard, limits, players, quizzes
 from app.config import settings
 from app.db import DbSession
 from app.languages import ChosenLanguage, known_language, translate
@@ -31,6 +31,7 @@ app.include_router(leaderboard.router)
 app.include_router(history.router)
 app.include_router(quizzes.router)
 app.include_router(players.router)
+app.include_router(admin.router)
 app.add_middleware(limits.SmallRequests, most=10_000)
 
 

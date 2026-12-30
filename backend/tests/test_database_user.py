@@ -28,6 +28,30 @@ def test_the_app_can_read_places(app_engine):
         )
 
 
+def test_deleting_a_user_also_deletes_what_is_theirs(app_engine):
+    """The app may not delete attempts, but the database does it along with the user."""
+    with app_engine.connect() as connection:
+
+        def run(statement):
+            return connection.scalar(text(statement))
+
+        user = run(
+            "INSERT INTO users (username, display_name, password_hash, recovery_hash) "
+            "VALUES ('leaving', 'Leaving soon', '', '') RETURNING id"
+        )
+        day = run(
+            "INSERT INTO daily_sets (day, challenge) VALUES ('2001-01-01', 'classic') "
+            "RETURNING id"
+        )
+        run(
+            "INSERT INTO attempts (set_id, user_id, started_at, score) "
+            f"VALUES ({day}, {user}, now(), 0) RETURNING id"
+        )
+        connection.execute(text(f"DELETE FROM users WHERE id = {user}"))
+        assert run(f"SELECT count(*) FROM attempts WHERE user_id = {user}") == 0
+        connection.rollback()
+
+
 @pytest.mark.parametrize(
     "statement",
     [
@@ -37,7 +61,6 @@ def test_the_app_can_read_places(app_engine):
         "DELETE FROM places",
         "UPDATE place_names SET name = 'x'",
         "SELECT * FROM alembic_version",
-        "DELETE FROM users",
         "TRUNCATE sessions",
         "UPDATE daily_questions SET answer = 'x'",
         "UPDATE answers SET is_right = true",

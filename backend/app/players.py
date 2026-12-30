@@ -2,7 +2,8 @@
 
 It only reads, and only what is already saved. Whatever changes an account is in
 accounts.py, and there it is always the account of whoever is logged in: no address takes
-the number of another player. So nobody can change somebody else's.
+the number of another player. So nobody can change somebody else's, except the admin, who
+has separate addresses in admin.py.
 """
 
 from fastapi import APIRouter, HTTPException
@@ -10,7 +11,7 @@ from pydantic import BaseModel
 from sqlalchemy import Integer, func, select
 from sqlalchemy.orm import Session
 
-from app.accounts import CurrentUser
+from app.accounts import CurrentUser, is_admin
 from app.challenges import CHALLENGES, Challenge
 from app.db import DbSession
 from app.history import streaks_of
@@ -63,6 +64,7 @@ class PlayerOut(BaseModel):
 
     name: str
     you: bool
+    can_manage: bool  # you are the admin, and this is somebody else
     dailies: list[DailyStatsOut]
     quizzes: int  # in how many they have a result
     results: list[QuizResultOut]  # the best ones
@@ -141,13 +143,18 @@ def quiz_results(
     return len(rows), results
 
 
+def find_player(session: Session, player_id: int) -> User:
+    player = session.get(User, player_id) if 0 < player_id <= LARGEST_ID else None
+    if player is None:
+        raise HTTPException(404, "This player doesn’t exist.")
+    return player
+
+
 @router.get("/{player_id}")
 def get_player(
     player_id: int, user: CurrentUser, session: DbSession, language: ChosenLanguage
 ) -> PlayerOut:
-    player = session.get(User, player_id) if 0 < player_id <= LARGEST_ID else None
-    if player is None:
-        raise HTTPException(404, "This player doesn’t exist.")
+    player = find_player(session, player_id)
     quizzes, results = quiz_results(session, player, language)
     made = (
         select(Quiz)
@@ -158,6 +165,7 @@ def get_player(
     return PlayerOut(
         name=player.display_name,
         you=player.id == user.id,
+        can_manage=is_admin(user) and player.id != user.id,
         dailies=[
             daily_stats(session, player, challenge, language)
             for challenge in CHALLENGES.values()

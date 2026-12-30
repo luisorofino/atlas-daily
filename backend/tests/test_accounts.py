@@ -102,6 +102,55 @@ def test_sign_up_is_closed_without_an_invite_code(browser, monkeypatch):
 
 
 @pytest.mark.parametrize(
+    ("setting", "invite_code", "mode", "status"),
+    [
+        ("open", "come in", "open", 201),
+        ("open", "", "open", 201),
+        ("invite", "come in", "invite", 403),
+        ("invite", "", "closed", 403),
+        ("closed", "come in", "closed", 403),
+    ],
+)
+def test_who_can_sign_up(browser, monkeypatch, setting, invite_code, mode, status):
+    monkeypatch.setattr(settings, "sign_up", setting)
+    monkeypatch.setattr(settings, "invite_code", invite_code)
+    data = {key: value for key, value in ANA.items() if key != "invite"}
+
+    assert browser().get("/api/auth/signup").json() == {"mode": mode}
+    assert browser().post("/api/auth/signup", json=data).status_code == status
+
+
+def test_there_is_a_limit_of_new_accounts(browser, ana, session, monkeypatch):
+    monkeypatch.setattr(accounts, "MOST_NEW", 1)
+    bea = ANA | {"username": "bea.l", "display_name": "Bea"}
+
+    assert browser().post("/api/auth/signup", json=bea).status_code == 429
+    assert log_in(browser()).status_code == 200
+    # An hour later there is room again.
+    session.execute(
+        update(User).values(created_at=User.created_at - timedelta(hours=1))
+    )
+    assert browser().post("/api/auth/signup", json=bea).status_code == 201
+
+
+def test_a_flood_of_sign_ups_does_not_stop_logins(browser, ana, monkeypatch):
+    monkeypatch.setattr(accounts.sign_ups, "most", 2)
+
+    data = ANA | {"invite": "guess"}
+    answers = [
+        browser().post("/api/auth/signup", json=data).status_code for _ in range(3)
+    ]
+    assert answers[-1] == 429
+    assert log_in(browser()).status_code == 200
+
+
+def test_nobody_can_become_the_admin_by_signing_up(browser, monkeypatch):
+    monkeypatch.setattr(settings, "admin_username", "ana.g")
+
+    assert browser().post("/api/auth/signup", json=ANA).status_code == 409
+
+
+@pytest.mark.parametrize(
     ("change", "taken"),
     [
         ({"username": "ANA.G", "display_name": "Bea"}, "username"),
@@ -225,6 +274,22 @@ def test_changing_the_display_name(browser, ana):
     assert changed.json()["display_name"] == "BEA"
 
 
+def test_deleting_your_account(browser, ana, session):
+    phone = browser()
+    log_in(phone)
+    wrong = ana.post("/api/me/delete", json={"password": "not the password"})
+    assert wrong.status_code == 403
+    assert ana.get("/api/me").json() is not None
+
+    assert ana.post("/api/me/delete", json={"password": PASSWORD}).status_code == 204
+    assert COOKIE not in ana.cookies
+    assert phone.get("/api/me").json() is None
+    assert log_in(browser()).status_code == 401
+    assert session.scalar(select(func.count()).select_from(LoginSession)) == 0
+    # The names are free again.
+    assert browser().post("/api/auth/signup", json=ANA).status_code == 201
+
+
 def test_the_language_follows_the_account(browser, ana):
     assert ana.put("/api/me/language", json={"language": "es"}).status_code == 200
     phone = browser()
@@ -241,6 +306,7 @@ def test_some_things_need_a_login(browser):
 
     assert client.patch("/api/me", json={"display_name": "Eve"}).status_code == 401
     assert client.post("/api/me/password", json=data).status_code == 401
+    assert client.post("/api/me/delete", json=data).status_code == 401
     assert client.put("/api/me/language", json={"language": "es"}).status_code == 401
     client.cookies.set(COOKIE, "made up", domain="testserver.local")
     assert client.get("/api/me").json() is None

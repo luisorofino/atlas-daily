@@ -9,11 +9,11 @@ import re
 import secrets
 import unicodedata
 from datetime import UTC, datetime, timedelta
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 
 from app.config import settings
@@ -37,6 +37,12 @@ SESSION_LENGTH = timedelta(days=30)
 guesses = Limiter(most=10, seconds=15 * 60)
 # Checking a password is heavy work, so there is also a limit for everyone together.
 heavy_work = Limiter(most=60, seconds=60)
+# Apart from the one above, so that a flood of sign-ups doesn't stop people from logging in.
+sign_ups = Limiter(most=30, seconds=60)
+# Accounts that are really created, by everyone together. Counted in the database, because
+# the limits above start again whenever the free server has slept.
+MOST_NEW = 20
+NEW_WITHIN = timedelta(hours=1)
 
 
 def same_site(sec_fetch_site: Annotated[str | None, Header()] = None) -> None:
@@ -73,8 +79,14 @@ class NewAccountOut(AccountOut):
         return cls(**account, recovery_code=code)
 
 
+class SignUpOut(BaseModel):
+    """Who can create an account now, so that the page shows the right form."""
+
+    mode: Literal["open", "invite", "closed"]
+
+
 class SignUp(BaseModel):
-    invite: Text
+    invite: Text = ""  # only needed in the mode "invite"
     username: Text
     display_name: Text
     password: Text
@@ -101,6 +113,10 @@ class ChangeLanguage(BaseModel):
 
 class ChangePassword(BaseModel):
     current: Text
+    password: Text
+
+
+class DeleteAccount(BaseModel):
     password: Text
 
 
@@ -231,6 +247,10 @@ def require_user(user: MaybeUser) -> User:
 CurrentUser = Annotated[User, Depends(require_user)]
 
 
+def is_admin(user: User | None) -> bool:
+    return bool(user and settings.admin_username == user.username)
+
+
 def save_new_name(session: DbSession) -> None:
     """Send the changes to the database, which refuses names that are taken.
 
@@ -248,19 +268,53 @@ def save_new_name(session: DbSession) -> None:
         raise HTTPException(409, "That username is taken.") from None
 
 
+def delete_user(session: DbSession, user: User) -> None:
+    """Delete an account and all that is theirs. There is no way back.
+
+    The database deletes their sessions, results and quizzes along with the user, because
+    those tables say ondelete="CASCADE".
+    """
+    session.execute(delete(User).where(User.id == user.id))
+    session.commit()
+
+
+def sign_up_mode() -> Literal["open", "invite", "closed"]:
+    if settings.sign_up == "invite" and not settings.invite_code:
+        return "closed"  # nobody could have the right code
+    return settings.sign_up
+
+
+@router.get("/auth/signup")
+def can_sign_up() -> SignUpOut:
+    return SignUpOut(mode=sign_up_mode())
+
+
+def limit_new_accounts(session: DbSession) -> None:
+    since = datetime.now(UTC) - NEW_WITHIN
+    query = select(func.count()).select_from(User).where(User.created_at > since)
+    if (session.scalar(query) or 0) >= MOST_NEW:
+        raise HTTPException(429, "Too many new accounts right now. Try again later.")
+
+
 @router.post("/auth/signup", status_code=201)
 def sign_up(data: SignUp, session: DbSession, response: Response) -> NewAccountOut:
-    if not settings.invite_code:
+    mode = sign_up_mode()
+    if mode == "closed":
         raise HTTPException(403, "Sign-up is closed for now.")
-    limit(heavy_work, "everyone")
-    # compare_digest takes the same time however much of the code is right.
-    given, right = data.invite.strip().encode(), settings.invite_code.encode()
-    if not secrets.compare_digest(given, right):
-        raise HTTPException(403, "That invite code isn’t right.")
+    limit(sign_ups, "everyone")
+    if mode == "invite":
+        # compare_digest takes the same time however much of the code is right.
+        given, right = data.invite.strip().encode(), settings.invite_code.encode()
+        if not secrets.compare_digest(given, right):
+            raise HTTPException(403, "That invite code isn’t right.")
 
     username = valid_username(data.username)
+    if username == settings.admin_username:
+        # If that account doesn't exist, whoever creates it would become the admin.
+        raise HTTPException(409, "That username is taken.")
     display_name = valid_display_name(data.display_name, username)
     check_password(data.password, username, display_name)
+    limit_new_accounts(session)
     code = new_recovery_code()
     user = User(
         username=username,
@@ -320,6 +374,10 @@ def recover(data: Recover, session: DbSession, response: Response) -> NewAccount
     return NewAccountOut.of(user, code)
 
 
+def forget_cookie(response: Response) -> None:
+    response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
+
+
 @router.post("/auth/logout", status_code=204)
 def log_out(session: DbSession, response: Response, key: SessionKey = None) -> None:
     if key:
@@ -327,7 +385,7 @@ def log_out(session: DbSession, response: Response, key: SessionKey = None) -> N
         query = delete(LoginSession).where(LoginSession.key_hash == key_hash(key))
         session.execute(query)
         session.commit()
-    response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
+    forget_cookie(response)
 
 
 @router.get("/me", response_model=AccountOut | None)
@@ -374,3 +432,21 @@ def change_password(
     # Every other device has to log in again. This one gets a new session.
     session.execute(delete(LoginSession).where(LoginSession.user_id == user.id))
     start_session(session, response, user)
+
+
+@router.post("/me/delete", status_code=204)
+def delete_account(
+    data: DeleteAccount, user: CurrentUser, session: DbSession, response: Response
+) -> None:
+    """Asks for the password again: someone else may be at a computer left open."""
+    limit(heavy_work, "everyone")
+    limit(guesses, user.username)
+    wrong = HTTPException(403, "The password is wrong.")
+    stored = user.password_hash
+    if not is_right(stored, data.password):
+        raise wrong
+    if not lock_if_same(session, user, "password_hash", stored):
+        raise wrong
+    guesses.forget(user.username)
+    delete_user(session, user)
+    forget_cookie(response)

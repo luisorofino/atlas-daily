@@ -26,6 +26,9 @@ services:
       DATABASE_URL: postgresql://atlas:atlas@db:5432/atlas
       API_DOCS: "true"
       INVITE_CODE: laptop
+      # To try them: write them in .env and start again. See .env.example.
+      SIGN_UP: ${SIGN_UP:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

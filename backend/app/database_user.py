@@ -21,7 +21,7 @@ APP_USER = "atlas_app"
 ALLOWED = {
     "places": "SELECT",
     "place_names": "SELECT",
-    "users": "SELECT, INSERT, UPDATE",
+    "users": "SELECT, INSERT, UPDATE, DELETE",
     "sessions": "SELECT, INSERT, DELETE",
     "daily_sets": "SELECT, INSERT",
     "daily_questions": "SELECT, INSERT",

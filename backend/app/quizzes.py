@@ -17,8 +17,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, joinedload
 
 from app import daily
-from app.accounts import CurrentUser, MaybeUser, same_site
-from app.config import settings
+from app.accounts import CurrentUser, MaybeUser, is_admin, same_site
 from app.db import DbSession
 from app.languages import DEFAULT, ChosenLanguage
 from app.leaderboard import SHOWN, RowOut
@@ -112,10 +111,6 @@ def places_in(session: Session, language: str) -> list[Named]:
     query = select(Place, PlaceName).join(PlaceName)
     rows = session.execute(query.where(PlaceName.language == language))
     return [(place, name) for place, name in rows]
-
-
-def is_admin(user: User | None) -> bool:
-    return bool(user and settings.admin_username == user.username)
 
 
 def find_quiz(session: Session, slug: str, user: User | None) -> Quiz:

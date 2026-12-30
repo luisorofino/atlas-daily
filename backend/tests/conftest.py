@@ -25,6 +25,7 @@ def no_requests_yet():
         limits.requests,
         accounts.guesses,
         accounts.heavy_work,
+        accounts.sign_ups,
         quizzes.changes,
     ):
         limiter.clear()

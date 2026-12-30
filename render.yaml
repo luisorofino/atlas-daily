@@ -12,7 +12,9 @@ services:
     envVars:
       - key: DATABASE_URL
         sync: false # a secret: entered in Render, never stored here
-      # Needed to create an account. Remove it in Render to close sign-up.
+      # Two more are added by hand in Render, where they can be changed without a new
+      # version: SIGN_UP (open, invite or closed) and ADMIN_USERNAME. See .env.example.
+      # The code to create an account while SIGN_UP is "invite", or isn't there.
       - key: INVITE_CODE
         sync: false
 
