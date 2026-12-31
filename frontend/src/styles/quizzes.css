@@ -179,6 +179,32 @@
   background: var(--page);
 }
 
+/* What you are playing, always in sight. */
+.quiz-bar h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--large);
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* With room, in the same row as the rest. */
+@media (min-width: 48rem) {
+  .quiz-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .quiz-bar h1 {
+    grid-area: 1 / 2;
+    font-size: var(--title);
+  }
+
+  .quiz-bar > .stop {
+    grid-area: 1 / 1;
+  }
+}
+
 .quiz-bar > p,
 .quiz-below > p {
   margin: 0;
@@ -195,9 +221,15 @@
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  min-width: 5rem;
-  font-size: 1.125rem;
-  font-weight: 700;
+  min-width: 6.5rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.quiz-bar .clock .icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .quiz-bar .ending {

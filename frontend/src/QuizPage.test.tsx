@@ -147,6 +147,13 @@ test('a quiz goes on after reloading the page, with its clock', async () => {
   vi.restoreAllMocks()
 })
 
+test('the title can be seen while playing', async () => {
+  await open('Start')
+  const title = screen.getByRole('heading', { level: 1 })
+  expect(title.textContent).toBeTruthy()
+  expect(title.className).not.toContain('hidden-text')
+})
+
 test('a quiz whose time ran out with the page closed is still saved', async () => {
   account = ANA
   type(await open('Start'), 'peru')

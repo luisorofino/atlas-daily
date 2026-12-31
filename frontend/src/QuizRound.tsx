@@ -101,8 +101,9 @@ export default function QuizRound({
 
   return (
     <div className="round quiz">
-      <h1 className="hidden-text">{quiz.title}</h1>
       <div className="quiz-bar">
+        {/* A quiz can be tried before it has a title. */}
+        {quiz.title && <h1>{quiz.title}</h1>}
         <AskFirst
           button={t.giveUp}
           icon="close"
